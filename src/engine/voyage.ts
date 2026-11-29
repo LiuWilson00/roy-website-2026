@@ -8,7 +8,7 @@ import Lenis from 'lenis'
 import type { BodyId, SectorId } from '../content/schema'
 import { SECTORS, PLANETS } from '../content'
 import { bodyAccent } from './galaxy'
-import { gsap, ScrollTrigger } from './gsap'
+import { gsap } from './gsap'
 import {
   bodySlug,
   buildLayout,
@@ -294,7 +294,6 @@ export function mountVoyage(el: HTMLElement, flat: boolean): () => void {
   document.documentElement.classList.toggle('is-flat', flat)
   if (!flat) {
     lenis = new Lenis({ autoRaf: false, lerp: 0.11, wheelMultiplier: 1, syncTouch: false })
-    lenis.on('scroll', ScrollTrigger.update)
     if (state.locked) lenis.stop()
   }
   measure()

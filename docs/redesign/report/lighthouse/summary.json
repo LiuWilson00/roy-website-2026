@@ -1,33 +1,34 @@
 {
  "url": "http://localhost:5199/",
- "at": "2026-11-29T12:25:14.838Z",
+ "at": "2026-11-29T12:37:31.332Z",
  "runs": {
   "mobile": {
-   "performance": 79,
+   "performance": 96,
    "accessibility": 100,
    "bestPractices": 100,
    "seo": 100,
-   "fcpMs": 1664,
-   "lcpMs": 1664,
-   "tbtMs": 771,
+   "fcpMs": 1660,
+   "lcpMs": 1660,
+   "tbtMs": 180,
    "cls": 0,
-   "speedIndexMs": 3470,
-   "transferKb": 1015,
+   "speedIndexMs": 3238,
+   "transferKb": 998,
    "failed": [
     "best-practices: valid-source-maps — Missing source maps for large first-party JavaScript"
    ]
   },
   "desktop": {
-   "performance": 99,
+   "performance": 100,
    "accessibility": 100,
    "bestPractices": 100,
    "seo": 100,
-   "fcpMs": 208,
-   "lcpMs": 413,
-   "tbtMs": 104,
+   "fcpMs": 411,
+   "lcpMs": 411,
+   "tbtMs": 0,
    "cls": 0.004,
-   "speedIndexMs": 972,
-   "transferKb": 1056,
+   "speedIndexMs": 949,
+   "lcpElement": "<h1 id=\"launch-title\" class=\"launch__name js-title font-display\">",
+   "transferKb": 1038,
    "failed": [
     "best-practices: valid-source-maps — Missing source maps for large first-party JavaScript"
    ]

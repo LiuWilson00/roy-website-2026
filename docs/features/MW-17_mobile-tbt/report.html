@@ -1,0 +1,22 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MW-17 手機 TBT 驗收</title>
+<style>body{font:15px/1.7 system-ui,-apple-system,"Noto Sans TC",sans-serif;max-width:820px;margin:40px auto;padding:0 20px;color:#1d2433;background:#fafbfc}h1{font-size:24px}h2{font-size:18px;margin-top:32px;border-bottom:1px solid #dde2ea;padding-bottom:4px}table{border-collapse:collapse;width:100%}td,th{border:1px solid #dde2ea;padding:6px 10px;text-align:left}th{background:#eef1f5}.good{color:#0a7d3c;font-weight:600}code{background:#eef1f5;padding:1px 5px;border-radius:4px}img{max-width:100%;border:1px solid #dde2ea;border-radius:6px}</style></head><body>
+<h1>MW-17 手機 TBT：入口 JS 長任務拆掉</h1>
+<p>手機 Lighthouse（慢 4G＋CPU 4×）。測的時候機器負載 7–14，數字會浮動。</p>
+<h2>結果</h2>
+<table><tr><th></th><th>改之前</th><th>改之後（3 次）</th></tr>
+<tr><td>手機效能分數</td><td>77（MW-9 時 81–84）</td><td class="good">91／96／96</td></tr>
+<tr><td>TBT</td><td>922 ms（MW-9 時 580–730）</td><td class="good">324／182／180 ms</td></tr>
+<tr><td>入口 chunk 的 scripting（bootup-time）</td><td>1393 ms</td><td>約 900 ms</td></tr>
+<tr><td>最長的一個任務</td><td>646 ms（入口）</td><td>約 200 ms（3D 場景第一次 render）</td></tr>
+<tr><td>LCP</td><td>1.67 s</td><td>1.66 s（沒變）</td></tr></table>
+<h2>改了什麼</h2>
+<ol><li><b>進場 timeline 第一次到站才建</b>（<code>src/engine/hooks.ts</code> 的 useEnterTimeline）。原本其餘六區的 lazy chunk 一掛上，就同時跑 SplitText 拆字，再建十幾條 fromTo（每條都會讀 computed style、強制重排版），全擠在一個 400–650 ms 的長任務裡。現在一開始不在場的區域只設 opacity 0＋data-absent，到站那一刻才建；載入時不在場的那幾站，第一次進場多花幾十 ms 建 timeline。</li>
+<li><b>首屏拿掉 GSAP ScrollTrigger</b>（<code>src/engine/gsap.ts</code>、<code>voyage.ts</code>）。整站沒有任何 ScrollTrigger 實例（捲動是 voyage.ts 自己算），但它載入時會掛監聽、做 refresh 量版面。</li></ol>
+<h2>驗證</h2>
+<ul><li>lint、tsc、vitest 88/88</li><li><code>tools/perf/checks.mjs</code> 全部 PASS（i18n、鍵盤、reduced-motion、27 個案例）</li><li><code>tools/perf/a11y.mjs</code> 14/14</li><li>按 2→3→4→7→2 跳區：每一區大標都有拆字（14–30 個字元）、opacity 1、沒有 console 錯誤</li></ul>
+<img src="enter-constellation.png" alt="跳到星座區之後的畫面：卡片、大標、技能星座都正常出現">
+<h2>沒做／留給之後</h2>
+<ul><li>入口 scripting 約 0.9 s，還沒壓到票名寫的 0.4 s（React 19＋GSAP 本身的執行時間）。這次把它當成「TBT 壓到 0.4 s 以下」來做，目前約 0.18–0.32 s。</li>
+<li>剩下最大的長任務是觸控裝置的 3D 場景第一次 render（約 200 ms）。要再壓可以改成手機第一次互動才載 3D，但 Hero 會先沒有 3D 背景，所以這次沒動。</li>
+<li>tier.ts 的 probeWebGL 在第一次 render 時同步開一個 WebGL context（4× 下約 10–20 ms）。</li></ul>
+</body></html>
