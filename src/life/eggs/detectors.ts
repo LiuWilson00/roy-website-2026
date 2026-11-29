@@ -81,6 +81,13 @@ export const hasAllCreatures = (met: LifeProgress['met']): boolean => CREATURE_K
 export const hasAllLocals = (met: LifeProgress['met']): boolean => PLANET_LOCAL_KINDS.every((k) => met[k])
 
 /**
+ * 敲哪些天體算 planet-knock：八顆作品星球＋母星（MW-24）。
+ * 目前這一站的作品星球整顆被「開案例」的鎖定環蓋住（點第一下就開案例），手機到站後則被卡片蓋住——
+ * 實際敲得到的是母星、遠處的鄰近星球、與飛近途中的星球。
+ */
+export const isKnockTarget = (body: string): boolean => body.startsWith('planet-') || body === 'homeworld'
+
+/**
  * bus 事件 → 直接對應到哪個彩蛋（不需要累積狀態的那些）。
  * 不在這裡的：all-creatures／all-locals（看 store 的 met）、konami／hidden-lane／full-voyage／night-sky（看 DOM／航程）。
  */
@@ -89,7 +96,7 @@ export function eggOfEvent(e: LifeEvent): import('../types').EggId | null {
     case 'hangar:spin':
       return e.turns >= 3 ? 'dizzy' : null
     case 'body:knock':
-      return e.count >= 7 && e.body.startsWith('planet-') ? 'planet-knock' : null
+      return e.count >= 7 && isKnockTarget(e.body) ? 'planet-knock' : null
     case 'resident:hold':
       return e.kind === 'whale' && e.ms >= 3000 ? 'whale-song' : null
     case 'encounter:end':

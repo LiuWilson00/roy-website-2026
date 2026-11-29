@@ -6,15 +6,17 @@
  *   光束 14 秒掃一輪，取 9 張截圖算「綠色像素」佔畫面的比例，最大值要 < 2%（修之前約 8–10%）。
  * - 大型相遇（水母群包圍 IRIS）進行中：中景／近景的居民不可以壓在面板上，也不可以蓋到被選中的那顆石頭
  *   （石頭與面板是 DOM、在 canvas 上面；這裡再確認一次層級與居民的螢幕位置）。
- * 輸出：docs/redesign/screens/life-final-belt-*.jpg、docs/features/MW-24_life-final/report/belt.json；有 fail 就 exit 1。用 :5197。
+ * - LIFE.md §6.4 的預算：三個 tier 各走 14 站，量居民那一個 useFrame 的每幀 CPU（?debug=1 的 window.__lifeCpu）與全站 draw calls／三角面。
+ * 輸出：docs/redesign/screens/life-final-belt-*.jpg、docs/features/MW-24_life-final/report/{belt,budget}.json；有 fail 就 exit 1。用 :5197。
  */
 import { spawn } from 'node:child_process'
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
+import { loadavg } from 'node:os'
 import { join } from 'node:path'
 
 const ROOT = new URL('../../', import.meta.url).pathname
-const { chromium } = createRequire(join(ROOT, 'tools/capture/'))('playwright')
+const { chromium, devices } = createRequire(join(ROOT, 'tools/capture/'))('playwright')
 const shots = join(ROOT, 'docs/redesign/screens')
 const reportDir = join(ROOT, 'docs/features/MW-24_life-final/report')
 mkdirSync(reportDir, { recursive: true })
@@ -120,6 +122,42 @@ try {
   check('BELT-ERR', 'console 沒有錯', errors.length === 0, errors.join(' ; '))
   writeFileSync(join(reportDir, 'belt.json'), JSON.stringify({ at: new Date().toISOString(), greenShare: samples, results }, null, 1))
   await ctx.close()
+
+  // ── LIFE.md §6.4 的預算：居民那一個 useFrame 每幀花多久（?debug=1 的 __lifeCpu，指數平均）、全站 draw calls／三角面 ──
+  // 14 站各停 3.5 秒讀一次：CPU 取各站的中位數與最大值（機器負載高時最大值會飄），calls／tris 取最大值。
+  const TIERS = {
+    high: { context: { viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 }, cpuMs: 1.0, calls: 150, trisK: 350 },
+    mid: { context: { ...devices['iPhone 14'] }, cpuMs: 0.8, calls: 75, trisK: 175 },
+    low: { context: { ...devices['Pixel 7'] }, cpuMs: 0.3, calls: null, trisK: null },
+  }
+  const budget = {}
+  for (const [tier, cfg] of Object.entries(TIERS)) {
+    const ctx = await browser.newContext(cfg.context)
+    const page = await ctx.newPage()
+    await page.goto(`${base}?debug=1&tier=${tier}&life-hour=12`)
+    await page.waitForFunction(() => !!window.__voyage && !!window.__lifeCpu, null, { timeout: 40000 })
+    await page.waitForTimeout(3000)
+    const keys = await page.evaluate(() => window.__voyage.state.layout.stations.map((s) => s.key))
+    const rows = []
+    for (const k of keys) {
+      await page.evaluate((s) => window.__voyage.goTo(s, { immediate: true }), k)
+      await page.waitForTimeout(3500)
+      rows.push(
+        await page.evaluate((k) => {
+          const m = /calls (\d+)\s+tris ([\d.]+)k/.exec(document.querySelector('.debug__info')?.textContent ?? '')
+          return { stop: k, cpu: Number(window.__lifeCpu().toFixed(3)), calls: m ? Number(m[1]) : null, trisK: m ? Number(m[2]) : null, actors: window.__lifeActors().filter((a) => a.vis > 0.5 && a.onScreen).length }
+        }, k),
+      )
+    }
+    await ctx.close()
+    const cpus = rows.map((r) => r.cpu).sort((a, b) => a - b)
+    const b = { cpuMedian: cpus[Math.floor(cpus.length / 2)], cpuMax: cpus[cpus.length - 1], maxCalls: Math.max(...rows.map((r) => r.calls ?? 0)), maxTrisK: Math.max(...rows.map((r) => r.trisK ?? 0)), rows }
+    budget[tier] = b
+    check(`BUDGET-${tier}-cpu`, `${tier}：居民更新每幀 CPU 中位數 ≤ ${cfg.cpuMs} ms`, b.cpuMedian <= cfg.cpuMs, `中位數 ${b.cpuMedian} ms、最大 ${b.cpuMax} ms`)
+    if (cfg.calls) check(`BUDGET-${tier}-total`, `${tier}：全站 draw calls ≤ ${cfg.calls}、三角面 ≤ ${cfg.trisK}k`, b.maxCalls <= cfg.calls && b.maxTrisK <= cfg.trisK, `calls 最多 ${b.maxCalls}、三角面最多 ${b.maxTrisK}k`)
+    else console.log(`     ${tier}：calls 最多 ${b.maxCalls}、三角面最多 ${b.maxTrisK}k`)
+  }
+  writeFileSync(join(reportDir, 'budget.json'), JSON.stringify({ at: new Date().toISOString(), loadavg: loadavg().map((n) => Number(n.toFixed(1))), budget, results }, null, 1))
 } finally {
   await browser.close()
   server.kill('SIGTERM')

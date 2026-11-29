@@ -1,5 +1,5 @@
 {
-  "at": "2026-11-29T15:24:45.253Z",
+  "at": "2026-11-29T17:52:03.493Z",
   "results": [
     {
       "id": "D-TREE-1",
@@ -72,6 +72,24 @@
       "title": "desktop：快捷鍵 H 打開機庫",
       "status": "pass",
       "note": ""
+    },
+    {
+      "id": "D-EGG-1",
+      "title": "desktop：彩蛋計數入口找到過才出現；是有 aria-label 的 button、≥ 44×44；通知是 role=status",
+      "status": "pass",
+      "note": "{\"noCounter\":true,\"counter\":{\"tag\":\"BUTTON\",\"label\":\"Logbook: 1 of 14 found\",\"w\":73.03125,\"h\":44,\"status\":\"status\",\"live\":\"polite\"}}"
+    },
+    {
+      "id": "D-EGG-2",
+      "title": "desktop：快捷鍵 L 打開機庫的收集冊分頁；33 格都有名稱、可聚焦",
+      "status": "pass",
+      "note": "{\"tab\":\"true\",\"cells\":33,\"unnamed\":0,\"unfocusable\":0,\"inDialog\":true}"
+    },
+    {
+      "id": "D-EGG-3",
+      "title": "desktop：深空信箱是有名字的 aria-modal dialog、焦點困住、Esc 關閉並解鎖捲動",
+      "status": "pass",
+      "note": "{\"deep\":{\"modal\":\"true\",\"name\":\"DEEP FIELD\",\"focusIn\":true},\"deepEscaped\":0,\"deepClosed\":true}"
     },
     {
       "id": "D-ERR",
@@ -150,6 +168,24 @@
       "title": "mobile：快捷鍵 H 打開機庫",
       "status": "pass",
       "note": ""
+    },
+    {
+      "id": "M-EGG-1",
+      "title": "mobile：彩蛋計數入口找到過才出現；是有 aria-label 的 button、≥ 44×44；通知是 role=status",
+      "status": "pass",
+      "note": "{\"noCounter\":true,\"counter\":{\"tag\":\"BUTTON\",\"label\":\"Logbook: 1 of 14 found\",\"w\":73.03125,\"h\":44,\"status\":\"status\",\"live\":\"polite\"}}"
+    },
+    {
+      "id": "M-EGG-2",
+      "title": "mobile：快捷鍵 L 打開機庫的收集冊分頁；33 格都有名稱、可聚焦",
+      "status": "pass",
+      "note": "{\"tab\":\"true\",\"cells\":33,\"unnamed\":0,\"unfocusable\":0,\"inDialog\":true}"
+    },
+    {
+      "id": "M-EGG-3",
+      "title": "mobile：深空信箱是有名字的 aria-modal dialog、焦點困住、Esc 關閉並解鎖捲動",
+      "status": "pass",
+      "note": "{\"deep\":{\"modal\":\"true\",\"name\":\"DEEP FIELD\",\"focusIn\":true},\"deepEscaped\":0,\"deepClosed\":true}"
     },
     {
       "id": "M-ERR",

@@ -1,5 +1,5 @@
 {
-  "at": "2026-11-29T17:42:37.803Z",
+  "at": "2026-11-29T18:27:07.618Z",
   "results": [
     {
       "id": "D-COUNTER-0",
@@ -87,15 +87,21 @@
     },
     {
       "id": "D-planet-knock",
-      "title": "planet-knock：body:knock ×7 → 找到、解鎖 paint:blueprint",
+      "title": "planet-knock：滑鼠連點母星 7 下（1179,556）→ 找到、解鎖 paint:blueprint",
       "status": "pass",
       "note": "{\"found\":true,\"unlock\":\"paint:blueprint\",\"unlocked\":true}"
+    },
+    {
+      "id": "D-NORMAL-knock",
+      "title": "敲母星不會跳站、不會開任何覆蓋層",
+      "status": "pass",
+      "note": ""
     },
     {
       "id": "D-FX-knock",
       "title": "planet-knock：星球本體跟著抖（第 3、5、7 下）",
       "status": "pass",
-      "note": "shakes 1"
+      "note": "shakes 2"
     },
     {
       "id": "D-whale-song",
@@ -231,14 +237,14 @@
     },
     {
       "id": "N-FX-star",
-      "title": "hidden-lane：停在訊號站時遠方恆星可以點（44×44、不壓面板）",
-      "status": "fail",
-      "note": "{\"shown\":false,\"w\":0,\"h\":0,\"x\":0,\"y\":0,\"onPanel\":false}"
+      "title": "hidden-lane：飛進訊號站時遠方恆星可以點（44×44、不壓面板）",
+      "status": "pass",
+      "note": "{\"shown\":true,\"w\":44,\"h\":44,\"x\":650,\"y\":283,\"onPanel\":false}"
     },
     {
       "id": "N-FX-star-open",
       "title": "hidden-lane：點遠方恆星 → 開深空信箱",
-      "status": "fail",
+      "status": "pass",
       "note": ""
     },
     {
@@ -250,6 +256,84 @@
     {
       "id": "N-ERR",
       "title": "深夜：console 沒有錯",
+      "status": "pass",
+      "note": ""
+    },
+    {
+      "id": "M-konami",
+      "title": "konami：連點 ROY.DEV 字標 7 下 → 找到、解鎖 trail:rainbow",
+      "status": "pass",
+      "note": "{\"found\":true,\"unlock\":\"trail:rainbow\",\"unlocked\":true}"
+    },
+    {
+      "id": "M-TOAST",
+      "title": "手機：通知出現在頂列下面、不壓卡片",
+      "status": "pass",
+      "note": "{\"shown\":true,\"overlaps\":false,\"top\":64}"
+    },
+    {
+      "id": "M-console",
+      "title": "console：機庫命名 SUDO → 找到、解鎖 paint:terminal",
+      "status": "pass",
+      "note": "{\"found\":true,\"unlock\":\"paint:terminal\",\"unlocked\":true}"
+    },
+    {
+      "id": "M-touch-hint",
+      "title": "收集冊在觸控裝置顯示觸控版提示",
+      "status": "pass",
+      "note": "???觸控：長按星鯨 3 秒。"
+    },
+    {
+      "id": "M-planet-knock",
+      "title": "planet-knock：飛近途中連點星球 7 下（27,243）→ 找到、解鎖 paint:blueprint",
+      "status": "pass",
+      "note": "{\"found\":true,\"unlock\":\"paint:blueprint\",\"unlocked\":true}"
+    },
+    {
+      "id": "M-hidden-lane",
+      "title": "hidden-lane：訊號站到底後往上滑 3 次 → 找到、解鎖 thruster:warp-coil",
+      "status": "pass",
+      "note": "{\"found\":true,\"unlock\":\"thruster:warp-coil\",\"unlocked\":true}"
+    },
+    {
+      "id": "M-ERR",
+      "title": "手機：console 沒有錯",
+      "status": "pass",
+      "note": ""
+    },
+    {
+      "id": "S-konami",
+      "title": "konami：static 鍵盤 konami → 找到、解鎖 trail:rainbow",
+      "status": "pass",
+      "note": "{\"found\":true,\"unlock\":\"trail:rainbow\",\"unlocked\":true}"
+    },
+    {
+      "id": "S-sweep",
+      "title": "static：HUD 框線彩虹掃一圈（html.egg-rainbow）",
+      "status": "pass",
+      "note": ""
+    },
+    {
+      "id": "S-no-3d-eggs",
+      "title": "static：需要 3D 的彩蛋（whale-song）不算",
+      "status": "pass",
+      "note": ""
+    },
+    {
+      "id": "S-hidden-lane",
+      "title": "hidden-lane：static 頁面到底再按 3 次 ↓ → 找到、解鎖 thruster:warp-coil",
+      "status": "pass",
+      "note": "{\"found\":true,\"unlock\":\"thruster:warp-coil\",\"unlocked\":true}"
+    },
+    {
+      "id": "S-needs-motion",
+      "title": "static 收集冊：觸發不了的標「需要開啟動態」（8 個）",
+      "status": "pass",
+      "note": "labelled 8"
+    },
+    {
+      "id": "S-ERR",
+      "title": "static：console 沒有錯",
       "status": "pass",
       "note": ""
     }

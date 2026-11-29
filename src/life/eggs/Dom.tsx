@@ -8,12 +8,12 @@
  * - 3D 的回饋（彩虹星線、極光、八角框、訊號站脈衝）在 src/life/scene/eggs，透過 ./fx 的共用狀態溝通。
  */
 import { lazy, Suspense, useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react'
-import { FAR_STAR, guide, useBodyAnchor, voyage } from '../../engine'
+import { anchorStore, FAR_STAR, guide, useBodyAnchor, voyage } from '../../engine'
 import { useLocalize } from '../../i18n'
 import { CREATURE_KINDS, EGGS, getEgg, getResident, life, lifeStore } from '..'
 import type { EggId, LifeDomProps, UnlockId } from '../types'
 import { installConsole } from './console'
-import { burstCounter, createQueue, eggOfEvent, hasAllCreatures, hasAllLocals, hourOverride, isNight, konamiDetector, tapCounter, voyageTracker } from './detectors'
+import { burstCounter, createQueue, eggOfEvent, hasAllCreatures, hasAllLocals, hourOverride, isKnockTarget, isNight, konamiDetector, tapCounter, voyageTracker } from './detectors'
 import { eggFx, nowSec } from './fx'
 import { unlockName } from './names'
 import { E } from './strings'
@@ -79,6 +79,7 @@ export default function EggsDom({ tier }: LifeDomProps) {
   const [deep, setDeep] = useState(false)
   const [irisFx, setIrisFx] = useState<{ kind: IrisFxKind; key: number } | null>(null)
   const star = useRef<HTMLButtonElement | null>(null)
+  const host = useRef<HTMLDivElement | null>(null)
   const flat = tier === 'static'
   const tierRef = useRef(tier)
   tierRef.current = tier
@@ -133,7 +134,7 @@ export default function EggsDom({ tier }: LifeDomProps) {
         if (lifeStore.meet(e.kind)) checkSets()
       }),
       life.on('body:knock', (e) => {
-        if (!e.body.startsWith('planet-')) return
+        if (!isKnockTarget(e.body)) return
         eggFx.knockBody = e.body
         eggFx.knockCount = e.count
         if (e.count === 3 || e.count === 5 || e.count === 7) eggFx.knockAt = nowSec()
@@ -277,7 +278,7 @@ export default function EggsDom({ tier }: LifeDomProps) {
   /* ── console ── */
   useEffect(() => {
     // 驗收腳本用（?debug=1）
-    if (new URLSearchParams(location.search).get('debug') === '1') Object.assign(window, { __eggFx: eggFx, __guide: guide })
+    if (new URLSearchParams(location.search).get('debug') === '1') Object.assign(window, { __eggFx: eggFx, __guide: guide, __anchors: anchorStore })
   }, [])
   useEffect(
     () =>
@@ -309,14 +310,32 @@ export default function EggsDom({ tier }: LifeDomProps) {
         }
       }
       if (root.classList.contains('egg-dodge') !== hit) root.classList.toggle('egg-dodge', hit)
+      // 不壓 IRIS 與它的對話泡泡（MW-24）：通知跟 IRIS 那一塊（泡泡在它左上方）重疊時，整張往上讓
+      const el = host.current
+      const card = el?.firstElementChild
+      const iris = anchorStore.get('guide')
+      let lift = 0
+      if (el && card && iris?.visible && window.innerWidth >= 900) {
+        const now = parseFloat(el.style.getPropertyValue('--egg-lift')) || 0
+        const r = card.getBoundingClientRect()
+        const top = iris.y - iris.r - 84
+        const left = iris.x - 340
+        const right = iris.x + Math.max(iris.r, 22) + 8
+        // 用沒有讓位時的位置判斷，才不會一下讓一下回
+        if (r.left < right && r.right > left && r.bottom + now > top && r.top + now < iris.y + iris.r + 8) lift = Math.max(0, Math.round(r.bottom + now - top + 12))
+      }
+      el?.style.setProperty('--egg-lift', `${lift}px`)
     }
     measure()
     const id = window.setInterval(measure, 400)
+    // 通知剛出來那一幀就量一次（等版面排好）
+    const raf = requestAnimationFrame(measure)
     return () => {
       window.clearInterval(id)
+      cancelAnimationFrame(raf)
       root.classList.remove('egg-dodge')
     }
-  }, [visible])
+  }, [visible, toast])
 
   const closeDeep = useCallback(() => {
     setDeep(false)
@@ -326,7 +345,7 @@ export default function EggsDom({ tier }: LifeDomProps) {
   const t = toast ? getEgg(toast.egg) : null
   return (
     <>
-      <div className="egg-toast-host" role="status" aria-live="polite">
+      <div ref={host} className="egg-toast-host" role="status" aria-live="polite">
         {toast && t && (
           <button
             key={toast.key}
