@@ -253,3 +253,4 @@ export const bodies: Partial<Record<BodyId, LazyExoticComponent<ComponentType<Bo
 | low tier：轉場改淡出淡入 | 目前只是拿掉曲速星線（FOV 變化還在） | 後續（MW-8） |
 | Noto Sans TC 400／500／700 | 只載 400／700 | 三個字重的切片 CSS 要 164KB gz |
 | 頂列捲動時縮成細條、IRIS 的 point／look（看游標）／尾跡／掃描光錐 | 頂列只縮 padding；IRIS 有 idle／cruise／boost／scan／dock／sleep 與 `guide.focus`，沒有尾跡、光錐、看游標、點它開星圖 | 骨架先求動起來；MW-4 的正式模型進來後由 MW-8 收 |
+| （MW-14 補上）IRIS 尾跡／掃描光錐／看游標 | `scene/GuideFx.tsx`（lazy chunk；high：尾跡＋光錐，mid：少量尾跡，low 不載）、`scene/Guide.tsx` 的 look（桌機 idle 時頭偏向游標）。還沒做：點 IRIS 開星圖、HUD 框線從光錐碰到的那一角開始描、頂列縮成細條 | 見 `docs/features/MW-14_visual-extras/handoff.md` |

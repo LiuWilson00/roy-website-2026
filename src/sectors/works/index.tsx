@@ -4,7 +4,7 @@
  * case study 的內容（CaseStudy.tsx）與插圖都是 lazy chunk，不進首屏。
  * 怎麼寫一個區域：docs/redesign/ENGINE.md。
  */
-import { lazy, Suspense, useRef } from 'react'
+import { lazy, Suspense, useEffect, useRef } from 'react'
 import type { BodyId, Project } from '../../content'
 import { getSector, site } from '../../content'
 import { confirmedMetrics, featuredProjects, getProject } from '../../content/catalog'
@@ -12,6 +12,7 @@ import {
   BODY_ANCHORS,
   bodyAccent,
   bodySlug,
+  motion,
   sectorTitleId,
   useBodyAnchor,
   useEnterTimeline,
@@ -22,18 +23,45 @@ import {
 import { useLanguage, useLocalize } from '../../i18n'
 import { BodyPoster, CaseOverlay, ClickSpark, GlassPanel, MagneticButton } from '../../ui'
 import { formatPeriod } from './format'
+import { LeaderLine } from './LeaderLine'
 import { MetricValue } from './MetricValue'
 import { strings } from './strings'
 import './works.css'
 
 const CaseStudy = lazy(() => import('./CaseStudy'))
 
+// MW-14：鎖定環的 MorphSVG（lazy chunk，第一次有星球到站才載）
+type LockMorph = typeof import('./lockMorph')
+let lockMorph: LockMorph | null = null
+let lockMorphLoading: Promise<LockMorph> | null = null
+const loadLockMorph = (): Promise<LockMorph> =>
+  (lockMorphLoading ??= import('./lockMorph').then((m) => (lockMorph = m)))
+/** 圓（r 48）：跟 lockMorph.ts 的 LOCK_SHAPES.circle 同一條，MorphSVG 從這裡變形 */
+const LOCK_CIRCLE = 'M50 2A48 48 0 0 1 98 50A48 48 0 0 1 50 98A48 48 0 0 1 2 50A48 48 0 0 1 50 2Z'
+
 const def = getSector('works')
 const projectOf = (bodyId: BodyId): Project | undefined => featuredProjects.find((p) => p.body === bodyId)
 
 /** 星球上的鎖定環：跟著天體在螢幕上的位置，點了展開 case study。沒有 3D（static tier）時不畫 */
-function PlanetLock({ bodyId, label, onOpen }: { bodyId: BodyId; label: string; onOpen: () => void }) {
+function PlanetLock({ bodyId, label, present, onOpen }: { bodyId: BodyId; label: string; present: boolean; onOpen: () => void }) {
   const ref = useRef<HTMLButtonElement | null>(null)
+  const orbit = useRef<SVGPathElement | null>(null)
+  // 到站：菱形（搜尋中）收成圓（鎖定）
+  useEffect(() => {
+    if (!present) return
+    let alive = true
+    loadLockMorph()
+      .then((m) => {
+        if (alive && orbit.current) m.morphLock(orbit.current, 'circle', 'seek')
+      })
+      .catch(() => undefined) // 載不到就維持圓形
+    return () => {
+      alive = false
+    }
+  }, [present])
+  const morph = (to: 'circle' | 'frame') => {
+    if (orbit.current) lockMorph?.morphLock(orbit.current, to)
+  }
   useBodyAnchor(bodyId, (a) => {
     const el = ref.current
     if (!el) return
@@ -51,9 +79,21 @@ function PlanetLock({ bodyId, label, onOpen }: { bodyId: BodyId; label: string; 
     el.style.transform = `translate3d(${a.x - size / 2}px, ${a.y - size / 2}px, 0)`
   })
   return (
-    <button ref={ref} type="button" className="works-lock" onClick={onOpen} aria-label={label} tabIndex={-1} style={{ opacity: 0 }}>
+    <button
+      ref={ref}
+      type="button"
+      className="works-lock"
+      onClick={onOpen}
+      onPointerEnter={() => morph('frame')}
+      onPointerLeave={() => morph('circle')}
+      onFocus={() => morph('frame')}
+      onBlur={() => morph('circle')}
+      aria-label={label}
+      tabIndex={-1}
+      style={{ opacity: 0 }}
+    >
       <svg className="works-lock__ring" viewBox="0 0 100 100" aria-hidden="true">
-        <circle cx="50" cy="50" r="48" className="works-lock__orbit" />
+        <path ref={orbit} d={LOCK_CIRCLE} className="works-lock__orbit" />
         <path d="M50 0v7M100 50h-7M50 100v-7M0 50h7" className="works-lock__tick" />
         <path d="M14 22L8 16M86 22l6 -6M14 78l-6 6M86 78l6 6" className="works-lock__tick" />
       </svg>
@@ -80,8 +120,14 @@ function PlanetCard({ bodyId, index, total }: { bodyId: BodyId; index: number; t
 
   const present = useEnterTimeline(
     scope,
-    ({ frame, text, visual }) => {
+    ({ frame, text, visual, tl }) => {
       frame('.js-frame')
+      // 引線：框線描完接著從卡片描到星球
+      const leader = scope.current?.querySelector('.works-leader')
+      if (leader) {
+        tl.fromTo(leader.querySelector('.works-leader__line'), { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: motion.dur.base }, 'text')
+        tl.fromTo(leader.querySelectorAll('.works-leader__end, .works-leader__tap'), { autoAlpha: 0 }, { autoAlpha: 1, duration: motion.dur.fast }, 'text+=0.3')
+      }
       text({ kicker: '.js-kicker', title: '.js-title', body: '.js-body' })
       visual('.js-card')
     },
@@ -93,7 +139,8 @@ function PlanetCard({ bodyId, index, total }: { bodyId: BodyId; index: number; t
     <div ref={scope} className="works-planet" data-station={bodyId} style={{ ['--planet-accent' as string]: accent }}>
       {tier === 'static' && <BodyPoster body={bodyId} className={`works-planet__poster works-planet__poster--${side === 'left' ? 'right' : 'left'}`} />}
       {/* 鎖定環放在面板前面（DOM 順序）：重疊時面板在上 */}
-      {tier !== 'static' && <PlanetLock bodyId={bodyId} label={`${s.lock} · ${no} · ${s.openCase}`} onOpen={() => openCase(slug)} />}
+      {tier !== 'static' && <PlanetLock bodyId={bodyId} label={`${s.lock} · ${no} · ${s.openCase}`} present={present} onOpen={() => openCase(slug)} />}
+      {tier !== 'static' && <LeaderLine bodyId={bodyId} />}
       <div className={`sector-layout sector-layout--${side}`}>
         <GlassPanel label={`// SECTOR ${def.code} · PLANET ${no} / ${String(total).padStart(2, '0')}`} code={`${def.code}-${String.fromCharCode(65 + index)}`} className="works-card">
           <h3 key={language} className="js-title text-title font-display works-card__title">
