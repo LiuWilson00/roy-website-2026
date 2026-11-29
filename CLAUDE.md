@@ -47,7 +47,7 @@ npm run resume         # 履歷 HTML（讀 src/data/resume.json）
 ## Tech Stack
 
 - React 19 + TypeScript + Vite 6 + Tailwind CSS v4
-- GSAP 3.15（ScrollTrigger、SplitText、ScrambleText、DrawSVG）＋ Lenis
+- GSAP 3.15（首屏註冊 SplitText、ScrambleText、DrawSVG；ScrollTrigger 不在首屏）＋ Lenis
 - three + React Three Fiber v9 + drei v10；`@react-three/postprocessing`（只有 high tier）
 - Fontsource（Space Grotesk、Inter、JetBrains Mono、Noto Sans TC）；vitest
 

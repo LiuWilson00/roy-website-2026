@@ -145,7 +145,7 @@ export default sector
 | `useHashRoute()` → `{ caseSlug, openCase, closeCase }` | case study 的開關（`#works/<slug>`，`pushState`，上一頁可關） |
 | `scrollLock(on)` | 鎖／解鎖主捲動（`CaseOverlay` 已經會呼叫） |
 | `BODY_ANCHORS`、`BEACONS`、`FAR_STAR`、`bodyAccent(id, fallback)`、`bodySlug(id)` | 空間配置與顏色 |
-| `gsap`、`ScrollTrigger`、`SplitText`、`useGSAP`、`SCRAMBLE_CHARS` | GSAP 一律從引擎拿（已註冊 ScrollTrigger、SplitText、ScrambleText、DrawSVG，Lenis 已接上 ScrollTrigger）。MorphSVG／MotionPath／Flip／Draggable 用到的元件自己 import＋`registerPlugin`，並放在 lazy 的元件裡 |
+| `gsap`、`SplitText`、`useGSAP`、`SCRAMBLE_CHARS` | GSAP 一律從引擎拿（已註冊 SplitText、ScrambleText、DrawSVG）。MorphSVG／MotionPath／Flip／Draggable／ScrollTrigger 用到的元件自己 import＋`registerPlugin`，並放在 lazy 的元件裡（MW-17：ScrollTrigger 不在首屏；要用的話自己在 lazy 元件裡接 Lenis 的 scroll）|
 
 站內連結直接寫 `<a href="#origin">`、`<a href="#works/cadasu-pro">`，引擎會攔下來變成飛過去／開 case study。
 
@@ -165,9 +165,10 @@ useEnterTimeline(scope, ({ frame, text, visual, tl }) => {
 - 選擇器的範圍限在 `scope` 裡。`GlassPanel` 自己帶 `.js-frame`、它的 `label` 帶 `.js-kicker`。
 - 到站播一次；離站整塊快退（`dur.fast`、朝捲動方向移 24px）並重置；再回來重播。一次甩過好幾站或跳站中：直接跳到結束狀態。
 - static tier：全部直接是最終狀態、不退場。
+- MW-17：`build` 在**第一次到站**才跑（一開始不在場的區域不在首屏建 timeline）；`build` 只能拿來排 tween，不要在裡面做「掛上就要生效」的事。
 - 內文目前是「逐塊」淡入（每個 `.js-body` 元素一塊），不是 SplitText 逐行；要逐行的區域自己在 `tl` 上加。
 
-捲動同步（scrub）的動畫：`useSectorProgress(id, (p) => tl.progress(p))`，或用 `ScrollTrigger`（trigger 是你的 `<section>`：`document.getElementById(id)`）。
+捲動同步（scrub）的動畫：`useSectorProgress(id, (p) => tl.progress(p))`（MW-17 起 ScrollTrigger 不在首屏，優先用這個）。
 
 ## 5. Token
 

@@ -163,11 +163,24 @@ export function useEnterTimeline(
       return
     }
     let exit: gsap.core.Tween | null = null
-    const ctx = gsap.context(() => {
+    // MW-17：timeline 第一次進場才建（SplitText／fromTo 讀樣式很貴）；一開始不在場的六區不在首屏長任務裡建
+    let tl: gsap.core.Timeline | null = null
+    let off: (() => void) | null = null
+    const { dur } = motion
+    // 範圍＝el：build 裡 tl.fromTo('.js-x') 這種字串選擇器限在這一區
+    const ctx = gsap.context(() => {}, el)
+    const ensure = (): gsap.core.Timeline => {
+      if (tl) return tl
+      ctx.add(() => {
+        tl = buildTimeline()
+      })
+      return tl!
+    }
+    const buildTimeline = (): gsap.core.Timeline => {
       const q = gsap.utils.selector(el)
       const list = (t: Targets): Element[] => (!t ? [] : typeof t === 'string' ? q(t) : Array.isArray(t) ? t : [t])
       const tl = gsap.timeline({ paused: true, defaults: { ease: motion.ease.enter } })
-      const { dur, stagger, beatOverlap } = motion
+      const { stagger, beatOverlap } = motion
       tl.addLabel('frame', 0)
       tl.addLabel('text', dur.fast * (1 - beatOverlap))
       tl.addLabel('visual', dur.fast * (1 - beatOverlap) + dur.base * (1 - beatOverlap))
@@ -231,15 +244,19 @@ export function useEnterTimeline(
         },
       }
       buildRef.current(beats)
+      return tl
+    }
 
+    ctx.add(() => {
       const isPresent = () => voyage.state.station?.key === key
       const enter = () => {
         exit?.kill()
         el.removeAttribute(ABSENT)
         gsap.set(el, { opacity: 1, y: 0 })
         // 一次甩過好幾站：中間的站直接跳到結束狀態，不排隊播
-        if (Math.abs(voyage.state.velocity) > 260 || voyage.state.jumping) tl.progress(1)
-        else tl.restart()
+        const t = ensure()
+        if (Math.abs(voyage.state.velocity) > 260 || voyage.state.jumping) t.progress(1)
+        else t.restart()
       }
       const leave = () => {
         const dir = voyage.state.velocity >= 0 ? -1 : 1
@@ -251,7 +268,7 @@ export function useEnterTimeline(
           duration: dur.fast,
           ease: motion.ease.exit,
           onComplete: () => {
-            tl.pause(0)
+            tl?.pause(0)
           },
         })
       }
@@ -261,19 +278,18 @@ export function useEnterTimeline(
       else {
         el.setAttribute(ABSENT, '')
         gsap.set(el, { opacity: 0 })
-        tl.pause(0)
       }
       let was = startPresent
-      const off = voyage.onStation(() => {
+      off = voyage.onStation(() => {
         const now = isPresent()
         if (now === was) return
         was = now
         if (now) enter()
         else leave()
       })
-      return off
-    }, el)
+    })
     return () => {
+      off?.()
       exit?.kill()
       ctx.revert()
       el.removeAttribute(ABSENT)
