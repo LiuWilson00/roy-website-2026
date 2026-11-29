@@ -114,8 +114,8 @@ function Dom() {
       if (els?.length) {
         tl.fromTo(
           els,
-          { autoAlpha: 0, scale: 0.4 },
-          { autoAlpha: 1, scale: 1, duration: motion.dur.base, stagger: { each: motion.stagger.grid, from: 'center' } },
+          { opacity: 0, scale: 0.4 },
+          { opacity: 1, scale: 1, duration: motion.dur.base, stagger: { each: motion.stagger.grid, from: 'center' } },
           'visual',
         )
       }

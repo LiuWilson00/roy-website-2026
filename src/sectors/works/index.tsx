@@ -126,7 +126,7 @@ function PlanetCard({ bodyId, index, total }: { bodyId: BodyId; index: number; t
       const leader = scope.current?.querySelector('.works-leader')
       if (leader) {
         tl.fromTo(leader.querySelector('.works-leader__line'), { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: motion.dur.base }, 'text')
-        tl.fromTo(leader.querySelectorAll('.works-leader__end, .works-leader__tap'), { autoAlpha: 0 }, { autoAlpha: 1, duration: motion.dur.fast }, 'text+=0.3')
+        tl.fromTo(leader.querySelectorAll('.works-leader__end, .works-leader__tap'), { opacity: 0 }, { opacity: 1, duration: motion.dur.fast }, 'text+=0.3')
       }
       text({ kicker: '.js-kicker', title: '.js-title', body: '.js-body' })
       visual('.js-card')

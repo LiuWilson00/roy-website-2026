@@ -27,13 +27,13 @@ function useReveal(scope: React.RefObject<HTMLElement | null>, deps: readonly un
       const root = scope.current
       if (!root || reduced) return
       const items = Array.from(root.querySelectorAll<HTMLElement>('.js-reveal'))
-      gsap.set(items, { autoAlpha: 0, y: motion.exitShift })
+      gsap.set(items, { opacity: 0, y: motion.exitShift })
       const io = new IntersectionObserver(
         (entries) => {
           for (const e of entries) {
             if (!e.isIntersecting) continue
             io.unobserve(e.target)
-            gsap.to(e.target, { autoAlpha: 1, y: 0, duration: motion.dur.base, ease: motion.ease.enter })
+            gsap.to(e.target, { opacity: 1, y: 0, duration: motion.dur.base, ease: motion.ease.enter })
           }
         },
         { threshold: 0.12 },

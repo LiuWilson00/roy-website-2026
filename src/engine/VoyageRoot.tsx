@@ -76,6 +76,24 @@ function onKeyDown(e: KeyboardEvent) {
   }
 }
 
+/**
+ * Tab（或螢幕閱讀器）把焦點移到不在場的站裡：航程跳過去（MW-10）。
+ * 不在場的內容只是透明（hooks.ts 的 ABSENT），焦點進得去；作品星球的卡片有 data-station＝BodyId，
+ * 其他區域用 <section data-sector>。等瀏覽器自己把焦點捲進畫面之後（下一幀）再跳，免得兩邊搶。
+ */
+function onFocusIn(e: FocusEvent) {
+  const el = e.target
+  if (!(el instanceof HTMLElement)) return
+  const { state } = voyage
+  if (state.flat || state.locked) return
+  const host = el.closest<HTMLElement>('[data-station], [data-sector]')
+  const key = host?.dataset.station ?? host?.dataset.sector
+  if (!key || state.station?.key === key) return
+  requestAnimationFrame(() => {
+    if (document.activeElement === el && voyage.state.station?.key !== key) voyage.goTo(key)
+  })
+}
+
 export function Voyage({ sectors }: { sectors: readonly SectorModule[] }) {
   const tier = useTier()
   const flat = tier === 'static'
@@ -89,6 +107,13 @@ export function Voyage({ sectors }: { sectors: readonly SectorModule[] }) {
     if (!main.current) return
     return mountVoyage(main.current, flat)
   }, [flat])
+
+  useEffect(() => {
+    const el = main.current
+    if (!el) return
+    el.addEventListener('focusin', onFocusIn)
+    return () => el.removeEventListener('focusin', onFocusIn)
+  }, [])
 
   useEffect(() => {
     const offHash = mountHashRoute()
