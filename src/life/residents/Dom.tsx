@@ -68,6 +68,15 @@ function Layer() {
         }
       }
       bridge.state.panelTop = top
+      // 小行星帶被選中的石頭（DOM，在 canvas 上面）：居民不要貼在它後面
+      const rock = document.querySelector<HTMLElement>('.belt-rock.is-on')
+      const rr = rock && !rock.closest('[data-absent]') ? rock.getBoundingClientRect() : null
+      const avoid = bridge.state.avoid
+      avoid.r = rr && rr.width > 8 ? Math.max(rr.width, rr.height) / 2 : 0
+      if (rr) {
+        avoid.x = rr.left + rr.width / 2
+        avoid.y = rr.top + rr.height / 2
+      }
     }
     measure()
     const id = window.setInterval(measure, 300)

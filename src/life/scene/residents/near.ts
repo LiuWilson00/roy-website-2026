@@ -316,9 +316,11 @@ class Pip implements System {
     // tag-along：落後 IRIS 1.2 單位、上下偷看；IRIS 在掃描（轉頭）時躲到另一側
     irisLocal(L, ctx)
     const hide = guide.state.mode === 'scan' ? 1 : -1
-    L.x += hide * (ctx.portrait ? -1 : ctx.side) * 0.55
-    L.y += 0.42 + Math.sin(ctx.t * 0.9) * 0.16
-    L.z += 1.2
+    // IRIS 睡著時（lullaby，MW-24）靠過來窩在旁邊
+    const nap = guide.state.mode === 'sleep' ? 0.45 : 1
+    L.x += hide * (ctx.portrait ? -1 : ctx.side) * 0.55 * nap
+    L.y += (0.42 + Math.sin(ctx.t * 0.9) * 0.16) * nap
+    L.z += 1.2 * nap
     this.local.lerp(L, Math.min(1, ctx.dt * 2))
     toWorld(a.pos, ctx, this.local.x, this.local.y, this.local.z)
     faceToSmooth(a, ctx.camera.position.x, ctx.camera.position.y, ctx.camera.position.z, ctx.dt * 4)

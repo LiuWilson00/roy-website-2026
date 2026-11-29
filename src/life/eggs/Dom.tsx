@@ -8,9 +8,9 @@
  * - 3D 的回饋（彩虹星線、極光、八角框、訊號站脈衝）在 src/life/scene/eggs，透過 ./fx 的共用狀態溝通。
  */
 import { lazy, Suspense, useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react'
-import { FAR_STAR, guide, voyage } from '../../engine'
+import { FAR_STAR, guide, useBodyAnchor, voyage } from '../../engine'
 import { useLocalize } from '../../i18n'
-import { EGGS, getEgg, life, lifeStore } from '..'
+import { CREATURE_KINDS, EGGS, getEgg, getResident, life, lifeStore } from '..'
 import type { EggId, LifeDomProps, UnlockId } from '../types'
 import { installConsole } from './console'
 import { burstCounter, createQueue, eggOfEvent, hasAllCreatures, hasAllLocals, hourOverride, isNight, konamiDetector, tapCounter, voyageTracker } from './detectors'
@@ -47,12 +47,38 @@ interface Toast {
   unlocks: readonly UnlockId[]
 }
 
+/** IRIS 頭上的小回饋（MW-24）：dizzy 三顆繞圈的小星星、pip-friend 往上飄的愛心。跟著 3D 的 IRIS；沒有 3D 就不畫 */
+type IrisFxKind = 'dizzy' | 'hearts'
+const IRIS_FX_MS = 2000
+const IRIS_FX_OF: Partial<Record<EggId, IrisFxKind>> = { dizzy: 'dizzy', 'pip-friend': 'hearts' }
+
+function IrisFx({ kind }: { kind: IrisFxKind }) {
+  const ref = useRef<HTMLDivElement | null>(null)
+  useBodyAnchor('guide', (a) => {
+    const el = ref.current
+    if (!el) return
+    el.style.opacity = a?.visible ? '1' : '0'
+    if (a?.visible) el.style.transform = `translate3d(${Math.round(a.x)}px, ${Math.round(a.y - a.r * 0.9)}px, 0)`
+  })
+  return (
+    <div ref={ref} className={`egg-iris egg-iris--${kind}`} aria-hidden="true" style={{ opacity: 0 }}>
+      {[0, 1, 2].map((i) => (
+        <i key={i} style={{ '--i': i } as React.CSSProperties}>
+          {kind === 'dizzy' ? '✦' : '♥'}
+        </i>
+      ))}
+    </div>
+  )
+}
+
 export default function EggsDom({ tier }: LifeDomProps) {
   const l = useLocalize()
   const state = useSyncExternalStore(lifeStore.subscribe, lifeStore.get)
   const found = EGGS.filter((e) => state.progress.eggs[e.id]).length
   const [toast, setToast] = useState<Toast | null>(null)
   const [deep, setDeep] = useState(false)
+  const [irisFx, setIrisFx] = useState<{ kind: IrisFxKind; key: number } | null>(null)
+  const star = useRef<HTMLButtonElement | null>(null)
   const flat = tier === 'static'
   const tierRef = useRef(tier)
   tierRef.current = tier
@@ -83,9 +109,16 @@ export default function EggsDom({ tier }: LifeDomProps) {
         guide.say(def.line, { duration: 3500 })
         guide.state.hangar.pulseAt = nowSec()
         feedback(egg)
+        const kind = IRIS_FX_OF[egg]
+        if (kind) setIrisFx({ kind, key: t.key })
       }),
     [queue],
   )
+  useEffect(() => {
+    if (!irisFx) return
+    const id = window.setTimeout(() => setIrisFx(null), IRIS_FX_MS)
+    return () => window.clearTimeout(id)
+  }, [irisFx])
 
   /* ── bus 事件 → 彩蛋；遇過誰（MW-21 只發事件，記錄是這裡的事） ── */
   useEffect(() => {
@@ -180,6 +213,33 @@ export default function EggsDom({ tier }: LifeDomProps) {
     }
   }, [find, openDeep])
 
+  /* ── hidden-lane 的另一個入口（MW-24）：飛進訊號站那一段，點訊號站後面那顆遠方恆星。
+        3D 把它的螢幕位置寫在 eggFx.star（只有在訊號站那一區）；這裡每 200ms 擺一次命中體（44px），被面板蓋到就收起來
+        （到站後面板會蓋住它：桌機、手機都是飛近的那一段點得到） ── */
+  useEffect(() => {
+    if (flat) return
+    const place = () => {
+      const el = star.current
+      if (!el) return
+      const { x, y, on } = eggFx.star
+      let show = on && !voyage.state.locked
+      if (show) {
+        for (const g of document.querySelectorAll<HTMLElement>('main .glass')) {
+          if (g.closest('[data-absent]')) continue
+          const r = g.getBoundingClientRect()
+          if (r.width > 40 && x > r.left - 22 && x < r.right + 22 && y > r.top - 22 && y < r.bottom + 22) {
+            show = false
+            break
+          }
+        }
+      }
+      if (show) el.style.transform = `translate3d(${Math.round(x - 22)}px, ${Math.round(y - 22)}px, 0)`
+      if (el.hidden === show) el.hidden = !show
+    }
+    const id = window.setInterval(place, 200)
+    return () => window.clearInterval(id)
+  }, [flat])
+
   /* ── 全程航行：同一次造訪 14 站都到過、停在最後一站 ── */
   useEffect(() => {
     const visit = () => {
@@ -215,6 +275,10 @@ export default function EggsDom({ tier }: LifeDomProps) {
   }, [find])
 
   /* ── console ── */
+  useEffect(() => {
+    // 驗收腳本用（?debug=1）
+    if (new URLSearchParams(location.search).get('debug') === '1') Object.assign(window, { __eggFx: eggFx, __guide: guide })
+  }, [])
   useEffect(
     () =>
       installConsole({
@@ -277,6 +341,14 @@ export default function EggsDom({ tier }: LifeDomProps) {
           >
             <span className="egg-toast__label">{toast.egg === 'full-voyage' ? l(E.voyageComplete) : l(E.toastLabel)}</span>
             <span className="egg-toast__name">{l(t.name)}</span>
+            {toast.egg === 'all-creatures' && !flat && (
+              // 四張生物圖卡依序翻開
+              <span className="egg-toast__cards" aria-hidden="true">
+                {CREATURE_KINDS.map((k, i) => (
+                  <img key={k} src={getResident(k).card} alt="" width="56" height="56" style={{ '--i': i } as React.CSSProperties} />
+                ))}
+              </span>
+            )}
             <span className="egg-toast__unlock">
               {toast.unlocks.length ? `${l(E.unlock)}${toast.unlocks.map((u) => l(unlockName(u))).join('、')}` : l(E.achievement)}
             </span>
@@ -294,6 +366,12 @@ export default function EggsDom({ tier }: LifeDomProps) {
           <span aria-hidden="true">
             ◈ {found}/{EGGS.length}
           </span>
+        </button>
+      )}
+      {irisFx && !flat && <IrisFx key={irisFx.key} kind={irisFx.kind} />}
+      {!flat && (
+        <button ref={star} type="button" className="egg-star" hidden tabIndex={-1} aria-hidden="true" onClick={openDeep}>
+          <span>✦</span>
         </button>
       )}
       {deep && (
@@ -320,6 +398,18 @@ function feedback(egg: EggId) {
     case 'dizzy':
       guide.state.hangar.shakeAt = nowSec()
       break
+    case 'captain-name':
+      // IRIS 立正（面向訪客、挺直）
+      guide.state.hangar.saluteAt = nowSec()
+      break
+    case 'lullaby':
+      // 睡醒伸個懶腰
+      guide.state.hangar.stretchAt = nowSec()
+      break
+    case 'all-locals':
+      // 星圖上八顆作品星球的節點依序亮起
+      flash('egg-starmap', 2400)
+      break
     case 'console': {
       // IRIS 的鏡頭變綠閃一下，再換回原本的外觀
       const before = guide.state.look
@@ -335,6 +425,8 @@ function feedback(egg: EggId) {
       break
     case 'full-voyage':
       eggFx.voyageAt = nowSec()
+      // 左下角的航段讀數換成 VOYAGE COMPLETE（CSS，6 秒）
+      flash('egg-voyage', 6000)
       break
     default:
       break

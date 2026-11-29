@@ -95,6 +95,10 @@ export function createInteraction(systems: Set<System>): Interaction {
     knock.body = body
     knock.at = now
     life.emit({ type: 'body:knock', body, count: knock.count })
+    // 敲到第 3 下起，這顆星球附近的在地居民轉過來看（用被點到的反應，但不算打招呼；MW-24）
+    const at = anchorStore.get(body)
+    if (ctx && at && knock.count >= 3)
+      for (const sys of systems) for (const a of sys.actors) if (a.onScreen && a.pokeable && Math.hypot(a.sx - at.x, a.sy - at.y) < at.r * 2.4) a.pokeT = ctx.t
   }
 
   const onMove = (e: PointerEvent) => {

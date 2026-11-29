@@ -4,6 +4,7 @@
  */
 import { AnimationMixer, Color, LoopOnce, Matrix4, Vector3, type AnimationAction, type AnimationClip, type Mesh, type Object3D } from 'three'
 import { cloneLifeNode, lifeGeometry, lifeMaterial, type LifeMaterial, type LifeModel } from '../../../assets3d/life'
+import { anchorStore, guide } from '../../../engine'
 import { BEACONS, BODY_ANCHORS } from '../../../engine/galaxy'
 import { figure8, hash, mix, pokeBump, rise, type Out3 } from '../behaviors'
 import { residentCount, SWARM_POINTS, type LiveTier } from '../plan'
@@ -181,12 +182,15 @@ class Plankton implements System {
       const c = SWARM_SPOTS[this.spot[j]]
       const off = this.off[j]
       // attract：朝游標聚過去（投影到這一群的深度），最多離家 4.5 單位；游標走了慢慢回家
-      const reach = 5 * pxPerUnit(ctx, a.depth)
-      const dx = ctx.pointer.x - a.sx
-      const dy = ctx.pointer.y - a.sy
-      if (ctx.pointer.active && a.vis > 0.3 && Math.hypot(dx, dy) < reach) {
+      // IRIS 睡著時（lullaby，MW-24）：改成往 IRIS 聚過去、可以離家遠一點
+      const iris = guide.state.mode === 'sleep' ? anchorStore.get('guide') : null
+      const nap = !!iris?.visible
+      const reach = (nap ? 40 : 5) * pxPerUnit(ctx, a.depth)
+      const dx = (nap ? iris.x : ctx.pointer.x) - a.sx
+      const dy = (nap ? iris.y : ctx.pointer.y) - a.sy
+      if ((nap || ctx.pointer.active) && a.vis > 0.3 && Math.hypot(dx, dy) < reach) {
         const wpp = 1 / pxPerUnit(ctx, a.depth)
-        V.copy(off).addScaledVector(ctx.camRight, dx * wpp).addScaledVector(ctx.camUp, -dy * wpp).clampLength(0, 4.5)
+        V.copy(off).addScaledVector(ctx.camRight, dx * wpp).addScaledVector(ctx.camUp, -dy * wpp).clampLength(0, nap ? 9 : 4.5)
         off.lerp(V, Math.min(1, ctx.dt * 1.4))
       } else off.multiplyScalar(Math.exp(-ctx.dt * 0.6))
       a.pos.set(c[0], c[1], c[2]).add(off)

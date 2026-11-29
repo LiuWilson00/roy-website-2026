@@ -227,6 +227,13 @@ export default function LifeScene({ tier }: { tier: LiveTier }) {
         let clear = a.layer === 'far' ? 1 : keepOut(mem.v.x, mem.v.y, ctx.side, ctx.portrait, ctx.hasStation, v.locked)
         // 保險：有些站的卡片比規格的 58% 高，照 DOM 量到的面板上緣
         if (ctx.portrait && ctx.hasStation && a.layer !== 'far') clear = Math.min(clear, aboveDrawer(mem.v.y, bridge.state.panelTop))
+        // 小行星帶被選中的那顆石頭周圍（半徑＋自己的大小）淡出
+        const av = bridge.state.avoid
+        if (av.r && a.layer !== 'far') {
+          const sx = (mem.v.x * 0.5 + 0.5) * ctx.width
+          const sy = (-mem.v.y * 0.5 + 0.5) * ctx.height
+          clear = Math.min(clear, Math.min(1, Math.max(0, (Math.hypot(sx - av.x, sy - av.y) - av.r - a.sr * 0.6) / 24)))
+        }
         const target = a.want * clear * ctx.fade
         // 淡出 0.3 秒、淡入 0.8 秒
         a.vis += (target - a.vis) * (1 - Math.exp(-dt * (target < a.vis ? 10 : 3.6)))
