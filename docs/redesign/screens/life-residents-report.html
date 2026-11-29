@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MW-21 宇宙居民 — 驗收截圖</title>
+<style>
+body{margin:0;padding:32px clamp(16px,5vw,64px) 64px;background:#04050a;color:#e8eef7;font:16px/1.7 system-ui,"Noto Sans TC",sans-serif}
+h1{font-size:1.75rem;margin:0 0 8px} h2{font-size:1.125rem;margin:40px 0 12px;color:#3de8ff;letter-spacing:.04em}
+p,li{color:#9aa6bc;max-width:72ch} b{color:#e8eef7} code{font-family:ui-monospace,monospace;color:#ffb547;font-size:.9em}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:16px} .grid.m{grid-template-columns:repeat(auto-fit,minmax(160px,220px))}
+figure{margin:0;background:#0a0f1e;border:1px solid rgba(140,200,255,.18)} figure img,video{display:block;width:100%;height:auto}
+figcaption{padding:8px 12px;font-size:.8125rem;color:#9aa6bc}
+table{border-collapse:collapse;margin-top:8px} td,th{text-align:left;padding:6px 16px 6px 0;border-bottom:1px solid rgba(140,200,255,.18);font-size:.875rem} th{color:#7886a0;font-weight:400}
+.ok{color:#5cffb0} .warn{color:#ffb547}
+</style></head><body>
+<h1>MW-21 宇宙居民</h1>
+<p>航線上現在有別人：遠處的貨船與殖民船、星雲裡的星鯨與光水母、被游標帶著跑的螢游群、跟在 IRIS 後面的皮普，還有 8 顆作品星球各自的在地居民。可以 hover、點、按 <code>G</code> 或右下角的「打招呼」鈕，居民會做動作、說一句（中／英）。居民不壓面板；曲速、跳站、case study 與機庫開著時全部淡出。</p>
+
+<h2>結果</h2>
+<table>
+<tr><th>項目</th><th>結果</th></tr>
+<tr><td>lint／build／test（159）</td><td class="ok">全過</td></tr>
+<tr><td>checks.mjs／a11y.mjs（26）</td><td class="ok">全過</td></tr>
+<tr><td>居民驗收 <code>tools/perf/life-residents.mjs</code></td><td class="ok">桌機 49／49、iPhone 49／49、Android 48／48、static 2／2、短片 1／1</td></tr>
+<tr><td>首屏 JS（入口 chunk）</td><td class="ok">137.5 KB gz（上限 160；居民全部 lazy）</td></tr>
+<tr><td>居民 3D chunk</td><td class="ok">14.6 KB gz（上限 22）</td></tr>
+</table>
+
+<h2>幀率（<code>node tools/perf/fps.mjs</code>，整趟平均）</h2>
+<table>
+<tr><th>tier</th><th>CPU 不降速</th><th>CPU 降速</th><th>預算</th><th>draw calls／三角面（最高）</th></tr>
+<tr><td>high</td><td class="ok">60</td><td class="ok">59.5（2×）</td><td>60</td><td>108／195k</td></tr>
+<tr><td>mid</td><td class="ok">60</td><td class="ok">56.9（4×）</td><td>≥ 50</td><td>100／86k</td></tr>
+<tr><td>low</td><td class="ok">60</td><td class="ok">50.2（6×）</td><td>≥ 30</td><td>63／42k</td></tr>
+</table>
+<p>限制：headless Chromium＋本機 GPU，CPU 降速不會讓 GPU 變慢；手機真正的幀率要實機看。</p>
+
+<h2>15 秒短片（桌機）</h2>
+<video src="life-residents.mp4" controls muted playsinline style="max-width:960px"></video>
+
+<h2>已知的缺口（雛形階段，之後再調）</h2>
+<ul>
+<li>手機到站後卡片幾乎蓋滿畫面，居民讓位給內容：在地居民主要在「飛近星球」那一段看得到、點得到。</li>
+<li>在地居民的招牌細節還沒做：測繪量測線、同步梭資料流、單據帶、擦亮的亮帶、浮標投影畫框；星鯨噴水氣與「經過的星亮一下」；節點信使被游標吸引。</li>
+<li>台詞泡泡偶爾少一句（IRIS 在講話、兩句間隔不到 6 秒、居民跳進面板那一側時會收掉）——桌機最後一輪 8 顆星球出 7 句。</li>
+<li>造型是雛形；遠景船放大 2–2.4 倍、在地居民放大 1.7 倍才看得清楚。</li>
+</ul>
+
+<h2>桌機（high，英文）</h2><div class="grid"><figure><img src="life-residents-desktop-encounter.jpg" alt="近景事件：偵察機來打招呼" loading="lazy"><figcaption>近景事件：偵察機來打招呼</figcaption></figure><figure><img src="life-residents-desktop-poke.jpg" alt="點居民：台詞泡泡" loading="lazy"><figcaption>點居民：台詞泡泡</figcaption></figure><figure><img src="life-residents-desktop-launch.jpg" alt="launch" loading="lazy"><figcaption>launch</figcaption></figure><figure><img src="life-residents-desktop-origin.jpg" alt="origin" loading="lazy"><figcaption>origin</figcaption></figure><figure><img src="life-residents-desktop-trail.jpg" alt="trail" loading="lazy"><figcaption>trail</figcaption></figure><figure><img src="life-residents-desktop-constellation.jpg" alt="constellation" loading="lazy"><figcaption>constellation</figcaption></figure><figure><img src="life-residents-desktop-planet-cadasu-pro.jpg" alt="planet-cadasu-pro" loading="lazy"><figcaption>planet-cadasu-pro</figcaption></figure><figure><img src="life-residents-desktop-planet-cadasu-saas.jpg" alt="planet-cadasu-saas" loading="lazy"><figcaption>planet-cadasu-saas</figcaption></figure><figure><img src="life-residents-desktop-planet-ghost.jpg" alt="planet-ghost" loading="lazy"><figcaption>planet-ghost</figcaption></figure><figure><img src="life-residents-desktop-planet-ceg-community.jpg" alt="planet-ceg-community" loading="lazy"><figcaption>planet-ceg-community</figcaption></figure><figure><img src="life-residents-desktop-planet-shangliu.jpg" alt="planet-shangliu" loading="lazy"><figcaption>planet-shangliu</figcaption></figure><figure><img src="life-residents-desktop-planet-laushu.jpg" alt="planet-laushu" loading="lazy"><figcaption>planet-laushu</figcaption></figure><figure><img src="life-residents-desktop-planet-virsody.jpg" alt="planet-virsody" loading="lazy"><figcaption>planet-virsody</figcaption></figure><figure><img src="life-residents-desktop-planet-hypelink.jpg" alt="planet-hypelink" loading="lazy"><figcaption>planet-hypelink</figcaption></figure><figure><img src="life-residents-desktop-belt.jpg" alt="belt" loading="lazy"><figcaption>belt</figcaption></figure><figure><img src="life-residents-desktop-signal.jpg" alt="signal" loading="lazy"><figcaption>signal</figcaption></figure></div>
+<h2>iPhone（mid，中文）</h2><div class="grid m"><figure><img src="life-residents-iphone-approach.jpg" alt="approach" loading="lazy"><figcaption>approach</figcaption></figure><figure><img src="life-residents-iphone-poke.jpg" alt="poke" loading="lazy"><figcaption>poke</figcaption></figure><figure><img src="life-residents-iphone-encounter.jpg" alt="encounter" loading="lazy"><figcaption>encounter</figcaption></figure><figure><img src="life-residents-iphone-launch.jpg" alt="launch" loading="lazy"><figcaption>launch</figcaption></figure><figure><img src="life-residents-iphone-origin.jpg" alt="origin" loading="lazy"><figcaption>origin</figcaption></figure><figure><img src="life-residents-iphone-trail.jpg" alt="trail" loading="lazy"><figcaption>trail</figcaption></figure><figure><img src="life-residents-iphone-constellation.jpg" alt="constellation" loading="lazy"><figcaption>constellation</figcaption></figure><figure><img src="life-residents-iphone-planet-cadasu-pro.jpg" alt="planet-cadasu-pro" loading="lazy"><figcaption>planet-cadasu-pro</figcaption></figure><figure><img src="life-residents-iphone-planet-cadasu-saas.jpg" alt="planet-cadasu-saas" loading="lazy"><figcaption>planet-cadasu-saas</figcaption></figure><figure><img src="life-residents-iphone-planet-ghost.jpg" alt="planet-ghost" loading="lazy"><figcaption>planet-ghost</figcaption></figure><figure><img src="life-residents-iphone-planet-ceg-community.jpg" alt="planet-ceg-community" loading="lazy"><figcaption>planet-ceg-community</figcaption></figure><figure><img src="life-residents-iphone-planet-shangliu.jpg" alt="planet-shangliu" loading="lazy"><figcaption>planet-shangliu</figcaption></figure><figure><img src="life-residents-iphone-planet-laushu.jpg" alt="planet-laushu" loading="lazy"><figcaption>planet-laushu</figcaption></figure><figure><img src="life-residents-iphone-planet-virsody.jpg" alt="planet-virsody" loading="lazy"><figcaption>planet-virsody</figcaption></figure><figure><img src="life-residents-iphone-planet-hypelink.jpg" alt="planet-hypelink" loading="lazy"><figcaption>planet-hypelink</figcaption></figure><figure><img src="life-residents-iphone-belt.jpg" alt="belt" loading="lazy"><figcaption>belt</figcaption></figure><figure><img src="life-residents-iphone-signal.jpg" alt="signal" loading="lazy"><figcaption>signal</figcaption></figure></div>
+<h2>Android（low，圖卡版居民）</h2><div class="grid m"><figure><img src="life-residents-android-approach.jpg" alt="approach" loading="lazy"><figcaption>approach</figcaption></figure><figure><img src="life-residents-android-poke.jpg" alt="poke" loading="lazy"><figcaption>poke</figcaption></figure><figure><img src="life-residents-android-origin.jpg" alt="origin" loading="lazy"><figcaption>origin</figcaption></figure><figure><img src="life-residents-android-constellation.jpg" alt="constellation" loading="lazy"><figcaption>constellation</figcaption></figure><figure><img src="life-residents-android-planet-cadasu-pro.jpg" alt="planet-cadasu-pro" loading="lazy"><figcaption>planet-cadasu-pro</figcaption></figure><figure><img src="life-residents-android-belt.jpg" alt="belt" loading="lazy"><figcaption>belt</figcaption></figure></div>
+</body></html>

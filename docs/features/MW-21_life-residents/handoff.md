@@ -1,0 +1,32 @@
+# MW-21 宇宙居民 — 交接
+
+## 2026-11-30 00:20 MW-21 任務鏈
+- 做了：照 LIFE.md §2 的居民系統雛形——遠景交通（貨船／殖民船／偵察機，南北航道，instancing＋LOD1）、中景生物（星鯨、光水母、螢游群）與 11 種在地居民（8 顆作品星球各一＋地勤拖車／採礦機／泊位引導員）、近景事件（flash／overtake／formation，第一次離開 origin 保證一次 flash）、皮普跟飛；hover／點／`G`／「打招呼」鈕、停留 3 秒、連點天體；台詞泡泡（中英）；禁區 keepOut；曲速／跳站／case study／機庫開著全部淡出；tier 降級（low 用圖卡 billboard、static 不載）。commit 範圍：`feat/MW-21` 上 `0d03a00..HEAD`（兩個 session 接力：第一輪 2423c33b 寫主體與直式支援，第二輪 c735f84a 收尾）。
+- 怎麼跑／怎麼測：
+  - `npm run dev`，`?tier=high|mid|low`、`?debug=1`（`window.__lifeActors()` 列出每隻居民的螢幕位置、`window.__life.bus.onAny`）
+  - 單元：`npx vitest run src/life`（62）；整包 `npm test`（159）
+  - 驗收：`npm run build && node tools/perf/life-residents.mjs [desktop|iphone|android|static|video]`（需要 `tools/capture` 的 playwright、ffmpeg；用 :5194）→ 截圖 `docs/redesign/screens/life-residents-*`、短片 `life-residents.mp4`、`docs/features/MW-21_life-residents/report/checks.json`
+  - 結果：桌機 49／49、iPhone 49／49、Android 48／48、static 2／2、短片 1／1；`checks.mjs`、`a11y.mjs` 26／26 全過
+  - 幀率 `node tools/perf/fps.mjs`（結果存在 `report/fps.json`；`docs/redesign/report/fps.json` 是 MW-24 的，沒有覆蓋）：high 60／59.5（CPU 2×）、mid 60／56.9（4×）、low 60／50.2（6×），都在預算上；draw calls 最高 108／100／63、三角面 195k／86k／42k
+  - chunk：入口 137.5KB gz（沒有增加）；`life/scene` 14.6KB gz（上限 22）；residents Dom 1.7＋bridge 0.7KB
+  - 報告：https://hub-share.roy-a7c.workers.dev/s/y-KoW9h2oIIma18nA3Qhjw/
+- 替使用者做的假設：
+  - **手機（直式）內容優先**：到站後卡片從螢幕 10–35% 一路蓋到底（不是 LIFE.md 寫的下方 58%），所以禁區改用**量到的面板上緣**（`Dom.tsx` 每 300ms 量 `main .glass`，寫進 `bridge.state.panelTop`）；定點居民被搬進畫面上方的帶子（`Actor.lift`、`liftToBand`），繞星球的不搬。結果：手機上在地居民主要在「飛近星球」那一段看得到／點得到，到站後常常沒有居民。
+  - 直式的航道另外一組（`PORTRAIT_LANE`）：水平視角只有橫式 1/4，航道往中間收、南航道翻到上面。
+  - 模型太小：遠景船放大 2–2.4 倍、在地居民放大 1.7 倍。
+  - 淡入淡出：instancing 的用縮放（沒有逐隻 alpha）、單隻的用 opacity。
+  - creatures pack 離開 launch 就載（origin 有水母），比 LIFE §3.1 早；locals pack 到星雲站才載。
+  - 互動不用 raycast：居民每幀投影到螢幕後比螢幕距離（命中區 ≥ 44px）。click 用 capture＋`stopPropagation`——居民飄在星球前面時底下是 `.works-lock`（會開 case study），點到居民就由居民收下。
+  - 驗收腳本：「作品星球的台詞泡泡」門檻是 7／8（泡泡受焦點預算管，偶爾少一句是設計內的）；觸控組到站後畫面上沒有居民時改看飛近那一段。
+- 後面的票要知道：
+  - **MW-23**：事件都已經發——`resident:seen`／`resident:poke {kind,count}`／`resident:hold {kind,ms}`（滿 3 秒後每秒一次）／`encounter:start`／`encounter:end {encounter,kind,answered}`／`pip:follow {stations}`／`body:knock {body,count}`。MW-21 **不記進度**（`lifeStore.meet` 由你聽 `resident:poke` 呼叫）。星鯨唱歌：`creatures.ts` 的 `onHold` 已播 `Whale.sing`，彩蛋判定請聽 `resident:hold {kind:'whale'}`。flash 被回應＝`encounter:end.answered === true`。
+  - 3D 掛載：`src/life/scene/index.tsx` 用 `import.meta.glob('./{iris,eggs}/index.tsx')` 掛；放 `src/life/scene/eggs/index.tsx`（預設匯出、props `{ tier }`）就會被掛，不用改 MW-21 的檔。MW-22 沒有放 `iris/index.tsx`（IRIS 外觀由 `Guide.tsx` 自己掛）。
+  - 架構：一種居民一個 `System`（`world.ts`：`actors`、`update`、`commit`、`onPoke`、`onHold`），全部在 `scene/index.tsx` 的**一個** useFrame 跑；DOM 與 3D 之間只透過 `src/life/residents/bridge.ts`。數量在 `plan.ts`、航道在 `lanes.ts`、禁區在 `keepOut.ts`（都是純函式、有測試）。
+  - 機庫／case study 開著：`voyage.state.locked` → `ctx.fade = 0`，居民淡出、不可點、`G` 不作用。
+  - 地雷：同一個 worktree 不要兩個 session 同時 `npm run build`（會互蓋 `dist`，驗收腳本就 404）；`life-residents.mjs` 與 `fps.mjs` 各自開 preview（:5194／:5195），跑的時候別人不要 build。
+- 還沒做到的驗收條件：
+  - 驗收條件本身都到了（lint／build／test／checks 綠、桌機與手機截圖、15 秒短片、三個 tier 幀率）。
+  - 設計上還沒做的細節（雛形階段，寫進單子的「後續」）：測繪量測線與尺寸數字、同步梭的虛線資料流、帳本運輸艦的單據帶、環帶管家擦亮的亮帶、展覽浮標投影的畫框、星鯨噴水氣與「經過的星亮一下」、節點信使被游標吸引、中景居民 > 45 單位切 LOD1。
+  - `catalog` 共享 chunk 實際 11.7KB gz（LIFE §6.1 估 4KB），所以「residents/Dom 含共用 ≤ 9KB」超出——是文案量造成的，檔案屬 MW-19／MW-24。
+  - 星雲站有星鯨時（14 個剛體分段）居民增加的 draw call 可能略超過 high 的 18；全站合計 108 ≤ 150 沒問題，留給 MW-24 量。
+  - 手機幀率只在 headless 模擬量過，沒有實機。

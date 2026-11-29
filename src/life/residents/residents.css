@@ -1,0 +1,91 @@
+/* 宇宙居民的 DOM（MW-21，LIFE.md §2.7）：鎖定框命中體、台詞泡泡、打招呼鈕、火花。顏色與時長只用 token。 */
+
+.life-residents {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-hud);
+  pointer-events: none;
+}
+
+/* hover 的居民：透明的命中體，Reticle 靠它收成鎖定框 */
+.life-lock {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 44px;
+  height: 44px;
+  display: none;
+  cursor: pointer;
+  pointer-events: auto;
+}
+.life-lock.is-on {
+  display: block;
+}
+
+/* 台詞泡泡：HUD 風，錨在居民上方 */
+.life-bubble {
+  position: fixed;
+  top: 0;
+  left: 0;
+  max-width: 260px;
+  padding: var(--s-2) var(--s-3);
+  font-size: var(--t-hud);
+  line-height: 1.5;
+  color: var(--c-text);
+  background: var(--c-panel-solid);
+  box-shadow: inset 0 0 0 1px var(--c-line);
+  clip-path: polygon(var(--cut-sm) 0, 100% 0, 100% calc(100% - var(--cut-sm)), calc(100% - var(--cut-sm)) 100%, 0 100%, 0 var(--cut-sm));
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity var(--dur-micro) linear,
+    visibility 0s linear var(--dur-micro);
+}
+.life-bubble.is-on {
+  opacity: 1;
+  visibility: visible;
+  transition-delay: 0s;
+}
+.life-bubble__name {
+  display: block;
+  color: var(--c-accent);
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+
+/* 打招呼鈕：右下角 HUD 區、IRIS 上方；只在有可點居民在畫面內時出現 */
+.life-greet {
+  position: fixed;
+  right: var(--gutter);
+  bottom: calc(var(--s-9) + 72px);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  min-width: 44px;
+  min-height: 44px;
+  pointer-events: auto;
+}
+.life-greet kbd {
+  font: inherit;
+  color: var(--c-accent);
+}
+.life-greet:focus-visible {
+  outline: 2px solid var(--c-cyan);
+  outline-offset: 2px;
+}
+
+@media (max-width: 899px) {
+  .life-greet {
+    right: var(--s-4);
+    bottom: 64px;
+  }
+  .life-greet kbd {
+    display: none;
+  }
+}
+
+.life-sparks {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
