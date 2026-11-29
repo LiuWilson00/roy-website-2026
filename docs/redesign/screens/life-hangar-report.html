@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MW-22 IRIS 機庫 — 驗收截圖</title>
+<style>
+  body { margin: 0; padding: 32px clamp(16px, 5vw, 64px) 64px; background: #04050a; color: #e8eef7; font: 16px/1.7 system-ui, "Noto Sans TC", sans-serif; }
+  h1 { font-size: 1.75rem; margin: 0 0 8px; }
+  h2 { font-size: 1.125rem; margin: 40px 0 12px; color: #3de8ff; letter-spacing: .04em; }
+  p, li { color: #9aa6bc; max-width: 72ch; }
+  b { color: #e8eef7; }
+  code { font-family: ui-monospace, monospace; color: #ffb547; font-size: .9em; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px; }
+  .grid.m { grid-template-columns: repeat(auto-fit, minmax(180px, 240px)); }
+  figure { margin: 0; background: #0a0f1e; border: 1px solid rgba(140,200,255,.18); }
+  figure img, video { display: block; width: 100%; height: auto; }
+  figcaption { padding: 8px 12px; font-size: .8125rem; color: #9aa6bc; }
+  table { border-collapse: collapse; margin-top: 8px; }
+  td, th { text-align: left; padding: 6px 16px 6px 0; border-bottom: 1px solid rgba(140,200,255,.18); font-size: .875rem; }
+  th { color: #7886a0; font-weight: 400; }
+  .ok { color: #5cffb0; }
+</style>
+</head>
+<body>
+<h1>MW-22 IRIS 機庫</h1>
+<p>點 IRIS（滑鼠、觸控、Tab＋Enter、快捷鍵 <code>H</code>）打開改造介面：塗裝、零件、光色與尾跡、命名。預覽就是主畫面的那一隻 IRIS；選了就生效、就存檔，整趟航程都套用。</p>
+
+<h2>結果</h2>
+<table>
+  <tr><th>檢查</th><th>結果</th></tr>
+  <tr><td>lint／build／vitest（125 個，新增 15 個）</td><td class="ok">全過</td></tr>
+  <tr><td><code>tools/perf/a11y.mjs</code>（新增 12 項機庫檢查：桌機＋手機各 6）</td><td class="ok">26 / 26</td></tr>
+  <tr><td><code>tools/perf/checks.mjs</code></td><td class="ok">全過</td></tr>
+  <tr><td><code>tools/perf/hangar.mjs</code>（三種 tier 操作一輪、重新整理後存檔還在、console 沒有錯）</td><td class="ok">過</td></tr>
+  <tr><td>入口 chunk</td><td>138.0 → 138.28 KB gz（上限 160；機庫面板與 3D 都是點了才載）</td></tr>
+</table>
+
+<h2>短片（桌機，high tier）</h2>
+<figure><video src="life-hangar-desktop.mp4" controls muted playsinline></video><figcaption>點 IRIS → 選到鎖住的塗裝（搖頭＋提示）→ 午夜藍 → 換推進器／翼板／天線 → 光色與尾跡 → 命名 → 拖曳旋轉 → 關閉 → 航行中的尾跡 → 重新整理 → 全部解鎖後的特殊塗裝 → 還原預設</figcaption></figure>
+
+<h2>桌機</h2>
+<div class="grid">
+  <figure><img src="life-hangar-desktop-0-before.jpg" alt=""><figcaption>打開前：IRIS 在右下角，上面有一顆跟著它的透明按鈕</figcaption></figure>
+  <figure><img src="life-hangar-desktop-1-open.jpg" alt=""><figcaption>打開：IRIS 飛到左側的轉盤上，內容面板讓位，場景變暗</figcaption></figure>
+  <figure><img src="life-hangar-desktop-2-locked.jpg" alt=""><figcaption>鎖住的塗裝：選不了，底下顯示解鎖提示</figcaption></figure>
+  <figure><img src="life-hangar-desktop-3-parts.jpg" alt=""><figcaption>午夜藍＋雙離子推進器＋三角翼＋碟型天線</figcaption></figure>
+  <figure><img src="life-hangar-desktop-4-glow-name.jpg" alt=""><figcaption>發光色品紅、尾跡琥珀、命名「小白」</figcaption></figure>
+  <figure><img src="life-hangar-desktop-5-drag.jpg" alt=""><figcaption>拖曳旋轉（轉盤刻度與角度讀數跟著轉）</figcaption></figure>
+  <figure><img src="life-hangar-desktop-6-voyage-trail.jpg" alt=""><figcaption>關掉之後航行：外觀與琥珀色尾跡都在</figcaption></figure>
+  <figure><img src="life-hangar-desktop-7-after-reload.jpg" alt=""><figcaption>重新整理後：存檔的外觀還在</figcaption></figure>
+  <figure><img src="life-hangar-desktop-8-blueprint.jpg" alt=""><figcaption>全部解鎖：藍圖線框＋曲速線圈＋光環＋太陽能板＋小旗</figcaption></figure>
+  <figure><img src="life-hangar-desktop-8-aurora.jpg" alt=""><figcaption>極光（半透明）＋衝壓引擎＋雙鞭天線＋鯨鰭＋皮普</figcaption></figure>
+  <figure><img src="life-hangar-desktop-8-gold.jpg" alt=""><figcaption>遠航金＋船長冠</figcaption></figure>
+  <figure><img src="life-hangar-desktop-9-reset.jpg" alt=""><figcaption>還原預設（要按兩次）</figcaption></figure>
+</div>
+
+<h2>手機（觸控）</h2>
+<div class="grid m">
+  <figure><img src="life-hangar-mobile-0-before.jpg" alt=""><figcaption>打開前</figcaption></figure>
+  <figure><img src="life-hangar-mobile-1-open.jpg" alt=""><figcaption>IRIS 在上方，下方是抽屜</figcaption></figure>
+  <figure><img src="life-hangar-mobile-2-parts.jpg" alt=""><figcaption>晨曦橘＋三角翼</figcaption></figure>
+  <figure><img src="life-hangar-mobile-3-closed.jpg" alt=""><figcaption>關閉後</figcaption></figure>
+</div>
+
+<h2>減少動態（static，沒有 3D）</h2>
+<div class="grid">
+  <figure><img src="life-hangar-static-0-button.jpg" alt=""><figcaption>右下角固定一顆 IRIS 圖示按鈕</figcaption></figure>
+  <figure><img src="life-hangar-static-1-open.jpg" alt=""><figcaption>置中的對話框，預覽是線稿</figcaption></figure>
+</div>
+
+<h2>替你做的決定</h2>
+<ul>
+  <li><b>預設的尾跡（青）仍然跟著各區的強調色變</b>，跟改版前一樣；選了別的顏色才固定。</li>
+  <li><b>機庫開著時內容面板會淡出</b>，因為預覽用的是主畫面上的 IRIS。</li>
+  <li>換塗裝是 0.4 秒漸變（沒做掃描線）；換零件是新零件彈出來、發光件閃一下。</li>
+  <li>重新整理後，存檔的外觀會在頁面閒下來時（1–4 秒）才套上，首屏載入量不變。</li>
+</ul>
+<h2>還沒做的</h2>
+<ul>
+  <li>收集冊分頁（MW-23 加）；鎖住的零件要靠 MW-23 的彩蛋才解得開。</li>
+  <li>實機觸控、low tier 沒有另外驗。塗裝掃描線、舊零件淡出、退場動畫等細節留在單子的「後續」。</li>
+</ul>
+</body>
+</html>
