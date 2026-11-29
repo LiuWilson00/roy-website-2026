@@ -3,9 +3,9 @@
  * 有 3D 時預覽就是主畫面的 IRIS（引擎照 `guide.state.hangar` 擺姿勢），預覽區只負責拖曳旋轉與轉盤的線框；
  * static tier 沒有 3D，預覽是 Schematic 線稿。選了就生效、就存檔（lifeStore）。
  *
- * MW-23：收集冊分頁加在 TABS（'logbook' 的位置已留，沒有內容所以還沒列進去）。
+ * MW-23：收集冊分頁（'logbook'）的內容是 src/life/eggs/Logbook.tsx，切到那個分頁才載。
  */
-import { useEffect, useId, useMemo, useReducer, useRef, useState, useSyncExternalStore, type KeyboardEvent as ReactKeyboardEvent, type ReactNode } from 'react'
+import { lazy, Suspense, useEffect, useId, useMemo, useReducer, useRef, useState, useSyncExternalStore, type KeyboardEvent as ReactKeyboardEvent, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import { gsap, guide, isReduced, motion } from '../../engine'
 import { useLocalize } from '../../i18n'
@@ -17,7 +17,8 @@ import { initialPanel, nextIndex, panelReducer, type HangarTab } from './reducer
 import { Schematic } from './Schematic'
 import { S } from './strings'
 
-const TABS: readonly HangarTab[] = ['paint', 'parts', 'glow']
+const TABS: readonly HangarTab[] = ['paint', 'parts', 'glow', 'logbook']
+const Logbook = lazy(() => import('../eggs/Logbook'))
 const SEEN_KEY = 'life-hangar-seen'
 const DEFAULT_IDS = new Set<string>([
   ...PAINTS.filter((p) => !p.unlockedBy).map((p) => `paint:${p.id}`),
@@ -457,6 +458,11 @@ export default function Panel({ tier, initialTab, onClose }: { tier: Tier; initi
                 />
               </div>
             ))}
+          {panel.tab === 'logbook' && (
+            <Suspense fallback={null}>
+              <Logbook tier={tier} onJump={(tab) => dispatch({ type: 'tab', tab })} />
+            </Suspense>
+          )}
           {panel.tab === 'glow' && (
             <>
               <div className="hangar__row">

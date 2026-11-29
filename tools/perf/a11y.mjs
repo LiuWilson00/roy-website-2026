@@ -6,6 +6,7 @@
  * - 不在場的內容點不到（elementFromPoint 不會落在它身上）
  * - 用 Tab 走到某張作品卡的按鈕 → 航程跳到那顆星球；Tab 進別的區域 → 跳到那一區
  * - IRIS 機庫（MW-22）：鍵盤開關、modal dialog、焦點困住、radiogroup、鎖住的選項
+ * - 彩蛋（MW-23）：計數入口（找到過才出現）、L 開收集冊（每格可聚焦、有名稱）、深空信箱 dialog（焦點、Esc）
  * 輸出：docs/redesign/report/a11y.json；有 fail 就 exit 1。需要先 `cd tools/capture && npm install`。
  */
 import { spawn } from 'node:child_process'
@@ -66,7 +67,7 @@ for (const [label, viewport] of [
   ['desktop', { width: 1440, height: 900 }],
   ['mobile', { width: 390, height: 844 }],
 ]) {
-  const { ctx, page, errors } = await open(viewport, 'tier=mid&debug=1')
+  const { ctx, page, errors } = await open(viewport, 'tier=mid&debug=1&life-hour=12')
   const tag = label === 'desktop' ? 'D' : 'M'
 
   // 1. 在 launch 時，其他區域與作品卡都還在無障礙樹裡
@@ -196,6 +197,57 @@ for (const [label, viewport] of [
   const byKey = await page.waitForSelector('.hangar[role="dialog"]', { timeout: 5000 }).then(() => true, () => false)
   await page.keyboard.press('Escape')
   check(`${tag}-HANGAR-6`, `${label}：快捷鍵 H 打開機庫`, byKey)
+
+  // 7. 彩蛋（MW-23）：計數入口、收集冊、深空信箱
+  await page.waitForTimeout(600)
+  const noCounter = await page.evaluate(() => !document.querySelector('.egg-counter'))
+  await page.evaluate(() => window.__life?.store.findEgg('captain-name'))
+  await page.waitForSelector('.egg-counter', { timeout: 5000 }).catch(() => undefined)
+  const counter = await page.evaluate(() => {
+    const b = document.querySelector('.egg-counter')
+    const r = b?.getBoundingClientRect()
+    const status = document.querySelector('.egg-toast-host')
+    return b ? { tag: b.tagName, label: b.getAttribute('aria-label'), w: r.width, h: r.height, status: status?.getAttribute('role'), live: status?.getAttribute('aria-live') } : null
+  })
+  check(`${tag}-EGG-1`, `${label}：彩蛋計數入口找到過才出現；是有 aria-label 的 button、≥ 44×44；通知是 role=status`, noCounter && !!counter && counter.tag === 'BUTTON' && !!counter.label && counter.w >= 44 && counter.h >= 44 && counter.status === 'status' && counter.live === 'polite', JSON.stringify({ noCounter, counter }))
+  await page.keyboard.press('l')
+  await page.waitForSelector('.logbook', { timeout: 8000 }).catch(() => undefined)
+  await page.waitForTimeout(600)
+  const book = await page.evaluate(() => {
+    const cells = [...document.querySelectorAll('.logbook__egg, .logbook__mon')]
+    return {
+      tab: document.querySelector('.hangar [data-tab="logbook"]')?.getAttribute('aria-selected'),
+      cells: cells.length,
+      unnamed: cells.filter((c) => !(c.getAttribute('aria-label') || c.textContent?.trim())).length,
+      unfocusable: cells.filter((c) => c.tabIndex < -1 || (c.tabIndex < 0 && !c.querySelector('button'))).length,
+      inDialog: !!document.activeElement?.closest('.hangar'),
+    }
+  })
+  check(`${tag}-EGG-2`, `${label}：快捷鍵 L 打開機庫的收集冊分頁；33 格都有名稱、可聚焦`, book.tab === 'true' && book.cells === 33 && book.unnamed === 0 && book.unfocusable === 0 && book.inDialog, JSON.stringify(book))
+  await page.keyboard.press('Escape')
+  await page.waitForTimeout(600)
+  await page.evaluate(() => window.__voyage.goTo('signal', { immediate: true }))
+  await page.waitForTimeout(2500)
+  for (let i = 0; i < 3; i++) {
+    await page.keyboard.press('ArrowDown')
+    await page.waitForTimeout(300)
+  }
+  await page.waitForSelector('.deep-field[role="dialog"]', { timeout: 5000 }).catch(() => undefined)
+  await page.waitForTimeout(400)
+  const deep = await page.evaluate(() => {
+    const d = document.querySelector('.deep-field[role="dialog"]')
+    return d ? { modal: d.getAttribute('aria-modal'), name: document.getElementById(d.getAttribute('aria-labelledby') ?? '')?.textContent?.trim(), focusIn: d.contains(document.activeElement) } : null
+  })
+  let deepEscaped = 0
+  for (let i = 0; i < 8; i++) {
+    await page.keyboard.press('Tab')
+    if (!(await page.evaluate(() => !!document.activeElement?.closest('.deep-field')))) deepEscaped++
+  }
+  await page.keyboard.press('Escape')
+  await page.waitForTimeout(500)
+  const deepClosed = await page.evaluate(() => !document.querySelector('.deep-field') && !document.documentElement.classList.contains('is-locked'))
+  check(`${tag}-EGG-3`, `${label}：深空信箱是有名字的 aria-modal dialog、焦點困住、Esc 關閉並解鎖捲動`, !!deep && deep.modal === 'true' && !!deep.name && deep.focusIn && deepEscaped === 0 && deepClosed, JSON.stringify({ deep, deepEscaped, deepClosed }))
+  await page.evaluate(() => window.__life?.store.resetProgress())
 
   check(`${tag}-ERR`, `${label}：console 沒有錯`, errors.length === 0, errors.join(' ; '))
   await ctx.close()
