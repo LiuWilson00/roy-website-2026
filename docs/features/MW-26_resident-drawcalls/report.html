@@ -1,0 +1,26 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><title>MW-26 居民 draw call 壓回預算</title>
+<style>body{font:15px/1.6 -apple-system,"Noto Sans TC",sans-serif;background:#0b0f1a;color:#dde3f0;max-width:1100px;margin:auto;padding:24px}
+h1{font-size:22px}h2{font-size:17px;margin-top:28px;color:#9bb4ff}table{border-collapse:collapse;width:100%}td,th{border:1px solid #2a3350;padding:6px 8px;text-align:left;vertical-align:top}
+th{background:#151c30}.ok{color:#5be3a0}.no{color:#ff8a8a}.row{display:flex;gap:10px;flex-wrap:wrap}.row figure{margin:0;flex:1;min-width:300px}.row img{width:100%;border:1px solid #2a3350}figcaption{font-size:13px;color:#8d97b3}</style></head><body>
+<h1>MW-26 居民 draw call 壓回預算（星鯨／皮普合併分段網格）</h1>
+<p>判定：<b class="ok">PASS</b>（high 壓回預算；mid／low 的剩餘超標寫在「沒做到」）。分支 <code>feat/MW-26</code>，base <code>redesign</code>（37ddf48）。</p>
+<h2>做了什麼</h2>
+<ul><li>星鯨 17 → <b>10</b> 個網格：6 組腹部斑點併進所屬分段、下顎的鬚併進下顎；樞紐與 clip 不變。</li>
+<li>皮普 5 → <b>2</b> 個網格：觸角、尾巴併進身體，眼睛保留（眨眼）。</li>
+<li>鯨歌「斑點由頭到尾依序亮」：斑點的頂點色 a 帶編號（0.04＋0.03×i），<code>lifeMaterial({ sing: true })</code> 用一個進度 uniform 在 shader 裡算，不再每組一份材質。</li>
+<li>creatures.glb 178.3 → 161.8 KB；居民 scene chunk 21.80 → 21.65 KB gz。</li></ul>
+<h2>預算實測（life-final.mjs，居民多出來的 draw calls，各站最大）</h2>
+<table><tr><th>tier</th><th>預算</th><th>MW-24</th><th>MW-26</th><th></th></tr>
+<tr><td>high</td><td>≤ 18</td><td>+29（星座站）</td><td><b>+17</b>（星座站 29→17、hypelink 21→15、小行星帶 18→15）</td><td class="ok">✓</td></tr>
+<tr><td>mid</td><td>≤ 10</td><td>+23</td><td>+16（星座站 23→16；航跡站 +15 不是星鯨）</td><td class="no">✗</td></tr>
+<tr><td>low</td><td>≤ 4</td><td>+7</td><td>+7（圖卡，拆成 MW-27）</td><td class="no">✗</td></tr></table>
+<p>三角面增加不變（high +63.5k／45k，範圍外）。幀率：high 60／59.4、mid 59.9／55.8、low 60／46.6，全部達標。life-residents 全部通過；eggs 56/56（含鯨歌）。</p>
+<h2>外觀前後（左 before／右 after）</h2>
+<div class="row"><figure><img src="shots/before-whale-side.jpg"><figcaption>before 側面</figcaption></figure><figure><img src="shots/after-whale-side.jpg"><figcaption>after 側面</figcaption></figure></div>
+<div class="row"><figure><img src="shots/before-whale-belly.jpg"><figcaption>before 腹面</figcaption></figure><figure><img src="shots/after-whale-belly.jpg"><figcaption>after 腹面（頂點數、發光頂點數完全相同）</figcaption></figure></div>
+<div class="row"><figure><img src="shots/before-pip-peek.jpg"><figcaption>before 皮普 peek</figcaption></figure><figure><img src="shots/after-pip-peek.jpg"><figcaption>after：觸角不再擺</figcaption></figure></div>
+<h2>鯨歌：斑點依序亮（sing 進度 0.15／0.4／0.7）</h2>
+<div class="row"><figure><img src="shots/after-whale-sing-u0.15.jpg"><figcaption>0.15：頭部亮</figcaption></figure><figure><img src="shots/after-whale-sing-u0.4.jpg"><figcaption>0.4</figcaption></figure><figure><img src="shots/after-whale-sing-u0.7.jpg"><figcaption>0.7：尾端亮</figcaption></figure></div>
+<h2>沒做到／後續</h2><ul><li>mid +16：星鯨已經 10 個網格；mid 改用 Whale_LOD1 會失去動畫（LOD1 沒有樞紐），沒做。航跡站 +15 是別的居民。</li>
+<li>low +7：圖卡 instancing → MW-27。</li><li>high 三角面 +63.5k（預算 45k）：MW-25 調高面數造成，不在這張範圍。</li></ul>
+</body></html>

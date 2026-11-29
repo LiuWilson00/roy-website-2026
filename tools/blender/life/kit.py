@@ -209,16 +209,24 @@ def _new_faces(bm, since):
     return [f for f in bm.faces if not f[seen]]
 
 
-def paint(bm, since, color, glow=False):
+def paint(bm, since, color, glow=False, alpha=None):
     """把 mark() 之後新加的面塗成一個顏色（頂點色，線性）。用法：s = mark(bm)；…加形狀…；paint(bm, s, '#334')。
-    since＝None 是全部的面。之後 Model.mesh() 只會幫還沒塗過的面上色。"""
+    since＝None 是全部的面。之後 Model.mesh() 只會幫還沒塗過的面上色。
+    alpha＝直接指定頂點色的 a（MW-26：發光件可以用 0.02–0.22 帶一個編號，見 glow_id()）。"""
     layer = bm.loops.layers.float_color.get("Col") or bm.loops.layers.float_color.new("Col")
     done = bm.faces.layers.int.get("painted") or bm.faces.layers.int.new("painted")
-    rgba = (*hex_linear(color), 0.0 if glow else 1.0)
+    rgba = (*hex_linear(color), alpha if alpha is not None else (0.0 if glow else 1.0))
     for f in _new_faces(bm, since):
         f[done] = 1
         for loop in f.loops:
             loop[layer] = rgba
+
+
+def glow_id(i):
+    """MW-26：帶編號的發光件（例：星鯨腹部斑點由頭到尾 0…5）的頂點色 a。仍 < 0.25（＝發光件），
+    程式端 lifeMaterial({ sing: true }) 用它算第幾組（a＝0.04＋0.03×i，8 位元量化後還分得開）。"""
+    assert 0 <= i <= 5
+    return 0.04 + 0.03 * i
 
 
 def paint_by(bm, fn, since=None):

@@ -1,22 +1,22 @@
 {
- "at": "2026-11-29T19:29:34.749Z",
+ "at": "2026-11-29T20:04:46.877Z",
  "loadavg": [
-  16.1,
-  18.1,
-  19.1
+  23.1,
+  23.3,
+  21.5
  ],
  "budget": {
   "high": {
-   "cpuMedian": 0.306,
-   "cpuMax": 0.372,
+   "cpuMedian": 0.298,
+   "cpuMax": 0.444,
    "maxCalls": 108,
    "maxTrisK": 216.3,
-   "maxAddCalls": 29,
+   "maxAddCalls": 17,
    "maxAddTrisK": 63.5,
    "rows": [
     {
      "stop": "launch",
-     "cpu": 0.251,
+     "cpu": 0.371,
      "actors": 7,
      "calls": 104,
      "trisK": 95.4,
@@ -25,7 +25,7 @@
     },
     {
      "stop": "origin",
-     "cpu": 0.206,
+     "cpu": 0.363,
      "actors": 8,
      "calls": 107,
      "trisK": 111.4,
@@ -34,7 +34,7 @@
     },
     {
      "stop": "trail",
-     "cpu": 0.309,
+     "cpu": 0.201,
      "actors": 14,
      "calls": 108,
      "trisK": 85.7,
@@ -43,16 +43,16 @@
     },
     {
      "stop": "constellation",
-     "cpu": 0.218,
-     "actors": 7,
-     "calls": 102,
-     "trisK": 117.2,
-     "addCalls": 29,
-     "addTrisK": 33.2
+     "cpu": 0.224,
+     "actors": 6,
+     "calls": 90,
+     "trisK": 115.9,
+     "addCalls": 17,
+     "addTrisK": 31.9
     },
     {
      "stop": "planet-cadasu-pro",
-     "cpu": 0.36,
+     "cpu": 0.298,
      "actors": 13,
      "calls": 80,
      "trisK": 152.1,
@@ -61,16 +61,16 @@
     },
     {
      "stop": "planet-cadasu-saas",
-     "cpu": 0.232,
+     "cpu": 0.234,
      "actors": 7,
-     "calls": 77,
+     "calls": 76,
      "trisK": 145.6,
-     "addCalls": 10,
+     "addCalls": 9,
      "addTrisK": 27.4
     },
     {
      "stop": "planet-ghost",
-     "cpu": 0.372,
+     "cpu": 0.248,
      "actors": 17,
      "calls": 78,
      "trisK": 122.9,
@@ -79,7 +79,7 @@
     },
     {
      "stop": "planet-ceg-community",
-     "cpu": 0.231,
+     "cpu": 0.291,
      "actors": 15,
      "calls": 76,
      "trisK": 216.3,
@@ -88,7 +88,7 @@
     },
     {
      "stop": "planet-shangliu",
-     "cpu": 0.312,
+     "cpu": 0.238,
      "actors": 6,
      "calls": 72,
      "trisK": 188.1,
@@ -97,7 +97,7 @@
     },
     {
      "stop": "planet-laushu",
-     "cpu": 0.249,
+     "cpu": 0.302,
      "actors": 9,
      "calls": 78,
      "trisK": 198.7,
@@ -106,7 +106,7 @@
     },
     {
      "stop": "planet-virsody",
-     "cpu": 0.306,
+     "cpu": 0.409,
      "actors": 9,
      "calls": 74,
      "trisK": 176.8,
@@ -115,25 +115,25 @@
     },
     {
      "stop": "planet-hypelink",
-     "cpu": 0.335,
+     "cpu": 0.298,
      "actors": 29,
-     "calls": 80,
-     "trisK": 190.3,
-     "addCalls": 21,
-     "addTrisK": 47.1
+     "calls": 74,
+     "trisK": 188.7,
+     "addCalls": 15,
+     "addTrisK": 45.5
     },
     {
      "stop": "belt",
-     "cpu": 0.23,
+     "cpu": 0.257,
      "actors": 24,
-     "calls": 74,
-     "trisK": 183.3,
-     "addCalls": 18,
-     "addTrisK": 40.2
+     "calls": 71,
+     "trisK": 200,
+     "addCalls": 15,
+     "addTrisK": 56.9
     },
     {
      "stop": "signal",
-     "cpu": 0.332,
+     "cpu": 0.444,
      "actors": 11,
      "calls": 68,
      "trisK": 206.6,
@@ -143,16 +143,16 @@
    ]
   },
   "mid": {
-   "cpuMedian": 0.18,
-   "cpuMax": 0.574,
+   "cpuMedian": 0.162,
+   "cpuMax": 0.209,
    "maxCalls": 101,
-   "maxTrisK": 87.3,
-   "maxAddCalls": 23,
+   "maxTrisK": 87.8,
+   "maxAddCalls": 16,
    "maxAddTrisK": 15.7,
    "rows": [
     {
      "stop": "launch",
-     "cpu": 0.162,
+     "cpu": 0.145,
      "actors": 5,
      "calls": 74,
      "trisK": 68.4,
@@ -161,7 +161,7 @@
     },
     {
      "stop": "origin",
-     "cpu": 0.139,
+     "cpu": 0.135,
      "actors": 2,
      "calls": 97,
      "trisK": 79.6,
@@ -170,7 +170,7 @@
     },
     {
      "stop": "trail",
-     "cpu": 0.147,
+     "cpu": 0.161,
      "actors": 3,
      "calls": 101,
      "trisK": 64.1,
@@ -179,108 +179,108 @@
     },
     {
      "stop": "constellation",
-     "cpu": 0.252,
+     "cpu": 0.106,
      "actors": 8,
-     "calls": 69,
+     "calls": 62,
      "trisK": 53.1,
-     "addCalls": 23,
+     "addCalls": 16,
      "addTrisK": 13
     },
     {
      "stop": "planet-cadasu-pro",
-     "cpu": 0.275,
-     "actors": 3,
-     "calls": 53,
-     "trisK": 64.5,
-     "addCalls": 7,
-     "addTrisK": 6.5
+     "cpu": 0.129,
+     "actors": 4,
+     "calls": 54,
+     "trisK": 65.6,
+     "addCalls": 8,
+     "addTrisK": 7.6
     },
     {
      "stop": "planet-cadasu-saas",
-     "cpu": 0.218,
+     "cpu": 0.183,
      "actors": 2,
-     "calls": 48,
-     "trisK": 57.2,
-     "addCalls": 3,
-     "addTrisK": 0.7
-    },
-    {
-     "stop": "planet-ghost",
-     "cpu": 0.162,
-     "actors": 5,
-     "calls": 48,
-     "trisK": 47.7,
+     "calls": 49,
+     "trisK": 57.4,
      "addCalls": 4,
      "addTrisK": 0.9
     },
     {
+     "stop": "planet-ghost",
+     "cpu": 0.209,
+     "actors": 5,
+     "calls": 49,
+     "trisK": 48.8,
+     "addCalls": 5,
+     "addTrisK": 2
+    },
+    {
      "stop": "planet-ceg-community",
-     "cpu": 0.18,
+     "cpu": 0.165,
      "actors": 4,
-     "calls": 48,
-     "trisK": 87.3,
+     "calls": 51,
+     "trisK": 87.8,
      "addCalls": 4,
      "addTrisK": 4.2
     },
     {
      "stop": "planet-shangliu",
-     "cpu": 0.133,
+     "cpu": 0.162,
      "actors": 2,
-     "calls": 46,
-     "trisK": 78.7,
+     "calls": 49,
+     "trisK": 79.2,
      "addCalls": 6,
      "addTrisK": 2.9
     },
     {
      "stop": "planet-laushu",
-     "cpu": 0.574,
-     "actors": 1,
-     "calls": 48,
-     "trisK": 75.3,
+     "cpu": 0.197,
+     "actors": 0,
+     "calls": 51,
+     "trisK": 75.8,
      "addCalls": 3,
      "addTrisK": 0.9
     },
     {
      "stop": "planet-virsody",
-     "cpu": 0.187,
+     "cpu": 0.162,
      "actors": 0,
-     "calls": 47,
-     "trisK": 69.5,
+     "calls": 50,
+     "trisK": 70,
      "addCalls": 7,
      "addTrisK": 2.7
     },
     {
      "stop": "planet-hypelink",
-     "cpu": 0.158,
+     "cpu": 0.127,
      "actors": 5,
-     "calls": 47,
-     "trisK": 74.3,
+     "calls": 50,
+     "trisK": 74.8,
      "addCalls": 8,
      "addTrisK": 10.5
     },
     {
      "stop": "belt",
-     "cpu": 0.137,
+     "cpu": 0.177,
      "actors": 4,
-     "calls": 40,
-     "trisK": 65.5,
-     "addCalls": 4,
-     "addTrisK": 1.8
+     "calls": 42,
+     "trisK": 65.1,
+     "addCalls": 3,
+     "addTrisK": 0.9
     },
     {
      "stop": "signal",
-     "cpu": 0.203,
+     "cpu": 0.159,
      "actors": 1,
-     "calls": 41,
-     "trisK": 66.7,
+     "calls": 44,
+     "trisK": 67.2,
      "addCalls": 5,
      "addTrisK": 3
     }
    ]
   },
   "low": {
-   "cpuMedian": 0.082,
-   "cpuMax": 0.11,
+   "cpuMedian": 0.094,
+   "cpuMax": 0.137,
    "maxCalls": 62,
    "maxTrisK": 37.6,
    "maxAddCalls": 7,
@@ -288,7 +288,7 @@
    "rows": [
     {
      "stop": "launch",
-     "cpu": 0.11,
+     "cpu": 0.05,
      "actors": 2,
      "calls": 37,
      "trisK": 19.7,
@@ -306,7 +306,7 @@
     },
     {
      "stop": "trail",
-     "cpu": 0.081,
+     "cpu": 0.127,
      "actors": 0,
      "calls": 57,
      "trisK": 12.9,
@@ -315,7 +315,7 @@
     },
     {
      "stop": "constellation",
-     "cpu": 0.06,
+     "cpu": 0.096,
      "actors": 2,
      "calls": 27,
      "trisK": 6.2,
@@ -324,7 +324,7 @@
     },
     {
      "stop": "planet-cadasu-pro",
-     "cpu": 0.049,
+     "cpu": 0.099,
      "actors": 5,
      "calls": 26,
      "trisK": 6.2,
@@ -333,7 +333,7 @@
     },
     {
      "stop": "planet-cadasu-saas",
-     "cpu": 0.104,
+     "cpu": 0.054,
      "actors": 5,
      "calls": 27,
      "trisK": 6.2,
@@ -342,7 +342,7 @@
     },
     {
      "stop": "planet-ghost",
-     "cpu": 0.06,
+     "cpu": 0.086,
      "actors": 5,
      "calls": 25,
      "trisK": 6.2,
@@ -351,7 +351,7 @@
     },
     {
      "stop": "planet-ceg-community",
-     "cpu": 0.089,
+     "cpu": 0.1,
      "actors": 3,
      "calls": 23,
      "trisK": 6.2,
@@ -360,7 +360,7 @@
     },
     {
      "stop": "planet-shangliu",
-     "cpu": 0.04,
+     "cpu": 0.05,
      "actors": 4,
      "calls": 24,
      "trisK": 6.2,
@@ -369,7 +369,7 @@
     },
     {
      "stop": "planet-laushu",
-     "cpu": 0.082,
+     "cpu": 0.077,
      "actors": 5,
      "calls": 25,
      "trisK": 6.2,
@@ -378,7 +378,7 @@
     },
     {
      "stop": "planet-virsody",
-     "cpu": 0.063,
+     "cpu": 0.062,
      "actors": 3,
      "calls": 23,
      "trisK": 6.2,
@@ -387,7 +387,7 @@
     },
     {
      "stop": "planet-hypelink",
-     "cpu": 0.102,
+     "cpu": 0.121,
      "actors": 5,
      "calls": 25,
      "trisK": 6.2,
@@ -396,7 +396,7 @@
     },
     {
      "stop": "belt",
-     "cpu": 0.047,
+     "cpu": 0.058,
      "actors": 0,
      "calls": 21,
      "trisK": 6.2,
@@ -405,7 +405,7 @@
     },
     {
      "stop": "signal",
-     "cpu": 0.105,
+     "cpu": 0.137,
      "actors": 7,
      "calls": 26,
      "trisK": 6.2,
@@ -426,7 +426,7 @@
    "id": "BELT-2",
    "title": "訊號站的綠色光束不再變成一大片楔形（綠色像素最大值 < 2%）",
    "status": "pass",
-   "note": "9 張：0.09% 0.09% 0.09% 0.10% 0.10% 0.09% 0.10% 0.11% 0.09%"
+   "note": "9 張：0.09% 0.09% 0.09% 0.10% 0.10% 0.09% 0.10% 0.10% 0.09%"
   },
   {
    "id": "BELT-3",
@@ -450,7 +450,7 @@
    "id": "BUDGET-high-cpu",
    "title": "high：居民更新每幀 CPU 中位數 ≤ 1 ms",
    "status": "pass",
-   "note": "中位數 0.306 ms、最大 0.372 ms"
+   "note": "中位數 0.298 ms、最大 0.444 ms"
   },
   {
    "id": "BUDGET-high-total",
@@ -462,31 +462,31 @@
    "id": "BUDGET-high-add",
    "title": "high：居民多出來的 draw calls ≤ 18、三角面 ≤ 45k（14 站各量一次取最大）",
    "status": "warn",
-   "note": "calls +29、三角面 +63.5k；各站 launch +6 origin +10 trail +12 constellation +29 cadasu-pro +13 cadasu-saas +10 ghost +13 ceg-community +12 shangliu +12 laushu +13 virsody +14 hypelink +21 belt +18 signal +14"
+   "note": "calls +17、三角面 +63.5k；各站 launch +6 origin +10 trail +12 constellation +17 cadasu-pro +13 cadasu-saas +9 ghost +13 ceg-community +12 shangliu +12 laushu +13 virsody +14 hypelink +15 belt +15 signal +14"
   },
   {
    "id": "BUDGET-mid-cpu",
    "title": "mid：居民更新每幀 CPU 中位數 ≤ 0.8 ms",
    "status": "pass",
-   "note": "中位數 0.18 ms、最大 0.574 ms"
+   "note": "中位數 0.162 ms、最大 0.209 ms"
   },
   {
    "id": "BUDGET-mid-total",
    "title": "mid：全站 draw calls ≤ 75、三角面 ≤ 175k",
    "status": "warn",
-   "note": "calls 最多 101、三角面最多 87.3k"
+   "note": "calls 最多 101、三角面最多 87.8k"
   },
   {
    "id": "BUDGET-mid-add",
    "title": "mid：居民多出來的 draw calls ≤ 10、三角面 ≤ 20k（14 站各量一次取最大）",
    "status": "warn",
-   "note": "calls +23、三角面 +15.7k；各站 launch +4 origin +8 trail +15 constellation +23 cadasu-pro +7 cadasu-saas +3 ghost +4 ceg-community +4 shangliu +6 laushu +3 virsody +7 hypelink +8 belt +4 signal +5"
+   "note": "calls +16、三角面 +15.7k；各站 launch +4 origin +8 trail +15 constellation +16 cadasu-pro +8 cadasu-saas +4 ghost +5 ceg-community +4 shangliu +6 laushu +3 virsody +7 hypelink +8 belt +3 signal +5"
   },
   {
    "id": "BUDGET-low-cpu",
    "title": "low：居民更新每幀 CPU 中位數 ≤ 0.3 ms",
    "status": "pass",
-   "note": "中位數 0.082 ms、最大 0.11 ms"
+   "note": "中位數 0.094 ms、最大 0.137 ms"
   },
   {
    "id": "BUDGET-low-add",

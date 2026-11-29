@@ -47,7 +47,8 @@ node tools/blender/posters/smoke.mjs [輸出資料夾] [tier]   # 在真正的�
   原因是大小：一個 pack 有十幾個居民、每個又分好幾個會動的零件，glb 的 JSON 每多一個網格／材質就多 1KB 以上，
   照 IRIS 那樣逐件分 `Hull`／`Glow*` 材質會超過 LIFE.md §3.1 的上限（ships 第一版 149KB／上限 110）。
   程式端用 `lifeMaterial()` 把遮罩變成 emissive 並換成區域強調色。LIFE.md §3.2 寫的 `GlowSpots`／`GlowRim`…這些具名材質**沒有做**；
-  要單獨控制的發光件改成獨立的網格（例：星鯨腹部斑點 `Whale_Spots1…6`，由頭到尾）。
+  要單獨控制的發光件不再拆網格（每個網格多一個 draw call）：用頂點色 a 帶編號（`kit.glow_id(i)`：a＝0.04＋0.03×i，仍 < 0.25），
+  程式端的材質照編號算（例：星鯨腹部斑點 0…5 由頭到尾，`lifeMaterial({ sing: true })`，MW-26）。
 - IRIS 的零件（`parts.py`）不走上面那套：照 IRIS 本體用具名材質（塗裝與發光色要照名字換）。
 - 根節點（`Hauler`、`Whale`…）是空節點、**不上動畫**；clip 動 `<Node>_Rig` 與樞紐。`check.mjs` 會擋。
 - 生態 pack 用 `meshopt --level high`，動畫不保留「固定值的軌」（clip 只寫真的會動的樞紐）——這兩點跟 IRIS 不同，都是為了大小。

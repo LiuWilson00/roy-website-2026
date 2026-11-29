@@ -6,6 +6,7 @@
  *   ?life=wisp｜link-courier｜plankton   沒有模型的三種（程式畫的示意，只用來截收集冊圖）
  *   &accent=%23FFB547                發光件換成強調色（不給＝模型自己的預設發光色）
  *   &t=1.2                           停在 clip 的第幾秒（截圖用；不給就一直播）
+ *   &sing=0.4                        星鯨唱歌的斑點進度 0…1（MW-26：lifeMaterial 的 sing，跟 clip=sing&t=1.6 一起用）
  *   &dir=-0.8,0.35,-1                相機方向（看向模型中心）
  *   ?body=iris&parts=thruster:ramjet,antenna:halo,wing:delta,charm:crown   把零件掛到 IRIS 上
  */
@@ -20,6 +21,7 @@ const FOV = 26
 const dirParam = params.get('dir')?.split(',').map(Number)
 const accent = params.get('accent') ?? undefined
 const tParam = params.get('t')
+const singParam = params.get('sing')
 
 function useFit(target: React.RefObject<Object3D | null>, dir: [number, number, number], pad = 0.86) {
   const camera = useThree((s) => s.camera)
@@ -38,7 +40,7 @@ function useFit(target: React.RefObject<Object3D | null>, dir: [number, number, 
 
 function Model({ node, clip }: { node: string; clip: string | null }) {
   const group = useRef<Group | null>(null)
-  const model = useLifeModel(node as LifeNode, { accent })
+  const model = useLifeModel(node as LifeNode, { accent, sing: singParam != null })
   const base = node.replace(/_LOD1$/, '')
   const mixer = useMemo(() => new AnimationMixer(model.root), [model])
   useEffect(() => {
@@ -46,6 +48,10 @@ function Model({ node, clip }: { node: string; clip: string | null }) {
     const found = model.clips.find((c) => c.name === wanted)
     if (found) mixer.clipAction(found).reset().play()
     if (found && tParam) mixer.setTime(Number(tParam))
+    if (singParam != null) {
+      model.material.userData.life.sing.value = Number(singParam)
+      model.material.userData.life.singGain.value = 5
+    }
     let glow = 0
     let total = 0
     model.root.traverse((o) => {

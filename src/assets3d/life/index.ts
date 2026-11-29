@@ -59,6 +59,11 @@ export interface LifeMaterialOptions {
    */
   sway?: number
   pulse?: number
+  /**
+   * MW-26 星鯨唱歌：帶編號的發光件（頂點色 a＝0.04＋0.03×i，i＝0…5，見 tools/blender/life/kit.py 的 glow_id）
+   * 照 `sing.value`（唱歌進度 0…1，其餘時間 −1）由第 0 組到第 5 組依序亮，額外亮度＝`singGain.value`。
+   */
+  sing?: boolean
 }
 
 export interface LifeUniforms {
@@ -70,6 +75,8 @@ export interface LifeUniforms {
   rim: { value: number }
   sway: { value: number }
   pulse: { value: number }
+  sing: { value: number }
+  singGain: { value: number }
 }
 
 export type LifeMaterial = MeshStandardMaterial & { userData: { life: LifeUniforms } }
@@ -91,7 +98,10 @@ export function lifeMaterial(opts: LifeMaterialOptions = {}): LifeMaterial {
     rim: { value: opts.rim ?? 0.35 },
     sway: { value: opts.sway ?? 0 },
     pulse: { value: opts.pulse ?? 0 },
+    sing: { value: -1 },
+    singGain: { value: 0 },
   }
+  const sing = !!opts.sing
   const alive = opts.sway != null || opts.pulse != null
   const mat = new MeshStandardMaterial({ vertexColors: true, metalness: 0.15, roughness: 0.5 }) as LifeMaterial
   if (opts.glass != null) {
@@ -109,6 +119,8 @@ export function lifeMaterial(opts: LifeMaterialOptions = {}): LifeMaterial {
     shader.uniforms.uLifeSway = life.sway
     shader.uniforms.uLifePulse = life.pulse
     shader.uniforms.uLifeTime = lifeTime
+    shader.uniforms.uLifeSing = life.sing
+    shader.uniforms.uLifeSingGain = life.singGain
     if (alive) {
       shader.vertexShader = shader.vertexShader
         .replace('#include <common>', '#include <common>\nuniform float uLifeSway;\nuniform float uLifeTime;\nvarying float vLifePhase;')
@@ -136,6 +148,7 @@ uniform float uLifeStrength;
 uniform float uLifeGlass;
 uniform float uLifeRim;
 ${alive ? 'uniform float uLifePulse;\nuniform float uLifeTime;\nvarying float vLifePhase;' : ''}
+${sing ? 'uniform float uLifeSing;\nuniform float uLifeSingGain;' : ''}
 float lifeGlow = 0.0;
 vec3 lifeBase = vec3( 1.0 );`,
       )
@@ -157,13 +170,20 @@ vec3 lifeBase = vec3( 1.0 );`,
 #if defined( USE_COLOR_ALPHA )
   float lifeBreath = 1.0;
   ${alive ? 'lifeBreath += uLifePulse * sin( uLifeTime * 2.1 + vLifePhase );' : ''}
-  totalEmissiveRadiance += mix( vColor.rgb, uLifeGlow, uLifeTint ) * lifeGlow * uLifeStrength * lifeBreath;
+  float lifeBoost = 0.0;
+  ${
+    sing
+      ? `float lifeLocal = uLifeSing * 1.6 - floor( ( vColor.a - 0.04 ) / 0.03 + 0.5 ) / 6.0 * 0.8;
+  lifeBoost = step( 0.02, vColor.a ) * step( 0.0, lifeLocal ) * step( lifeLocal, 0.6 ) * sin( lifeLocal / 0.6 * PI ) * uLifeSingGain;`
+      : ''
+  }
+  totalEmissiveRadiance += mix( vColor.rgb, uLifeGlow, uLifeTint ) * lifeGlow * ( uLifeStrength * lifeBreath + lifeBoost );
 #endif
   float lifeFresnel = pow( 1.0 - clamp( abs( dot( normalize( normal ), normalize( vViewPosition ) ) ), 0.0, 1.0 ), 2.6 );
   totalEmissiveRadiance += mix( lifeBase, uLifeGlow, 0.5 ) * lifeFresnel * uLifeRim * ( 1.0 - lifeGlow ) * diffuseColor.a;`,
       )
   }
-  mat.customProgramCacheKey = () => (alive ? 'life-v2-alive' : 'life-v2')
+  mat.customProgramCacheKey = () => `life-v2${alive ? '-alive' : ''}${sing ? '-sing' : ''}`
   return mat
 }
 
@@ -206,8 +226,8 @@ export function cloneLifeNode(scene: Object3D, animations: AnimationClip[], node
 export function useLifeModel(node: LifeNode | `${LifeNode}_LOD1`, opts: LifeMaterialOptions = {}): LifeModel {
   const base = node.replace(/_LOD1$/, '') as LifeNode
   const { scene, animations } = useLifePack(LIFE_MANIFEST.nodes[base].pack)
-  const { accent, strength, glass } = opts
-  return useMemo(() => cloneLifeNode(scene, animations, node, { accent, strength, glass }), [scene, animations, node, accent, strength, glass])
+  const { accent, strength, glass, sing } = opts
+  return useMemo(() => cloneLifeNode(scene, animations, node, { accent, strength, glass, sing }), [scene, animations, node, accent, strength, glass, sing])
 }
 
 /* ───────────────────────── instancing 用的幾何 ───────────────────────── */

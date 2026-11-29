@@ -11,7 +11,7 @@ import sys
 import bmesh
 
 sys.path.insert(0, os.path.dirname(__file__))
-from kit import (mark, AXIS_Y, CYAN, DARK, FPS, TAU, Anim, Model, begin, box, cyl, export, ico, loft, mix_hex,  # noqa: E402
+from kit import (mark, AXIS_Y, CYAN, DARK, FPS, TAU, Anim, Model, begin, box, cyl, export, glow_id, ico, loft, mix_hex,  # noqa: E402
                  paint, paint_by, plate, ribbon, sphere, torus, trs, wave, xform)
 import random  # noqa: E402
 
@@ -123,10 +123,11 @@ def whale(lod=False):
                     rx, rz, zo = profile(y)
                     cyl(bm, 0.0, 0.07 - k * 0.008, 0.26 - k * 0.03, 5, trs((0, y, rz + zo + 0.08 - k * 0.008), (-0.35, 0, 0)))
             paint(bm, s, "#E9DDF7", glow=True)
-        m.mesh(bm, SKIN_TOP, parent=parent)
-        bm = bmesh.new()
+        # MW-26：腹部斑點併進所屬的分段（少 6 個 draw call）；唱歌時「由頭到尾依序亮」改用頂點色 a 帶的編號（glow_id）
+        s = mark(bm)
         whale_spots(bm, CUTS[i] - (0.9 if i == 0 else 0.1), CUTS[i + 1] + 0.1, (1 if lod else 2) if i in (0, 5) else (2 if lod else 3), lod)
-        m.mesh(bm, VIOLET, parent=parent, glow=True, part=f"Spots{i + 1}")
+        paint(bm, s, VIOLET, alpha=glow_id(i))
+        m.mesh(bm, SKIN_TOP, parent=parent)
     bm = bmesh.new()  # 下顎
     loft(bm, [(4.92, 0.18, 0.08, -0.3), (4.5, 0.6, 0.2, -0.42), (3.9, 0.9, 0.28, -0.6), (3.45, 0.95, 0.25, -0.72)], 6 if lod else 14, power=2.2)
     m.mesh(bm, SKIN_BELLY, parent=jaw)
@@ -169,7 +170,7 @@ def whale(lod=False):
         bm = bmesh.new()  # 下顎的兩條鬚（跟著嘴動）
         for side in (-1, 1):
             ribbon(bm, [(side * (0.5 + 0.06 * k), 4.4 - 0.5 * k, -0.62 - 0.16 * k - 0.05 * k * k) for k in range(6)], 0.07, taper=0.15, thick=0.5)
-        m.mesh(bm, VIOLET, parent=jaw, glow=True, part="Barbels")
+        m.mesh(bm, VIOLET, parent=jaw, glow=True)  # MW-26：併進下顎（同一個樞紐）
     m.finish(WHALE // 5 if lod else WHALE)
     if lod:
         return
@@ -354,16 +355,14 @@ def pip():
     bm = bmesh.new()  # 大眼睛（發光的眼白）
     sphere(bm, 0.115, 12, 6, trs((0, 0.168, 0.02), scale=(1, 0.42, 1)))
     m.mesh(bm, CYAN, parent=eye, glow=True)
-    ants = {}
+    # MW-26：觸角、尾巴併進身體（皮普只剩 Body＋Eye 兩個 draw call）；clip 只保留整體姿勢與眨眼
     for tag, side in (("L", -1), ("R", 1)):
-        ants[tag] = m.pivot(f"Antenna{tag}Pivot", (side * 0.075, 0.03, 0.17))
         bm = bmesh.new()
         xform(bm, cyl(bm, 0.006, 0.009, 0.13, 5), trs((side * 0.075, 0.03, 0.17), (0, side * 0.35, 0)) @ trs((0, 0, 0.065)))
         s = mark(bm)
         xform(bm, ico(bm, 0.022, 1), trs((side * 0.075, 0.03, 0.17), (0, side * 0.35, 0)) @ trs((0, 0, 0.14)))
         paint(bm, s, "#FFB547", glow=True)
-        m.mesh(bm, "#9B7BFF", parent=ants[tag])
-    tail = m.pivot("TailPivot", (0, -0.18, 0.0))
+        m.mesh(bm, "#9B7BFF")
     bm = bmesh.new()
     ribbon(bm, [(0, -0.18 - 0.05 * k, 0.012 * math.sin(k * 1.4)) for k in range(5)], 0.07, taper=0.35, thick=0.6)
     s = mark(bm)
@@ -371,15 +370,13 @@ def pip():
     for k, side in enumerate((-1, 1)):
         sphere(bm, 0.014, 6, 4, trs((side * 0.035, -0.33, 0.012)))
     paint(bm, s, "#FFB547", glow=True)
-    m.mesh(bm, "#B79CFF", parent=tail)
+    m.mesh(bm, "#B79CFF")
     m.finish(PIP)
     a = Anim(clips, m)
 
     def pose(clip, f, *, loc=(0, 0, 0), rot=(0, 0, 0), scale=(1, 1, 1), ant=0.0, wag=0.0, eye_k=1.0):
+        # ant／wag（觸角、尾巴的擺動）MW-26 併網格後不再有樞紐可以動，參數留著不用
         a.key(clip, m.rig, f, location=loc, rotation=rot, scale=scale)
-        a.key(clip, ants["R"], f, rotation=(ant, ant * 0.5, 0))
-        a.key(clip, ants["L"], f, rotation=(ant, -ant * 0.5, 0))
-        a.key(clip, tail, f, rotation=(0, 0, wag))
         a.key(clip, eye, f, scale=(eye_k, 1, eye_k))
 
     N = 2 * FPS  # hover：2 秒循環
