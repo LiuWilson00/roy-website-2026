@@ -1,0 +1,57 @@
+/**
+ * MW-5 內容守門：schema 檢查沒有 error、經歷 id 對得上、博弈類匿名，
+ * 以及網站上不能出現的字（客戶名、夥伴組織、內部網址、Ghost 不對外講的模組代號／供應商）。
+ */
+import { describe, expect, it } from 'vitest'
+import { coreValues, experience, featuredProjects, media, projects, site, skills, validateContent } from '../index'
+
+const allText = JSON.stringify({ projects, site, experience, skills, coreValues })
+const ghostText = JSON.stringify(projects.find((p) => p.slug === 'ghost'))
+
+describe('content (MW-5)', () => {
+  it('passes schema validation without errors', () => {
+    const errors = validateContent(projects, media).filter((i) => i.level === 'error')
+    expect(errors).toEqual([])
+  })
+
+  it('has six featured projects, each with a distinct body and a case study', () => {
+    expect(featuredProjects).toHaveLength(6)
+    expect(new Set(featuredProjects.map((p) => p.body)).size).toBe(6)
+    for (const p of featuredProjects) expect(p.story?.approach.length).toBeGreaterThanOrEqual(2)
+  })
+
+  it('links every experienceId to resume.json', () => {
+    const ids = new Set(experience.map((e) => e.id))
+    for (const p of projects) if (p.experienceId) expect(ids, p.slug).toContain(p.experienceId)
+  })
+
+  it('keeps gaming projects anonymous with no links', () => {
+    for (const p of projects.filter((x) => x.category === 'igaming')) {
+      expect(p.disclosure, p.slug).toBe('anonymous')
+      expect(p.links, p.slug).toEqual([])
+    }
+  })
+
+  it('only marks a metric confirmed when it has a value and a source', () => {
+    for (const p of projects)
+      for (const m of p.metrics) {
+        if (m.confirmed) {
+          expect(m.value.trim(), p.slug).not.toBe('')
+          expect(m.source, p.slug).toBeTruthy()
+        }
+      }
+  })
+
+  it.each([
+    '萬瑞', 'wanrui', '內政部', 'BearDBT', '熊熊團隊', 'mypstom',
+    'ceg.com.tw', 'upper-class.net', 'zeabur.app', 'remotenc',
+    '（待 MW-5）', '(MW-5)',
+  ])('never shows "%s"', (word) => {
+    expect(allText.toLowerCase()).not.toContain(word.toLowerCase())
+  })
+
+  // Ghost 的產品規則：不對外講內部模組代號、模型與供應商
+  it.each(['Petri', 'Culture', 'shifu', 'Claude', 'OpenAI', 'Anthropic', 'GPT'])('Ghost never names "%s"', (word) => {
+    expect(ghostText.toLowerCase()).not.toContain(word.toLowerCase())
+  })
+})

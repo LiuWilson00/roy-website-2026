@@ -8,16 +8,37 @@
       "titleEn": "Deep Tech Partner",
       "period": ["long-term"],
       "responsibilities": [
-        "前後端系統開發",
-        "技術顧問",
-        "系統維運"
+        "接案產品的前後端開發（住戶 App、租屋與代管平台、記帳事務所平台、活動網站）",
+        "技術顧問與規格制定",
+        "系統維運與部署"
       ],
       "responsibilitiesEn": [
-        "Full-stack system development",
-        "Technical consulting",
-        "System operations & maintenance"
+        "Full-stack development of client products (resident app, rental platform, accounting-firm platform, campaign sites)",
+        "Technical consulting and specification",
+        "System operations and deployment"
       ],
-      "techStack": ["Next.js", "NestJS", "React", "AWS", "Docker"]
+      "techStack": ["Next.js", "React", "NestJS", "Spring Boot", "Expo", "AWS", "Docker"]
+    },
+    {
+      "id": "cadasu",
+      "company": "CADASU",
+      "companyEn": "CADASU",
+      "title": "全端工程師",
+      "titleEn": "Full Stack Engineer",
+      "period": ["2026/02", "now"],
+      "responsibilities": [
+        "CADASU Pro 桌面版全端開發（Electron、本機 Python sidecar、FastAPI 雲端 API）",
+        "CADASU 雲端版：角色權限系統、Email 進件與訂單模組",
+        "Ghost 桌面 AI 代理：擴充套件原生 runtime 與開發者工具鏈",
+        "key-man：以 MCP 串接 AI 助理的 ERP 自動打單工具（Rust、Tauri）"
+      ],
+      "responsibilitiesEn": [
+        "Full-stack development of the CADASU Pro desktop app (Electron, local Python sidecar, FastAPI cloud API)",
+        "CADASU Cloud: role-based permissions, email intake and orders module",
+        "Ghost desktop AI agent: native add-on runtime and developer toolchain",
+        "key-man: MCP-based ERP data-entry tool for AI assistants (Rust, Tauri)"
+      ],
+      "techStack": ["TypeScript", "React", "Electron", "Python", "FastAPI", "Django", "Rust", "AWS"]
     },
     {
       "id": "yuntong",
@@ -26,11 +47,7 @@
       "title": "資深前端工程師",
       "titleEn": "Senior Frontend Engineer",
       "period": ["2023/11", "2026/01"],
-      "responsibilities": [
-        "多款遊戲前端開發",
-        "前端效能優化",
-        "通信穩定性優化"
-      ],
+      "responsibilities": ["多款遊戲前端開發", "前端效能優化", "通信穩定性優化"],
       "responsibilitiesEn": [
         "Frontend development for multiple games",
         "Frontend performance optimization",
@@ -116,11 +133,7 @@
       "title": "工程師",
       "titleEn": "Engineer",
       "period": ["2020/02", "2020/05"],
-      "responsibilities": [
-        "Node.js 雲端系統 UI 開發",
-        "WebRTC 視訊系統建置",
-        "人臉辨識系統開發（ML）"
-      ],
+      "responsibilities": ["Node.js 雲端系統 UI 開發", "WebRTC 視訊系統建置", "人臉辨識系統開發（ML）"],
       "responsibilitiesEn": [
         "Node.js cloud system UI development",
         "WebRTC video conferencing system",
@@ -155,16 +168,7 @@
       "id": "frontend",
       "name": "Frontend",
       "years": "7+",
-      "technologies": [
-        "React",
-        "Vue",
-        "TypeScript",
-        "Next.js",
-        "Nuxt.js",
-        "React Native",
-        "Angular",
-        "Tailwind CSS"
-      ],
+      "technologies": ["React", "Vue", "TypeScript", "Next.js", "Nuxt.js", "React Native", "Electron", "Angular", "Tailwind CSS"],
       "highlights": [
         "完成/維護超過 20 個產品級應用",
         "精通 React、Vue、Angular 等主流框架",
@@ -182,24 +186,17 @@
       "id": "backend",
       "name": "Backend",
       "years": "5+",
-      "technologies": [
-        "Node.js",
-        "NestJS",
-        "Express",
-        "Laravel",
-        "Python",
-        "MySQL",
-        "PostgreSQL",
-        "MongoDB"
-      ],
+      "technologies": ["Node.js", "NestJS", "Express", "Python", "FastAPI", "Django", "Spring Boot", "Laravel", "PostgreSQL", "MySQL", "MongoDB"],
       "highlights": [
         "參與超過 10 個後端服務開發",
+        "AI agent 與 MCP 工具整合（桌面 AI 代理、ERP 自動打單）",
         "本地 LLM 整合與 AI 應用開發",
         "微服務架構設計與系統重構",
         "資料庫查詢效能調校與優化"
       ],
       "highlightsEn": [
         "Contributed to 10+ backend services",
+        "AI agents and MCP tool integration (desktop AI agent, ERP data entry)",
         "Local LLM integration & AI application development",
         "Microservices architecture design & refactoring",
         "Database query performance tuning & optimization"
@@ -209,14 +206,7 @@
       "id": "devops",
       "name": "DevOps",
       "years": "2+",
-      "technologies": [
-        "Docker",
-        "AWS",
-        "GCP",
-        "GitHub Actions",
-        "nginx",
-        "Linux"
-      ],
+      "technologies": ["Docker", "AWS", "GCP", "Terraform", "GitHub Actions", "nginx", "Linux"],
       "highlights": [
         "從零建置企業級服務部署流程",
         "熟悉 AWS、GCP 等主流雲端服務",
@@ -230,6 +220,36 @@
     }
   ],
   "portfolio": [
+    {
+      "id": "cadasu-pro",
+      "name": "CADASU Pro",
+      "nameEn": "CADASU Pro",
+      "description": "製造業的本機檔案 AI 助理：本機索引、語意找圖、報價與品檢表",
+      "descriptionEn": "Local-first AI assistant for manufacturers: local index, semantic drawing search, quotes and inspection sheets",
+      "tags": ["Electron", "Python", "FastAPI"],
+      "type": "desktop",
+      "thumbnail": "/media/projects/cadasu-pro/01-chat-drawing.webp"
+    },
+    {
+      "id": "ceg-community",
+      "name": "全社區 住戶 App",
+      "nameEn": "CEG Community Resident App",
+      "description": "社區公告、包裹、繳費、預約與雲端對講的住戶 App（Web＋Expo 殼）",
+      "descriptionEn": "Resident app for announcements, parcels, fees, bookings and a cloud intercom (web + Expo shell)",
+      "tags": ["Next.js", "Expo", "WebRTC"],
+      "type": "mobile",
+      "thumbnail": "/media/projects/ceg-community/01-home.webp"
+    },
+    {
+      "id": "shangliu",
+      "name": "上流物業 租屋與代管平台",
+      "nameEn": "UpperClass Rental Platform",
+      "description": "找房、下訂、電子簽約、帳務與報修的租屋平台；前端＋自建 Spring Boot 後端",
+      "descriptionEn": "Rental platform for booking, e-contracts, billing and repairs; frontend plus a self-built Spring Boot backend",
+      "tags": ["Next.js", "Spring Boot", "PostgreSQL"],
+      "type": "web",
+      "thumbnail": "/media/projects/shangliu/01-home.webp"
+    },
     {
       "id": "laushu",
       "name": "雲端記帳事務所",
@@ -331,12 +351,11 @@
       "id": "icybox",
       "name": "Icybox 官方網站",
       "nameEn": "Icybox Official Website",
-      "description": "Icybox 品牌官網，負責前後台系統維護與開發（2023-2024）。新版本已改用 WordPress，連結僅供參考",
-      "descriptionEn": "German cold chain logistics brand website, full-stack maintenance & development (2023-2024). New version uses WordPress, link for reference only",
+      "description": "德國電腦週邊品牌的多語系官網與產品管理後台（2023–2024）",
+      "descriptionEn": "Multilingual brand site and product CMS for a German PC-accessories brand (2023–2024)",
       "tags": ["Laravel", "Vue", "React", "DevOps"],
       "type": "web",
-      "thumbnail": "/images/portfolio/icybox.png",
-      "link": "https://icybox.de/"
+      "thumbnail": "/images/portfolio/icybox.png"
     },
     {
       "id": "reflex",
@@ -370,7 +389,7 @@
     },
     {
       "id": "hr",
-      "name": "內政部差勤系統",
+      "name": "政府機關差勤系統",
       "nameEn": "MOI Attendance System",
       "description": "差勤、薪資計算、總務系統",
       "descriptionEn": "Attendance, payroll & general affairs management system",
