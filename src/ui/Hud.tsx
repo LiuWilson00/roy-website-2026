@@ -103,9 +103,18 @@ function GuideBubble() {
   const l = useLocalize()
   const { t } = useLanguage()
   const [line, setLine] = useState(guide.state.line)
+  // 機庫改的名字（MW-22）；沒改過就是翻譯檔的 IRIS
+  const [name, setName] = useState(guide.state.look.name)
   const ref = useRef<HTMLDivElement | null>(null)
 
-  useEffect(() => guide.subscribe(() => setLine(guide.state.line)), [])
+  useEffect(
+    () =>
+      guide.subscribe(() => {
+        setLine(guide.state.line)
+        setName(guide.state.look.name)
+      }),
+    [],
+  )
   useBodyAnchor('guide', (a) => {
     const el = ref.current
     if (!el) return
@@ -123,7 +132,7 @@ function GuideBubble() {
       {line && (
         <>
           <span className="guide-bubble__name" aria-hidden="true">
-            {t.guideName} &gt;
+            {name === 'IRIS' ? t.guideName : name} &gt;
           </span>{' '}
           <ScrambleText key={line.id} text={l(line.text)} />
         </>

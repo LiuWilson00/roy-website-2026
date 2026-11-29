@@ -18,6 +18,59 @@ export interface GuideLine {
   duration: number
 }
 
+/** 塗裝：iris.glb 四個具名材質的顏色＋表面（LIFE.md §4.3）。引擎不認得清單，機庫（src/life/hangar）解析好再給 */
+export interface GuidePaint {
+  hull: string
+  nacelle: string
+  wing: string
+  dark: string
+  finish: 'solid' | 'blueprint' | 'ghost' | 'metal'
+}
+/** 一個槽裝的零件：iris-parts.glb 的節點名稱；null＝原廠 */
+export interface GuidePart {
+  node: string
+  paired: boolean
+}
+/** IRIS 的外觀（已解析成顏色與節點）。null 的欄位＝原廠／引擎原本的行為 */
+export interface GuideLook {
+  name: string
+  /** 發光件顏色 #RRGGBB */
+  glow: string
+  /** 尾跡與推進器：#RRGGBB、'rainbow'，或 null＝跟著區域強調色（原本的行為） */
+  trail: string | null
+  paint: GuidePaint | null
+  parts: { thruster: GuidePart | null; antenna: GuidePart | null; wing: GuidePart | null; charm: GuidePart | null }
+}
+export const DEFAULT_LOOK: GuideLook = {
+  name: 'IRIS',
+  glow: '#3de8ff',
+  trail: null,
+  paint: null,
+  parts: { thruster: null, antenna: null, wing: null, charm: null },
+}
+
+/**
+ * 機庫模式（LIFE.md §4.2）。open／mobile 走 setHangar（會通知）；其餘是每幀的值，DOM 直接寫、3D 直接讀，不通知。
+ */
+const hangar = {
+  open: false,
+  /** 預覽區的中心（NDC，−1…1）與 IRIS 佔螢幕高的比例 */
+  cx: 0,
+  cy: 0,
+  size: 0.3,
+  /** 訪客拖出來的 yaw（弧度）；沒在拖時 3D 端會慢慢拉回 rest */
+  yaw: 0,
+  rest: 0,
+  dragging: false,
+  /** 3D 端寫回：目前顯示的 yaw（給角度讀數） */
+  shown: 0,
+  /** 搖頭（選到鎖住的選項）／閃一下（換裝）的時間點（performance.now() 秒） */
+  shakeAt: -10,
+  pulseAt: -10,
+  /** 游標在 IRIS 按鈕上 */
+  hover: false,
+}
+
 const state = {
   mode: 'idle' as GuideMode,
   /** IRIS 正在看的東西：天體 id 或世界座標；null＝看前進方向 */
@@ -25,6 +78,8 @@ const state = {
   line: null as GuideLine | null,
   /** 台詞開關（存 localStorage） */
   muted: false,
+  look: DEFAULT_LOOK as GuideLook,
+  hangar,
 }
 
 try {
@@ -73,6 +128,21 @@ export const guide = {
       /* 無痕模式 */
     }
     if (muted) state.line = null
+    emit()
+  },
+  /** 換外觀（機庫呼叫；整個物件換掉，沒變就不要呼叫） */
+  setLook(look: GuideLook) {
+    state.look = look
+    emit()
+  },
+  /** 開／關機庫姿勢，或改預覽區位置 */
+  setHangar(patch: Partial<Pick<typeof hangar, 'open' | 'cx' | 'cy' | 'size'>>) {
+    Object.assign(hangar, patch)
+    if (patch.open) {
+      hangar.yaw = 0
+      hangar.rest = 0
+      hangar.dragging = false
+    }
     emit()
   },
   /** 引擎內部：狀態機算出的模式 */

@@ -1,5 +1,5 @@
 {
-  "at": "2026-11-29T13:18:31.291Z",
+  "at": "2026-11-29T15:24:45.253Z",
   "results": [
     {
       "id": "D-TREE-1",
@@ -36,6 +36,42 @@
       "title": "desktop：再按 Tab 到下一張卡（planet-ceg-community）→ 跟著跳過去",
       "status": "pass",
       "note": "{\"presses\":1,\"station\":\"planet-ceg-community\"}"
+    },
+    {
+      "id": "D-HANGAR-1",
+      "title": "desktop：IRIS 按鈕有 aria-label、可聚焦、命中區 ≥ 44×44、在畫面內",
+      "status": "pass",
+      "note": "{\"label\":\"Open the IRIS hangar\",\"w\":93,\"h\":93,\"focused\":true,\"inView\":true}"
+    },
+    {
+      "id": "D-HANGAR-2",
+      "title": "desktop：Enter 打開機庫＝有名字的 aria-modal dialog，焦點進第一個分頁，主捲動鎖住，控制項都有名稱",
+      "status": "pass",
+      "note": "{\"modal\":\"true\",\"name\":\"IRIS Hangar\",\"focusIn\":true,\"focusRole\":\"tab\",\"inputLabelled\":true,\"groups\":[\"Paint\"],\"unnamed\":0,\"locked\":true}"
+    },
+    {
+      "id": "D-HANGAR-3",
+      "title": "desktop：按 40 次 Tab 焦點都留在對話框裡",
+      "status": "pass",
+      "note": "escaped 0"
+    },
+    {
+      "id": "D-HANGAR-4",
+      "title": "desktop：radiogroup 方向鍵換選項（一組只有一個 tab 停駐點）；鎖住的選項可聚焦、有解鎖提示、點了不會選上",
+      "status": "pass",
+      "note": "{\"before\":\"factory\",\"after\":\"midnight\",\"focusMoved\":true,\"tabbable\":1,\"locked\":\"blueprint\",\"hint\":\"▸ Even a planet gets tired of knocking.\",\"stillChecked\":\"midnight\"}"
+    },
+    {
+      "id": "D-HANGAR-5",
+      "title": "desktop：Esc 關閉機庫、焦點回到 IRIS 按鈕、主捲動解鎖",
+      "status": "pass",
+      "note": "{\"gone\":true,\"focusBack\":true,\"unlocked\":true}"
+    },
+    {
+      "id": "D-HANGAR-6",
+      "title": "desktop：快捷鍵 H 打開機庫",
+      "status": "pass",
+      "note": ""
     },
     {
       "id": "D-ERR",
@@ -78,6 +114,42 @@
       "title": "mobile：再按 Tab 到下一張卡（planet-ceg-community）→ 跟著跳過去",
       "status": "pass",
       "note": "{\"presses\":1,\"station\":\"planet-ceg-community\"}"
+    },
+    {
+      "id": "M-HANGAR-1",
+      "title": "mobile：IRIS 按鈕有 aria-label、可聚焦、命中區 ≥ 44×44、在畫面內",
+      "status": "pass",
+      "note": "{\"label\":\"Open the IRIS hangar\",\"w\":60,\"h\":60,\"focused\":true,\"inView\":true}"
+    },
+    {
+      "id": "M-HANGAR-2",
+      "title": "mobile：Enter 打開機庫＝有名字的 aria-modal dialog，焦點進第一個分頁，主捲動鎖住，控制項都有名稱",
+      "status": "pass",
+      "note": "{\"modal\":\"true\",\"name\":\"IRIS Hangar\",\"focusIn\":true,\"focusRole\":\"tab\",\"inputLabelled\":true,\"groups\":[\"Paint\"],\"unnamed\":0,\"locked\":true}"
+    },
+    {
+      "id": "M-HANGAR-3",
+      "title": "mobile：按 40 次 Tab 焦點都留在對話框裡",
+      "status": "pass",
+      "note": "escaped 0"
+    },
+    {
+      "id": "M-HANGAR-4",
+      "title": "mobile：radiogroup 方向鍵換選項（一組只有一個 tab 停駐點）；鎖住的選項可聚焦、有解鎖提示、點了不會選上",
+      "status": "pass",
+      "note": "{\"before\":\"factory\",\"after\":\"midnight\",\"focusMoved\":true,\"tabbable\":1,\"locked\":\"blueprint\",\"hint\":\"▸ Even a planet gets tired of knocking.\",\"stillChecked\":\"midnight\"}"
+    },
+    {
+      "id": "M-HANGAR-5",
+      "title": "mobile：Esc 關閉機庫、焦點回到 IRIS 按鈕、主捲動解鎖",
+      "status": "pass",
+      "note": "{\"gone\":true,\"focusBack\":true,\"unlocked\":true}"
+    },
+    {
+      "id": "M-HANGAR-6",
+      "title": "mobile：快捷鍵 H 打開機庫",
+      "status": "pass",
+      "note": ""
     },
     {
       "id": "M-ERR",

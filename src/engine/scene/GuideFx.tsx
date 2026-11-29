@@ -53,12 +53,18 @@ void main() {
 
 const TRAIL_FRAG = /* glsl */ `
 uniform vec3 uColor;
+uniform float uRainbow;
+uniform float uTime;
 varying float vFade;
 void main() {
   float d = length(gl_PointCoord - 0.5) * 2.0;
   float a = smoothstep(1.0, 0.0, d);
   a *= a;
-  vec3 c = mix(uColor, vec3(1.0), a * 0.6 * vFade);
+  // rainbow（MW-22）：色相隨粒子年齡轉一圈
+  float h = fract(1.0 - vFade + uTime * 0.15);
+  vec3 rainbow = clamp(abs(mod(h * 6.0 + vec3(0.0, 4.0, 2.0), 6.0) - 3.0) - 1.0, 0.0, 1.0);
+  vec3 base = mix(uColor, rainbow, uRainbow);
+  vec3 c = mix(base, vec3(1.0), a * 0.6 * vFade * (1.0 - 0.6 * uRainbow));
   gl_FragColor = vec4(c, a * vFade * vFade * 0.9);
 }`
 
@@ -103,7 +109,7 @@ export default function GuideFx({ tier, root, model }: { tier: GlTier; root: Ref
     const material = new ShaderMaterial({
       vertexShader: TRAIL_VERT,
       fragmentShader: TRAIL_FRAG,
-      uniforms: { uColor: { value: new Color('#3de8ff') }, uScale: { value: 1 } },
+      uniforms: { uColor: { value: new Color('#3de8ff') }, uScale: { value: 1 }, uRainbow: { value: 0 }, uTime: { value: 0 } },
       transparent: true,
       depthWrite: false,
       blending: AdditiveBlending,
@@ -240,7 +246,12 @@ export default function GuideFx({ tier, root, model }: { tier: GlTier; root: Ref
       t.geometry.attributes.aSize.needsUpdate = true
     }
     p.visible = t.alive > 0
-    t.material.uniforms.uColor.value.copy(rig.accent)
+    // 尾跡顏色（MW-22）：預設跟區域強調色；機庫選了顏色就用那個
+    const trailColor = guide.state.look.trail
+    if (trailColor && trailColor !== 'rainbow') t.material.uniforms.uColor.value.set(trailColor)
+    else t.material.uniforms.uColor.value.copy(rig.accent)
+    t.material.uniforms.uRainbow.value = trailColor === 'rainbow' ? 1 : 0
+    t.material.uniforms.uTime.value = now
     t.material.uniforms.uScale.value = (size.height * dpr) / (2 * Math.tan((camera.fov * Math.PI) / 360))
 
     // ── 掃描光錐：抵達一站的那 2.5 秒，從鏡頭朝這一站的天體張開 ──
