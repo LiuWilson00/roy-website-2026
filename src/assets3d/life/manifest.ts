@@ -4,15 +4,15 @@ export const LIFE_MANIFEST = {
   "packs": {
     "ships": {
       "url": "/models/life/ships.glb",
-      "sizeKB": 87.8
+      "sizeKB": 167.8
     },
     "creatures": {
       "url": "/models/life/creatures.glb",
-      "sizeKB": 109.1
+      "sizeKB": 178.3
     },
     "locals": {
       "url": "/models/life/locals.glb",
-      "sizeKB": 46.6
+      "sizeKB": 89.6
     },
     "iris-parts": {
       "url": "/models/life/iris-parts.glb",
@@ -23,8 +23,8 @@ export const LIFE_MANIFEST = {
     "Hauler": {
       "kind": "hauler",
       "pack": "ships",
-      "tris": 824,
-      "lod1": 184,
+      "tris": 3244,
+      "lod1": 236,
       "meshes": 7,
       "clips": {
         "Hauler.cruise": 4,
@@ -34,8 +34,8 @@ export const LIFE_MANIFEST = {
     "Scout": {
       "kind": "scout",
       "pack": "ships",
-      "tris": 476,
-      "lod1": 160,
+      "tris": 1576,
+      "lod1": 204,
       "meshes": 5,
       "clips": {
         "Scout.cruise": 1,
@@ -46,8 +46,8 @@ export const LIFE_MANIFEST = {
     "Tender": {
       "kind": "tender",
       "pack": "ships",
-      "tris": 1340,
-      "lod1": 264,
+      "tris": 2820,
+      "lod1": 412,
       "meshes": 4,
       "clips": {
         "Tender.cruise": 6,
@@ -57,8 +57,8 @@ export const LIFE_MANIFEST = {
     "Ark": {
       "kind": "ark",
       "pack": "ships",
-      "tris": 2200,
-      "lod1": 464,
+      "tris": 6184,
+      "lod1": 556,
       "meshes": 3,
       "clips": {
         "Ark.cruise": 4
@@ -67,9 +67,9 @@ export const LIFE_MANIFEST = {
     "Whale": {
       "kind": "whale",
       "pack": "creatures",
-      "tris": 3272,
+      "tris": 6116,
       "lod1": 756,
-      "meshes": 16,
+      "meshes": 17,
       "clips": {
         "Whale.swim": 6,
         "Whale.sing": 4,
@@ -79,9 +79,9 @@ export const LIFE_MANIFEST = {
     "Jelly": {
       "kind": "jelly",
       "pack": "creatures",
-      "tris": 584,
-      "lod1": 162,
-      "meshes": 12,
+      "tris": 1400,
+      "lod1": 178,
+      "meshes": 19,
       "clips": {
         "Jelly.pulse": 3,
         "Jelly.startle": 0.5
@@ -90,7 +90,7 @@ export const LIFE_MANIFEST = {
     "Pip": {
       "kind": "pip",
       "pack": "creatures",
-      "tris": 676,
+      "tris": 1264,
       "lod1": null,
       "meshes": 5,
       "clips": {
@@ -102,7 +102,7 @@ export const LIFE_MANIFEST = {
     "SurveyDrone": {
       "kind": "survey-drone",
       "pack": "locals",
-      "tris": 516,
+      "tris": 1268,
       "lod1": null,
       "meshes": 3,
       "clips": {
@@ -112,7 +112,7 @@ export const LIFE_MANIFEST = {
     "SyncShuttle": {
       "kind": "sync-shuttle",
       "pack": "locals",
-      "tris": 396,
+      "tris": 1140,
       "lod1": null,
       "meshes": 1,
       "clips": {}
@@ -120,7 +120,7 @@ export const LIFE_MANIFEST = {
     "LanternFerry": {
       "kind": "lantern-ferry",
       "pack": "locals",
-      "tris": 288,
+      "tris": 868,
       "lod1": null,
       "meshes": 1,
       "clips": {}
@@ -128,7 +128,7 @@ export const LIFE_MANIFEST = {
     "RingButler": {
       "kind": "ring-butler",
       "pack": "locals",
-      "tris": 308,
+      "tris": 736,
       "lod1": null,
       "meshes": 1,
       "clips": {}
@@ -136,7 +136,7 @@ export const LIFE_MANIFEST = {
     "LedgerFreighter": {
       "kind": "ledger-freighter",
       "pack": "locals",
-      "tris": 408,
+      "tris": 956,
       "lod1": null,
       "meshes": 1,
       "clips": {}
@@ -144,7 +144,7 @@ export const LIFE_MANIFEST = {
     "ExhibitBuoy": {
       "kind": "exhibit-buoy",
       "pack": "locals",
-      "tris": 348,
+      "tris": 712,
       "lod1": null,
       "meshes": 2,
       "clips": {
@@ -154,7 +154,7 @@ export const LIFE_MANIFEST = {
     "PadTug": {
       "kind": "pad-tug",
       "pack": "ships",
-      "tris": 312,
+      "tris": 720,
       "lod1": null,
       "meshes": 1,
       "clips": {}
@@ -162,7 +162,7 @@ export const LIFE_MANIFEST = {
     "RockMiner": {
       "kind": "rock-miner",
       "pack": "locals",
-      "tris": 344,
+      "tris": 708,
       "lod1": null,
       "meshes": 2,
       "clips": {
@@ -172,7 +172,7 @@ export const LIFE_MANIFEST = {
     "DockHand": {
       "kind": "dock-hand",
       "pack": "locals",
-      "tris": 340,
+      "tris": 764,
       "lod1": null,
       "meshes": 3,
       "clips": {

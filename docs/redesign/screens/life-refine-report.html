@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MW-25 居民精修 — 前後對照</title>
+<style>
+body{margin:0;padding:32px clamp(16px,5vw,64px) 64px;background:#04050a;color:#e8eef7;font:16px/1.7 system-ui,"Noto Sans TC",sans-serif}
+h1{font-size:1.75rem;margin:0 0 8px} h2{font-size:1.125rem;margin:44px 0 12px;color:#3de8ff;letter-spacing:.04em}
+p,li{color:#9aa6bc;max-width:76ch} b{color:#e8eef7} code{font-family:ui-monospace,monospace;color:#ffb547;font-size:.9em}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px} .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:16px}
+@media(max-width:800px){.pair{grid-template-columns:1fr}}
+figure{margin:0;background:#0a0f1e;border:1px solid rgba(140,200,255,.18)} figure img,video{display:block;width:100%;height:auto}
+figcaption{padding:8px 12px;font-size:.8125rem;color:#9aa6bc}
+table{border-collapse:collapse;margin-top:8px} td,th{text-align:left;padding:6px 16px 6px 0;border-bottom:1px solid rgba(140,200,255,.18);font-size:.875rem;vertical-align:top} th{color:#7886a0;font-weight:400}
+.ok{color:#5cffb0} .warn{color:#ffb547}
+</style></head><body>
+<h1>MW-25 居民精修</h1>
+<p>16 種居民的模型重做（面板線、舷窗與航行燈、噴口、天線、可動零件；生物有半透明傘蓋、發光脈動、觸鬚與尾鰭飄帶），加上推進器光暈與尾焰、遠景貨船排成船隊、中景多了看得清楚的貨船與成群的水母，每個區域各有一場「大型相遇」，8 顆作品星球的在地居民補上招牌細節。同站、同角度的前後對照在下面。</p>
+
+<h2>15 秒短片（桌機 high）</h2>
+<video src="life-refine.mp4" controls muted playsinline style="max-width:1100px"></video>
+<p>母星（殖民船升起）→ 航跡（貨船船隊）→ 星雲（星鯨橫越）→ 環帶行星（在地居民）。大型相遇是用 debug 介面直接觸發的；平常是進到那一區約 2 秒後自己發生，每區每次造訪一場。</p>
+
+<h2>結果</h2>
+<table>
+<tr><th>項目</th><th>結果</th></tr>
+<tr><td>lint／build／test（175）</td><td class="ok">全過</td></tr>
+<tr><td><code>checks.mjs</code>／<code>a11y.mjs</code>（26）／<code>tools/blender/check.mjs</code></td><td class="ok">全過</td></tr>
+<tr><td>居民驗收 <code>life-residents.mjs</code>（面板上沒有居民壓字、點得到、台詞、G 鍵、第一次打招呼）</td><td class="ok">桌機、iPhone、Android 全過</td></tr>
+<tr><td>大型相遇 <code>life-refine.mjs</code></td><td class="ok">7 區各一場都演得出來；14 站裡 12 站看得到的居民變多</td></tr>
+<tr><td>life 資產總量</td><td class="ok">602 KB（上限 690；原本 389）</td></tr>
+<tr><td>首屏 JS（入口 chunk）</td><td class="ok">138.35 KB gz，沒有增加</td></tr>
+<tr><td>居民 3D chunk</td><td class="ok">21.3 KB gz（上限 22；原本 14.6）</td></tr>
+</table>
+<table>
+<tr><th>幀率（整趟平均）</th><th>CPU 不降速</th><th>CPU 降速</th><th>預算</th><th>draw calls／三角面（最高）</th></tr>
+<tr><td>high</td><td class="ok">60</td><td class="ok">59.6（2×）</td><td>60</td><td>114／238k（原本 108／195k）</td></tr>
+<tr><td>mid</td><td class="ok">59.9</td><td class="ok">57（4×）</td><td>≥ 50</td><td>107／100k（原本 100／86k）</td></tr>
+<tr><td>low</td><td class="ok">60</td><td class="ok">50.3（6×）</td><td>≥ 30</td><td>63／42k（沒變）</td></tr>
+</table>
+<p>限制：幀率是 headless Chromium＋本機 GPU 量的，CPU 降速不會讓 GPU 變慢；手機真正的幀率要實機看。</p>
+
+<h2>模型：改之前／改之後</h2>
+<div class="pair"><figure><img src="life-refine-models-before.jpg" alt="16 種居民模型，改之前"><figcaption>改之前（MW-20 的雛形）</figcaption></figure><figure><img src="life-refine-models-after.jpg" alt="16 種居民模型，改之後"><figcaption>改之後</figcaption></figure></div>
+<p>由左到右、由上到下：殖民船、泊位引導員、展覽浮標、貨船／光水母、燈籠接駁艇、帳本運輸艦、地勤拖車／皮普、環帶管家、採礦機、偵察機／測繪無人機、同步梭、補給艦、星鯨。</p>
+
+<h2>大型相遇（每個區域一場）</h2>
+<div class="grid"><figure><img loading="lazy" src="life-refine-after-setpiece-launch.jpg" alt="發射平台：偵察機三機編隊低空掠過"><figcaption>發射平台：偵察機三機編隊低空掠過</figcaption></figure><figure><img loading="lazy" src="life-refine-after-setpiece-origin.jpg" alt="母星：殖民船從母星邊緣升起"><figcaption>母星：殖民船從母星邊緣升起</figcaption></figure><figure><img loading="lazy" src="life-refine-after-setpiece-trail.jpg" alt="航跡：貨船船隊（五艘＋護航）從頭頂超過"><figcaption>航跡：貨船船隊（五艘＋護航）從頭頂超過</figcaption></figure><figure><img loading="lazy" src="life-refine-after-setpiece-constellation.jpg" alt="星雲：星鯨從畫面前方緩慢橫越"><figcaption>星雲：星鯨從畫面前方緩慢橫越</figcaption></figure><figure><img loading="lazy" src="life-refine-after-setpiece-works.jpg" alt="作品星系：偵察機五機 V 字編隊穿過"><figcaption>作品星系：偵察機五機 V 字編隊穿過</figcaption></figure><figure><img loading="lazy" src="life-refine-after-setpiece-belt.jpg" alt="小行星帶：水母群從下方升起、包圍 IRIS"><figcaption>小行星帶：水母群從下方升起、包圍 IRIS</figcaption></figure><figure><img loading="lazy" src="life-refine-after-setpiece-signal.jpg" alt="訊號站：進港的船隊排隊靠站"><figcaption>訊號站：進港的船隊排隊靠站</figcaption></figure></div>
+<p>截圖是每一場開始後約 5–7 秒的一格，快的那幾場（三機、五機編隊）這時已經飛遠，看短片比較準。</p>
+
+<h2>14 站：同站、同角度</h2>
+<div class="pair"><figure><img loading="lazy" src="life-refine-before-launch.jpg" alt="00 發射平台 改之前"><figcaption>00 發射平台｜改之前</figcaption></figure><figure><img loading="lazy" src="life-refine-after-launch.jpg" alt="00 發射平台 改之後"><figcaption>00 發射平台｜改之後</figcaption></figure></div><div class="pair"><figure><img loading="lazy" src="life-refine-before-origin.jpg" alt="01 母星 改之前"><figcaption>01 母星｜改之前</figcaption></figure><figure><img loading="lazy" src="life-refine-after-origin.jpg" alt="01 母星 改之後"><figcaption>01 母星｜改之後</figcaption></figure></div><div class="pair"><figure><img loading="lazy" src="life-refine-before-trail.jpg" alt="02 航跡 改之前"><figcaption>02 航跡｜改之前</figcaption></figure><figure><img loading="lazy" src="life-refine-after-trail.jpg" alt="02 航跡 改之後"><figcaption>02 航跡｜改之後</figcaption></figure></div><div class="pair"><figure><img loading="lazy" src="life-refine-before-constellation.jpg" alt="03 星雲 改之前"><figcaption>03 星雲｜改之前</figcaption></figure><figure><img loading="lazy" src="life-refine-after-constellation.jpg" alt="03 星雲 改之後"><figcaption>03 星雲｜改之後</figcaption></figure></div><div class="pair"><figure><img loading="lazy" src="life-refine-before-planet-cadasu-pro.jpg" alt="CADASU Pro 改之前"><figcaption>CADASU Pro｜改之前</figcaption></figure><figure><img loading="lazy" src="life-refine-after-planet-cadasu-pro.jpg" alt="CADASU Pro 改之後"><figcaption>CADASU Pro｜改之後</figcaption></figure></div><div class="pair"><figure><img loading="lazy" src="life-refine-before-planet-cadasu-saas.jpg" alt="CADASU Cloud 改之前"><figcaption>CADASU Cloud｜改之前</figcaption></figure><figure><img loading="lazy" src="life-refine-after-planet-cadasu-saas.jpg" alt="CADASU Cloud 改之後"><figcaption>CADASU Cloud｜改之後</figcaption></figure></div><div class="pair"><figure><img loading="lazy" src="life-refine-before-planet-ghost.jpg" alt="Ghost 改之前"><figcaption>Ghost｜改之前</figcaption></figure><figure><img loading="lazy" src="life-refine-after-planet-ghost.jpg" alt="Ghost 改之後"><figcaption>Ghost｜改之後</figcaption></figure></div><div class="pair"><figure><img loading="lazy" src="life-refine-before-planet-ceg-community.jpg" alt="全社區 改之前"><figcaption>全社區｜改之前</figcaption></figure><figure><img loading="lazy" src="life-refine-after-planet-ceg-community.jpg" alt="全社區 改之後"><figcaption>全社區｜改之後</figcaption></figure></div><div class="pair"><figure><img loading="lazy" src="life-refine-before-planet-shangliu.jpg" alt="上流物業 改之前"><figcaption>上流物業｜改之前</figcaption></figure><figure><img loading="lazy" src="life-refine-after-planet-shangliu.jpg" alt="上流物業 改之後"><figcaption>上流物業｜改之後</figcaption></figure></div><div class="pair"><figure><img loading="lazy" src="life-refine-before-planet-laushu.jpg" alt="Laushu 改之前"><figcaption>Laushu｜改之前</figcaption></figure><figure><img loading="lazy" src="life-refine-after-planet-laushu.jpg" alt="Laushu 改之後"><figcaption>Laushu｜改之後</figcaption></figure></div><div class="pair"><figure><img loading="lazy" src="life-refine-before-planet-virsody.jpg" alt="Virsody 改之前"><figcaption>Virsody｜改之前</figcaption></figure><figure><img loading="lazy" src="life-refine-after-planet-virsody.jpg" alt="Virsody 改之後"><figcaption>Virsody｜改之後</figcaption></figure></div><div class="pair"><figure><img loading="lazy" src="life-refine-before-planet-hypelink.jpg" alt="HypeLink 改之前"><figcaption>HypeLink｜改之前</figcaption></figure><figure><img loading="lazy" src="life-refine-after-planet-hypelink.jpg" alt="HypeLink 改之後"><figcaption>HypeLink｜改之後</figcaption></figure></div><div class="pair"><figure><img loading="lazy" src="life-refine-before-belt.jpg" alt="05 小行星帶 改之前"><figcaption>05 小行星帶｜改之前</figcaption></figure><figure><img loading="lazy" src="life-refine-after-belt.jpg" alt="05 小行星帶 改之後"><figcaption>05 小行星帶｜改之後</figcaption></figure></div><div class="pair"><figure><img loading="lazy" src="life-refine-before-signal.jpg" alt="06 訊號站 改之前"><figcaption>06 訊號站｜改之前</figcaption></figure><figure><img loading="lazy" src="life-refine-after-signal.jpg" alt="06 訊號站 改之後"><figcaption>06 訊號站｜改之後</figcaption></figure></div>
+
+<h2>換場中（沒有面板的時候）</h2>
+<div class="pair"><figure><img loading="lazy" src="life-refine-before-transit-origin.jpg" alt="往母星 改之前"><figcaption>往母星｜改之前</figcaption></figure><figure><img loading="lazy" src="life-refine-after-transit-origin.jpg" alt="往母星 改之後"><figcaption>往母星｜改之後</figcaption></figure></div><div class="pair"><figure><img loading="lazy" src="life-refine-before-transit-trail.jpg" alt="往航跡 改之前"><figcaption>往航跡｜改之前</figcaption></figure><figure><img loading="lazy" src="life-refine-after-transit-trail.jpg" alt="往航跡 改之後"><figcaption>往航跡｜改之後</figcaption></figure></div><div class="pair"><figure><img loading="lazy" src="life-refine-before-transit-constellation.jpg" alt="往星雲 改之前"><figcaption>往星雲｜改之前</figcaption></figure><figure><img loading="lazy" src="life-refine-after-transit-constellation.jpg" alt="往星雲 改之後"><figcaption>往星雲｜改之後</figcaption></figure></div><div class="pair"><figure><img loading="lazy" src="life-refine-before-transit-planet-ceg-community.jpg" alt="星球之間 改之前"><figcaption>星球之間｜改之前</figcaption></figure><figure><img loading="lazy" src="life-refine-after-transit-planet-ceg-community.jpg" alt="星球之間 改之後"><figcaption>星球之間｜改之後</figcaption></figure></div><div class="pair"><figure><img loading="lazy" src="life-refine-before-transit-belt.jpg" alt="往小行星帶 改之前"><figcaption>往小行星帶｜改之前</figcaption></figure><figure><img loading="lazy" src="life-refine-after-transit-belt.jpg" alt="往小行星帶 改之後"><figcaption>往小行星帶｜改之後</figcaption></figure></div><div class="pair"><figure><img loading="lazy" src="life-refine-before-transit-signal.jpg" alt="往訊號站 改之前"><figcaption>往訊號站｜改之前</figcaption></figure><figure><img loading="lazy" src="life-refine-after-transit-signal.jpg" alt="往訊號站 改之後"><figcaption>往訊號站｜改之後</figcaption></figure></div>
+
+<h2>還沒做到／要你決定的</h2>
+<ul>
+<li>測繪無人機的量測線上只有刻度，<b>沒有尺寸數字</b>（要另外做文字）。</li>
+<li>「星鯨經過的星亮一下」改成<b>尾鰭一路灑星塵</b>：星座的星是別的區域元件畫的，這張票沒有去動。</li>
+<li>中景居民離相機 &gt; 45 單位切低模（LOD1）還沒做；幀率目前有餘裕。</li>
+<li>手機直式到站後卡片幾乎蓋滿畫面，居民與大型相遇主要在換場時看得到（沿用 MW-21 的取捨）。</li>
+<li>手機幀率只有 headless 模擬，沒有實機。</li>
+</ul>
+</body></html>

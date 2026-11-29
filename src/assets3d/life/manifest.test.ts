@@ -44,7 +44,7 @@ describe('life 資產清單', () => {
   })
 
   it('檔案都在、大小在 LIFE.md §3.1 的上限內', () => {
-    const limit: Record<string, number> = { ships: 110, creatures: 150, locals: 130, 'iris-parts': 110 }
+    const limit: Record<string, number> = { ships: 190, creatures: 200, locals: 110, 'iris-parts': 110 } // MW-25 調過（合計仍 ≤ 690）
     for (const [pack, info] of Object.entries(LIFE_MANIFEST.packs)) {
       const size = statSync(join(PUBLIC, info.url)).size / 1024
       expect(size, pack).toBeLessThanOrEqual(limit[pack])

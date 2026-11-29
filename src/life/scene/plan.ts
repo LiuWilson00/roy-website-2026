@@ -8,8 +8,9 @@ export type LiveTier = Exclude<Tier, 'static'>
 
 /** 加總後再套的總上限（同時在畫面附近的） */
 export const TOTAL_CAP: Record<'far' | 'mid', Record<LiveTier, number>> = {
-  far: { high: 14, mid: 7, low: 4 },
-  mid: { high: 10, mid: 6, low: 3 },
+  // MW-25：遠景 14／7／4 → 22／11／5（船隊）；中景 10／6／3 → 16／9／3
+  far: { high: 22, mid: 11, low: 5 },
+  mid: { high: 16, mid: 9, low: 3 },
 }
 
 /** 螢游群每群幾顆 */

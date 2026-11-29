@@ -9,8 +9,11 @@ import { lifeStore } from '../../store'
 import type { EncounterKind, SectorId } from '../../types'
 import { easeOut, smooth } from '../behaviors'
 import { canStartEncounter, ENCOUNTER_RULES, ENCOUNTERS, type LiveTier } from '../plan'
+import { stage } from '../stage'
 import { faceToSmooth, makeActor, type Actor, type Ctx, type System } from '../world'
 import { Solo } from './creatures'
+import { Halos } from './fx'
+import { engineGlow } from './ships'
 
 const L = new Vector3()
 const ROLL = new Quaternion()
@@ -57,11 +60,13 @@ class Encounter implements System {
   private idleRolled = false
   private focus: readonly [number, number, number] | null = null
   private rolled = false
+  private halos: Halos
 
   constructor(scene: Object3D, animations: AnimationClip[], private tier: LiveTier) {
     this.ships = [0, 1].map(() => new Solo(scene, animations, 'Scout', undefined, 1.6))
-    this.objects = this.ships.map((s) => s.model.root)
     this.actors = this.ships.map((_, i) => makeActor('scout', 'near', 900 + i, 0.7))
+    this.halos = new Halos([engineGlow('scout', this.actors, false)])
+    this.objects = [...this.ships.map((s) => s.model.root), ...this.halos.objects]
     for (const s of this.ships) s.action('Scout.cruise')?.play()
     this.flashAct = this.ships.map((s) => s.action('Scout.flash', true))
     this.rollAct = this.ships.map((s) => s.action('Scout.roll', true))
@@ -69,6 +74,7 @@ class Encounter implements System {
 
   private start(kind: EncounterKind, ctx: Ctx) {
     this.kind = kind
+    stage.near = true
     this.t0 = ctx.t
     this.answeredAt = -1
     this.leaveAt = kind === 'flash' ? FLASH.leave : kind === 'overtake' ? 2.6 : 9
@@ -81,6 +87,7 @@ class Encounter implements System {
     if (!this.kind) return
     life.emit({ type: 'encounter:end', encounter: this.kind, kind: 'scout', answered: this.answeredAt >= 0 })
     this.kind = null
+    stage.near = false
     this.lastEnd = ctx.t
     for (const a of this.actors) {
       a.want = 0
@@ -114,13 +121,14 @@ class Encounter implements System {
       if (!this.firstDone) {
         // 第一次保證：離開 origin 往 trail 的那一段，一定有一艘船來打招呼
         const onTheWay = !ctx.hasStation && v.velocity >= 0 && ((this.prevStationSector === 'origin' && ctx.sectorId === 'origin') || ctx.sectorId === 'trail')
+        // 這一次是保證的（LIFE §2.4）：不等大型相遇——母星那場的殖民船在很遠的背景，不搶這個近景
         if (onTheWay && !blocked && allowed.length > 0) {
           this.firstDone = true
           this.start('flash', ctx)
         }
-      } else if (ok && leaving && Math.random() < ENCOUNTER_RULES.chance) {
+      } else if (ok && !stage.piece && leaving && Math.random() < ENCOUNTER_RULES.chance) {
         this.start(allowed[Math.floor(Math.random() * allowed.length)], ctx)
-      } else if (ok && ctx.hasStation && !this.idleRolled) {
+      } else if (ok && !stage.piece && ctx.hasStation && !this.idleRolled) {
         this.idleRolled = true
         if (Math.random() < ENCOUNTER_RULES.chance) this.start(allowed[Math.floor(Math.random() * Math.min(2, allowed.length))], ctx)
       }
@@ -209,6 +217,7 @@ class Encounter implements System {
 
   commit(ctx: Ctx): void {
     for (let i = 0; i < 2; i++) this.ships[i].apply(this.actors[i], ctx, this.actors[i].a || 1)
+    this.halos.commit(ctx)
   }
 
   /** 2 秒內點它／按 G：它再閃「兩短一長」、多陪飛一下（彩蛋 wave-back 聽 encounter:end 的 answered） */
@@ -220,7 +229,9 @@ class Encounter implements System {
   }
 
   dispose(): void {
+    stage.near = false
     this.clearFocus()
+    this.halos.dispose()
     for (const s of this.ships) s.dispose()
   }
 }

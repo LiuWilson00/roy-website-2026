@@ -1,0 +1,163 @@
+{
+ "before": {
+  "counts": {
+   "launch": 5,
+   "origin": 5,
+   "trail": 1,
+   "constellation": 4,
+   "planet-cadasu-pro": 11,
+   "planet-cadasu-saas": 4,
+   "planet-ghost": 11,
+   "planet-ceg-community": 8,
+   "planet-shangliu": 9,
+   "planet-laushu": 10,
+   "planet-virsody": 5,
+   "planet-hypelink": 16,
+   "belt": 10,
+   "signal": 4,
+   "transit-origin": 5,
+   "transit-trail": 5,
+   "transit-constellation": 3,
+   "transit-planet-ceg-community": 10,
+   "transit-belt": 13,
+   "transit-signal": 5
+  },
+  "problems": []
+ },
+ "after": {
+  "counts": {
+   "launch": 8,
+   "origin": 10,
+   "trail": 10,
+   "constellation": 9,
+   "planet-cadasu-pro": 11,
+   "planet-cadasu-saas": 4,
+   "planet-ghost": 18,
+   "planet-ceg-community": 17,
+   "planet-shangliu": 11,
+   "planet-laushu": 13,
+   "planet-virsody": 6,
+   "planet-hypelink": 24,
+   "belt": 29,
+   "signal": 10,
+   "transit-origin": 16,
+   "transit-trail": 20,
+   "transit-constellation": 8,
+   "transit-planet-ceg-community": 15,
+   "transit-belt": 19,
+   "transit-signal": 13
+  },
+  "problems": [],
+  "setpieces": {
+   "launch": {
+    "started": true,
+    "state": {
+     "piece": "launch",
+     "visible": 3,
+     "played": [
+      "launch",
+      "origin",
+      "works",
+      "belt",
+      "trail",
+      "signal"
+     ]
+    }
+   },
+   "origin": {
+    "started": true,
+    "state": {
+     "piece": "origin",
+     "visible": 1,
+     "played": [
+      "launch",
+      "origin",
+      "works",
+      "belt",
+      "trail",
+      "signal"
+     ]
+    }
+   },
+   "trail": {
+    "started": true,
+    "state": {
+     "piece": "trail",
+     "visible": 3,
+     "played": [
+      "launch",
+      "origin",
+      "works",
+      "belt",
+      "trail",
+      "signal"
+     ]
+    }
+   },
+   "constellation": {
+    "started": true,
+    "state": {
+     "piece": "constellation",
+     "visible": 1,
+     "played": [
+      "launch",
+      "origin",
+      "works",
+      "belt",
+      "trail",
+      "signal",
+      "constellation"
+     ]
+    }
+   },
+   "works": {
+    "started": true,
+    "state": {
+     "piece": "works",
+     "visible": 5,
+     "played": [
+      "launch",
+      "origin",
+      "works",
+      "belt",
+      "trail",
+      "signal",
+      "constellation"
+     ]
+    }
+   },
+   "belt": {
+    "started": true,
+    "state": {
+     "piece": "belt",
+     "visible": 11,
+     "played": [
+      "launch",
+      "origin",
+      "works",
+      "belt",
+      "trail",
+      "signal",
+      "constellation"
+     ]
+    }
+   },
+   "signal": {
+    "started": true,
+    "state": {
+     "piece": "signal",
+     "visible": 1,
+     "played": [
+      "launch",
+      "origin",
+      "works",
+      "belt",
+      "trail",
+      "signal",
+      "constellation"
+     ]
+    }
+   }
+  }
+ }
+}

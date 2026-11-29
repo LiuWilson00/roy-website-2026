@@ -51,6 +51,14 @@ export interface LifeMaterialOptions {
   strength?: number
   /** 半透明件（LifeGlass；烤成 instancing 幾何後是頂點色 a≈0.5 的面）的不透明度。給了材質就會是 transparent */
   glass?: number
+  /** MW-25 輪廓光：掠射角的邊緣亮一圈（底色與發光色各半），深色背景上才看得出形狀。預設 0.35；0＝關 */
+  rim?: number
+  /**
+   * MW-25 生物用（instancing 的水母）：y < 0 的頂點（觸鬚、口腕）照時間左右擺，幅度＝世界單位；發光件跟著呼吸（±pulse）。
+   * 每一隻的相位從 instance 的位置來。時間讀 `lifeTime.value`（場景每幀寫一次）。
+   */
+  sway?: number
+  pulse?: number
 }
 
 export interface LifeUniforms {
@@ -59,9 +67,15 @@ export interface LifeUniforms {
   tint: { value: number }
   strength: { value: number }
   glass: { value: number }
+  rim: { value: number }
+  sway: { value: number }
+  pulse: { value: number }
 }
 
 export type LifeMaterial = MeshStandardMaterial & { userData: { life: LifeUniforms } }
+
+/** 居民材質共用的時間（秒）：場景的 useFrame 每幀寫一次；只有 sway／pulse 的材質會讀 */
+export const lifeTime = { value: 0 }
 
 /**
  * 居民的材質：MeshStandardMaterial＋頂點色，另外讀頂點色的 alpha 當遮罩（a < 0.25＝發光件、0.25–0.75＝半透明件）。
@@ -74,7 +88,11 @@ export function lifeMaterial(opts: LifeMaterialOptions = {}): LifeMaterial {
     tint: { value: opts.accent ? 1 : 0 },
     strength: { value: opts.strength ?? 1.6 },
     glass: { value: opts.glass ?? 1 },
+    rim: { value: opts.rim ?? 0.35 },
+    sway: { value: opts.sway ?? 0 },
+    pulse: { value: opts.pulse ?? 0 },
   }
+  const alive = opts.sway != null || opts.pulse != null
   const mat = new MeshStandardMaterial({ vertexColors: true, metalness: 0.15, roughness: 0.5 }) as LifeMaterial
   if (opts.glass != null) {
     mat.transparent = true
@@ -87,30 +105,65 @@ export function lifeMaterial(opts: LifeMaterialOptions = {}): LifeMaterial {
     shader.uniforms.uLifeTint = life.tint
     shader.uniforms.uLifeStrength = life.strength
     shader.uniforms.uLifeGlass = life.glass
+    shader.uniforms.uLifeRim = life.rim
+    shader.uniforms.uLifeSway = life.sway
+    shader.uniforms.uLifePulse = life.pulse
+    shader.uniforms.uLifeTime = lifeTime
+    if (alive) {
+      shader.vertexShader = shader.vertexShader
+        .replace('#include <common>', '#include <common>\nuniform float uLifeSway;\nuniform float uLifeTime;\nvarying float vLifePhase;')
+        .replace(
+          '#include <begin_vertex>',
+          `#include <begin_vertex>
+  float lifePhase = 0.0;
+#ifdef USE_INSTANCING
+  lifePhase = instanceMatrix[3].x * 1.7 + instanceMatrix[3].z * 2.3;
+#endif
+  vLifePhase = lifePhase;
+  float lifeHang = smoothstep( 0.0, -0.55, position.y );
+  float lifeWave = uLifeTime * 1.6 + position.y * 6.0 + lifePhase;
+  transformed.x += sin( lifeWave ) * uLifeSway * lifeHang;
+  transformed.z += cos( lifeWave * 0.83 + 1.3 ) * uLifeSway * lifeHang;`,
+        )
+    }
     shader.fragmentShader = shader.fragmentShader
       .replace(
         '#include <common>',
-        '#include <common>\nuniform vec3 uLifeGlow;\nuniform float uLifeTint;\nuniform float uLifeStrength;\nuniform float uLifeGlass;\nfloat lifeGlow = 0.0;',
+        `#include <common>
+uniform vec3 uLifeGlow;
+uniform float uLifeTint;
+uniform float uLifeStrength;
+uniform float uLifeGlass;
+uniform float uLifeRim;
+${alive ? 'uniform float uLifePulse;\nuniform float uLifeTime;\nvarying float vLifePhase;' : ''}
+float lifeGlow = 0.0;
+vec3 lifeBase = vec3( 1.0 );`,
       )
       .replace(
         '#include <color_fragment>',
         `#if defined( USE_COLOR_ALPHA )
   lifeGlow = 1.0 - step( 0.25, vColor.a );
+  lifeBase = vColor.rgb;
   diffuseColor.rgb *= vColor.rgb * mix( 1.0, 0.06, lifeGlow );
   diffuseColor.a *= mix( 1.0, uLifeGlass, step( 0.25, vColor.a ) * ( 1.0 - step( 0.75, vColor.a ) ) );
 #elif defined( USE_COLOR )
   diffuseColor.rgb *= vColor.rgb;
+  lifeBase = vColor.rgb;
 #endif`,
       )
       .replace(
         '#include <emissivemap_fragment>',
         `#include <emissivemap_fragment>
 #if defined( USE_COLOR_ALPHA )
-  totalEmissiveRadiance += mix( vColor.rgb, uLifeGlow, uLifeTint ) * lifeGlow * uLifeStrength;
-#endif`,
+  float lifeBreath = 1.0;
+  ${alive ? 'lifeBreath += uLifePulse * sin( uLifeTime * 2.1 + vLifePhase );' : ''}
+  totalEmissiveRadiance += mix( vColor.rgb, uLifeGlow, uLifeTint ) * lifeGlow * uLifeStrength * lifeBreath;
+#endif
+  float lifeFresnel = pow( 1.0 - clamp( abs( dot( normalize( normal ), normalize( vViewPosition ) ) ), 0.0, 1.0 ), 2.6 );
+  totalEmissiveRadiance += mix( lifeBase, uLifeGlow, 0.5 ) * lifeFresnel * uLifeRim * ( 1.0 - lifeGlow ) * diffuseColor.a;`,
       )
   }
-  mat.customProgramCacheKey = () => 'life-v1'
+  mat.customProgramCacheKey = () => (alive ? 'life-v2-alive' : 'life-v2')
   return mat
 }
 

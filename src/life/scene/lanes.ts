@@ -41,21 +41,26 @@ export const SPEED: Record<ShipKind, readonly [number, number]> = {
 }
 
 /** 遠景的船太小看不到，放大一點（雛形的假設，可調） */
-export const FAR_SCALE: Record<ShipKind, number> = { hauler: 2.2, scout: 2.4, tender: 2, ark: 1.6 }
+export const FAR_SCALE: Record<ShipKind, number> = { hauler: 2.8, scout: 3, tender: 2.2, ark: 2.2 }
 
 /** 每一區遠景同時有幾艘（LIFE.md §2.2）。曲速時全部淡出 */
 export const FAR_DENSITY: Record<SectorId, Partial<Record<ShipKind, number>>> = {
   launch: {},
-  origin: { hauler: 3, ark: 1 },
-  trail: { hauler: 5, scout: 2 },
-  constellation: { ark: 1 },
-  works: { hauler: 3, scout: 2 },
-  belt: { hauler: 2 },
-  signal: { hauler: 2, ark: 1 },
+  origin: { hauler: 4, ark: 1 },
+  trail: { hauler: 8, scout: 4 },
+  constellation: { hauler: 4, ark: 1 },
+  works: { hauler: 8, scout: 4 },
+  belt: { hauler: 4, scout: 2 },
+  signal: { hauler: 8, ark: 1, scout: 2 },
 }
 
+/** MW-25 遠景的貨船排成船隊：每隊幾艘、前後間距、每往後一艘往外／往上錯開多少（梯形編隊）、護航機離領頭船多遠 */
+export const CONVOY = { size: 4, gap: 13, echelon: [2.6, 1.1], escort: [7, 4] } as const
+
 /** 內航道的偵察機：哪些區域有 */
-export const MID_SCOUT_SECTORS: readonly SectorId[] = ['trail', 'works', 'belt']
+export const MID_SCOUT_SECTORS: readonly SectorId[] = ['origin', 'trail', 'works', 'belt', 'signal']
+/** MW-25 內航道的貨船（中景、看得清楚的那種）：哪些區域有 */
+export const MID_HAULER_SECTORS: readonly SectorId[] = ['origin', 'trail', 'works', 'belt', 'signal']
 
 /** 把世界 z 摺進相機附近的視窗；lap 是摺了幾圈（出視窗回來時換種子用） */
 export function wrapZ(raw: number, camZ: number): { z: number; lap: number } {
@@ -84,6 +89,26 @@ export function laneShip(out: Out3, lane: LaneDef, kind: ShipKind, seed: number,
   out[2] = z
   if (portrait) {
     // 直式畫面很窄（水平視角只有橫式的 1/4）：航道往中間收，南航道翻到上面（下面是抽屜）
+    out[0] *= PORTRAIT_LANE.x
+    out[1] = Math.abs(out[1]) * PORTRAIT_LANE.y + PORTRAIT_LANE.lift
+  }
+  return windowFade(z, camZ)
+}
+
+/**
+ * 船隊裡的一艘：convoy＝第幾隊（決定航道上的位置與速度）、member＝隊裡第幾艘（0＝領頭；可以是小數，護航機用）。
+ * 同一隊的速度一樣、一路縱隊往後排、稍微往外往上錯開。回傳淡入淡出。
+ */
+export function convoyShip(out: Out3, lane: LaneDef, kind: ShipKind, convoy: number, member: number, t: number, camZ: number, portrait = false): number {
+  const seed = 31 + convoy * 7.31
+  const speed = mix(SPEED[kind][0], SPEED[kind][1], hash(seed, 1))
+  const { z, lap } = wrapZ(hash(seed, 2) * SPAN + lane.dir * speed * t - lane.dir * member * CONVOY.gap, camZ)
+  const out0 = lane.x[0] < 0 ? -1 : 1
+  // 領頭船的位置留一點邊，後面的才不會排出航道
+  out[0] = mix(lane.x[0], lane.x[1], 0.15 + 0.4 * hash(seed + lap * 0.37, 3)) + out0 * member * CONVOY.echelon[0]
+  out[1] = mix(lane.y[0], lane.y[1], 0.1 + 0.5 * hash(seed + lap * 0.37, 4)) + member * CONVOY.echelon[1]
+  out[2] = z
+  if (portrait) {
     out[0] *= PORTRAIT_LANE.x
     out[1] = Math.abs(out[1]) * PORTRAIT_LANE.y + PORTRAIT_LANE.lift
   }

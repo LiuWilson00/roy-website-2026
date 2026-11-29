@@ -8,7 +8,7 @@
 import { Component, lazy, Suspense, useEffect, useMemo, useState, type ComponentType, type ReactNode } from 'react'
 import { useFrame, useThree } from '@react-three/fiber'
 import { Color, Vector3, type PerspectiveCamera } from 'three'
-import { useLifePack } from '../../assets3d/life'
+import { lifeTime, useLifePack } from '../../assets3d/life'
 import { getSector, SECTORS } from '../../content'
 import { BODY_ANCHORS, bodyAccent, guide, isTouch, voyage } from '../../engine'
 import { bridge } from '../residents/bridge'
@@ -19,7 +19,9 @@ import { createBillboards } from './residents/billboards'
 import { createCreatures, createPlankton } from './residents/creatures'
 import { createLocals, createPointLocals } from './residents/locals'
 import { createEncounter, createPip } from './residents/near'
+import { createShipPieces } from './residents/setpieces'
 import { createTraffic } from './residents/ships'
+import { directStage, PIECES, stage, type PieceId } from './stage'
 import type { Ctx, System } from './world'
 
 type Registry = Set<System>
@@ -74,7 +76,7 @@ interface PackProps {
 function ShipsPack({ registry, tier, touch }: PackProps) {
   const { scene, animations } = useLifePack('ships')
   const make = useMemo(
-    () => () => [...createTraffic(scene, tier, touch), ...(ENCOUNTERS[tier].length ? [createEncounter(scene, animations, tier)] : [])],
+    () => () => [...createTraffic(scene, tier, touch), ...(ENCOUNTERS[tier].length ? [createEncounter(scene, animations, tier)] : []), createShipPieces(scene)],
     [scene, animations, tier, touch],
   )
   return <Systems registry={registry} make={make} />
@@ -161,7 +163,10 @@ export default function LifeScene({ tier }: { tier: LiveTier }) {
     if (new URLSearchParams(window.location.search).get('debug') !== '1') return
     const actors = () =>
       [...registry].flatMap((s) => s.actors.map((a) => ({ kind: a.kind, layer: a.layer, pokeable: a.pokeable, x: a.sx, y: a.sy, r: a.sr, vis: a.vis, onScreen: a.onScreen })))
-    Object.assign(window, { __lifeActors: actors })
+    // 大型相遇（MW-25）：__lifeSetpiece('trail') 直接演那一場；__lifeSetpieceState() 看現在演到哪
+    const setpiece = (id: PieceId) => (id in PIECES ? ((stage.request = id), true) : false)
+    const setpieceState = () => ({ piece: stage.piece, visible: stage.visible, played: Object.keys(stage.played) })
+    Object.assign(window, { __lifeActors: actors, __lifeSetpiece: setpiece, __lifeSetpieceState: setpieceState })
   }, [registry])
 
   useFrame((state, delta) => {
@@ -196,6 +201,9 @@ export default function LifeScene({ tier }: { tier: LiveTier }) {
     const def = getSector(v.sectorId)
     mem.target.set(st?.bodyId && st.sectorId === 'works' ? bodyAccent(st.bodyId, def.accent) : def.accent)
     ctx.accent.lerp(mem.target, 1 - Math.exp(-dt * 2.2))
+    lifeTime.value = mem.t
+    // 大型相遇的導演（MW-25）：決定現在演哪一場；演員在各 System 裡自己看 stage.piece
+    directStage({ sectorId: ctx.sectorId, hasStation: ctx.hasStation, sinceArrive: ctx.sinceArrive, blocked: ctx.fade < 0.5, t: mem.t })
 
     for (const sys of registry) sys.update(ctx)
 
