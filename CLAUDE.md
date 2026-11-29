@@ -57,3 +57,7 @@ ParticleCanvas.tsx (orchestrator)
 - GSAP for animations (ticker-based particle updates, useGSAP hook)
 - Tailwind CSS v4
 - SVG rendering for particles (direct DOM manipulation for performance)
+
+## Window Seat hub（跨 session 看板）
+
+本機的 Window Seat hub（`127.0.0.1:7777`）把這個專案當一個座位（manifest：`.windowseat/workspace.json`，票號 `MW-n`），提供 MCP 工具 `hub_board`／`hub_claim`／`hub_who_touches`／`hub_note`／`hub_merge`。什麼時候呼叫、merge 的條件，照 hub 的通用協定 `/Users/weiliu/Desktop/Projects/remotenc/tools/hub/protocol/hub.md`。hub 沒連（工具不存在或回 `ok:false`）就略過，照專案自己的流程做。

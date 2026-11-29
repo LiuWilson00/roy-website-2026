@@ -1,0 +1,27 @@
+{
+  "$comment": "Window Seat 座位 manifest：個人網站（roy-website-2026）。由 hub workspace scan 草稿核對後寫入（design §92）。",
+  "id": "my-website-2026",
+  "name": "my-website-2026",
+  "docs": "docs",
+  "worktrees": "worktrees",
+  "specTypes": ["features", "fix", "dev"],
+  "tracker": {
+    "type": "local",
+    "prefix": "MW",
+    "digits": [1, 6]
+  },
+  "repos": [
+    {
+      "name": "my-website-2026",
+      "path": ".",
+      "github": "LiuWilson00/roy-website-2026",
+      "base": "master"
+    }
+  ],
+  "skills": {
+    "generic": true,
+    "commands": {},
+    "launchHint": "`npm install && npm run dev`（Vite，http://localhost:5173）；驗證 `npm run lint && npm run build`；履歷 PDF `npm run resume`"
+  },
+  "modules": {}
+}
