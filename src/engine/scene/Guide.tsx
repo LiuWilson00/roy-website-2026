@@ -12,9 +12,13 @@ import { BODY_ANCHORS } from '../galaxy'
 import { guide, type GuideMode } from '../guide'
 import { damp } from '../math'
 import { voyage } from '../voyage'
+import { isTouch } from '../tier'
+import { cursorLean } from './guideFxMath'
 import { rig, type GlTier } from './shared'
 
 const GuideGlb = lazy(() => import('./GuideGlb'))
+// MW-14：尾跡＋掃描光錐，自己一個 chunk（low tier 不載）
+const GuideFx = lazy(() => import('./GuideFx'))
 
 /** glb 在不在（dev server 對不存在的檔會回 index.html，所以要看 content-type） */
 function useGuideModelAvailable(): boolean {
@@ -105,6 +109,12 @@ export function Guide({ tier }: { tier: GlTier }) {
       pitch: new Quaternion(),
       xAxis: new Vector3(1, 0, 0),
       glow: new Color('#3de8ff'),
+      fwd: new Vector3(),
+      right: new Vector3(),
+      camUp: new Vector3(),
+      ndc: new Vector3(),
+      /** 滑鼠位置（px）；還沒動過是 null。觸控裝置不追 */
+      pointer: null as null | { x: number; y: number },
       arrivedAt: -10,
       activeAt: 0,
       parts: null as null | { ring: Object3D | undefined; glows: MeshStandardMaterial[]; thrusters: MeshStandardMaterial[] },
@@ -121,11 +131,20 @@ export function Guide({ tier }: { tier: GlTier }) {
       mem.activeAt = now()
     }
     wake()
-    window.addEventListener('pointermove', wake, { passive: true })
+    const touch = isTouch()
+    const onMove = (e: PointerEvent) => {
+      wake()
+      if (touch || e.pointerType !== 'mouse') return
+      if (mem.pointer) {
+        mem.pointer.x = e.clientX
+        mem.pointer.y = e.clientY
+      } else mem.pointer = { x: e.clientX, y: e.clientY }
+    }
+    window.addEventListener('pointermove', onMove, { passive: true })
     window.addEventListener('keydown', wake)
     return () => {
       offStation()
-      window.removeEventListener('pointermove', wake)
+      window.removeEventListener('pointermove', onMove)
       window.removeEventListener('keydown', wake)
       anchorStore.write('guide', 0, 0, 0, false)
     }
@@ -195,6 +214,17 @@ export function Guide({ tier }: { tier: GlTier }) {
       const lean = Math.min(0.5, speed / 160) * Math.sign(v.velocity || 1)
       mem.q.copy(camera.quaternion).multiply(mem.pitch.setFromAxisAngle(mem.xAxis, -lean))
     }
+    // look（MW-14）：桌機 idle 時頭微微偏向游標（在原本的朝向上加一點相機右／上方向的分量）
+    if (mode === 'idle' && tier !== 'low' && mem.pointer) {
+      mem.ndc.copy(g.position).project(camera)
+      const dx = cursorLean((mem.pointer.x / size.width) * 2 - 1, mem.ndc.x)
+      const dy = cursorLean(1 - (mem.pointer.y / size.height) * 2, mem.ndc.y, 0.35)
+      mem.fwd.set(0, 0, -1).applyQuaternion(mem.q)
+      mem.right.set(1, 0, 0).applyQuaternion(camera.quaternion)
+      mem.camUp.set(0, 1, 0).applyQuaternion(camera.quaternion)
+      mem.fwd.addScaledVector(mem.right, dx).addScaledVector(mem.camUp, dy).add(g.position)
+      mem.q.setFromRotationMatrix(mem.m.lookAt(g.position, mem.fwd, mem.up))
+    }
     g.quaternion.slerp(mem.q, 1 - Math.exp(-dt * 4))
 
     // 零件：虹膜環轉速＝情緒；推進器亮度跟速度；靠港變綠
@@ -229,27 +259,34 @@ export function Guide({ tier }: { tier: GlTier }) {
 
   const placeholder = <GuidePlaceholder />
   return (
-    <group ref={root}>
-      <group
-        ref={(el) => {
-          model.current = el
-          mem.parts = null
-        }}
-      >
-        {available ? (
-          <ModelBoundary fallback={placeholder}>
-            <Suspense fallback={placeholder}>
-              <GuideGlb
-                onReady={() => {
-                  mem.parts = null
-                }}
-              />
-            </Suspense>
-          </ModelBoundary>
-        ) : (
-          placeholder
-        )}
+    <>
+      {tier !== 'low' && (
+        <Suspense fallback={null}>
+          <GuideFx tier={tier} root={root} model={model} />
+        </Suspense>
+      )}
+      <group ref={root}>
+        <group
+          ref={(el) => {
+            model.current = el
+            mem.parts = null
+          }}
+        >
+          {available ? (
+            <ModelBoundary fallback={placeholder}>
+              <Suspense fallback={placeholder}>
+                <GuideGlb
+                  onReady={() => {
+                    mem.parts = null
+                  }}
+                />
+              </Suspense>
+            </ModelBoundary>
+          ) : (
+            placeholder
+          )}
+        </group>
       </group>
-    </group>
+    </>
   )
 }
