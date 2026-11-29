@@ -1,5 +1,33 @@
-/** 這一區自己的 UI 字（不放 src/i18n）。MW-7 接手後自由增減。 */
+/** 這一區自己的 UI 字（不放 src/i18n）。 */
 export const strings = {
-  zh: { note: '佔位：聯絡方式與履歷下載' },
-  en: { note: 'Placeholder: contact channels and résumé download' },
+  zh: {
+    channels: '聯絡方式',
+    copy: '複製',
+    copied: '已複製',
+    copyFailed: '複製失敗，請手動選取',
+    copyLabel: '複製 Email',
+    send: '寄信',
+    resume: '履歷 PDF',
+    resumeZh: '中文版',
+    resumeEn: 'English',
+    back: '回到起點',
+    guideCopied: { zh: '訊號已送出：Email 複製好了。', en: 'Signal sent: email copied.' },
+    footer: '以 React、three.js 與 GSAP 打造',
+    opensNew: '（另開新分頁）',
+  },
+  en: {
+    channels: 'Contact channels',
+    copy: 'Copy',
+    copied: 'Copied',
+    copyFailed: 'Copy failed — please select it manually',
+    copyLabel: 'Copy email address',
+    send: 'Write',
+    resume: 'Résumé PDF',
+    resumeZh: '中文版',
+    resumeEn: 'English',
+    back: 'Back to launch',
+    guideCopied: { zh: '訊號已送出：Email 複製好了。', en: 'Signal sent: email copied.' },
+    footer: 'Built with React, three.js and GSAP',
+    opensNew: ' (opens in a new tab)',
+  },
 }

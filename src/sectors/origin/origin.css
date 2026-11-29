@@ -1,0 +1,315 @@
+/* 01 origin｜母星。時長變數定義在 launch.css（對應 engine/motion.ts）。 */
+
+.origin__title {
+  font-size: var(--mw7-title);
+  line-height: 1.05;
+}
+
+.origin__title,
+.trail__title,
+.constellation__title,
+.signal__title {
+  text-wrap: balance;
+}
+
+/* ── 分頁 ── */
+.origin__tabs {
+  display: flex;
+  gap: var(--s-2);
+  border-bottom: 1px solid var(--c-line);
+}
+
+.origin__tab {
+  position: relative;
+  min-height: 44px;
+  padding: 0 var(--s-3) 0 0;
+  margin-right: var(--s-3);
+  border: 0;
+  background: none;
+  color: var(--c-text-faint);
+  font-size: var(--t-hud);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color var(--ui-dur-micro) var(--ui-ease-enter);
+}
+
+.origin__tab::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 -1px 0;
+  height: 2px;
+  background: var(--c-accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--mw7-dur-fast) var(--ui-ease-enter);
+}
+
+.origin__tab:hover,
+.origin__tab[aria-pressed='true'] {
+  color: var(--c-text);
+}
+
+.origin__tab[aria-pressed='true']::after {
+  transform: scaleX(1);
+}
+
+/* ── 頁：疊在同一格，面板高度＝最高的那頁，換頁不跳 ── */
+.origin__pages {
+  display: grid;
+}
+
+.origin__page {
+  grid-area: 1 / 1;
+  display: grid;
+  align-content: start;
+  gap: var(--s-4);
+  min-width: 0;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px);
+  transition:
+    opacity var(--mw7-dur-fast) var(--ui-ease-enter),
+    transform var(--mw7-dur-fast) var(--ui-ease-enter),
+    visibility 0s var(--mw7-dur-fast);
+}
+
+.origin__page[data-active] {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition-delay: 0s;
+}
+
+.origin__page > * {
+  margin: 0;
+}
+
+.origin__page p {
+  max-width: 34em;
+}
+
+.origin__facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s-3) var(--s-5);
+  margin: 0;
+  padding-top: var(--s-4);
+  border-top: 1px solid var(--c-line);
+}
+
+.origin__fact dt {
+  color: var(--c-text-faint);
+  font-size: var(--t-hud);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.origin__fact dd {
+  margin: 0;
+  font-size: var(--t-small);
+}
+
+/* ── 核心價值 ── */
+.origin__hint {
+  color: var(--c-text-faint);
+  font-size: var(--t-hud);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.origin__moons {
+  display: flex;
+  gap: var(--s-2);
+}
+
+.origin__moon {
+  flex: 1;
+  min-width: 44px;
+  min-height: 44px;
+  border: 1px solid var(--c-line);
+  background: color-mix(in srgb, var(--c-deep) 60%, transparent);
+  color: var(--c-text-dim);
+  font-size: var(--t-hud);
+  letter-spacing: 0.08em;
+  clip-path: var(--ui-cut-xs);
+  cursor: pointer;
+  transition:
+    color var(--ui-dur-micro) var(--ui-ease-enter),
+    background-color var(--ui-dur-micro) var(--ui-ease-enter),
+    border-color var(--ui-dur-micro) var(--ui-ease-enter);
+}
+
+.origin__moon:hover {
+  border-color: var(--c-line-strong);
+  color: var(--c-text);
+}
+
+.origin__moon[aria-pressed='true'] {
+  border-color: var(--c-accent);
+  background: color-mix(in srgb, var(--c-accent) 14%, transparent);
+  color: var(--c-accent);
+}
+
+.origin__values {
+  display: grid;
+}
+
+.origin__value {
+  grid-area: 1 / 1;
+  display: grid;
+  align-content: start;
+  gap: var(--s-3);
+  padding: var(--s-4);
+  border-left: 2px solid var(--c-accent);
+  background: color-mix(in srgb, var(--c-deep) 55%, transparent);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(16px);
+  transition:
+    opacity var(--mw7-dur-fast) var(--ui-ease-enter),
+    transform var(--mw7-dur-fast) var(--ui-ease-enter),
+    visibility 0s var(--mw7-dur-fast);
+}
+
+.origin__value[data-active] {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition-delay: 0s;
+}
+
+.origin__value > * {
+  margin: 0;
+}
+
+.origin__value header {
+  display: flex;
+  align-items: center;
+  gap: var(--s-4);
+}
+
+.origin__value header > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.origin__glyph {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 56px;
+  height: 56px;
+  border: 1px solid var(--c-accent);
+  border-radius: 50%;
+  color: var(--c-accent);
+  font-size: var(--t-small);
+  box-shadow: var(--glow-1);
+}
+
+.origin__value-title {
+  margin: 0;
+  font-size: var(--t-title);
+  line-height: 1.2;
+}
+
+.origin__value-sub {
+  margin: 0;
+  color: var(--c-accent);
+  font-size: var(--t-hud);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.origin__count {
+  align-self: flex-start;
+  color: var(--c-text-faint);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+}
+
+.origin__value > p {
+  font-size: var(--t-small);
+  line-height: 1.7;
+  color: var(--c-text-dim);
+}
+
+/* ── static tier：全部攤開 ── */
+html.is-flat .origin__pages {
+  gap: var(--s-6);
+}
+
+html.is-flat .origin__page,
+html.is-flat .origin__value {
+  grid-area: auto;
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition: none;
+}
+
+html.is-flat .origin__values {
+  gap: var(--s-3);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .origin__page,
+  .origin__value {
+    transition: none;
+  }
+}
+
+/* ── 手機：面板靠下、核心價值水平輪播 ── */
+@media (max-width: 899px) {
+  .origin__panel {
+    padding: var(--s-5) var(--s-4);
+  }
+  .origin__panel .glass__body {
+    gap: var(--s-3);
+  }
+  .origin__title {
+    font-size: var(--t-title);
+  }
+  .origin__page {
+    gap: var(--s-3);
+    font-size: var(--t-small);
+  }
+  .origin__page .text-lead {
+    display: none;
+  }
+  .origin__facts {
+    gap: var(--s-2) var(--s-4);
+    padding-top: var(--s-3);
+  }
+  .origin__hint {
+    display: none;
+  }
+  html:not(.is-flat) .origin__values {
+    display: flex;
+    gap: var(--s-3);
+    margin-inline: calc(var(--s-4) * -1);
+    padding-inline: var(--s-4);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+  }
+  html:not(.is-flat) .origin__values::-webkit-scrollbar {
+    display: none;
+  }
+  html:not(.is-flat) .origin__value {
+    flex: 0 0 86%;
+    scroll-snap-align: start;
+    opacity: 0.45;
+    visibility: visible;
+    transform: none;
+  }
+  html:not(.is-flat) .origin__value[data-active] {
+    opacity: 1;
+  }
+  .origin__glyph {
+    width: 44px;
+    height: 44px;
+    font-size: var(--t-hud);
+  }
+}

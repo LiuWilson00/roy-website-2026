@@ -1,0 +1,195 @@
+/* 06 signal｜訊號站。時長變數定義在 launch.css（對應 engine/motion.ts）。 */
+
+.signal__title {
+  font-size: var(--mw7-title);
+  line-height: 1.05;
+}
+
+.signal__note {
+  font-size: var(--t-small);
+}
+
+.signal__channels {
+  display: grid;
+  gap: var(--s-3);
+}
+
+/* ── Email：一鍵複製 ── */
+.signal__email {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0 var(--s-4);
+  padding: var(--s-3) var(--s-4);
+  border: 1px solid var(--c-line-strong);
+  background: color-mix(in srgb, var(--c-deep) 60%, transparent);
+  clip-path: var(--ui-cut-sm);
+  transition: border-color var(--mw7-dur-fast) var(--ui-ease-enter);
+}
+
+.signal__email[data-state='copied'] {
+  border-color: var(--c-signal);
+}
+
+.signal__email-label {
+  grid-column: 1;
+  color: var(--c-text-faint);
+  font-size: var(--t-hud);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.signal__email-address {
+  grid-column: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  color: var(--c-text);
+  font-family: var(--font-display);
+  font-size: var(--t-lead);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.signal__email-address:hover,
+.signal__email-address:focus-visible {
+  color: var(--c-accent);
+}
+
+.signal__email .ui-spark {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+}
+
+.signal__copy {
+  min-width: 72px;
+  min-height: 44px;
+  padding: 0 var(--s-4);
+  border: 1px solid var(--c-accent);
+  background: color-mix(in srgb, var(--c-accent) 12%, transparent);
+  color: var(--c-accent);
+  font-size: var(--t-hud);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  clip-path: var(--ui-cut-xs);
+  cursor: pointer;
+  transition: background-color var(--ui-dur-micro) var(--ui-ease-enter);
+}
+
+.signal__copy:hover {
+  background: color-mix(in srgb, var(--c-accent) 26%, transparent);
+}
+
+.signal__failed {
+  grid-column: 1 / -1;
+  margin-top: var(--s-2);
+  color: var(--c-amber);
+  font-size: var(--t-hud);
+}
+
+/* ── 其他連結 ── */
+.signal__links {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.signal__link {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0 var(--s-2);
+  min-height: 44px;
+  padding: var(--s-2) var(--s-3);
+  border: 1px solid var(--c-line);
+  color: var(--c-text);
+  text-decoration: none;
+  transition:
+    border-color var(--ui-dur-micro) var(--ui-ease-enter),
+    color var(--ui-dur-micro) var(--ui-ease-enter);
+}
+
+.signal__link > .font-hud {
+  grid-column: 1 / -1;
+  color: var(--c-text-faint);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.signal__link-name {
+  min-width: 0;
+  overflow: hidden;
+  font-size: var(--t-small);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.signal__link:hover,
+.signal__link:focus-visible {
+  border-color: var(--c-accent);
+  color: var(--c-accent);
+}
+
+/* ── 履歷／回到起點 ── */
+.signal__actions {
+  display: grid;
+  gap: var(--s-2);
+}
+
+.signal__actions-label {
+  color: var(--c-text-faint);
+  font-size: var(--t-hud);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.signal__actions .sector-actions {
+  gap: var(--s-3);
+}
+
+.signal__footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--s-1) var(--s-4);
+  padding-top: var(--s-3);
+  border-top: 1px solid var(--c-line);
+  color: var(--c-text-faint);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 899px) {
+  .signal__panel {
+    padding: var(--s-5) var(--s-4);
+  }
+  .signal__panel .glass__body {
+    gap: var(--s-3);
+  }
+  .signal__title {
+    font-size: var(--t-title);
+  }
+  .signal__lead {
+    font-size: var(--t-body);
+  }
+  html:not(.is-flat) .signal__note {
+    display: none;
+  }
+  .signal__email-address {
+    font-size: var(--t-body);
+  }
+  .signal__link {
+    padding: var(--s-2);
+  }
+  .signal__link > span[aria-hidden] {
+    display: none;
+  }
+  .signal__actions .ui-magnetic__label {
+    padding: var(--s-3) var(--s-3);
+  }
+}

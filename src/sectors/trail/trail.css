@@ -1,0 +1,296 @@
+/* 02 trail｜航跡。時長變數定義在 launch.css（對應 engine/motion.ts）。 */
+
+.trail__head {
+  display: grid;
+  gap: var(--s-2);
+}
+
+.trail__title {
+  margin: 0;
+  font-size: var(--mw7-title);
+  line-height: 1.05;
+}
+
+.trail__counter {
+  order: -1;
+  margin: 0;
+  color: var(--c-accent);
+  font-size: var(--t-hud);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.trail__lead {
+  font-size: var(--t-small);
+}
+
+.trail__body {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--s-5);
+  padding-top: var(--s-4);
+  border-top: 1px solid var(--c-line);
+}
+
+/* ── 年份刻度尺 ── */
+.trail__ruler {
+  position: relative;
+  display: grid;
+  align-content: space-between;
+  gap: 2px;
+}
+
+/* 航跡線 */
+.trail__ruler::before {
+  content: '';
+  position: absolute;
+  inset: 12px auto 12px 5px;
+  width: 1px;
+  background: linear-gradient(var(--c-accent), transparent);
+  opacity: 0.5;
+}
+
+.trail__tick {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  min-height: 30px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--c-text-faint);
+  font-size: var(--t-hud);
+  letter-spacing: 0.12em;
+  cursor: pointer;
+  transition: color var(--ui-dur-micro) var(--ui-ease-enter);
+}
+
+/* 點擊範圍補到 44px（不改視覺間距） */
+.trail__tick::after {
+  content: '';
+  position: absolute;
+  inset: -7px -8px;
+}
+
+.trail__tick i {
+  position: relative;
+  flex: none;
+  width: 11px;
+  height: 11px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  background: var(--c-deep);
+  transition:
+    transform var(--mw7-dur-fast) var(--ui-ease-enter),
+    background-color var(--ui-dur-micro) var(--ui-ease-enter);
+}
+
+/* 長期合作：雙環 */
+.trail__tick[data-long] i {
+  outline: 1px solid currentColor;
+  outline-offset: 2px;
+}
+
+.trail__tick:hover,
+.trail__tick[data-passed] {
+  color: var(--c-text-dim);
+}
+
+.trail__tick[aria-pressed='true'] {
+  color: var(--c-accent);
+}
+
+.trail__tick[aria-pressed='true'] i {
+  background: var(--c-accent);
+  transform: scale(1.25);
+  box-shadow: var(--glow-1);
+}
+
+/* ── 日誌內容：疊在同一格 ── */
+.trail__entries {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.trail__entry {
+  grid-area: 1 / 1;
+  display: grid;
+  align-content: start;
+  gap: var(--s-2);
+  min-width: 0;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px);
+  transition:
+    opacity var(--mw7-dur-fast) var(--ui-ease-enter),
+    transform var(--mw7-dur-fast) var(--ui-ease-enter),
+    visibility 0s var(--mw7-dur-fast);
+}
+
+.trail__entry[data-active] {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition-delay: 0s;
+}
+
+.trail__entry > * {
+  margin: 0;
+}
+
+.trail__period {
+  color: var(--c-accent);
+  font-size: var(--t-hud);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.trail__company {
+  font-size: var(--t-title);
+  line-height: 1.2;
+}
+
+.trail__role {
+  color: var(--c-text-dim);
+  font-weight: 500;
+}
+
+.trail__duties {
+  display: grid;
+  gap: var(--s-1);
+  margin-top: var(--s-2);
+  padding: 0;
+  list-style: none;
+  font-size: var(--t-small);
+  line-height: 1.6;
+}
+
+.trail__duties li {
+  position: relative;
+  padding-left: var(--s-4);
+}
+
+.trail__duties li::before {
+  content: '';
+  position: absolute;
+  top: 0.7em;
+  left: 0;
+  width: 6px;
+  height: 1px;
+  background: var(--c-accent);
+}
+
+.trail__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-1) var(--s-2);
+  margin-top: var(--s-2);
+  padding: 0;
+  list-style: none;
+  color: var(--c-text-dim);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+}
+
+.trail__tags li {
+  padding: 2px var(--s-2);
+  border: 1px solid var(--c-line);
+}
+
+/* ── static tier：垂直時間軸清單 ── */
+html.is-flat .trail__body {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+html.is-flat .trail__entries {
+  gap: var(--s-6);
+  padding-left: var(--s-5);
+  border-left: 1px solid var(--c-line-strong);
+}
+
+html.is-flat .trail__entry {
+  position: relative;
+  grid-area: auto;
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition: none;
+}
+
+html.is-flat .trail__entry::before {
+  content: '';
+  position: absolute;
+  top: 4px;
+  left: calc(var(--s-5) * -1 - 5px);
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--c-accent);
+}
+
+html.is-flat .trail__entry[data-long]::before {
+  outline: 1px solid var(--c-accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trail__entry {
+    transition: none;
+  }
+}
+
+/* ── 手機：刻度尺橫放在上面 ── */
+@media (max-width: 899px) {
+  .trail__panel {
+    padding: var(--s-5) var(--s-4);
+  }
+  .trail__panel .glass__body {
+    gap: var(--s-2);
+  }
+  .trail__title {
+    font-size: var(--t-title);
+  }
+  .trail__lead {
+    display: none;
+  }
+  html.is-flat .trail__lead {
+    display: block;
+  }
+  .trail__body {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s-3);
+    padding-top: var(--s-3);
+  }
+  .trail__ruler {
+    display: flex;
+    justify-content: space-between;
+  }
+  .trail__ruler::before {
+    inset: 5px 8px auto 8px;
+    width: auto;
+    height: 1px;
+    background: linear-gradient(90deg, var(--c-accent), transparent);
+  }
+  .trail__tick {
+    flex-direction: column;
+    gap: var(--s-1);
+    min-width: 30px;
+    min-height: 44px;
+    font-size: 10px;
+    letter-spacing: 0.04em;
+  }
+  .trail__company {
+    font-size: var(--t-lead);
+  }
+  .trail__duties {
+    font-size: 0.8125rem;
+    line-height: 1.5;
+  }
+  .trail__tags {
+    font-size: 10px;
+  }
+}

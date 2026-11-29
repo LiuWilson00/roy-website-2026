@@ -1,0 +1,364 @@
+/* 03 constellation｜星座。時長變數定義在 launch.css（對應 engine/motion.ts）。 */
+
+.constellation {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: minmax(0, var(--panel-max)) minmax(0, 1fr);
+  align-items: center;
+  gap: var(--s-6);
+  padding: var(--s-9) calc(var(--gutter) + var(--s-7)) var(--s-9) var(--gutter);
+  pointer-events: none;
+}
+
+.constellation__panel,
+.constellation__map {
+  pointer-events: auto;
+}
+
+.constellation__title {
+  font-size: var(--mw7-title);
+  line-height: 1.05;
+}
+
+.constellation__lead {
+  font-size: var(--t-small);
+}
+
+/* ── 群組分頁 ── */
+.constellation__tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s-2);
+}
+
+.constellation__tab {
+  display: grid;
+  gap: var(--s-1);
+  min-height: 44px;
+  padding: var(--s-3);
+  border: 1px solid var(--c-line);
+  background: color-mix(in srgb, var(--c-deep) 60%, transparent);
+  color: var(--c-text-dim);
+  text-align: left;
+  clip-path: var(--ui-cut-sm);
+  cursor: pointer;
+  transition:
+    color var(--ui-dur-micro) var(--ui-ease-enter),
+    border-color var(--ui-dur-micro) var(--ui-ease-enter),
+    background-color var(--ui-dur-micro) var(--ui-ease-enter);
+}
+
+.constellation__tab:hover {
+  border-color: var(--c-line-strong);
+}
+
+.constellation__tab[aria-pressed='true'] {
+  border-color: var(--c-accent);
+  background: color-mix(in srgb, var(--c-accent) 12%, transparent);
+  color: var(--c-text);
+}
+
+.constellation__tab-name {
+  font-size: var(--t-hud);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.constellation__years {
+  display: flex;
+  align-items: baseline;
+  gap: var(--s-2);
+  font-size: var(--t-title);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.constellation__tab[aria-pressed='true'] .constellation__years {
+  color: var(--c-accent);
+}
+
+.constellation__years small,
+.constellation__group-name small {
+  color: var(--c-text-faint);
+  font-size: var(--t-hud);
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* ── 群組內容：疊在同一格 ── */
+.constellation__groups {
+  display: grid;
+}
+
+.constellation__group {
+  grid-area: 1 / 1;
+  display: grid;
+  align-content: start;
+  gap: var(--s-4);
+  min-width: 0;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px);
+  transition:
+    opacity var(--mw7-dur-fast) var(--ui-ease-enter),
+    transform var(--mw7-dur-fast) var(--ui-ease-enter),
+    visibility 0s var(--mw7-dur-fast);
+}
+
+.constellation__group[data-active] {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition-delay: 0s;
+}
+
+.constellation__group > * {
+  margin: 0;
+}
+
+.constellation__group-name {
+  font-size: var(--t-title);
+}
+
+.constellation__highlights {
+  display: grid;
+  gap: var(--s-2);
+  padding: 0;
+  list-style: none;
+  font-size: var(--t-small);
+}
+
+.constellation__highlights li {
+  position: relative;
+  padding-left: var(--s-5);
+}
+
+/* 小星號 */
+.constellation__highlights li::before {
+  content: '';
+  position: absolute;
+  top: 0.55em;
+  left: var(--s-1);
+  width: 6px;
+  height: 6px;
+  background: var(--c-accent);
+  rotate: 45deg;
+}
+
+.constellation__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+  padding: 0;
+  list-style: none;
+}
+
+.constellation__chip {
+  min-height: 30px;
+  padding: 0 var(--s-3);
+  border: 1px solid var(--c-line);
+  background: none;
+  color: var(--c-text-dim);
+  font: inherit;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  cursor: default;
+  transition:
+    color var(--ui-dur-micro) var(--ui-ease-enter),
+    border-color var(--ui-dur-micro) var(--ui-ease-enter);
+}
+
+.constellation__chip[data-hot],
+.constellation__chip:focus-visible {
+  border-color: var(--c-accent);
+  color: var(--c-accent);
+}
+
+/* ── 星座圖 ── */
+.constellation__map {
+  width: 100%;
+  max-height: min(78svh, 760px);
+  overflow: visible;
+}
+
+.constellation__figure {
+  opacity: 0.32;
+  transition: opacity var(--mw7-dur-base) var(--ui-ease-enter);
+}
+
+.constellation__figure[data-active] {
+  opacity: 1;
+}
+
+.constellation__figure-name {
+  fill: var(--c-text-faint);
+  font-size: 18px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+
+.constellation__figure[data-active] .constellation__figure-name {
+  fill: var(--c-accent);
+}
+
+.constellation__link {
+  stroke: var(--c-line-strong);
+  stroke-width: 1.2;
+  stroke-linecap: round;
+  transition: stroke var(--ui-dur-micro) var(--ui-ease-enter);
+}
+
+.constellation__figure[data-active] .constellation__link {
+  stroke: color-mix(in srgb, var(--c-accent) 70%, transparent);
+}
+
+.constellation__link[data-hot] {
+  stroke: var(--c-text);
+  stroke-width: 2;
+}
+
+.constellation__hit {
+  fill: transparent;
+}
+
+.constellation__dot {
+  fill: var(--c-text);
+}
+
+.constellation__halo {
+  fill: var(--c-accent);
+  opacity: 0.16;
+  transform-box: fill-box;
+  transform-origin: center;
+  transition:
+    opacity var(--mw7-dur-fast) var(--ui-ease-enter),
+    transform var(--mw7-dur-fast) var(--ui-ease-enter);
+}
+
+.constellation__label {
+  fill: var(--c-text-dim);
+  font-size: 21px;
+  letter-spacing: 0.04em;
+  text-transform: none;
+  opacity: 0;
+  transition:
+    opacity var(--mw7-dur-fast) var(--ui-ease-enter),
+    fill var(--ui-dur-micro) var(--ui-ease-enter);
+  /* 疊在星雲上也讀得到 */
+  filter: drop-shadow(0 0 3px var(--c-void));
+}
+
+.constellation__figure[data-active] .constellation__label {
+  fill: var(--c-text);
+  opacity: 1;
+}
+
+.constellation__star[data-hot] .constellation__halo {
+  opacity: 0.55;
+  transform: scale(1.7);
+}
+
+.constellation__star[data-hot] .constellation__dot {
+  fill: var(--c-accent);
+}
+
+.constellation__star[data-hot] .constellation__label {
+  fill: var(--c-text);
+  opacity: 1;
+}
+
+.constellation__marquee {
+  position: absolute;
+  inset: auto 0 var(--s-5) 46%;
+  color: var(--c-text-faint);
+  font-size: var(--t-hud);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+
+/* ── static tier：全部攤開 ── */
+html.is-flat .constellation {
+  position: relative;
+  min-height: 100svh;
+  align-items: start;
+}
+
+html.is-flat .constellation__map {
+  position: sticky;
+  top: var(--s-9);
+}
+
+html.is-flat .constellation__groups {
+  gap: var(--s-6);
+}
+
+html.is-flat .constellation__group {
+  grid-area: auto;
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .constellation__group,
+  .constellation__figure,
+  .constellation__halo,
+  .constellation__label {
+    transition: none;
+  }
+}
+
+/* ── 手機：單欄，星座圖縮在面板上方 ── */
+@media (max-width: 899px) {
+  .constellation {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto;
+    align-items: end;
+    gap: var(--s-2);
+    padding: var(--s-8) var(--s-4) var(--s-8);
+  }
+  .constellation__map {
+    order: -1;
+    align-self: center;
+    max-height: 30svh;
+  }
+  .constellation__label {
+    font-size: 22px;
+  }
+  .constellation__figure-name {
+    display: none;
+  }
+  .constellation__panel .glass {
+    padding: var(--s-5) var(--s-4);
+  }
+  .constellation__panel .glass__body {
+    gap: var(--s-3);
+  }
+  .constellation__title {
+    font-size: var(--t-title);
+  }
+  .constellation__lead,
+  html:not(.is-flat) .constellation__chips {
+    display: none;
+  }
+  .constellation__tab {
+    padding: var(--s-2);
+  }
+  .constellation__years {
+    font-size: var(--t-lead);
+  }
+  .constellation__highlights {
+    gap: var(--s-1);
+    font-size: 0.8125rem;
+  }
+  html.is-flat .constellation {
+    grid-template-rows: auto;
+  }
+  html.is-flat .constellation__map {
+    max-height: none;
+  }
+}
