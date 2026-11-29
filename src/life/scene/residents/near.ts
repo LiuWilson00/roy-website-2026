@@ -147,7 +147,7 @@ class Encounter implements System {
     if (this.kind === 'flash') {
       // 進到 IRIS 旁邊（同一側、面板的另一側；直式走上半部）→ 並飛 → 閃兩下 → 等回應 → 加速離開
       const x = ctx.portrait ? -w * 0.25 : side * w * 0.36
-      const y = ctx.portrait ? h * 0.42 : -h * 0.02
+      const y = ctx.portrait ? h * 0.66 : -h * 0.02
       const out = Math.max(0, e - this.leaveAt)
       const z = 3 - 9 * easeOut(e / FLASH.enter) - out * out * 38
       toWorld(a0.pos, ctx, x + side * out * 2, y + Math.sin(e * 1.3) * 0.08 + out * 0.8, z)
