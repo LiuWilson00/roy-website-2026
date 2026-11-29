@@ -85,4 +85,4 @@ Anime.js v4 本身：模組化 ESM、全量約 24.5 KB（官網標示，各模�
 
 ## 4. 其他參考
 - 字體：Google Fonts 的 Noto Sans TC 會自動依 unicode-range 切片（只下載用到的字），不必自己子集化；英文標題 Space Grotesk、數字／HUD JetBrains Mono（現有履歷 PDF 也用 JetBrains Mono + Noto Sans TC）。
-- 現有網站概念「Cyber Iris（混沌→秩序）」與青／品紅配色保留為色彩傳承（docs/CONCEPT_DESIGN.md）。
+- 現有網站概念「Cyber Iris（混沌→秩序）」與青／品紅配色保留為色彩傳承（docs/legacy/CONCEPT_DESIGN.md）。

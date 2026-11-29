@@ -1,0 +1,40 @@
+{
+ "url": "http://localhost:5199/",
+ "at": "2026-11-29T04:13:08.513Z",
+ "runs": {
+  "mobile": {
+   "performance": 73,
+   "accessibility": 98,
+   "bestPractices": 100,
+   "seo": 100,
+   "fcpMs": 1984,
+   "lcpMs": 3062,
+   "tbtMs": 746,
+   "cls": 0,
+   "speedIndexMs": 3301,
+   "lcpElement": "<p class=\"launch__sub js-body text-dim\" style=\"translate: none; rotate: none; scale: none;\">",
+   "transferKb": 1006,
+   "failed": [
+    "accessibility: heading-order — Heading elements are not in a sequentially-descending order",
+    "best-practices: valid-source-maps — Missing source maps for large first-party JavaScript"
+   ]
+  },
+  "desktop": {
+   "performance": 99,
+   "accessibility": 98,
+   "bestPractices": 100,
+   "seo": 100,
+   "fcpMs": 406,
+   "lcpMs": 654,
+   "tbtMs": 67,
+   "cls": 0.004,
+   "speedIndexMs": 936,
+   "lcpElement": "<h1 id=\"launch-title\" class=\"launch__name js-title font-display\" aria-label=\"ROY LIU\" style=\"opacity: 1; visibility: inherit;\">",
+   "transferKb": 1046,
+   "failed": [
+    "accessibility: heading-order — Heading elements are not in a sequentially-descending order",
+    "best-practices: valid-source-maps — Missing source maps for large first-party JavaScript"
+   ]
+  }
+ }
+}

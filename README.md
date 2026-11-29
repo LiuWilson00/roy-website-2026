@@ -1,109 +1,57 @@
-# ROY.DEV - Interactive Portfolio Website
+# ROY.DEV — 深空航行
 
-A sci-fi inspired, interactive portfolio website featuring particle animations, scroll-based stage transitions, and immersive UI design.
+Roy Liu 的個人網站（2026 改版）：一趟由探測器 **IRIS** 領航的捲動式 3D 星系之旅。
+啟航 → 母星（關於我）→ 航跡（經歷）→ 星座（技能）→ 作品星系（六顆星球，各有完整 case study）→ 小行星帶（歷年專案）→ 訊號站（聯絡）。
 
-## Features
+內容永遠是 DOM：沒有 WebGL、開了「減少動態」、用螢幕閱讀器，都還是一份完整的履歷網站。繁中／英文並行。
 
-- **Multi-Stage Scroll Experience** - Four distinct stages with smooth transitions
-- **Interactive Particle System** - GSAP-powered particle animations that respond to scroll and user interaction
-- **Responsive Design** - Optimized layouts for both desktop and mobile devices
-- **Sci-Fi Aesthetic** - Cyberpunk-inspired UI with glowing effects and glass morphism
-
-## Stages
-
-| Stage | Name | Description |
-|-------|------|-------------|
-| 0 | **Intro** | CyberIris breathing circle with typewriter name effect |
-| 1 | **Evolution & Mastery** | Timeline of experience + Skills dashboard |
-| 2 | **Project Galaxy** | Interactive project carousel with planet-style cards |
-| 3 | **System Control / Contact** | Sci-fi styled contact information cards |
-
-## Tech Stack
-
-- **Framework:** React 18 + TypeScript
-- **Build Tool:** Vite
-- **Animation:** GSAP (GreenSock Animation Platform)
-- **Styling:** Tailwind CSS
-- **Rendering:** HTML5 Canvas (particle system)
-
-## Getting Started
-
-### Prerequisites
-
-- Node.js 18+
-- npm or yarn
-
-### Installation
+## 跑起來
 
 ```bash
-# Clone the repository
-git clone git@github.com:LiuWilson00/roy-website-2026.git
-
-# Navigate to project directory
-cd roy-website-2026
-
-# Install dependencies
-npm install
-
-# Start development server
-npm run dev
+npm ci
+npm run dev            # http://localhost:5173
+npm run build          # 產生作品摘要 → tsc → vite build
+npm run lint
+npm test               # vitest
+npm run content:check  # 內容 schema 與素材檔檢查
+npm run resume:pdf     # 履歷 PDF（中／英）→ public/resume/
 ```
 
-The app will be available at `http://localhost:5173`
+網址參數：`?debug=1`（debug 面板）、`?tier=high|mid|low|static`（強制效能分級）、`#<區域>`／`#works/<slug>`（深連結）。
 
-### Build
+## 文件
+
+| 檔案 | 內容 |
+|---|---|
+| `docs/redesign/DESIGN.md` | 設計聖經：概念、星系地圖、動態語言、token、效能預算 |
+| `docs/redesign/ENGINE.md` | 引擎手冊：怎麼寫一個區域、API、3D 資產介面、降級 |
+| `docs/redesign/REPORT.md` | 改版驗收報告：preview 網址、效能數字、已知問題、上線步驟 |
+| `docs/redesign/content-todo.md` | 還要補的事實與數字 |
+| `CLAUDE.md` | 給 AI 協作者的架構摘要與硬規則 |
+| `docs/legacy/` | 2025 舊站的設計筆記（已不適用） |
+
+## 改內容
+
+- 作品：`src/content/projects/<slug>.ts`（文案）、`src/content/media/<slug>.ts`（素材清單）、`public/media/projects/<slug>/`
+- Hero／About／各區標題／聯絡：`src/content/site.ts`
+- 經歷／技能／核心價值／聯絡方式：`src/data/resume.json`（履歷 PDF 也讀這份）
+- 改完跑 `npm run content:check`；`npm run build` 會自動重產首屏用的作品摘要（`src/content/generated/`）
+
+## 驗收工具（`tools/perf/`）
+
+先 `npm run build`，再（第一次要 `cd tools/capture && npm install`）：
 
 ```bash
-# Build for production
-npm run build
-
-# Preview production build
-npm run preview
+node tools/perf/shots.mjs        # 每一站截圖：桌機／iPhone／Android／static
+node tools/perf/checks.mjs       # i18n、鍵盤、reduced-motion、27 個案例、SEO 靜態檔
+node tools/perf/lighthouse.mjs   # Lighthouse 手機＋桌機（可帶網址量線上版）
+node tools/perf/tour.mjs         # 從頭滑到尾的展示影片（mp4）
 ```
 
-## Project Structure
+## 技術
 
-```
-src/
-├── components/
-│   ├── GlobalNav.tsx        # Navigation menu
-│   ├── IntroOverlay.tsx     # Stage 0 intro content
-│   ├── ParticleCanvas.tsx   # Main canvas + stage orchestration
-│   ├── stage1/              # Timeline & Skills components
-│   ├── stage2/              # Project Galaxy components
-│   └── stage4/              # Contact section components
-├── hooks/
-│   └── useStageComputation.ts  # Stage transition logic
-├── particles/
-│   ├── core.ts              # Particle system core
-│   ├── interpolation.ts     # Stage interpolation
-│   ├── transforms/          # Stage-specific particle transforms
-│   └── types.ts             # Type definitions
-└── utils/
-    └── math.ts              # Math utilities
-```
+React 19 · TypeScript · Vite 6 · Tailwind CSS v4 · GSAP（ScrollTrigger／SplitText／ScrambleText／DrawSVG）· Lenis · three.js＋React Three Fiber v9＋drei · vitest
 
-## Customization
+## 部署
 
-### Personal Information
-
-Edit the data files to customize content:
-
-- `src/components/stage1/data.ts` - Timeline & skills data
-- `src/components/stage2/data.ts` - Project information
-- `src/components/stage4/data.ts` - Contact links
-
-### Particle System
-
-Particle behavior can be customized in:
-
-- `src/particles/config.ts` - Particle count, colors, sizes
-- `src/particles/transforms/` - Stage-specific animations
-
-## License
-
-MIT License
-
----
-
-Built with Claude Code
+Vercel。`master` 是正式站；`redesign` 是改版整合分支（push 後有 preview 網址）。上線步驟見 `docs/redesign/REPORT.md`。

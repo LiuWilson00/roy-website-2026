@@ -105,7 +105,8 @@ function Dom() {
             {/* 目前語言的那份排前面、用主要按鈕 */}
             {(language === 'zh' ? (['zh', 'en'] as const) : (['en', 'zh'] as const)).map((lang, i) => (
               <MagneticButton key={lang} variant={i === 0 ? 'primary' : 'ghost'} href={`/resume/resume-${lang}.pdf`} download>
-                {lang === 'zh' ? s.resumeZh : s.resumeEn} ↓
+                {/* 各用自己的語言寫，標上 lang 讓讀屏用對的語音唸 */}
+                <span lang={lang === 'zh' ? 'zh-Hant' : 'en'}>{lang === 'zh' ? s.resumeZh : s.resumeEn}</span> ↓
               </MagneticButton>
             ))}
             <MagneticButton variant="ghost" href="#launch">
