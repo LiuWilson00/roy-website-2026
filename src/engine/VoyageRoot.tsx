@@ -149,7 +149,10 @@ export function Voyage({ sectors }: { sectors: readonly SectorModule[] }) {
                 />
               )}
               <div className="sector-stage">
-                <SectorContext.Provider value={def.id}>{mod ? <mod.Dom /> : null}</SectorContext.Provider>
+                <SectorContext.Provider value={def.id}>
+                  {/* 首屏以外的區域是 lazy chunk（src/sectors/index.ts） */}
+                  <Suspense fallback={null}>{mod ? <mod.Dom /> : null}</Suspense>
+                </SectorContext.Provider>
               </div>
             </section>
           )

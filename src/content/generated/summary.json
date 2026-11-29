@@ -1,0 +1,1524 @@
+{
+ "projects": [
+  {
+   "slug": "cadasu-pro",
+   "tier": "featured",
+   "order": 10,
+   "status": "ready",
+   "title": {
+    "zh": "CADASU Pro",
+    "en": "CADASU Pro"
+   },
+   "tagline": {
+    "zh": "給製造業的本機檔案 AI 助理：圖面不出門，也能用一句話找到",
+    "en": "A local-first AI assistant for manufacturers: find any drawing in a sentence, no upload"
+   },
+   "category": "desktop",
+   "system": "cadasu",
+   "period": {
+    "start": "2026-06",
+    "end": "present"
+   },
+   "experienceId": "cadasu",
+   "role": {
+    "zh": "全端工程師（主要開發者之一）",
+    "en": "Full-stack Engineer (one of the core developers)"
+   },
+   "responsibilities": [],
+   "stack": [
+    "Electron",
+    "React",
+    "TypeScript",
+    "Python",
+    "FastAPI",
+    "PostgreSQL",
+    "SQLCipher",
+    "AWS",
+    "Terraform",
+    "Playwright"
+   ],
+   "metrics": [
+    {
+     "value": "6,491",
+     "numeric": 6491,
+     "label": {
+      "zh": "我的 commit（不含 merge，2026-06 起）",
+      "en": "My commits (non-merge, since 2026-06)"
+     },
+     "confirmed": true
+    },
+    {
+     "value": "3,100+",
+     "numeric": 3100,
+     "label": {
+      "zh": "測試檔（前端＋sidecar＋雲端）",
+      "en": "Test files (desktop + sidecar + cloud)"
+     },
+     "confirmed": true
+    },
+    {
+     "value": "8",
+     "numeric": 8,
+     "label": {
+      "zh": "介面語系",
+      "en": "UI languages"
+     },
+     "confirmed": true
+    }
+   ],
+   "highlights": [
+    {
+     "zh": "本機索引＋語意搜尋，圖面不上傳",
+     "en": "Local index + semantic search, drawings never uploaded"
+    }
+   ],
+   "links": [],
+   "disclosure": "masked",
+   "body": "planet-cadasu-pro",
+   "accent": "#3DE8FF"
+  },
+  {
+   "slug": "cadasu-saas",
+   "tier": "featured",
+   "order": 20,
+   "status": "ready",
+   "title": {
+    "zh": "CADASU 雲端版（v2）",
+    "en": "CADASU Cloud (v2)"
+   },
+   "tagline": {
+    "zh": "製造業的雲端工程圖平台：AI 讀圖、品檢表、相似圖與版次比對",
+    "en": "Cloud drawing platform for manufacturers: AI reading, inspection sheets, revision diffs"
+   },
+   "category": "saas",
+   "system": "cadasu",
+   "period": {
+    "start": "2026-02",
+    "end": "2026-09"
+   },
+   "experienceId": "cadasu",
+   "role": {
+    "zh": "全端工程師（2024 年上線的平台，我 2026 年加入，負責新模組）",
+    "en": "Full-stack Engineer (joined the 2024 platform in 2026 to build new modules)"
+   },
+   "responsibilities": [],
+   "stack": [
+    "React",
+    "TypeScript",
+    "Konva",
+    "TanStack Query",
+    "Django",
+    "Celery",
+    "Channels",
+    "PostgreSQL",
+    "pgvector",
+    "AWS"
+   ],
+   "metrics": [
+    {
+     "value": "632",
+     "numeric": 632,
+     "label": {
+      "zh": "我的 commit（前端 302＋後端 330）",
+      "en": "My commits (302 frontend + 330 backend)"
+     },
+     "confirmed": true
+    },
+    {
+     "value": "19",
+     "numeric": 19,
+     "label": {
+      "zh": "AI 助手可呼叫的工具",
+      "en": "Tools the AI assistant can call"
+     },
+     "confirmed": true
+    },
+    {
+     "value": "5",
+     "numeric": 5,
+     "label": {
+      "zh": "介面語系",
+      "en": "UI languages"
+     },
+     "confirmed": true
+    }
+   ],
+   "highlights": [
+    {
+     "zh": "角色 × 資源權限，連 AI 工具都管",
+     "en": "Role × resource permissions enforced even on AI tools"
+    }
+   ],
+   "links": [],
+   "disclosure": "masked",
+   "body": "planet-cadasu-saas",
+   "accent": "#5B8CFF"
+  },
+  {
+   "slug": "ghost",
+   "tier": "featured",
+   "order": 30,
+   "status": "ready",
+   "title": {
+    "zh": "Ghost 桌面 AI 代理",
+    "en": "Ghost Desktop AI Agent"
+   },
+   "tagline": {
+    "zh": "住在桌面角落的 AI 代理，交代一句話，交回真的檔案",
+    "en": "An AI agent in the corner of your desktop: ask in a sentence, get real files back"
+   },
+   "category": "ai",
+   "period": {
+    "start": "2026-11",
+    "end": "present"
+   },
+   "experienceId": "cadasu",
+   "role": {
+    "zh": "團隊成員（功能貢獻者）：擴充平台的執行環境與開發者工具",
+    "en": "Team member (feature contributor): extension runtime and developer tooling"
+   },
+   "responsibilities": [],
+   "stack": [
+    "Electron",
+    "React",
+    "TypeScript",
+    "Rust",
+    "MCP",
+    "Docker",
+    "AWS"
+   ],
+   "metrics": [
+    {
+     "value": "13",
+     "numeric": 13,
+     "label": {
+      "zh": "合併進產品的 PR",
+      "en": "PRs merged into the product"
+     },
+     "confirmed": true
+    },
+    {
+     "value": "+8,144",
+     "numeric": 8144,
+     "label": {
+      "zh": "我在平台 repo 新增的程式行數",
+      "en": "Lines I added to the platform repo"
+     },
+     "confirmed": true
+    }
+   ],
+   "highlights": [
+    {
+     "zh": "原生執行檔擴充套件 runtime",
+     "en": "Native-binary add-on runtime"
+    }
+   ],
+   "links": [],
+   "disclosure": "masked",
+   "body": "planet-ghost",
+   "accent": "#C9B8FF"
+  },
+  {
+   "slug": "ceg-community",
+   "tier": "featured",
+   "order": 40,
+   "status": "ready",
+   "title": {
+    "zh": "全社區 住戶 App",
+    "en": "CEG Community Resident App"
+   },
+   "tagline": {
+    "zh": "公告、包裹、繳費、預約、對講，社區生活收進一支 App",
+    "en": "Announcements, parcels, fees, bookings and intercom — community life in one app"
+   },
+   "category": "mobile",
+   "period": {
+    "start": "2026-04",
+    "end": "present"
+   },
+   "experienceId": "beardo",
+   "role": {
+    "zh": "住戶端前端主力（Web＋App 殼）",
+    "en": "Lead frontend engineer for the resident app (web + native shell)"
+   },
+   "responsibilities": [],
+   "stack": [
+    "Next.js",
+    "React",
+    "TypeScript",
+    "Tailwind CSS",
+    "TanStack Query",
+    "MSW",
+    "Expo",
+    "React Native",
+    "WebRTC",
+    "Firebase"
+   ],
+   "metrics": [
+    {
+     "value": "43",
+     "numeric": 43,
+     "label": {
+      "zh": "住戶端頁面",
+      "en": "Resident-facing screens"
+     },
+     "confirmed": true
+    },
+    {
+     "value": "80",
+     "numeric": 80,
+     "label": {
+      "zh": "已接上真實後端的 API 路由",
+      "en": "API routes wired to the real backend"
+     },
+     "confirmed": true
+    },
+    {
+     "value": "287 / 304",
+     "label": {
+      "zh": "住戶端 Web 的 commit 由我提交",
+      "en": "Resident web commits authored by me"
+     },
+     "confirmed": true
+    }
+   ],
+   "highlights": [
+    {
+     "zh": "Web 本體＋Expo 殼，改畫面免送審",
+     "en": "Web core + Expo shell — UI updates skip store review"
+    }
+   ],
+   "links": [],
+   "disclosure": "masked",
+   "body": "planet-ceg-community",
+   "accent": "#FFB547"
+  },
+  {
+   "slug": "shangliu",
+   "tier": "featured",
+   "order": 50,
+   "status": "ready",
+   "title": {
+    "zh": "上流物業 租屋與代管平台",
+    "en": "UpperClass Rental & Property Management"
+   },
+   "tagline": {
+    "zh": "從找房、下訂、簽約到每月繳費報修，一條線做完",
+    "en": "From finding a home to booking, signing, paying rent and repairs — one continuous flow"
+   },
+   "category": "platform",
+   "period": {
+    "start": "2026-03",
+    "end": "2026-08"
+   },
+   "experienceId": "beardo",
+   "role": {
+    "zh": "前端負責人＋自建開發用後端（正式後端由客戶團隊維護）",
+    "en": "Frontend lead + self-built development backend (production backend owned by the client's team)"
+   },
+   "responsibilities": [],
+   "stack": [
+    "Next.js",
+    "React",
+    "TypeScript",
+    "Tailwind CSS",
+    "TanStack Query",
+    "Java",
+    "Spring Boot",
+    "NestJS",
+    "Prisma",
+    "PostgreSQL",
+    "ECPay"
+   ],
+   "metrics": [
+    {
+     "value": "94",
+     "numeric": 94,
+     "label": {
+      "zh": "前端頁面（前台 74＋後台 20）",
+      "en": "Frontend pages (74 public/app + 20 admin)"
+     },
+     "confirmed": true
+    },
+    {
+     "value": "161",
+     "numeric": 161,
+     "label": {
+      "zh": "自建後端的 API 路由",
+      "en": "API routes in my backend"
+     },
+     "confirmed": true
+    },
+    {
+     "value": "10",
+     "numeric": 10,
+     "label": {
+      "zh": "週完成現行版本",
+      "en": "Weeks to build the current version"
+     },
+     "confirmed": true
+    }
+   ],
+   "highlights": [
+    {
+     "zh": "一套前端同時對接兩個後端",
+     "en": "One frontend wired to two backends"
+    }
+   ],
+   "links": [],
+   "disclosure": "masked",
+   "body": "planet-shangliu",
+   "accent": "#E8C98A"
+  },
+  {
+   "slug": "hypelink",
+   "tier": "featured",
+   "order": 60,
+   "status": "ready",
+   "title": {
+    "zh": "HypeLink",
+    "en": "HypeLink"
+   },
+   "tagline": {
+    "zh": "3D 社群名片；我負責 Telegram mini app 與加密貨幣付款",
+    "en": "A link-in-bio with a 3D space — I added the Telegram mini app and crypto checkout"
+   },
+   "category": "web",
+   "period": {
+    "start": "2024-06",
+    "end": "2026-06"
+   },
+   "experienceId": "beardo",
+   "role": {
+    "zh": "協作的工程師：Telegram mini app、TON 付款（2024），品牌金流與資料庫 migration（2026）",
+    "en": "Collaborating engineer: Telegram mini app and TON payments (2024), brand payments and DB migrations (2026)"
+   },
+   "responsibilities": [],
+   "stack": [
+    "Next.js",
+    "React",
+    "React Three Fiber",
+    "Zustand",
+    "TON Connect",
+    "Telegram Web App",
+    "NestJS",
+    "TypeORM",
+    "MySQL"
+   ],
+   "metrics": [
+    {
+     "value": "2",
+     "numeric": 2,
+     "label": {
+      "zh": "天做出 mini app 與 TON 串接",
+      "en": "Days to ship the mini app and TON integration"
+     },
+     "confirmed": true
+    }
+   ],
+   "highlights": [
+    {
+     "zh": "Telegram mini app＋TON Connect 付款",
+     "en": "Telegram mini app + TON Connect payments"
+    }
+   ],
+   "links": [],
+   "disclosure": "masked",
+   "body": "planet-hypelink",
+   "accent": "#FF4FD8"
+  },
+  {
+   "slug": "moonhalf",
+   "tier": "archive",
+   "order": 10,
+   "status": "ready",
+   "title": {
+    "zh": "月半烘焙 線上預購系統",
+    "en": "MoonHalf Bakery Pre-order Shop"
+   },
+   "tagline": {
+    "zh": "小烘焙店的預購電商：出爐梯次、分批出貨、匯款對帳",
+    "en": "Pre-order shop for a small bakery: bake slots, split shipments, transfer checks"
+   },
+   "category": "web",
+   "period": {
+    "start": "2026-08",
+    "end": "2026-11"
+   },
+   "role": {
+    "zh": "獨立開發（設計、前後台、測試、部署）",
+    "en": "Solo developer (design, storefront, admin, tests, deployment)"
+   },
+   "responsibilities": [],
+   "stack": [
+    "Next.js",
+    "React",
+    "TypeScript",
+    "Prisma",
+    "PostgreSQL",
+    "Auth.js",
+    "Cloudflare R2",
+    "Vitest"
+   ],
+   "metrics": [],
+   "highlights": [
+    {
+     "zh": "一張購物車跨多個出爐日，自動拆批次、只匯一次款",
+     "en": "One cart across bake dates, auto-split into shipments with a single transfer"
+    }
+   ],
+   "links": [],
+   "disclosure": "masked"
+  },
+  {
+   "slug": "key-man",
+   "tier": "archive",
+   "order": 20,
+   "status": "ready",
+   "title": {
+    "zh": "key-man AI 打單工具",
+    "en": "key-man: AI-driven ERP Data Entry"
+   },
+   "tagline": {
+    "zh": "讓 AI 助理透過 MCP 把客戶單據打進桌面 ERP，寫入前先問人",
+    "en": "Lets AI assistants key customer orders into desktop ERPs over MCP — always asking first"
+   },
+   "category": "desktop",
+   "period": {
+    "start": "2026-11",
+    "end": "present"
+   },
+   "experienceId": "cadasu",
+   "role": {
+    "zh": "主要開發者",
+    "en": "Lead developer"
+   },
+   "responsibilities": [],
+   "stack": [
+    "Rust",
+    "Tauri",
+    "React",
+    "TypeScript",
+    "MCP",
+    "Playwright"
+   ],
+   "metrics": [],
+   "highlights": [
+    {
+     "zh": "前三級難度 21/21 張單通過：該存的存對、該問的停下來問",
+     "en": "All 21 test orders pass on the first three difficulty levels — saved correctly or stopped to ask"
+    }
+   ],
+   "links": [],
+   "disclosure": "masked"
+  },
+  {
+   "slug": "laushu",
+   "tier": "archive",
+   "order": 30,
+   "status": "ready",
+   "title": {
+    "zh": "Laushu 雲端記帳事務所",
+    "en": "Laushu: Cloud Platform for Accounting Firms"
+   },
+   "tagline": {
+    "zh": "會計師事務所的雲端作業平台：勞報單、收款對帳、線上開公司",
+    "en": "Cloud workspace for accounting firms: labor reports, reconciliation, company setup"
+   },
+   "category": "saas",
+   "period": {
+    "start": "2025-07",
+    "end": "2026-09"
+   },
+   "experienceId": "beardo",
+   "role": {
+    "zh": "全端工程師（技術夥伴）",
+    "en": "Full-stack Engineer (technical partner)"
+   },
+   "responsibilities": [],
+   "stack": [
+    "React",
+    "Vue",
+    "TypeScript",
+    "NestJS",
+    "TypeORM",
+    "MySQL",
+    "AWS S3"
+   ],
+   "metrics": [],
+   "highlights": [
+    {
+     "zh": "四個前端收斂成一個 React monorepo，共用 UI 與表單套件",
+     "en": "Four front ends consolidated into one React monorepo with shared UI and form packages"
+    }
+   ],
+   "links": [
+    {
+     "kind": "site",
+     "label": {
+      "zh": "官網",
+      "en": "Website"
+     },
+     "href": "https://laushu.app/"
+    }
+   ],
+   "disclosure": "public"
+  },
+  {
+   "slug": "educraft",
+   "tier": "archive",
+   "order": 40,
+   "status": "ready",
+   "title": {
+    "zh": "數位教科書編輯平台",
+    "en": "Digital Textbook Editor"
+   },
+   "tagline": {
+    "zh": "老師在瀏覽器裡用畫布排課本頁面，再直接用來上課",
+    "en": "Teachers lay out textbook pages on a canvas in the browser, then teach from them"
+   },
+   "category": "web",
+   "period": {
+    "start": "2025-11",
+    "end": "2026-03"
+   },
+   "role": {
+    "zh": "前端主要開發者",
+    "en": "Lead frontend developer"
+   },
+   "responsibilities": [],
+   "stack": [
+    "Next.js",
+    "React",
+    "TypeScript",
+    "Fabric.js",
+    "Zustand",
+    "Ant Design"
+   ],
+   "metrics": [],
+   "highlights": [
+    {
+     "zh": "一頁切成 1–6 張畫布、9 種版型，比例一致",
+     "en": "Pages split into 1–6 canvases across 9 layouts with consistent scale"
+    }
+   ],
+   "links": [],
+   "disclosure": "masked"
+  },
+  {
+   "slug": "bocchi-rock",
+   "tier": "archive",
+   "order": 50,
+   "status": "ready",
+   "title": {
+    "zh": "用講的做歌 App",
+    "en": "Talk-to-Make-a-Song App"
+   },
+   "tagline": {
+    "zh": "跟語音助理說想 cover 哪首歌，它帶你一段段錄成 demo",
+    "en": "Tell a voice assistant which song to cover; it guides you section by section to a demo"
+   },
+   "category": "ai",
+   "period": {
+    "start": "2026-10",
+    "end": "2026-10"
+   },
+   "role": {
+    "zh": "發想與主要開發者",
+    "en": "Creator and lead developer"
+   },
+   "responsibilities": [],
+   "stack": [
+    "Electron",
+    "TypeScript",
+    "React",
+    "Tone.js"
+   ],
+   "metrics": [],
+   "highlights": [
+    {
+     "zh": "語音引導錄音：預備小節、先放前兩小節、節拍器",
+     "en": "Voice-guided recording with count-ins, pre-roll and click"
+    }
+   ],
+   "links": [],
+   "disclosure": "masked"
+  },
+  {
+   "slug": "hanaline",
+   "tier": "archive",
+   "order": 60,
+   "status": "ready",
+   "title": {
+    "zh": "Hanaline 實境解謎設計平台",
+    "en": "Hanaline Location-based Puzzle Builder"
+   },
+   "tagline": {
+    "zh": "用節點流程編輯器做出實境解謎與語音導覽",
+    "en": "A node-based editor for location-based puzzles and audio walking tours"
+   },
+   "category": "platform",
+   "period": {
+    "start": "2025-06",
+    "end": "2025-11"
+   },
+   "experienceId": "beardo",
+   "role": {
+    "zh": "全端工程師（技術夥伴）",
+    "en": "Full-stack Engineer (technical partner)"
+   },
+   "responsibilities": [],
+   "stack": [
+    "React",
+    "React Flow",
+    "TypeScript",
+    "NestJS",
+    "MySQL",
+    "Google Cloud TTS"
+   ],
+   "metrics": [],
+   "highlights": [
+    {
+     "zh": "為節點編輯器加上語音導覽與文字轉語音",
+     "en": "Added audio tours and text-to-speech to the node editor"
+    }
+   ],
+   "links": [
+    {
+     "kind": "site",
+     "label": {
+      "zh": "創作者後台",
+      "en": "Creator site"
+     },
+     "href": "https://hanaline.net/creator/login"
+    }
+   ],
+   "disclosure": "public"
+  },
+  {
+   "slug": "tianwei",
+   "tier": "archive",
+   "order": 70,
+   "status": "ready",
+   "title": {
+    "zh": "田尾公路花園 觀光網站",
+    "en": "Tianwei Garden Tourism Site"
+   },
+   "tagline": {
+    "zh": "鄉鎮觀光網站，附 AI 聊天測驗推薦植物與店家",
+    "en": "A town tourism site with an AI chat quiz that recommends plants and shops"
+   },
+   "category": "web",
+   "period": {
+    "start": "2025-08",
+    "end": "2025-12"
+   },
+   "experienceId": "beardo",
+   "role": {
+    "zh": "後端與後台獨立開發、前台協作",
+    "en": "Solo backend and CMS developer, co-developer on the front end"
+   },
+   "responsibilities": [],
+   "stack": [
+    "Next.js",
+    "React",
+    "NestJS",
+    "TypeORM",
+    "MySQL",
+    "OpenAI API"
+   ],
+   "metrics": [],
+   "highlights": [
+    {
+     "zh": "AI 聊天測驗推薦植物與在地店家",
+     "en": "AI chat quiz recommending plants and local shops"
+    }
+   ],
+   "links": [],
+   "disclosure": "public"
+  },
+  {
+   "slug": "better2025",
+   "tier": "archive",
+   "order": 80,
+   "status": "ready",
+   "title": {
+    "zh": "Gummy B 線上試聽會",
+    "en": "Gummy B Online Listening Party"
+   },
+   "tagline": {
+    "zh": "模擬復古 Mac 桌面的專輯試聽網站",
+    "en": "An album listening site disguised as a retro Mac desktop"
+   },
+   "category": "campaign",
+   "period": {
+    "start": "2025-08",
+    "end": "2025-10"
+   },
+   "experienceId": "beardo",
+   "role": {
+    "zh": "獨立開發",
+    "en": "Solo developer"
+   },
+   "responsibilities": [],
+   "stack": [
+    "React",
+    "TypeScript",
+    "Vite",
+    "Zustand"
+   ],
+   "metrics": [],
+   "highlights": [
+    {
+     "zh": "輸入通行碼進到「桌面」，開資料夾聽歌看影片",
+     "en": "Enter a passcode, then open folders on the \"desktop\" to play songs and videos"
+    }
+   ],
+   "links": [],
+   "disclosure": "public"
+  },
+  {
+   "slug": "lonely-island",
+   "tier": "archive",
+   "order": 90,
+   "status": "ready",
+   "title": {
+    "zh": "Lonely Island 活動網站",
+    "en": "Lonely Island Event Site"
+   },
+   "tagline": {
+    "zh": "一日創作者聚會的活動官網與個人化邀請卡",
+    "en": "Event site and personalised invitations for a one-day creators' meetup"
+   },
+   "category": "campaign",
+   "period": {
+    "start": "2024-06",
+    "end": "2024-08"
+   },
+   "role": {
+    "zh": "獨立開發",
+    "en": "Solo developer"
+   },
+   "responsibilities": [],
+   "stack": [
+    "Next.js",
+    "React",
+    "TypeScript",
+    "Tailwind CSS"
+   ],
+   "metrics": [],
+   "highlights": [
+    {
+     "zh": "每位受邀者一頁專屬邀請卡，分享預覽動態產生",
+     "en": "A personal invitation page per guest, with dynamic share previews"
+    }
+   ],
+   "links": [],
+   "disclosure": "public"
+  },
+  {
+   "slug": "virsody",
+   "tier": "archive",
+   "order": 100,
+   "status": "ready",
+   "title": {
+    "zh": "Virsody 線上策展平台",
+    "en": "Virsody Virtual Exhibitions"
+   },
+   "tagline": {
+    "zh": "打開網頁就能佈展的 3D 虛擬展覽空間",
+    "en": "Browser-based 3D virtual exhibition spaces — no app required"
+   },
+   "category": "web",
+   "period": {
+    "start": "2025-03",
+    "end": "2025-06"
+   },
+   "experienceId": "beardo",
+   "role": {
+    "zh": "前端工程師（實景展間與後台）",
+    "en": "Frontend Engineer (real-world showrooms and admin)"
+   },
+   "responsibilities": [],
+   "stack": [
+    "Next.js",
+    "React",
+    "three.js",
+    "Matterport SDK"
+   ],
+   "metrics": [],
+   "highlights": [
+    {
+     "zh": "實景掃描展間與 3D 物件整合",
+     "en": "Combined scanned real-world spaces with 3D objects"
+    }
+   ],
+   "links": [
+    {
+     "kind": "site",
+     "label": {
+      "zh": "官網",
+      "en": "Website"
+     },
+     "href": "https://virsody.io/"
+    }
+   ],
+   "disclosure": "public"
+  },
+  {
+   "slug": "mangachat",
+   "tier": "archive",
+   "order": 110,
+   "status": "ready",
+   "title": {
+    "zh": "漫話日記",
+    "en": "MangaChat Diary"
+   },
+   "tagline": {
+    "zh": "把文字變成漫畫的社群式視覺日記教育平台",
+    "en": "An educational social diary that turns writing into comics"
+   },
+   "category": "web",
+   "period": {
+    "start": "2024-11",
+    "end": "2025-06"
+   },
+   "experienceId": "beardo",
+   "role": {
+    "zh": "前端工程師",
+    "en": "Frontend Engineer"
+   },
+   "responsibilities": [],
+   "stack": [
+    "Vue"
+   ],
+   "metrics": [],
+   "highlights": [
+    {
+     "zh": "AI 把文字日記轉成漫畫格",
+     "en": "AI turns written diary entries into comic panels"
+    }
+   ],
+   "links": [],
+   "disclosure": "public"
+  },
+  {
+   "slug": "authme",
+   "tier": "archive",
+   "order": 120,
+   "status": "ready",
+   "title": {
+    "zh": "Authme 身份驗證 Web SDK",
+    "en": "Authme Identity Verification Web SDK"
+   },
+   "tagline": {
+    "zh": "在瀏覽器完成證件辨識與人臉活體偵測的 KYC SDK",
+    "en": "A KYC SDK that runs ID-document OCR and face liveness checks in the browser"
+   },
+   "category": "sdk",
+   "period": {
+    "start": "2022-12",
+    "end": "2023-10"
+   },
+   "experienceId": "authme",
+   "role": {
+    "zh": "前端工程師",
+    "en": "Frontend Engineer"
+   },
+   "responsibilities": [],
+   "stack": [
+    "TypeScript",
+    "Angular",
+    "RxJS",
+    "WebGL",
+    "Web Worker",
+    "WASM"
+   ],
+   "metrics": [],
+   "highlights": [
+    {
+     "zh": "SDK repo 提交數最多的工程師（534 個非 merge commit）",
+     "en": "Top committer on the SDK repo (534 non-merge commits)"
+    }
+   ],
+   "links": [
+    {
+     "kind": "site",
+     "label": {
+      "zh": "公司官網",
+      "en": "Company site"
+     },
+     "href": "https://authme.com/"
+    }
+   ],
+   "disclosure": "public"
+  },
+  {
+   "slug": "icybox",
+   "tier": "archive",
+   "order": 130,
+   "status": "ready",
+   "title": {
+    "zh": "Icybox 品牌官網與後台",
+    "en": "Icybox Brand Site & CMS"
+   },
+   "tagline": {
+    "zh": "德國電腦週邊品牌的多語系官網與產品管理後台",
+    "en": "Multilingual site and product CMS for a German PC-accessories brand"
+   },
+   "category": "web",
+   "period": {
+    "start": "2023-11",
+    "end": "2024-11"
+   },
+   "experienceId": "aiboda",
+   "role": {
+    "zh": "資深全端工程師",
+    "en": "Senior Full-stack Engineer"
+   },
+   "responsibilities": [],
+   "stack": [
+    "Laravel",
+    "PHP",
+    "MySQL",
+    "Vue",
+    "React",
+    "AWS S3",
+    "Python"
+   ],
+   "metrics": [],
+   "highlights": [
+    {
+     "zh": "後端 repo 一半以上的 commit 由我提交",
+     "en": "Authored over half of the backend repo's commits"
+    }
+   ],
+   "links": [],
+   "disclosure": "masked"
+  },
+  {
+   "slug": "customs-forms",
+   "tier": "archive",
+   "order": 140,
+   "status": "ready",
+   "title": {
+    "zh": "海關表單產製系統",
+    "en": "Customs Form Generator"
+   },
+   "tagline": {
+    "zh": "用 NLP 把品名自動歸類，產出不同格式的海關表單",
+    "en": "NLP classifies item descriptions and generates customs forms in multiple formats"
+   },
+   "category": "desktop",
+   "period": {
+    "start": "2023",
+    "end": "2023"
+   },
+   "role": {
+    "zh": "開發者",
+    "en": "Developer"
+   },
+   "responsibilities": [],
+   "stack": [
+    "Electron",
+    "TypeScript"
+   ],
+   "metrics": [],
+   "highlights": [
+    {
+     "zh": "自然語言品名自動歸到指定類別",
+     "en": "Free-text item names mapped to required categories automatically"
+    }
+   ],
+   "links": [],
+   "disclosure": "masked"
+  },
+  {
+   "slug": "hr",
+   "tier": "archive",
+   "order": 150,
+   "status": "ready",
+   "title": {
+    "zh": "政府機關差勤系統",
+    "en": "Government HR & Attendance System"
+   },
+   "tagline": {
+    "zh": "政府機關的差勤、線上簽核、薪資與總務系統",
+    "en": "Attendance, e-approvals, payroll and admin for a government agency"
+   },
+   "category": "internal",
+   "period": {
+    "start": "2018-09",
+    "end": "2019-11"
+   },
+   "experienceId": "huanji",
+   "role": {
+    "zh": "工程師",
+    "en": "Engineer"
+   },
+   "responsibilities": [],
+   "stack": [
+    "C#",
+    "ASP.NET MVC",
+    "MS SQL",
+    "IIS"
+   ],
+   "metrics": [],
+   "highlights": [
+    {
+     "zh": "差勤、簽核、薪資整合在一套系統",
+     "en": "Attendance, approvals and payroll in one system"
+    }
+   ],
+   "links": [],
+   "disclosure": "masked"
+  },
+  {
+   "slug": "game-platform-a",
+   "tier": "archive",
+   "order": 200,
+   "status": "ready",
+   "title": {
+    "zh": "線上遊戲平台 A",
+    "en": "Online Game Platform A"
+   },
+   "tagline": {
+    "zh": "多款自製即時遊戲的線上平台前端",
+    "en": "Front end for an online platform of in-house real-time games"
+   },
+   "category": "igaming",
+   "period": {
+    "start": "2023-11",
+    "end": "2026-01"
+   },
+   "experienceId": "yuntong",
+   "role": {
+    "zh": "資深前端工程師",
+    "en": "Senior Frontend Engineer"
+   },
+   "responsibilities": [],
+   "stack": [
+    "Next.js",
+    "React",
+    "RxJS",
+    "P5.js",
+    "Three.js",
+    "GSAP"
+   ],
+   "metrics": [],
+   "highlights": [
+    {
+     "zh": "多款即時遊戲的前端開發",
+     "en": "Built front ends for multiple real-time games"
+    }
+   ],
+   "links": [],
+   "disclosure": "anonymous"
+  },
+  {
+   "slug": "game-center",
+   "tier": "archive",
+   "order": 210,
+   "status": "ready",
+   "title": {
+    "zh": "即時互動遊戲站",
+    "en": "Real-time Game Hub"
+   },
+   "tagline": {
+    "zh": "單一帳號玩遍多款即時互動遊戲的綜合站台",
+    "en": "One account across a hub of real-time interactive games"
+   },
+   "category": "igaming",
+   "period": {
+    "start": "2020-05",
+    "end": "2022-12"
+   },
+   "experienceId": "poyue",
+   "role": {
+    "zh": "前端主管",
+    "en": "Frontend Team Lead"
+   },
+   "responsibilities": [],
+   "stack": [
+    "React",
+    "Canvas",
+    "WebSocket"
+   ],
+   "metrics": [],
+   "highlights": [
+    {
+     "zh": "共用帳號與遊戲幣，遊戲以獨立服務接入不同平台",
+     "en": "Shared account and currency; each game plugs into platforms as its own service"
+    }
+   ],
+   "links": [],
+   "disclosure": "anonymous"
+  },
+  {
+   "slug": "crypto-exchange",
+   "tier": "archive",
+   "order": 220,
+   "status": "ready",
+   "title": {
+    "zh": "虛擬貨幣交易平台",
+    "en": "Crypto Trading Platform"
+   },
+   "tagline": {
+    "zh": "現貨與合約交易的網頁與手機介面",
+    "en": "Web and mobile trading UI for spot and futures"
+   },
+   "category": "igaming",
+   "period": {
+    "start": "2020-05",
+    "end": "2022-12"
+   },
+   "experienceId": "poyue",
+   "role": {
+    "zh": "前端開發",
+    "en": "Frontend development"
+   },
+   "responsibilities": [],
+   "stack": [
+    "React",
+    "Node.js",
+    "WebSocket"
+   ],
+   "metrics": [],
+   "highlights": [
+    {
+     "zh": "WebSocket 即時行情與掛單簿",
+     "en": "Real-time prices and order book over WebSocket"
+    }
+   ],
+   "links": [],
+   "disclosure": "anonymous"
+  },
+  {
+   "slug": "sports-data-platform",
+   "tier": "archive",
+   "order": 230,
+   "status": "ready",
+   "title": {
+    "zh": "運動數據平台",
+    "en": "Sports Data Platform"
+   },
+   "tagline": {
+    "zh": "可換品牌的運動賽事數據平台，網頁與 App 同一套",
+    "en": "A white-label sports data platform — one codebase for web and app"
+   },
+   "category": "igaming",
+   "period": {
+    "start": "2020-12",
+    "end": "2022-04"
+   },
+   "experienceId": "poyue",
+   "role": {
+    "zh": "前端開發",
+    "en": "Frontend development"
+   },
+   "responsibilities": [],
+   "stack": [
+    "React",
+    "React Native",
+    "Swift"
+   ],
+   "metrics": [],
+   "highlights": [
+    {
+     "zh": "同一份程式組出多個品牌版本",
+     "en": "Multiple brand editions built from one codebase"
+    }
+   ],
+   "links": [],
+   "disclosure": "anonymous"
+  },
+  {
+   "slug": "realtime-chat",
+   "tier": "archive",
+   "order": 240,
+   "status": "ready",
+   "title": {
+    "zh": "即時聊天服務",
+    "en": "Real-time Chat Service"
+   },
+   "tagline": {
+    "zh": "以獨立服務掛進多個產品的跨平台聊天與客服系統",
+    "en": "A cross-platform chat and support service that plugs into multiple products"
+   },
+   "category": "igaming",
+   "period": {
+    "start": "2020-05",
+    "end": "2022-12"
+   },
+   "experienceId": "poyue",
+   "role": {
+    "zh": "規劃與開發",
+    "en": "Design and development"
+   },
+   "responsibilities": [],
+   "stack": [
+    "React",
+    "React Native",
+    "WebSocket"
+   ],
+   "metrics": [],
+   "highlights": [
+    {
+     "zh": "低耦合：一個聊天服務接進多個產品",
+     "en": "Loosely coupled: one chat service for many products"
+    }
+   ],
+   "links": [],
+   "disclosure": "anonymous"
+  },
+  {
+   "slug": "admin-console",
+   "tier": "archive",
+   "order": 250,
+   "status": "ready",
+   "title": {
+    "zh": "共用管理後台框架",
+    "en": "Shared Admin Console Framework"
+   },
+   "tagline": {
+    "zh": "照樣板快速長出新模組的共用後台框架",
+    "en": "A shared admin framework that grows new modules from templates"
+   },
+   "category": "igaming",
+   "period": {
+    "start": "2021",
+    "end": "2021"
+   },
+   "experienceId": "poyue",
+   "role": {
+    "zh": "前端框架建置",
+    "en": "Frontend framework build-out"
+   },
+   "responsibilities": [],
+   "stack": [
+    "Vue",
+    "Node.js",
+    "MySQL"
+   ],
+   "metrics": [],
+   "highlights": [
+    {
+     "zh": "新功能照樣板擴充，操作一致",
+     "en": "New features follow one template for a consistent UI"
+    }
+   ],
+   "links": [],
+   "disclosure": "anonymous"
+  }
+ ],
+ "covers": {
+  "cadasu-pro": {
+   "id": "chat-drawing",
+   "kind": "screenshot",
+   "src": "/media/projects/cadasu-pro/01-chat-drawing.webp",
+   "width": 1920,
+   "height": 1200,
+   "frame": "desktop",
+   "alt": {
+    "zh": "CADASU Pro 主畫面：左側向 AI 助理詢問法蘭盤圖面與上次報價，回覆以表格整理圖號、材質、單價與交期，右側同步開啟該工程圖的預覽",
+    "en": "CADASU Pro main view: asking the AI assistant for a flange drawing and its last quote; the reply tabulates part number, material, unit price and lead time while the engineering drawing opens in the right-hand preview"
+   },
+   "demoData": true
+  },
+  "cadasu-saas": {
+   "id": "inspection-sheet",
+   "kind": "screenshot",
+   "src": "/media/projects/cadasu-saas/01-inspection-sheet.webp",
+   "width": 1920,
+   "height": 1200,
+   "frame": "browser",
+   "alt": {
+    "zh": "品檢表頁：左側法蘭工程圖上每個尺寸旁標著藍色編號球標，右側表格列出各球標的圖面位置、類別、公稱尺寸、公差與數量，下方有自動辨識全圖與下載品檢表按鈕",
+    "en": "Inspection sheet view: a flange drawing with numbered blue balloons beside each dimension, and a table on the right listing every balloon with its zone, type, nominal size, tolerance and quantity, plus buttons to auto-detect the whole drawing and download the sheet"
+   },
+   "demoData": true
+  },
+  "ghost": {
+   "id": "panel-chat",
+   "kind": "screenshot",
+   "src": "/media/projects/ghost/01-panel-chat.webp",
+   "width": 1920,
+   "height": 1200,
+   "frame": "desktop",
+   "alt": {
+    "zh": "Ghost 對話面板：使用者請小鬼擬報價回信，回覆附上草稿與找到的合約兩張成果卡，下方一件背景工作進度 40%；上方是等使用者回答的提問，右側列出進行中的工作與做好的東西",
+    "en": "Ghost chat panel: the user asks for a quote reply; the answer carries a draft and a set of found contracts as result cards, with a background task at 40% below; pending questions sit on top, and running tasks and finished results are listed on the right"
+   },
+   "demoData": true
+  },
+  "ceg-community": {
+   "id": "home",
+   "kind": "screenshot",
+   "src": "/media/projects/ceg-community/01-home.webp",
+   "width": 780,
+   "height": 1688,
+   "frame": "phone",
+   "alt": {
+    "zh": "住戶 App 首頁：社區與戶號切換、對講機／包裹／公設預約／繳費四張捷徑卡與最新社區公告",
+    "en": "Resident app home: community and unit switcher, four shortcut cards (intercom, parcels, facility booking, fees) and the latest bulletins"
+   },
+   "demoData": true
+  },
+  "shangliu": {
+   "id": "home",
+   "kind": "screenshot",
+   "src": "/media/projects/shangliu/01-home.webp",
+   "width": 1920,
+   "height": 1200,
+   "frame": "browser",
+   "alt": {
+    "zh": "上流物業前台首頁：深色室內照片主視覺、品牌標語，下方是日租／月租切換的房源搜尋列",
+    "en": "UpperClass storefront home: dark interior hero with the brand tagline and a daily / monthly rental search bar"
+   },
+   "demoData": true
+  },
+  "hypelink": {
+   "id": "brand-page",
+   "kind": "screenshot",
+   "src": "/media/projects/hypelink/01-brand-page.webp",
+   "width": 1920,
+   "height": 1200,
+   "frame": "browser",
+   "alt": {
+    "zh": "HypeLink 品牌頁在桌面瀏覽器的樣子：漸層背景中央是手機比例的卡片，有頭像、社群捷徑、介紹文字與一個自動旋轉的 3D 房間預覽",
+    "en": "HypeLink brand page on desktop: a phone-sized card on a gradient backdrop with avatar, social shortcuts, intro text and an auto-rotating 3D room preview"
+   },
+   "demoData": true
+  },
+  "moonhalf": {
+   "id": "storefront",
+   "kind": "screenshot",
+   "src": "/media/projects/moonhalf/01-storefront.webp",
+   "width": 1920,
+   "height": 1200,
+   "frame": "browser",
+   "alt": {
+    "zh": "前台首頁：出爐日曆列出未來幾天的宅配與自取梯次和剩餘份數，下方是開放預購的商品卡",
+    "en": "Storefront home: a bake calendar listing upcoming delivery and pickup slots with remaining capacity, above the pre-order product grid"
+   },
+   "demoData": true
+  },
+  "key-man": {
+   "id": "wizard-hello",
+   "kind": "screenshot",
+   "src": "/media/projects/key-man/01-wizard-hello.webp",
+   "width": 1920,
+   "height": 1200,
+   "frame": "desktop",
+   "alt": {
+    "zh": "key-man 的開始使用精靈歡迎頁：像素風鑰匙吉祥物與「寫進 ERP 前一定先問你」",
+    "en": "key-man onboarding wizard welcome screen with a pixel-art key mascot and the promise to always ask before writing to the ERP"
+   },
+   "demoData": true
+  },
+  "laushu": {
+   "id": "landing",
+   "kind": "screenshot",
+   "src": "/media/projects/laushu/01-landing.webp",
+   "width": 1920,
+   "height": 1200,
+   "frame": "browser",
+   "alt": {
+    "zh": "Laushu 勞贖官網首頁：打造未來雲端事務所",
+    "en": "Laushu marketing site hero: the cloud office for accounting firms"
+   },
+   "demoData": true
+  },
+  "educraft": {
+   "id": "editor-canvas",
+   "kind": "screenshot",
+   "src": "/media/projects/educraft/01-editor-canvas.webp",
+   "width": 1920,
+   "height": 1200,
+   "frame": "browser",
+   "alt": {
+    "zh": "EduCraft 畫布編輯器：中央是一頁「月相是怎麼形成的？」的自然課教材，地球被選取並浮出物件工具列，左側是圖案工具的形狀、顏色、邊框與透明度設定，下方是頁面縮圖列",
+    "en": "EduCraft canvas editor: a science lesson page on moon phases in the centre with the Earth shape selected and its floating object toolbar, the shape tool drawer (shapes, fill, border, opacity) on the left and the page thumbnail strip below"
+   },
+   "demoData": true
+  },
+  "hanaline": {
+   "id": "node-graph",
+   "kind": "screenshot",
+   "src": "/media/projects/hanaline/13-node-graph.webp",
+   "width": 1920,
+   "height": 1200,
+   "frame": "browser",
+   "alt": {
+    "zh": "章節內的劇情與答題分支節點圖",
+    "en": "Story and quiz branching graph inside a chapter"
+   },
+   "demoData": true
+  },
+  "better2025": {
+   "id": "login",
+   "kind": "screenshot",
+   "src": "/media/projects/better2025/01-login.webp",
+   "width": 1920,
+   "height": 1200,
+   "frame": "browser",
+   "alt": {
+    "zh": "試聽會入口：復古桌面風格的通行碼登入視窗",
+    "en": "Listening-party entrance: retro desktop style passcode window"
+   },
+   "demoData": true
+  },
+  "lonely-island": {
+   "id": "home",
+   "kind": "screenshot",
+   "src": "/media/projects/lonely-island/01-home.webp",
+   "width": 1920,
+   "height": 1200,
+   "frame": "browser",
+   "alt": {
+    "zh": "Lonely Island 活動官網首頁：粉綠配色的插畫主視覺與活動日期、場地、報名連結",
+    "en": "Lonely Island event site home page: pastel illustrated key visual with the event date, venue and sign-up link"
+   },
+   "demoData": true
+  },
+  "virsody": {
+   "id": "exhibition-3d",
+   "kind": "screenshot",
+   "src": "/media/projects/virsody/12-exhibition-3d.webp",
+   "width": 1920,
+   "height": 1200,
+   "frame": "browser",
+   "alt": {
+    "zh": "瀏覽器裡的 3D 線上展間",
+    "en": "In-browser 3D virtual gallery"
+   },
+   "demoData": true
+  },
+  "mangachat": {
+   "id": "landing",
+   "kind": "screenshot",
+   "src": "/media/projects/mangachat/01-landing.webp",
+   "width": 1920,
+   "height": 1200,
+   "frame": "browser",
+   "alt": {
+    "zh": "MangaChat 漫話日記的遊戲化地圖首頁",
+    "en": "MangaChat gamified map home screen"
+   },
+   "demoData": true
+  },
+  "authme": {
+   "id": "landing",
+   "kind": "screenshot",
+   "src": "/media/projects/authme/01-landing.webp",
+   "width": 1920,
+   "height": 1200,
+   "frame": "browser",
+   "alt": {
+    "zh": "Authme 官網首頁：AI 身分驗證與 KYC 解決方案",
+    "en": "Authme marketing site: AI identity verification and KYC"
+   },
+   "demoData": true
+  }
+ }
+}

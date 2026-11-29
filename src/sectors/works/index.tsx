@@ -6,7 +6,8 @@
  */
 import { lazy, Suspense, useRef } from 'react'
 import type { BodyId, Project } from '../../content'
-import { confirmedMetrics, featuredProjects, getProject, getSector, site } from '../../content'
+import { getSector, site } from '../../content'
+import { confirmedMetrics, featuredProjects, getProject } from '../../content/catalog'
 import {
   BODY_ANCHORS,
   bodyAccent,

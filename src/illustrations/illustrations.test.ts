@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { archiveProjects, featuredProjects } from '../content'
+import { archiveProjects, featuredProjects } from '../content/full'
 import { edgePath, node, validateArch } from './arch'
 import { archSpecs } from './archSpecs'
 import { glyphKindOf } from './glyphKinds'

@@ -5,7 +5,8 @@
  * 博弈類用同一種暗色調、不特別標示、不放連結與截圖（只有抽象線框）。
  */
 import { Suspense, useEffect, useMemo, useRef, useState } from 'react'
-import { archiveProjects, getMedia, getSector, site, type Project } from '../../content'
+import { getSector, site, type Project } from '../../content'
+import { archiveProjects, getCover } from '../../content/catalog'
 import { gsap, guide, motion, sectorTitleId, useEnterTimeline, useSectorProgress, useTier, type SectorModule } from '../../engine'
 import { useLanguage, useLocalize } from '../../i18n'
 import { Glyph, glyphKindOf } from '../../illustrations'
@@ -40,8 +41,7 @@ const periodText = (p: Project, now: string) => {
 function Thumb({ project }: { project: Project }) {
   const { language } = useLanguage()
   const l = useLocalize()
-  const media = getMedia(project.slug)
-  const cover = project.disclosure === 'anonymous' ? undefined : (media.items.find((m) => m.id === media.coverId) ?? media.items.find((m) => m.kind === 'screenshot'))
+  const cover = getCover(project.slug)
   if (cover) {
     return (
       <div className="belt-thumb">

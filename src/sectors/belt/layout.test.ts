@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { archiveProjects } from '../../content'
+import { archiveProjects } from '../../content/catalog'
 import { BELT_FILTERS, beltLayout, matchesFilter, seeded, sortByRecency, yearOf } from './layout'
 
 describe('belt layout', () => {

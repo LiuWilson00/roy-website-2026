@@ -4,7 +4,9 @@
  * featured 與 archive 共用：archive 沒有 story，只有重點＋畫面。
  */
 import { Suspense, useEffect, useRef, useState } from 'react'
-import { archiveProjects, confirmedMetrics, featuredProjects, getMedia, getProject, type MediaItem, type Project } from '../../content'
+import type { MediaItem, Project } from '../../content'
+import { confirmedMetrics } from '../../content/catalog'
+import { archiveProjects, featuredProjects, getMedia, getProject } from '../../content/full'
 import { gsap, motion, useGSAP, useReducedMotion } from '../../engine'
 import { useLanguage, useLocalize } from '../../i18n'
 import { Glyph, glyphKindOf, themeIllustrations } from '../../illustrations'

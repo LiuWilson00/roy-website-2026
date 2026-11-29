@@ -6,7 +6,7 @@
  */
 import Lenis from 'lenis'
 import type { BodyId, SectorId } from '../content/schema'
-import { SECTORS, featuredProjects } from '../content'
+import { SECTORS, PLANETS } from '../content'
 import { bodyAccent } from './galaxy'
 import { gsap, ScrollTrigger } from './gsap'
 import {
@@ -189,7 +189,7 @@ function resolveStation(target: string): Station | null {
   const { layout } = state
   const sector = layout.sectors.find((x) => x.id === target)
   if (sector) return sector.stations[0] ?? null
-  const bodyId = featuredProjects.find((p) => p.slug === target)?.body ?? target
+  const bodyId = PLANETS.find((p) => p.slug === target)?.body ?? target
   return (
     layout.stations.find((st) => st.key === bodyId) ??
     layout.stations.find((st) => bodySlug(st.key) === target) ??
@@ -260,7 +260,7 @@ export const voyage = {
   /** 站對應的專案 slug（作品星球才有） */
   stationSlug(st: Station | null = state.station): string | null {
     if (!st?.bodyId || st.sectorId !== 'works') return null
-    return featuredProjects.find((p) => p.body === st.bodyId)?.slug ?? bodySlug(st.bodyId)
+    return PLANETS.find((p) => p.body === st.bodyId)?.slug ?? bodySlug(st.bodyId)
   },
   bodyOfSlug(slug: string): BodyId | null {
     return (resolveStation(slug)?.bodyId as BodyId | undefined) ?? null

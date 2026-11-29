@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { featuredProjects } from '../../content'
+import { featuredProjects } from '../../content/catalog'
 import { formatPeriod, splitMetric } from './format'
 
 describe('works format', () => {
