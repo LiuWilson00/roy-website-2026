@@ -1,4 +1,373 @@
 {
+ "desktop": {
+  "checks": [
+   {
+    "name": "launch：居民沒有壓在面板上",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "name": "launch：看得到居民",
+    "ok": true,
+    "note": "plankton, tender, pad-tug, scout"
+   },
+   {
+    "name": "origin：居民沒有壓在面板上",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "name": "origin：看得到居民",
+    "ok": true,
+    "note": "plankton, jelly"
+   },
+   {
+    "name": "trail：居民沒有壓在面板上",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "name": "trail：看得到居民",
+    "ok": true,
+    "note": "plankton, hauler, scout, jelly"
+   },
+   {
+    "name": "constellation：居民沒有壓在面板上",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "name": "constellation：看得到居民",
+    "ok": true,
+    "note": "plankton, hauler, ark, whale"
+   },
+   {
+    "name": "planet-cadasu-pro：居民沒有壓在面板上",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "name": "planet-cadasu-pro：看得到居民",
+    "ok": true,
+    "note": "hauler, scout, pip, survey-drone, sync-shuttle, lantern-ferry"
+   },
+   {
+    "name": "planet-cadasu-pro：點得到 survey-drone",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "name": "planet-cadasu-pro：台詞（en）",
+    "ok": true,
+    "note": "// SURVEY DRONETolerance ±0.02. Pass.Tolerance ±0.02. Pass."
+   },
+   {
+    "name": "planet-cadasu-saas：居民沒有壓在面板上",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "name": "planet-cadasu-saas：看得到居民",
+    "ok": true,
+    "note": "pip, survey-drone, sync-shuttle"
+   },
+   {
+    "name": "planet-cadasu-saas：點得到 sync-shuttle",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "name": "planet-cadasu-saas：台詞（en）",
+    "ok": true,
+    "note": "// SYNC SHUTTLESynced. Zero conflicts.Synced. Zero conflicts"
+   },
+   {
+    "name": "planet-ghost：居民沒有壓在面板上",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "name": "planet-ghost：看得到居民",
+    "ok": true,
+    "note": "wisp, hauler, scout, pip, ring-butler"
+   },
+   {
+    "name": "planet-ghost：點得到 wisp",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "name": "planet-ghost：台詞（en）",
+    "ok": true,
+    "note": "// WISPCall me when you need a hand.Call me when you need a "
+   },
+   {
+    "name": "planet-ceg-community：居民沒有壓在面板上",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "name": "planet-ceg-community：看得到居民",
+    "ok": true,
+    "note": "hauler, scout, jelly, lantern-ferry, ledger-freighter"
+   },
+   {
+    "name": "planet-ceg-community：點得到 lantern-ferry",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "name": "planet-ceg-community：台詞（en）",
+    "ok": true,
+    "note": "// LANTERN FERRYThere is a notice tonight.There is a notice "
+   },
+   {
+    "name": "planet-shangliu：居民沒有壓在面板上",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "name": "planet-shangliu：看得到居民",
+    "ok": true,
+    "note": "hauler, scout, ring-butler, exhibit-buoy"
+   },
+   {
+    "name": "planet-shangliu：點得到 ring-butler",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "name": "planet-shangliu：台詞（en）",
+    "ok": true,
+    "note": "// RING BUTLERThis ring is spotless.This ring is spotless."
+   },
+   {
+    "name": "planet-laushu：居民沒有壓在面板上",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "name": "planet-laushu：看得到居民",
+    "ok": true,
+    "note": "link-courier, hauler, scout, ledger-freighter"
+   },
+   {
+    "name": "planet-laushu：點得到 ledger-freighter",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "name": "planet-laushu：台詞（en）",
+    "ok": true,
+    "note": "// LEDGER FREIGHTERThat slip is reconciled.That slip is reco"
+   },
+   {
+    "name": "planet-virsody：居民沒有壓在面板上",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "name": "planet-virsody：看得到居民",
+    "ok": true,
+    "note": "hauler, scout, exhibit-buoy, rock-miner"
+   },
+   {
+    "name": "planet-virsody：點得到 exhibit-buoy",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "name": "planet-virsody：台詞（en）",
+    "ok": true,
+    "note": "// EXHIBIT BUOYDo not touch the exhibits. Except me.Do not t"
+   },
+   {
+    "name": "planet-hypelink：居民沒有壓在面板上",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "name": "planet-hypelink：看得到居民",
+    "ok": true,
+    "note": "plankton, link-courier, hauler, scout, tender, jelly, rock-miner"
+   },
+   {
+    "name": "planet-hypelink：點得到 link-courier",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "name": "belt：居民沒有壓在面板上",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "name": "belt：看得到居民",
+    "ok": true,
+    "note": "plankton, hauler, scout, tender, jelly, rock-miner"
+   },
+   {
+    "name": "signal：居民沒有壓在面板上",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "name": "signal：看得到居民",
+    "ok": true,
+    "note": "plankton, hauler, tender, scout, jelly, dock-hand"
+   },
+   {
+    "name": "作品星球的台詞泡泡（至少 7／8）",
+    "ok": true,
+    "note": "7/8"
+   },
+   {
+    "name": "console 沒有錯",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "name": "打招呼鈕在有可點居民時出現",
+    "ok": true,
+    "note": "GWave to the Glow Jelly"
+   },
+   {
+    "name": "打招呼鈕的名稱包含看得到的字與居民名稱",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "name": "G 鍵會招呼到居民",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "name": "打招呼鈕會招呼到居民",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "name": "第一次離開 origin：有船來打招呼",
+    "ok": true,
+    "note": "[{\"type\":\"encounter:start\",\"encounter\":\"flash\",\"kind\":\"scout\"}]"
+   }
+  ],
+  "seenAt": {
+   "launch": [
+    "plankton",
+    "tender",
+    "pad-tug",
+    "scout"
+   ],
+   "origin": [
+    "plankton",
+    "jelly"
+   ],
+   "trail": [
+    "plankton",
+    "hauler",
+    "scout",
+    "jelly"
+   ],
+   "constellation": [
+    "plankton",
+    "hauler",
+    "ark",
+    "whale"
+   ],
+   "planet-cadasu-pro": [
+    "hauler",
+    "scout",
+    "pip",
+    "survey-drone",
+    "sync-shuttle",
+    "lantern-ferry"
+   ],
+   "planet-cadasu-saas": [
+    "pip",
+    "survey-drone",
+    "sync-shuttle"
+   ],
+   "planet-ghost": [
+    "wisp",
+    "hauler",
+    "scout",
+    "pip",
+    "ring-butler"
+   ],
+   "planet-ceg-community": [
+    "hauler",
+    "scout",
+    "jelly",
+    "lantern-ferry",
+    "ledger-freighter"
+   ],
+   "planet-shangliu": [
+    "hauler",
+    "scout",
+    "ring-butler",
+    "exhibit-buoy"
+   ],
+   "planet-laushu": [
+    "link-courier",
+    "hauler",
+    "scout",
+    "ledger-freighter"
+   ],
+   "planet-virsody": [
+    "hauler",
+    "scout",
+    "exhibit-buoy",
+    "rock-miner"
+   ],
+   "planet-hypelink": [
+    "plankton",
+    "link-courier",
+    "hauler",
+    "scout",
+    "tender",
+    "jelly",
+    "rock-miner"
+   ],
+   "belt": [
+    "plankton",
+    "hauler",
+    "scout",
+    "tender",
+    "jelly",
+    "rock-miner"
+   ],
+   "signal": [
+    "plankton",
+    "hauler",
+    "tender",
+    "scout",
+    "jelly",
+    "dock-hand"
+   ]
+  },
+  "seenKinds": [
+   "tender",
+   "pad-tug",
+   "plankton",
+   "scout",
+   "jelly",
+   "hauler",
+   "whale",
+   "ark",
+   "pip",
+   "survey-drone",
+   "sync-shuttle",
+   "lantern-ferry",
+   "wisp",
+   "ring-butler",
+   "ledger-freighter",
+   "exhibit-buoy",
+   "link-courier",
+   "rock-miner",
+   "dock-hand"
+  ]
+ },
  "iphone": {
   "checks": [
    {
@@ -119,7 +488,7 @@
    {
     "name": "planet-ceg-community：台詞（zh）",
     "ok": true,
-    "note": "// LANTERN FERRY包裹到了，請簽收。包裹到了，請簽收。"
+    "note": "// LANTERN FERRY今晚社區有公告喔。今晚社區有公告喔。"
    },
    {
     "name": "planet-shangliu：居民沒有壓在面板上",
@@ -139,7 +508,7 @@
    {
     "name": "planet-shangliu：台詞（zh）",
     "ok": true,
-    "note": "// RING BUTLER這一圈，一塵不染。這一圈，一塵不染。"
+    "note": "// RING BUTLER已為您預約完成。已為您預約完成。"
    },
    {
     "name": "planet-laushu：居民沒有壓在面板上",
@@ -229,7 +598,12 @@
    {
     "name": "打招呼鈕在有可點居民時出現",
     "ok": true,
-    "note": "跟環帶管家打招呼"
+    "note": "G打招呼：環帶管家"
+   },
+   {
+    "name": "打招呼鈕的名稱包含看得到的字與居民名稱",
+    "ok": true,
+    "note": ""
    },
    {
     "name": "打招呼鈕會招呼到居民",
@@ -324,7 +698,8 @@
    "ledger-freighter",
    "exhibit-buoy",
    "link-courier",
-   "rock-miner"
+   "rock-miner",
+   "dock-hand"
   ]
  },
  "android": {
@@ -387,7 +762,7 @@
    {
     "name": "planet-cadasu-pro：台詞（en）",
     "ok": true,
-    "note": "// SURVEY DRONEI can find that drawing.I can find that drawi"
+    "note": "// SURVEY DRONETolerance ±0.02. Pass.Tolerance ±0.02. Pass."
    },
    {
     "name": "planet-cadasu-saas：居民沒有壓在面板上",
@@ -447,7 +822,7 @@
    {
     "name": "planet-ceg-community：台詞（en）",
     "ok": true,
-    "note": "// LANTERN FERRYThere is a notice tonight.There is a notice "
+    "note": "// LANTERN FERRYParcel arrived. Please sign.Parcel arrived. "
    },
    {
     "name": "planet-shangliu：居民沒有壓在面板上",
@@ -507,7 +882,7 @@
    {
     "name": "planet-virsody：台詞（en）",
     "ok": true,
-    "note": "// EXHIBIT BUOYNext room, this way.Next room, this way."
+    "note": "// EXHIBIT BUOYDo not touch the exhibits. Except me.Do not t"
    },
    {
     "name": "planet-hypelink：居民沒有壓在面板上",
@@ -557,7 +932,12 @@
    {
     "name": "打招呼鈕在有可點居民時出現",
     "ok": true,
-    "note": "Wave to the Wisp"
+    "note": "GWave to the Wisp"
+   },
+   {
+    "name": "打招呼鈕的名稱包含看得到的字與居民名稱",
+    "ok": true,
+    "note": ""
    },
    {
     "name": "打招呼鈕會招呼到居民",

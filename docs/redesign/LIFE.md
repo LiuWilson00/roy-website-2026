@@ -194,8 +194,8 @@
 | `public/models/life/creatures.glb` | `Whale`、`Jelly`、`Pip` ＋ `Whale_LOD1`、`Jelly_LOD1` | 200 KB（MW-25 前 150；實際 178） | 離開 launch 之後（origin 就有水母，比原訂的 trail 早） |
 | `public/models/life/locals.glb` | `SurveyDrone`、`SyncShuttle`、`LanternFerry`、`RingButler`、`LedgerFreighter`、`ExhibitBuoy`、`RockMiner`、`DockHand` | 110 KB（MW-25 前 130；實際 90） | 進到星雲（constellation）之後（或直接跳到後面的區域時） |
 | `public/models/life/iris-parts.glb` | 12 個可換零件（§3.3） | 110 KB（實際 66） | 機庫第一次打開，或存檔的外觀用了非標準零件（那就跟 IRIS 一起載） |
-| `public/models/life/cards/<kind>.webp` ×19 | 收集冊圖：256×256、透明底、三分之二側面、該居民的代表色 | 每張 ≤ 10 KB（19 張合計 144） | 收集冊打開；`low` tier 當 billboard |
-| **合計** | | **≤ 690 KB**（實際 646）→ `public/models/` 實際 1.96 MB／上限 2.5 MB | |
+| `public/models/life/cards/<kind>.webp` ×19 | 收集冊圖：256×256、透明底、三分之二側面、該居民的代表色 | 每張 ≤ 10 KB（19 張合計約 100） | 收集冊打開；`low` tier 當 billboard |
+| **合計** | | **≤ 690 KB**（實際 602）→ `public/models/` 實際 1.87 MB／上限 2.5 MB | |
 
 `wisp`、`link-courier`、`plankton` 是程式畫的（points／sprite），沒有模型，只有收集冊圖。`tools/blender/check.mjs` 要加上 `life/` 的規則（上限、節點、clip、Meshopt、19 張圖齊不齊）。DESIGN §9.4「到作品區之前只載 IRIS＋前兩區的天體 ≤ 600 KB」：加上 ships＋creatures 之後約 430 KB，仍在預算內。
 
@@ -428,7 +428,9 @@ tools/blender/life/  產生腳本                                               
 | `life/eggs/Logbook`（打開才載） | ≤ 8 KB | MW-23 |
 | CSS | 各自的 chunk，合計 ≤ 6 KB | 各自 |
 
-`catalog.ts` 原估 4 KB gz，**實測 11.9 KB gz**（19 種居民＋14 個彩蛋＋零件／塗裝的中英文案；MW-24 接受這個數字，見下方實測表），會被三個 Dom chunk 共用成一個共享 chunk——可以，但**不可以**被入口 import（`LifeRoot.tsx` 只 import `types`，那是型別，build 後消失）。
+**實測（MW-24，2026-11-30，`npm run build` 的 gz）**：入口 138.45 KB（鏈開始前 137.8，+0.66）｜共用的 catalog＋bus＋store 9.73｜`residents/Dom` 1.74（含共用 11.5，超過 9 的上限，是文案量）｜`life/scene` 21.80（上限 22，**再加東西要先拆**）｜`hangar/Dom` 3.09（上限 2，多的是外觀解析與睡／醒事件）｜`hangar/Panel` 5.97＋`IrisLook` 2.28｜`eggs/Dom` 5.24｜`Logbook` 1.56、`DeepField` 1.05｜`scene/eggs` 2.4｜CSS 2.63＋2.05＋0.61＝5.3。
+
+`catalog.ts` 原估 4 KB gz，**共用 chunk 實測 9.73 KB gz**（catalog＋bus＋store；19 種居民＋14 個彩蛋＋零件／塗裝的中英文案。MW-21 交接寫的 11.7 是把作品摘要的 `catalog` chunk 看成這一個；MW-24 接受這個數字：它不在首屏、閒置後才載），會被三個 Dom chunk 共用成一個共享 chunk——可以，但**不可以**被入口 import（`LifeRoot.tsx` 只 import `types`，那是型別，build 後消失）。
 
 ### 6.2 事件 bus（`src/life/bus.ts`）
 
@@ -477,6 +479,18 @@ const off = life.on('egg:found', (e) => …)   // 回傳取消函式
 | 每幀 CPU（居民更新） | ≤ 1.0 ms | ≤ 0.8 ms | ≤ 0.3 ms |
 | 幀率（DESIGN §9.4 不變） | 60 | ≥ 50 | ≥ 30 |
 | 全站合計仍須 | draw calls ≤ 150、三角面 ≤ 350k | 減半 | — |
+
+**實測（MW-24，`node tools/perf/life-final.mjs`：14 站各停 3.5 秒，把居民層藏起來再讀一次取差值；結果 `docs/features/MW-24_life-final/report/budget.json`）**：
+
+| 項目 | `high` | `mid` | `low` | |
+|---|---|---|---|---|
+| draw calls 增加（各站最大） | **+29**（星座站；其餘站 +6…+15） | **+23**（星座站；航跡 +15，其餘 +3…+8） | **+7**（訊號站；其餘 0…+5） | ✗ 超出 |
+| 三角面增加（各站最大） | **+63.5k**（星座站） | +15.7k | 0 | high ✗ |
+| 每幀 CPU（居民那一個 useFrame，中位數／最大） | 0.31／0.37 ms | 0.18／0.57 ms | 0.08／0.11 ms | ✓ |
+| 幀率（整趟平均，CPU 1×／降速） | 60／59.4 | 59.9／55.2 | 60／48.7 | ✓ |
+| 全站合計（到站時最大；整趟捲動時最大） | 108／119 calls、216k／239k | 101／112 calls、88k／101k | 62／68 calls、38k／44k | high ✓；mid 的 calls 在這條鏈之前就是 91（預算 75） |
+
+超出的原因與處理：星鯨是 17 個分段網格（剛體分段＋6 片斑點各自一個 draw call）、皮普 5 個；`low` 的圖卡每張一個 sprite。要壓回預算得合併模型的靜態分段（重產 `creatures.glb`）與把圖卡改成一個 instanced quad，**MW-24 沒有做**（幀率與 high 的總量都在預算內），開了 MW-26。MW-25 把面數調高後 high 在星座站多 63.5k 三角面（原訂 45k）。
 
 做法（**必須**）：
 - 同一種居民一個 `InstancedMesh`（遠景 LOD 另一個）；群體一個 `Points`；所有居民的位置在**一個** `useFrame` 裡更新，不配置新物件（預先配置的 `Vector3`／`Matrix4`）。

@@ -143,9 +143,12 @@ function Layer() {
         )}
       </div>
       {nearest && (
-        <button type="button" className="life-greet hud-btn font-hud" aria-label={l(STRINGS.greetLabel(nearestName))} onClick={() => bridge.greet?.()}>
-          <kbd aria-hidden="true">G</kbd>
-          <span>{l(STRINGS.greet)}</span>
+        <button type="button" className="life-greet hud-btn font-hud" aria-keyshortcuts="G" onClick={() => bridge.greet?.()}>
+          <kbd>G</kbd>
+          <span>
+            {l(STRINGS.greet)}
+            <span className="sr-only">{l(STRINGS.greetTo(nearestName))}</span>
+          </span>
         </button>
       )}
       <div ref={sparks} className="life-sparks" aria-hidden="true" />

@@ -123,6 +123,8 @@ export default function LifeScene({ tier }: { tier: LiveTier }) {
       /** ?debug=1：這個 useFrame 每幀花多久（ms，指數平均；LIFE §6.4 的 CPU 預算，MW-24 量） */
       debug: false,
       cpu: 0,
+      /** ?debug=1 的 __lifeOff(true)：整個居民層先藏起來（量「居民多出幾個 draw call」用） */
+      off: false,
       arrivedAt: -1e6,
       hadStation: false,
       v: new Vector3(),
@@ -170,11 +172,15 @@ export default function LifeScene({ tier }: { tier: LiveTier }) {
     const setpiece = (id: PieceId) => (id in PIECES ? ((stage.request = id), true) : false)
     const setpieceState = () => ({ piece: stage.piece, visible: stage.visible, played: Object.keys(stage.played) })
     mem.debug = true
-    Object.assign(window, { __lifeActors: actors, __lifeSetpiece: setpiece, __lifeSetpieceState: setpieceState, __lifeCpu: () => mem.cpu })
+    Object.assign(window, { __lifeActors: actors, __lifeSetpiece: setpiece, __lifeSetpieceState: setpieceState, __lifeCpu: () => mem.cpu, __lifeOff: (on: boolean) => (mem.off = on) })
   }, [registry, mem])
 
   useFrame((state, delta) => {
     if (!interaction) return
+    if (mem.off) {
+      for (const sys of registry) for (const o of sys.objects) o.visible = false
+      return
+    }
     const t0 = mem.debug ? performance.now() : 0
     const v = voyage.state
     const ctx = mem.ctx

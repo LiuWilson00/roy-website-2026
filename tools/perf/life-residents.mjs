@@ -184,7 +184,9 @@ for (const [name, set] of Object.entries(SETS)) {
   await page.waitForTimeout(set.touch ? 2600 : 0)
   const n0 = (await events(page, 'resident:poke')).length
   const btn = page.locator('.life-greet')
-  check(name, '打招呼鈕在有可點居民時出現', (await btn.count()) === 1, (await btn.count()) ? await btn.getAttribute('aria-label') : '')
+  check(name, '打招呼鈕在有可點居民時出現', (await btn.count()) === 1, (await btn.count()) ? (await btn.textContent()).replace(/\s+/g, ' ').trim() : '')
+  // 無障礙名稱＝按鈕上的字＋居民名稱（不用 aria-label 蓋掉看得到的字，MW-24）
+  check(name, '打招呼鈕的名稱包含看得到的字與居民名稱', (await btn.count()) === 1 && !(await btn.getAttribute('aria-label')) && (await btn.locator('.sr-only').textContent()).trim().length > 1)
   if (set.touch) await btn.tap().catch(() => {})
   else await page.keyboard.press('g')
   await page.waitForTimeout(400)

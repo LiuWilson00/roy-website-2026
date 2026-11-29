@@ -28,6 +28,18 @@ const typing = (el: EventTarget | null): boolean =>
   el instanceof HTMLElement && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName))
 const modified = (e: KeyboardEvent) => e.ctrlKey || e.metaKey || e.altKey
 
+/** 元素實際看得見的程度：自己到 <main> 一路的 opacity 相乘（visibility: hidden 算 0） */
+function shownOpacity(el: HTMLElement): number {
+  let o = 1
+  for (let n: HTMLElement | null = el; n && n.tagName !== 'MAIN'; n = n.parentElement) {
+    const cs = getComputedStyle(n)
+    if (cs.visibility === 'hidden' || cs.display === 'none') return 0
+    o *= Number(cs.opacity)
+    if (o < 0.08) return o
+  }
+  return o
+}
+
 const openLogbook = (focus?: EggId) => {
   if (focus) eggFx.focusEgg = focus
   window.__hangar?.open('logbook')
@@ -300,10 +312,11 @@ export default function EggsDom({ tier }: LifeDomProps) {
       if (window.innerWidth >= 900) {
         const zone = { left: 0, right: Math.min(window.innerWidth, 420), top: window.innerHeight - 240, bottom: window.innerHeight }
         for (const el of document.querySelectorAll<HTMLElement>('main .glass')) {
-          if (el.closest('[data-absent]')) continue
           const r = el.getBoundingClientRect()
           if (r.width < 40 || r.height < 40) continue
           if (r.left < zone.right && r.right > zone.left && r.top < zone.bottom && r.bottom > zone.top) {
+            // 看得見才算：進場／退場到一半的面板（還標著 data-absent）也要讓（MW-24）
+            if (shownOpacity(el) < 0.08) continue
             hit = true
             break
           }

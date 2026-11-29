@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MW-24 生態與彩蛋 — 驗收報告與彩蛋清單</title>
+<style>
+body{margin:0;padding:32px clamp(16px,5vw,64px) 64px;background:#04050a;color:#e8eef7;font:16px/1.7 system-ui,"Noto Sans TC",sans-serif}
+h1{font-size:1.75rem;margin:0 0 8px} h2{font-size:1.125rem;margin:48px 0 12px;color:#3de8ff;letter-spacing:.04em} h3{font-size:1rem;margin:28px 0 8px;color:#e8eef7}
+p,li{color:#9aa6bc;max-width:78ch} b{color:#e8eef7} code{font-family:ui-monospace,monospace;color:#ffb547;font-size:.9em}
+a{color:#3de8ff}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px} .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:12px}
+@media(max-width:800px){.pair{grid-template-columns:1fr}}
+figure{margin:0;background:#0a0f1e;border:1px solid rgba(140,200,255,.18)} figure img,video{display:block;width:100%;height:auto}
+figcaption{padding:8px 12px;font-size:.8125rem;color:#9aa6bc}
+.scroll{overflow-x:auto} table{border-collapse:collapse;margin-top:8px} td,th{text-align:left;padding:7px 16px 7px 0;border-bottom:1px solid rgba(140,200,255,.18);font-size:.875rem;vertical-align:top} th{color:#7886a0;font-weight:400;white-space:nowrap}
+.eggs td:nth-child(2){white-space:nowrap} .eggs td{color:#9aa6bc;min-width:7em} .eggs td:first-child{min-width:0;color:#7886a0}
+.ok{color:#5cffb0} .warn{color:#ffb547} .bad{color:#ff8a7a}
+.lead{font-size:1.0625rem;color:#c5cede}
+ol.marks{columns:2;max-width:70ch;font-size:.875rem} ol.marks li{color:#9aa6bc}
+</style></head><body>
+<h1>生態與彩蛋：驗收報告</h1>
+<p class="lead">「宇宙太死寂」這一輪（MW-19 … MW-25）收尾了：19 種居民、七區各一場大型相遇、IRIS 機庫、14 個彩蛋與收集冊都在 <code>redesign</code> 分支。首屏 JS 沒有變大，三個效能分級的幀率都達標，Lighthouse 手機 93–96、桌機 100，WebKit／Firefox 巡迴 40／40。</p>
+<p>有兩件事沒有達到原訂數字或原訂設計，寫在<a href="#issues">「沒達標與改了設計的」</a>：居民多出來的 draw call 超過預算（幀率不受影響）、彩蛋 3 的觸發位置改了。</p>
+
+<h2>展示影片（97 秒，桌機 high，中文）</h2>
+<video src="life-tour.mp4" controls muted playsinline style="max-width:1100px"></video>
+<ol class="marks">
+<li>0:06 母星：殖民船從母星邊緣升起</li><li>0:13 航跡：貨船船隊從頭頂超過</li><li>0:20 星座：星鯨橫越</li><li>0:30 機庫：按 H，換塗裝、零件、光色，拖轉盤</li>
+<li>0:47 彩蛋：↑↑↓↓←→←→BA（彩虹星線）</li><li>0:53 作品星球：按 G 跟在地居民打招呼</li><li>1:02 小行星帶：水母群包圍 IRIS</li><li>1:14 飛進訊號站：點遠方恆星開深空信箱</li><li>1:28 收集冊（L）</li>
+</ol>
+<p>大型相遇在影片裡是用 debug 介面直接觸發的（平常是進到那一區約 2 秒後自己發生，每區每次造訪一場）；其餘都是真的鍵盤與滑鼠操作。</p>
+
+<h2>自己玩</h2>
+<p>本機：<code>npm ci && npm run dev</code> → http://localhost:5173 。Vercel 的 <code>redesign</code> preview 也會更新（要登入 Vercel）。</p>
+<ul>
+<li><b>居民</b>：游標移到船或生物上會出現鎖定框，點一下有反應（有的會說話）；<code>G</code> 鍵或右下角「打招呼」鈕會招呼離畫面中心最近的那一個。</li>
+<li><b>機庫</b>：點右下角的 IRIS，或按 <code>H</code>。換的外觀會存起來、整趟航程都套用。鎖住的選項要靠彩蛋解鎖。</li>
+<li><b>收集冊</b>：找到第一個彩蛋後左下角出現 <code>◈ n/14</code>，點它或按 <code>L</code>。沒找到的彩蛋只給一句模糊提示。</li>
+<li><b>重玩</b>：收集冊最底下「重新開始」，或 console 輸入 <code>localStorage.removeItem('life-v1')</code> 再重新整理。</li>
+<li><b>大型相遇想馬上看</b>：網址加 <code>?debug=1</code>，console 輸入 <code>__lifeSetpiece('constellation')</code>（七個區域 id：launch／origin／trail／constellation／works／belt／signal）。</li>
+</ul>
+
+<h2>14 個彩蛋與觸發方式</h2>
+<div class="scroll"><table class="eggs">
+<tr><th>#</th><th>彩蛋</th><th>怎麼觸發（桌機）</th><th>手機</th><th>會看到什麼</th><th>解鎖</th></tr>
+<tr><td>1</td><td><b>作弊碼</b></td><td>鍵盤 <code>↑↑↓↓←→←→ B A</code></td><td>2 秒內連點左上角 ROY.DEV 字標 7 下</td><td>曲速星線變彩虹閃 1.5 秒</td><td>尾跡「彩虹」</td></tr>
+<tr><td>2</td><td><b>頭好暈</b></td><td>機庫裡一次拖曳把 IRIS 轉滿 3 圈</td><td>同</td><td>IRIS 搖頭、頭上繞三顆小星星</td><td>掛件「小旗」</td></tr>
+<tr><td>3</td><td><b>有人在家嗎</b></td><td>到<b>母星</b>站，連點母星 7 下（每下間隔 1.5 秒內）。作品星球也算，但目前這一站那顆點一下會開案例，要敲遠處看得到的鄰近星球</td><td>飛向任一顆作品星球的途中（卡片還沒出現）連點它 7 下</td><td>第 3、5 下星球抖一下、附近的居民轉頭；第 7 下八角框大彈</td><td>塗裝「藍圖線框」</td></tr>
+<tr><td>4</td><td><b>鯨歌</b></td><td>星座站（星雲那一站）：游標停在星鯨身上 3 秒</td><td>長按星鯨 3 秒</td><td>星鯨張嘴唱歌</td><td>天線「光環」</td></tr>
+<tr><td>5</td><td><b>生物學家</b></td><td>四種生物都點過：星鯨、光水母、螢游群、皮普</td><td>同</td><td>通知裡四張圖卡依序翻開</td><td>翼板「鯨鰭」</td></tr>
+<tr><td>6</td><td><b>在地通</b></td><td>八顆作品星球旁邊的在地居民都點過（或按 <code>G</code> 打招呼）</td><td>同（「打招呼」鈕）</td><td>右側星圖八顆節點依序亮</td><td>推進器「衝壓引擎」</td></tr>
+<tr><td>7</td><td><b>禮尚往來</b></td><td>有船飛到旁邊對你閃燈時，2 秒內點它或按 <code>G</code>（第一次離開母星一定會遇到）</td><td>點船或「打招呼」鈕</td><td>對方回「兩短一長」</td><td>天線「雙鞭天線」</td></tr>
+<tr><td>8</td><td><b>小跟班</b></td><td>航跡之後皮普會偷偷跟在 IRIS 後面：讓牠連跟 3 站不要嚇到牠（不要點牠、游標不要太快掃過）</td><td>同</td><td>IRIS 頭上冒愛心，皮普變成掛件自動裝上</td><td>掛件「搭便車的皮普」</td></tr>
+<tr><td>9</td><td><b>夜貓航班</b></td><td>當地時間 00:00–04:59 來訪並停 10 秒（白天想看：網址加 <code>?life-hour=2</code>）</td><td>同</td><td>星雲與訊號站上空的極光、流星</td><td>塗裝「極光」</td></tr>
+<tr><td>10</td><td><b>同行</b></td><td>開 F12 console，輸入 <code>iris.hello()</code></td><td>在機庫把 IRIS 命名為 <code>SUDO</code></td><td>console 回一隻 ASCII 的 IRIS，畫面上 IRIS 鏡頭變綠</td><td>塗裝「終端機綠」</td></tr>
+<tr><td>11</td><td><b>未登記航線</b></td><td>滑到最底（訊號站）後，4 秒內再滾 3 格或按 3 次 <code>↓</code>；或在飛進訊號站途中點那顆一閃一閃的遠方恆星</td><td>到底後再往上滑 3 次</td><td>深空信箱 DEEP FIELD</td><td>推進器「曲速線圈」</td></tr>
+<tr><td>12</td><td><b>全程航行</b></td><td>同一次造訪 14 站都到過，最後停在訊號站（不要重新整理）</td><td>同</td><td>訊號站三道脈衝、左下角讀數變 VOYAGE COMPLETE</td><td>塗裝「遠航金」</td></tr>
+<tr><td>13</td><td><b>船長的名字</b></td><td>在機庫把 IRIS 命名為 <code>ROY</code></td><td>同</td><td>IRIS 轉過來立正</td><td>（只有成就）</td></tr>
+<tr><td>14</td><td><b>充電中</b></td><td>不要動 20 秒讓 IRIS 睡著，再等 40 秒，然後捲動一下叫醒它（只動滑鼠不算）</td><td>同</td><td>睡著時螢游群與皮普靠過來；醒來伸懶腰</td><td>翼板「太陽能板」</td></tr>
+</table>
+</div>
+<p>14 個都找到：掛件「船長冠」、收集冊封面蓋 <code>ALL FOUND</code>。開了「減少動態」的版本能觸發的是 1、9、10、11、12、13。</p>
+
+<h2>驗收結果</h2>
+<p>全部對 production build 跑。量的時候機器負載 18–26（別的程式在吃 CPU），量測一次只跑一個。</p>
+<div class="scroll"><table>
+<tr><th>項目</th><th>結果</th></tr>
+<tr><td>lint／build／單元測試</td><td class="ok">全過（vitest 190／190）</td></tr>
+<tr><td>行為檢查 <code>checks.mjs</code>（i18n、鍵盤、減少動態、27 個案例、SEO）</td><td class="ok">15／15</td></tr>
+<tr><td>無障礙 <code>a11y.mjs</code>（含機庫、收集冊、深空信箱）</td><td class="ok">32／32</td></tr>
+<tr><td>彩蛋 <code>eggs.mjs</code>：14 個逐一觸發、解鎖、通知、收集冊、回饋細節；桌機＋手機＋減少動態</td><td class="ok">56／56</td></tr>
+<tr><td>居民 <code>life-residents.mjs</code>：14 站看得到、面板上沒有居民壓字、8 顆星球的居民點得到；桌機＋iPhone＋Android＋減少動態</td><td class="ok">149／149（50＋49＋48＋2）</td></tr>
+<tr><td>小行星帶 <code>life-final.mjs</code>：綠色光束、大型相遇不壓面板與被選中的石頭</td><td class="ok">5／5</td></tr>
+<tr><td>跨瀏覽器 <code>xbrowser.mjs</code>：WebKit＋Firefox × 桌機／手機寬度，每組 10 項（含居民、機庫、彩蛋）</td><td class="ok">40／40</td></tr>
+<tr><td>首屏 JS（入口 chunk）</td><td class="ok">138.45 KB gz（預算 160；這一輪之前 137.8）</td></tr>
+<tr><td>Lighthouse 桌機</td><td class="ok">100／100／100／100</td></tr>
+<tr><td>Lighthouse 手機（慢 4G＋CPU 4×）</td><td class="ok">Performance 93–96（門檻 90）；無障礙／最佳實務／SEO 都 100；LCP 1.66 秒</td></tr>
+<tr><td>3D 資產</td><td class="ok">1.87 MB（上限 2.5）；居民與零件 602 KB（上限 690）</td></tr>
+<tr><td>居民多出來的 draw calls</td><td class="warn">超出預算：星座站 high +29／mid +23（預算 18／10）、low 最多 +7（預算 4）</td></tr>
+</table></div>
+<div class="scroll"><table>
+<tr><th>幀率（整趟等速滑，平均）</th><th>CPU 不降速</th><th>CPU 降速</th><th>預算</th><th>draw calls／三角面（整趟最高）</th><th>居民每幀 CPU</th></tr>
+<tr><td>high（1440×900）</td><td class="ok">60</td><td class="ok">59.4（2×）</td><td>60</td><td>119／239k</td><td>0.31 ms（預算 1.0）</td></tr>
+<tr><td>mid（iPhone 14 尺寸）</td><td class="ok">59.9</td><td class="ok">55.2（4×）</td><td>≥ 50</td><td>112／101k</td><td>0.18 ms（預算 0.8）</td></tr>
+<tr><td>low（Pixel 7 尺寸）</td><td class="ok">60</td><td class="ok">48.7（6×）</td><td>≥ 30</td><td>68／44k</td><td>0.08 ms（預算 0.3）</td></tr>
+</table></div>
+<p>Lighthouse 手機這輪跑了 六次：72、96、96、95、93、93（中位數 94；扣掉 72 那一次是 93–96）。72 那一次是量的當下機器負載 24–26 造成的（阻塞時間 1.37 秒；同一個 build 緊接著重跑是 95–96、阻塞 0.13–0.19 秒）。幀率是 headless Chromium＋本機 GPU 量的，CPU 降速不會讓 GPU 變慢；<b>實體手機還沒量</b>。</p>
+
+<h2>小行星帶那塊綠色楔形</h2>
+<p>總管在截圖左下角看到的那一大塊綠色，不是船也不是大型相遇，是<b>訊號站的綠色訊號光束</b>：它長 150 單位、朝來船的方向左右掃，在小行星帶時遠端剛好掃過相機旁邊，就變成一大片透進面板的楔形。現在離鏡頭太近的那一段會淡掉，還沒進訊號站那一區時亮度減半、掃的幅度收小。綠色像素佔畫面從約 8% 降到 0.1%。</p>
+<div class="pair"><figure><img loading="lazy" src="life-refine-after-setpiece-belt.jpg" alt="修之前：左下角的綠色楔形壓在面板左下緣"><figcaption>修之前：左下角的綠色楔形壓在面板左下緣</figcaption></figure><figure><img loading="lazy" src="life-final-belt-b.jpg" alt="修之後：同一站、水母群大型相遇進行中"><figcaption>修之後：同一站、水母群大型相遇進行中</figcaption></figure></div>
+<p>水母群疊在小行星（DOM 石頭）後面是可以的；被選中的那顆（青色框）與面板是 DOM、畫在 3D 上面，本來就蓋不到。另外加了一條：被選中的石頭周圍，居民會淡出，不會貼在它後面。</p>
+
+<h2>這張票補的彩蛋回饋</h2>
+<div class="grid">
+<figure><img loading="lazy" src="life-eggs-desktop-8-dizzy-stars.jpg" alt="頭好暈：IRIS 頭上三顆繞圈的小星星"><figcaption>頭好暈：IRIS 頭上三顆繞圈的小星星</figcaption></figure>
+<figure><img loading="lazy" src="life-eggs-desktop-10-creature-cards.jpg" alt="生物學家：通知裡四張生物圖卡依序翻開"><figcaption>生物學家：通知裡四張生物圖卡依序翻開</figcaption></figure>
+<figure><img loading="lazy" src="life-eggs-desktop-11-starmap-nodes.jpg" alt="在地通：右側星圖八顆作品星球的節點依序亮"><figcaption>在地通：右側星圖八顆作品星球的節點依序亮</figcaption></figure>
+<figure><img loading="lazy" src="life-eggs-desktop-9-pip-hearts.jpg" alt="小跟班：IRIS 頭上冒愛心"><figcaption>小跟班：IRIS 頭上冒愛心</figcaption></figure>
+<figure><img loading="lazy" src="life-eggs-desktop-12-far-star-meteors.jpg" alt="飛進訊號站：遠方恆星可以點（開深空信箱）；深夜的極光"><figcaption>飛進訊號站：遠方恆星可以點（開深空信箱）；深夜的極光</figcaption></figure>
+<figure><img loading="lazy" src="life-eggs-desktop-3-voyage.jpg" alt="全程航行：左下角讀數變 VOYAGE COMPLETE、訊號站三道脈衝"><figcaption>全程航行：左下角讀數變 VOYAGE COMPLETE、訊號站三道脈衝</figcaption></figure>
+</div>
+<p>還有看截圖看不出來的：命名 ROY 時 IRIS 轉過來立正、睡醒時伸懶腰、睡著時螢游群與皮普靠過來、敲星球時星球本體抖動與附近居民轉頭、極光裡的流星。通知小卡現在會避開 IRIS 與它的對話泡泡；窄螢幕的收集冊改成一欄。</p>
+
+<h2>居民、機庫、收集冊</h2>
+<div class="grid">
+<figure><img loading="lazy" src="life-residents-desktop-origin.jpg" alt="母星：光水母、遠處的船隊"><figcaption>母星：光水母、遠處的船隊</figcaption></figure>
+<figure><img loading="lazy" src="life-residents-desktop-constellation.jpg" alt="星座：星鯨"><figcaption>星座：星鯨</figcaption></figure>
+<figure><img loading="lazy" src="life-residents-desktop-planet-shangliu.jpg" alt="環帶行星：環帶管家"><figcaption>環帶行星：環帶管家</figcaption></figure>
+<figure><img loading="lazy" src="life-hangar-desktop-3-parts.jpg" alt="機庫：零件"><figcaption>機庫：零件</figcaption></figure>
+<figure><img loading="lazy" src="life-eggs-desktop-5-logbook.jpg" alt="收集冊：彩蛋與居民圖鑑"><figcaption>收集冊：彩蛋與居民圖鑑</figcaption></figure>
+<figure><img loading="lazy" src="life-eggs-mobile-2-logbook.jpg" alt="手機：收集冊"><figcaption>手機：收集冊</figcaption></figure>
+</div>
+
+<h2 id="issues">沒達標與改了設計的</h2>
+<ul>
+<li><b class="warn">居民多出來的 draw call 超過預算。</b>設計訂的是 high／mid／low 各最多多 18／10／4 個，實測最多 29／23／7。超出的站是星座站（星鯨是 17 個分段網格）與皮普在場的時候（5 個）；low 的居民圖卡每張一個。幀率達標、high 全站合計 119（上限 150），所以這張票沒有去動模型。要壓回預算得在 Blender 腳本合併分段、重產模型，開了後續票 <b>MW-26</b>。</li>
+<li><b class="warn">彩蛋 3「有人在家嗎」改了觸發位置。</b>原設計是連敲作品星球 7 下，但目前這一站的作品星球整顆被「開案例」的按鈕蓋住（點第一下就開案例），手機到站後星球又在卡片後面——實際上敲不到，之前的驗收是用程式餵事件所以沒發現。現在<b>母星也算</b>（桌機到母星站直接敲）；作品星球要敲遠處的或飛近途中的。驗收改成真的用滑鼠與觸控點。</li>
+<li><b>「點遠方恆星」只有飛進訊號站的那一段點得到</b>：到站後聯絡面板會蓋住那顆星（桌機、手機都一樣）。另一個入口「到底後再滾 3 格」不受影響。</li>
+<li><b>手機直式</b>：到站後卡片幾乎蓋滿畫面，居民與大型相遇主要在兩站之間看得到（內容優先，MW-21 起的取捨）。</li>
+<li>設計裡沒做的小項：皮普沒有真的坐到 IRIS 背上（改成冒愛心＋自動裝上掛件）、睡醒伸展沒有翼板張開（機身拉長再彈回）、測繪量測線上沒有尺寸數字、中景居民遠了不切低模。</li>
+</ul>
+
+<h2>還要你看的</h2>
+<ul>
+<li><b>實體手機</b>：居民的密度與幀率、機庫的觸控拖曳、彩蛋的觸控版（連點字標、長按星鯨、到底後上滑）。自動測只有模擬。</li>
+<li><b>真的 Safari</b>：自動巡迴用的是 Playwright 的 WebKit。</li>
+<li>機庫裡目測的數值（暗幕深淺、IRIS 的大小與角度）與預設尾跡「青＝跟著區域的強調色」，看了想改再說。</li>
+</ul>
+<p style="margin-top:40px;font-size:.8125rem;color:#7886a0">原始檔 <code>docs/redesign/screens/life-final-report.html</code>；數字與已知問題的完整版在 <code>docs/redesign/REPORT.md</code> §8；設計在 <code>docs/redesign/LIFE.md</code>。</p>
+</body></html>
