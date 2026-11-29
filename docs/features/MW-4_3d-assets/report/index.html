@@ -1,0 +1,47 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MW-4 3D 資產驗收</title>
+<style>
+:root{--void:#04050a;--deep:#0a0f1e;--line:rgba(140,200,255,.18);--text:#e8eef7;--dim:#9aa6bc;--cyan:#3de8ff;--amber:#ffb547}
+*{box-sizing:border-box}body{margin:0;background:var(--void);color:var(--text);font:16px/1.7 -apple-system,"Noto Sans TC","PingFang TC",sans-serif}
+main{max-width:1180px;margin:0 auto;padding:48px 24px 96px}
+h1{font-size:clamp(1.8rem,4vw,2.8rem);line-height:1.15;margin:0 0 8px}h2{font-size:1.35rem;margin:56px 0 6px;color:var(--cyan)}
+.lead{color:var(--dim);max-width:46em}.kicker{font:12px/1.4 ui-monospace,monospace;letter-spacing:.12em;color:var(--dim);text-transform:uppercase}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:28px 0}
+.stats div{border:1px solid var(--line);background:var(--deep);padding:14px 16px}.stats b{display:block;font-size:1.5rem;color:var(--amber);font-variant-numeric:tabular-nums}.stats span{color:var(--dim);font-size:.85rem}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}.grid.wide{grid-template-columns:repeat(auto-fill,minmax(420px,1fr))}.grid.five{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}
+figure{margin:0;border:1px solid var(--line);background:var(--deep);min-width:0}figure img{display:block;width:100%;height:auto;background:radial-gradient(circle at 50% 45%,#0d1426,#04050a 70%)}
+figcaption{padding:10px 14px 14px;font-size:.9rem}figcaption b{display:block}figcaption span{font:11px ui-monospace,monospace;letter-spacing:.08em;color:var(--cyan)}figcaption p{margin:4px 0 0;color:var(--dim);font-size:.85rem;line-height:1.5}
+table{border-collapse:collapse;width:100%;font-size:.9rem}td,th{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{color:var(--dim);font-weight:500}
+.scroll{overflow-x:auto}code{font:.85em ui-monospace,monospace;color:var(--amber)}li{margin:4px 0}
+</style></head><body><main>
+<p class="kicker">MW-4 · 3D ASSETS · 2026-11-29</p>
+<h1>3D 資產：IRIS 與 11 個天體</h1>
+<p class="lead">導引探測器 IRIS（Blender 程式建模＋5 個動畫）、4 個網格天體、7 顆 shader 星球、13 張海報圖，全部已掛進引擎場景並逐站確認。沒有用任何外部素材。</p>
+<div class="stats"><div><b>1,073 KB</b><span>public/models 總量（上限 2,560）</span></div><div><b>89 KB</b><span>IRIS glb（上限 350）· 6,152 面</span></div><div><b>5</b><span>IRIS 動畫 clip</span></div><div><b>11 / 12</b><span>天體有 3D 元件（星雲由引擎畫）</span></div><div><b>0</b><span>引擎逐站 console 錯誤</span></div></div>
+<h2>導引探測器 IRIS</h2><p class="lead">圓角機身、正面大鏡頭（虹膜環＋瞳孔）、兩側推進器、背上天線、兩片可收折翼板。下面是 5 個 clip 各取一格。</p>
+<div class="grid five"><figure><img src="img/iris-idle.webp" alt="idle" loading="lazy"><figcaption><b>idle</b><span>clip</span><p>待機：輕搖、眨眼</p></figcaption></figure><figure><img src="img/iris-cruise.webp" alt="cruise" loading="lazy"><figcaption><b>cruise</b><span>clip</span><p>巡航：前傾、翼板後掠</p></figcaption></figure><figure><img src="img/iris-boost.webp" alt="boost" loading="lazy"><figcaption><b>boost</b><span>clip</span><p>曲速：翼板全收、噴口全開</p></figcaption></figure><figure><img src="img/iris-scan.webp" alt="scan" loading="lazy"><figcaption><b>scan</b><span>clip</span><p>掃描：虹膜放大、翼板上揚</p></figcaption></figure><figure><img src="img/iris-dock.webp" alt="dock" loading="lazy"><figcaption><b>dock</b><span>clip</span><p>靠港：翼板下折、天線伸長</p></figcaption></figure></div>
+<h2>天體</h2><p class="lead">海報圖（1024² 透明底）就是 3D 版即時渲染後截下來的，low／static 分級與手機卡片用同一張。</p>
+<div class="grid"><figure><img src="img/poster-launchpad.webp" alt="發射平台" loading="lazy"><figcaption><b>發射平台</b><span>glb 44.8KB</span><p>甲板、四座夾臂塔、發光環與跑道燈</p></figcaption></figure><figure><img src="img/poster-homeworld.webp" alt="母星" loading="lazy"><figcaption><b>母星</b><span>shader</span><p>暖色類地行星：海、金色大陸、流動的雲、夜面燈火</p></figcaption></figure><figure><img src="img/poster-beacon.webp" alt="航標 ×7" loading="lazy"><figcaption><b>航標 ×7</b><span>glb 27.8KB</span><p>菱形核心＋籠架＋刻度環，相機經過就亮</p></figcaption></figure><figure><img src="img/poster-nebula.webp" alt="星雲" loading="lazy"><figcaption><b>星雲</b><span>只有海報</span><p>霧由引擎畫；這張給 static／low 與 OG 用</p></figcaption></figure><figure><img src="img/poster-planet-cadasu-pro.webp" alt="CADASU Pro｜藍圖行星" loading="lazy"><figcaption><b>CADASU Pro｜藍圖行星</b><span>shader</span><p>工程圖線框、經緯格、掃描帶、尺寸標註刻度環</p></figcaption></figure><figure><img src="img/poster-planet-cadasu-saas.webp" alt="CADASU v2｜雲層伴星" loading="lazy"><figcaption><b>CADASU v2｜雲層伴星</b><span>shader</span><p>藍白雲帶＋流動的資料環</p></figcaption></figure><figure><img src="img/poster-planet-ghost.webp" alt="Ghost｜霧行星" loading="lazy"><figcaption><b>Ghost｜霧行星</b><span>shader</span><p>兩層霧殼、忽明忽暗的核心、霧絲</p></figcaption></figure><figure><img src="img/poster-planet-ceg-community.webp" alt="全社區｜聚落行星" loading="lazy"><figcaption><b>全社區｜聚落行星</b><span>shader</span><p>夜面一簇簇暖色燈火與晨昏線</p></figcaption></figure><figure><img src="img/poster-planet-shangliu.webp" alt="上流物業｜環帶行星" loading="lazy"><figcaption><b>上流物業｜環帶行星</b><span>shader</span><p>大理石紋＋金色行星環（有行星的影子）</p></figcaption></figure><figure><img src="img/poster-planet-hypelink.webp" alt="hypelink｜節點行星" loading="lazy"><figcaption><b>hypelink｜節點行星</b><span>shader＋幾何</span><p>二十面體線框、沿邊流動的光點、脈動節點</p></figcaption></figure><figure><img src="img/poster-asteroid-belt.webp" alt="小行星帶" loading="lazy"><figcaption><b>小行星帶</b><span>glb 23.0KB</span><p>5 種石塊，instancing high 400／mid 150</p></figcaption></figure><figure><img src="img/poster-signal-station.webp" alt="訊號站" loading="lazy"><figcaption><b>訊號站</b><span>glb 45.4KB</span><p>居住環、會擺動發脈衝的碟型天線、泊位</p></figcaption></figure></div>
+<h2>掛進引擎後的樣子（high 分級，1440×900）</h2><p class="lead">畫面上的文字是其他票還沒填的佔位內容，右下是 debug 面板；這裡只看 3D。</p>
+<div class="grid wide"><figure><img src="img/high-launch.webp" alt="啟航：發射平台＋母星" loading="lazy"><figcaption><b>啟航：發射平台＋母星</b><span>launch</span></figcaption></figure><figure><img src="img/high-origin.webp" alt="母星" loading="lazy"><figcaption><b>母星</b><span>origin</span></figcaption></figure><figure><img src="img/high-trail.webp" alt="航跡：航標" loading="lazy"><figcaption><b>航跡：航標</b><span>trail</span></figcaption></figure><figure><img src="img/high-planet-cadasu-pro.webp" alt="CADASU Pro（後面是伴星）" loading="lazy"><figcaption><b>CADASU Pro（後面是伴星）</b><span>planet-cadasu-pro</span></figcaption></figure><figure><img src="img/high-planet-ghost.webp" alt="Ghost＋IRIS" loading="lazy"><figcaption><b>Ghost＋IRIS</b><span>planet-ghost</span></figcaption></figure><figure><img src="img/high-planet-ceg-community.webp" alt="全社區" loading="lazy"><figcaption><b>全社區</b><span>planet-ceg-community</span></figcaption></figure><figure><img src="img/high-planet-shangliu.webp" alt="上流物業＋IRIS" loading="lazy"><figcaption><b>上流物業＋IRIS</b><span>planet-shangliu</span></figcaption></figure><figure><img src="img/high-planet-hypelink.webp" alt="hypelink" loading="lazy"><figcaption><b>hypelink</b><span>planet-hypelink</span></figcaption></figure><figure><img src="img/high-belt.webp" alt="小行星帶" loading="lazy"><figcaption><b>小行星帶</b><span>belt</span></figcaption></figure><figure><img src="img/high-signal.webp" alt="訊號站" loading="lazy"><figcaption><b>訊號站</b><span>signal</span></figcaption></figure></div>
+<h2>規格對照</h2><div class="scroll"><table>
+<tr><th>規格（DESIGN.md §8.5）</th><th>結果</th></tr>
+<tr><td>glb＋Meshopt 壓縮，單檔上限（IRIS 350KB、天體 250KB）</td><td>IRIS 89.0KB；launchpad 44.8／beacon 27.8／signal-station 45.4／asteroids 23.0KB</td></tr>
+<tr><td>IRIS ≤ 15k 三角面、−Z 朝前、身長 1</td><td>6,152 面</td></tr>
+<tr><td>IRIS 節點 Body／LensRing／Lens／ThrusterL／ThrusterR／Antenna 是 Mesh、各自獨立材質</td><td>在瀏覽器實際載入後逐一確認；<code>check.mjs</code> 每次 build 都會檢查</td></tr>
+<tr><td>clip idle／cruise／boost／scan／dock，沒有根節點位移</td><td>5 個都有；每個 clip 24 條軌</td></tr>
+<tr><td>每個天體一張海報 1024² 透明底 ≤ 120KB</td><td>12 張＋IRIS 1 張，最大 102.6KB</td></tr>
+<tr><td>public/models 總量 ≤ 2.5MB</td><td>1,073KB</td></tr>
+<tr><td>貼圖</td><td>沒有任何貼圖（材質色＋shader），所以沒有 KTX2／WebP 貼圖要壓</td></tr>
+</table></div>
+<h2>替你做的假設</h2><ul>
+<li>票上寫「Draco 或 Meshopt、KTX2 貼圖」；照設計聖經用 Meshopt，且完全不用貼圖。</li>
+<li>星球造型照設計聖經 §4.4 的描述做，顏色用表上的強調色；沒有依各產品實際畫面再調。</li>
+<li>星球自己打光（左上前方），不吃場景的太陽：場景的太陽在航線盡頭，照下來每顆星球都會背光。全社區那顆刻意讓夜面朝前，燈火才看得到。</li>
+<li>母星的 5 顆衛星、長期合作那顆航標的雙環、每個舊專案各一顆的小行星：屬於區域自己的佈景，這張只提供積木（衛星元件、航標的雙環開關、石塊網格）。</li>
+<li>hub 的「素材」候選流程沒走：引擎照固定路徑讀檔，所以直接放進 <code>public/models/</code>。要換造型改腳本重跑即可。</li>
+</ul>
+<h2>還可以更好的地方</h2><ul>
+<li>航標的核心在強光下偏白、造型單薄。</li><li>霧行星在 high 分級加上泛光後偏亮偏實，霧感比海報弱。</li><li>low 分級的海報貼片大小沒照取景比例（有環的星球會偏小），引擎那邊一行可改，數字已提供。</li>
+</ul>
+</main></body></html>

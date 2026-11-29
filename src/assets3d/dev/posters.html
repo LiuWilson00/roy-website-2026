@@ -1,0 +1,21 @@
+<!doctype html>
+<!-- MW-4 海報圖／資產檢視頁（只在 dev server 用，不進 production build）。
+     http://localhost:5173/src/assets3d/dev/posters.html?body=planet-ghost
+     參數：body＝BodyId｜iris；tier＝high｜mid；bg＝1 顯示深色底；clip＝IRIS 的動畫（idle／cruise／boost／scan／dock）
+     截成海報：node tools/blender/posters/render.mjs -->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>MW-4 posters</title>
+    <style>
+      html, body { margin: 0; background: transparent; }
+      body.bg { background: #04050a; }
+      #stage { width: 1024px; height: 1024px; }
+      canvas { display: block; }
+    </style>
+  </head>
+  <body>
+    <div id="stage"></div>
+    <script type="module" src="./posters.tsx"></script>
+  </body>
+</html>
