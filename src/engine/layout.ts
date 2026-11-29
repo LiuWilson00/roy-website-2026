@@ -13,6 +13,10 @@ import { clamp } from './math'
 
 /** 手機（< md）每區的捲動長度是桌機的幾倍（DESIGN.md §9.2） */
 export const MOBILE_SCROLL_SCALE = 0.7
+/**
+ * 手機不縮短的區域（MW-13）：航跡要在釘住的那段飛過 8 顆航標，縮成 0.7 倍每顆只剩 8vh，來不及讀。
+ */
+export const MOBILE_FULL_LENGTH: readonly SectorId[] = ['trail']
 /** 舞台高度 */
 export const STAGE_VH = 100
 /** 站的「在場」範圍比釘住範圍前後多出多少 vh（內容提早進場、晚一點退場） */
@@ -64,7 +68,8 @@ export function planHeights(scale = 1): number[] {
   return SECTORS.map((def) => {
     const base =
       def.id === 'works' ? WORKS_WARP_VH + def.bodies.length * WORKS_PLANET_VH : def.scrollVh
-    return Math.max(STAGE_VH, Math.round(base * scale))
+    const k = scale < 1 && MOBILE_FULL_LENGTH.includes(def.id) ? 1 : scale
+    return Math.max(STAGE_VH, Math.round(base * k))
   })
 }
 

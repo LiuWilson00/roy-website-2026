@@ -49,7 +49,7 @@ src/
 單位是 **vh**。航程位置 `s = scrollY ÷ (視窗高 ÷ 100)`，桌機 0 … 1780（MW-12：作品區 6 → 8 顆，下表 works 之後各 +200）。
 
 ```
-<section id="origin" 高 200svh>          ← 高度＝voyage.ts 的 scrollVh（手機 ×0.7，至少 100）
+<section id="origin" 高 200svh>          ← 高度＝voyage.ts 的 scrollVh（手機 ×0.7，至少 100；trail 手機不縮，見 layout.ts 的 MOBILE_FULL_LENGTH）
   <div class="sector-stage" sticky 100svh>   ← 舞台：釘在畫面上，你的 Dom 畫在這裡
 ```
 
@@ -91,7 +91,7 @@ src/
 | asteroid-belt | (0, −1, −712) | 14 | 中 |
 | signal-station | (2.6, 0, −790) | 2.2 | 右 |
 
-相機：`buildCameraKeys(layout, portrait)` 依版面把每個停留姿勢排到航程上，`sampleCamera(keys, s)` 用 Catmull-Rom 取樣（停留點速度歸零、航標等速通過、星球之間側傾 8°）。停留姿勢由 `stationPose()` 算：橫式天體在 `side` 那側、**內容面板放另一側**；直式（寬高比 < 0.8）天體在上半部、面板在下半部。曲速＝作品區開頭 80vh：FOV 50→85→50、星線、（high）色差與 Bloom。
+相機：`buildCameraKeys(layout, portrait)` 依版面把每個停留姿勢排到航程上，`sampleCamera(keys, s)` 用 Catmull-Rom 取樣（停留點速度歸零、航標等速通過、星球之間側傾 8°）。停留姿勢由 `stationPose()` 算：橫式天體在 `side` 那側、**內容面板放另一側**；直式（寬高比 < 0.8）天體在上半部、面板在下半部。航跡（trail）的姿勢在 `trailPose(i, portrait)`：橫式相機在航標同一側；直式（MW-13）相機拉高俯視、沿航跡往前飛，目前的航標落在畫面上方約 1/4（參數 `TRAIL_PORTRAIT`，要跟 `trail.css` 的 `--trail-drawer-top` 一起調，`galaxy.test.ts` 會檢查航標落在抽屜上方）。曲速＝作品區開頭 80vh：FOV 50→85→50、星線、（high）色差與 Bloom。
 
 要調位置：改 `BODY_ANCHORS`；個別天體要特寫角度給 `pose`。`npm test` 會檢查路徑連續、每站都對得到。
 
@@ -249,7 +249,7 @@ export const bodies: Partial<Record<BodyId, LazyExoticComponent<ComponentType<Bo
 | 相機用 `CatmullRomCurve3` | 自己的 Catmull-Rom（`math.ts`） | 路徑計算不依賴 three，可以單元測試 |
 | 執行中降級用 drei `PerformanceMonitor` | 自己數 fps | 少載一塊 drei |
 | 進站「軟吸附」每顆星球、每個區域 | 同；航標不吸附 | 照 §5.4 |
-| 手機捲動長度 0.7 倍 | 0.7 倍、每區至少 100vh | 舞台本身就 100svh |
+| 手機捲動長度 0.7 倍 | 0.7 倍、每區至少 100vh；trail 不縮（240vh） | 舞台本身就 100svh；8 顆航標縮成 0.7 倍每顆只剩 8vh（MW-13） |
 | low tier：轉場改淡出淡入 | 目前只是拿掉曲速星線（FOV 變化還在） | 後續（MW-8） |
 | Noto Sans TC 400／500／700 | 只載 400／700 | 三個字重的切片 CSS 要 164KB gz |
 | 頂列捲動時縮成細條、IRIS 的 point／look（看游標）／尾跡／掃描光錐 | 頂列只縮 padding；IRIS 有 idle／cruise／boost／scan／dock／sleep 與 `guide.focus`，沒有尾跡、光錐、看游標、點它開星圖 | 骨架先求動起來；MW-4 的正式模型進來後由 MW-8 收 |

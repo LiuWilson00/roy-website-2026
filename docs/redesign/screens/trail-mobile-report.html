@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MW-13 手機航跡重做：前後對照</title>
+<style>
+body{margin:0;padding:32px 20px 64px;background:#0b1020;color:#e6ebf5;font:16px/1.7 -apple-system,"PingFang TC","Noto Sans TC",sans-serif}
+main{max-width:1000px;margin:0 auto}
+h1{font-size:1.6rem;margin:0 0 8px}h2{font-size:1.15rem;margin:40px 0 12px;color:#7aa8ff}
+p,li{color:#b8c2d6}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin:12px 0 8px}
+figure{margin:0}figcaption{font-size:.85rem;color:#8b96ad;margin-top:6px}
+img{width:100%;height:auto;display:block;border:1px solid #26304a;border-radius:6px}
+table{border-collapse:collapse;width:100%;font-size:.92rem}td,th{border-bottom:1px solid #26304a;padding:8px 10px;text-align:left;vertical-align:top}th{color:#8b96ad;font-weight:500}
+code{background:#151c33;padding:1px 5px;border-radius:3px;font-size:.88em}
+</style></head><body><main>
+<h1>MW-13 手機航跡（經歷區）重做</h1>
+<p>手機直式原本整個畫面被面板蓋住，只看得到一條航跡線。現在面板改成底部抽屜，上半部留給 3D：相機拉高俯視、沿航跡往前飛，目前的航標在抽屜上方，後面幾顆往遠處排上去，每顆旁邊有年份標籤。截圖是 Playwright 模擬（不是實體手機）。</p>
+
+<h2>iPhone 14（中文，mid tier）</h2>
+<div class="pair">
+<figure><img src="trail-iphone-b0-before.png" alt="改之前：第 1 筆，面板蓋滿畫面"><figcaption>之前 · 第 1 筆</figcaption></figure>
+<figure><img src="trail-iphone-b0-after.png" alt="改之後：第 1 筆，雙環航標在抽屜上方"><figcaption>之後 · 第 1 筆（長期合作，雙環）</figcaption></figure>
+<figure><img src="trail-iphone-b3-before.png" alt="改之前：第 4 筆"><figcaption>之前 · 第 4 筆</figcaption></figure>
+<figure><img src="trail-iphone-b3-after.png" alt="改之後：第 4 筆"><figcaption>之後 · 第 4 筆</figcaption></figure>
+</div>
+<div class="pair">
+<figure><img src="trail-iphone-b7-before.png" alt="改之前：第 8 筆"><figcaption>之前 · 第 8 筆</figcaption></figure>
+<figure><img src="trail-iphone-b7-after.png" alt="改之後：第 8 筆"><figcaption>之後 · 第 8 筆（最後一顆）</figcaption></figure>
+</div>
+
+<h2>Android Pixel 7（英文，low tier）</h2>
+<div class="pair">
+<figure><img src="trail-android-b0-before.png" alt="改之前"><figcaption>之前 · 第 1 筆</figcaption></figure>
+<figure><img src="trail-android-b0-after.png" alt="改之後"><figcaption>之後 · 第 1 筆</figcaption></figure>
+<figure><img src="trail-android-b4-before.png" alt="改之前"><figcaption>之前 · 第 5 筆</figcaption></figure>
+<figure><img src="trail-android-b4-after.png" alt="改之後"><figcaption>之後 · 第 5 筆</figcaption></figure>
+</div>
+
+<h2>小螢幕（320×568）、static、桌機</h2>
+<div class="pair">
+<figure><img src="trail-small-b1-before.png" alt="小螢幕改之前"><figcaption>320 寬 · 之前</figcaption></figure>
+<figure><img src="trail-small-b1-after.png" alt="小螢幕改之後"><figcaption>320 寬 · 之後（刻度尺可橫向捲、內容在抽屜裡捲）</figcaption></figure>
+<figure><img src="trail-static-b0-after.png" alt="static tier 手機"><figcaption>static（減少動態）· 仍是垂直清單，沒變</figcaption></figure>
+</div>
+<div class="pair"><figure><img src="trail-desktop-b3-after.png" alt="桌機"><figcaption>桌機 1440×900 · 構圖與改之前相同</figcaption></figure></div>
+
+<h2>量到的數字</h2>
+<table>
+<tr><th>項目</th><th>之前</th><th>之後</th></tr>
+<tr><td>刻度尺年份按鈕（最小的一顆）</td><td>30×44</td><td>iPhone 46×44、Pixel 49×44、320 寬 44×44</td></tr>
+<tr><td>面板上緣（iPhone 14，畫面高 664）</td><td>約 60px（蓋滿）</td><td>246px；目前航標在 y≈176px</td></tr>
+<tr><td>面板上緣（Pixel 7，畫面高 839）</td><td>202px</td><td>352px；目前航標在 y≈221px</td></tr>
+<tr><td>手機航跡的捲動長度</td><td>168vh（每顆航標約 8vh）</td><td>240vh（每顆 20vh）</td></tr>
+<tr><td>console 錯誤、橫向溢出</td><td>無</td><td>無</td></tr>
+</table>
+
+<h2>沒驗到的</h2>
+<ul>
+<li>實體手機（iOS Safari 的網址列伸縮、觸控捲動手感、幀率）沒測，只有 Playwright 模擬。</li>
+<li>橫放的手機沿用原本的手機版面（只有按鈕補到 44px），沒有另外設計。</li>
+</ul>
+</main></body></html>

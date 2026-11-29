@@ -265,15 +265,17 @@ html.is-flat .trail__entry[data-long]::before {
     justify-content: space-between;
   }
   .trail__ruler::before {
-    inset: 5px 8px auto 8px;
+    inset: 14px 22px auto 22px;
     width: auto;
     height: 1px;
     background: linear-gradient(90deg, var(--c-accent), transparent);
   }
   .trail__tick {
     flex-direction: column;
+    justify-content: center;
     gap: var(--s-1);
-    min-width: 30px;
+    /* MW-13：按鈕本身（不只熱區）至少 44×44 */
+    min-width: 44px;
     min-height: 44px;
     font-size: 10px;
     letter-spacing: 0.04em;
@@ -287,5 +289,196 @@ html.is-flat .trail__entry[data-long]::before {
   }
   .trail__tags {
     font-size: 10px;
+  }
+}
+
+/* ── 航標旁的年份標籤（手機直式才顯示；位置由 Scene 每幀寫 transform／opacity） ── */
+.trail__labels {
+  display: none;
+}
+
+/*
+ * ── 手機直式（MW-13）：底部抽屜＋上半部的 3D 時間軸 ──
+ * 條件跟引擎的直式相機一致（寬高比 < 0.8，見 engine/scene/CameraRig.tsx）。
+ * 抽屜上緣固定在 --trail-drawer-top：相機把目前的航標放在它上面（engine/galaxy.ts 的 TRAIL_PORTRAIT）。
+ */
+@media (max-width: 899px) and (max-aspect-ratio: 4/5) {
+  html:not(.is-flat) .trail {
+    --trail-drawer-top: 42svh;
+    padding-inline: var(--s-1);
+  }
+
+  html:not(.is-flat) .trail__panel {
+    display: flex;
+    flex-direction: column;
+    height: calc(100svh - var(--trail-drawer-top) - var(--s-8));
+    max-height: none;
+    padding: var(--s-4) var(--s-4) var(--s-3);
+    overflow: hidden;
+  }
+
+  /* 區域代號在底部的航段讀數已經有了，抽屜裡省下這一行 */
+  html:not(.is-flat) .trail__panel .glass__label {
+    display: none;
+  }
+
+  html:not(.is-flat) .trail__panel .glass__body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  html:not(.is-flat) .trail__head {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: baseline;
+  }
+
+  html:not(.is-flat) .trail__title {
+    font-size: 1.125rem;
+    line-height: 1.2;
+  }
+
+  html:not(.is-flat) .trail__counter {
+    order: 0;
+  }
+
+  html:not(.is-flat) .trail__body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-height: 0;
+    padding-top: var(--s-1);
+  }
+
+  /* 刻度尺拉到抽屜兩邊：8 格各 ≥ 44px（360px 寬的手機剛好 44）；再窄就橫向捲 */
+  html:not(.is-flat) .trail__ruler {
+    flex: none;
+    justify-content: flex-start;
+    margin-inline: calc(var(--s-4) * -1);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  html:not(.is-flat) .trail__tick {
+    flex: 1 0 44px;
+  }
+
+  html:not(.is-flat) .trail__tick::after {
+    content: none;
+  }
+
+  /* 抽屜高度固定：只留目前這筆，放不下就在抽屜裡捲 */
+  html:not(.is-flat) .trail__entries {
+    flex: 1;
+    min-height: 0;
+    align-content: start;
+    overflow-y: auto;
+    scrollbar-width: none;
+    /* 右下角的框線編號（02-A）不要壓到最後一行 */
+    padding-bottom: var(--s-5);
+  }
+
+  html:not(.is-flat) .trail__entry {
+    display: none;
+    transition: none;
+  }
+
+  html:not(.is-flat) .trail__entry[data-active] {
+    display: grid;
+    animation: trail-entry-in var(--dur-fast) var(--ease-enter) both;
+  }
+
+  html:not(.is-flat) .trail__duties {
+    margin-top: var(--s-1);
+  }
+
+  html:not(.is-flat) .trail__labels {
+    position: absolute;
+    inset: 0 0 auto;
+    display: block;
+    width: auto;
+    max-width: none;
+    height: var(--trail-drawer-top);
+    max-height: none;
+    overflow: hidden;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity var(--dur-fast) var(--ease-enter);
+  }
+
+  html:not(.is-flat) .trail__labels[data-present] {
+    opacity: 1;
+  }
+
+  .trail__label {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: flex;
+    align-items: center;
+    gap: var(--s-1);
+    padding-left: var(--s-3);
+    color: var(--c-text-dim);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    white-space: nowrap;
+    opacity: 0;
+    will-change: transform, opacity;
+  }
+
+  /* 從航標拉出來的引線 */
+  .trail__label::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: var(--s-2);
+    height: 1px;
+    background: currentColor;
+    opacity: 0.6;
+  }
+
+  .trail__label[data-flip='1'] {
+    padding-right: var(--s-3);
+    padding-left: 0;
+  }
+
+  .trail__label[data-flip='1']::before {
+    right: 0;
+    left: auto;
+  }
+
+  .trail__label b {
+    font-weight: 400;
+    opacity: 0.55;
+  }
+
+  .trail__label[data-passed] {
+    color: var(--c-text-faint);
+  }
+
+  .trail__label[data-active] {
+    color: var(--c-accent);
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 899px) and (max-aspect-ratio: 4/5) and (max-height: 699px) {
+  html:not(.is-flat) .trail {
+    --trail-drawer-top: 37svh;
+  }
+}
+
+@keyframes trail-entry-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trail__entry[data-active] {
+    animation: none !important;
   }
 }

@@ -2,6 +2,9 @@
  * 02 trail｜航跡（Experience 時間軸）— DESIGN.md §4.2。
  * 「航行日誌」面板：內容跟著相機經過的航標切換（每段經歷一顆，新的在前、長期合作排第一）；
  * 旁邊一條年份刻度尺標示現在位置，也可以直接點。static tier：攤開成垂直時間軸清單。
+ *
+ * 手機直式（MW-13）：面板是底部抽屜，上半部留給 3D——相機俯視、沿航跡往前飛（engine/galaxy.ts 的 trailPose），
+ * 每顆航標旁邊有一個年份標籤（.trail__labels，位置由 Scene 每幀投影後直接寫 DOM）。
  */
 import { lazy, useEffect, useRef } from 'react'
 import { experience, getSector, site, type ExperienceEntry } from '../../content'
@@ -35,6 +38,7 @@ function Dom() {
   const present = useStationPresent('trail')
   const scope = useRef<HTMLDivElement | null>(null)
   const total = experience.length
+  const ruler = useRef<HTMLDivElement | null>(null)
 
   const step = usePinStep('trail', total, 'round')
   const [manual, setManual] = useManualOverride(step)
@@ -61,8 +65,27 @@ function Dom() {
     }
   }, [present, current])
 
+  // 窄螢幕的刻度尺可以橫向捲：把目前那格捲到中間（只動刻度尺自己的 scrollLeft，不碰頁面捲動）
+  useEffect(() => {
+    const el = ruler.current
+    const tick = el?.children[current] as HTMLElement | undefined
+    if (!el || !tick || el.scrollWidth <= el.clientWidth) return
+    el.scrollLeft = tick.offsetLeft - (el.clientWidth - tick.offsetWidth) / 2
+  }, [current])
+
   return (
     <div ref={scope} className={`sector-layout sector-layout--${SIDE} trail`}>
+      {/* 手機直式：航標旁的年份標籤（裝飾；同樣的資訊在刻度尺與面板裡） */}
+      {!flat && (
+        <div className="trail__labels font-hud" aria-hidden="true" data-present={present || undefined}>
+          {experience.map((e, i) => (
+            <span key={e.id} className="trail__label" data-active={current === i || undefined} data-passed={i < current || undefined}>
+              <b>{pad(i + 1)}</b>
+              {tickText(e)}
+            </span>
+          ))}
+        </div>
+      )}
       <GlassPanel label={`// SECTOR ${def.code} · ${def.name.en}`} code={`${def.code}-A`} className="trail__panel">
         <header className="trail__head">
           <h2 key={language} id={sectorTitleId('trail')} className="js-title sector-title trail__title font-display">
@@ -79,7 +102,7 @@ function Dom() {
         <div className="trail__body js-card">
           {/* 年份刻度尺 */}
           {!flat && (
-            <div className="trail__ruler" role="group" aria-label={s.ruler}>
+            <div ref={ruler} className="trail__ruler" role="group" aria-label={s.ruler}>
               {experience.map((e, i) => (
                 <button
                   key={e.id}
