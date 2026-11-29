@@ -28,6 +28,8 @@ const PLANET_ACCENT: Partial<Record<BodyId, string>> = {
   'planet-ghost': '#C9B8FF',
   'planet-ceg-community': '#FFB547',
   'planet-shangliu': '#E8C98A',
+  'planet-laushu': '#FF8A7A',
+  'planet-virsody': '#B6F35A',
   'planet-hypelink': '#FF4FD8',
 }
 const accentOf = (id: BodyId | 'iris'): string =>
@@ -44,6 +46,7 @@ const DIR: Partial<Record<BodyId | 'iris', [number, number, number]>> = {
   'planet-cadasu-pro': [0, 0.22, 1],
   'planet-cadasu-saas': [0, 0.22, 1],
   'planet-shangliu': [0, 0.12, 1],
+  'planet-laushu': [0, 0.2, 1],
   'planet-ghost': [0, 0.1, 1],
 }
 const view = { frame: bodyId === 'iris' ? 0.78 : POSTER_FRAME[bodyId], dir: DIR[bodyId] ?? ([0, 0.15, 1] as [number, number, number]) }

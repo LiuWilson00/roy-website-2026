@@ -17,6 +17,8 @@ export const themeIllustrations: Record<string, LazyExoticComponent<ComponentTyp
   ghost: lazy(() => import('./themes/ghost')),
   'ceg-community': lazy(() => import('./themes/ceg-community')),
   shangliu: lazy(() => import('./themes/shangliu')),
+  laushu: lazy(() => import('./themes/laushu')),
+  virsody: lazy(() => import('./themes/virsody')),
   hypelink: lazy(() => import('./themes/hypelink')),
 }
 

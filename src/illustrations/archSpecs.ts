@@ -1,5 +1,5 @@
 /**
- * 五個 featured 專案的架構圖（依 src/content/projects/<slug>.ts 的 story.architecture 畫）。
+ * featured 專案的架構圖（依 src/content/projects/<slug>.ts 的 story.architecture 畫）。
  * hypelink 沒有 architecture 描述，不畫。座標在 1600×1000 的畫布上，底部 80px 留給圖例。
  */
 import { node, type ArchSpec } from './arch'
@@ -134,10 +134,90 @@ const shangliu: ArchSpec = {
   ],
 }
 
+/** Laushu：四個端 → 一支 API → 我建立的模組 → 外部系統 */
+const laushu: ArchSpec = {
+  groups: [{ x: 40, y: 60, w: 760, h: 220, label: { zh: 'React monorepo（共用五個套件）', en: 'React monorepo (five shared packages)' } }],
+  nodes: [
+    node('firm', 70, 120, 340, 120, { zh: '事務所端', en: 'Firm app' }, { zh: 'React・50 條路由', en: 'React · 50 routes' }, 'mine'),
+    node('client', 440, 120, 340, 120, { zh: '公司客戶端', en: 'Client app' }, { zh: 'React・41 條路由', en: 'React · 41 routes' }, 'mine'),
+    node('worker', 860, 120, 320, 120, { zh: '工作者端', en: 'Worker app' }, 'React'),
+    node('admin', 1220, 120, 320, 120, { zh: '管理後台', en: 'Admin console' }, 'Vue'),
+    node('api', 300, 390, 1000, 120, 'NestJS API', { zh: 'JWT・角色・功能權限・訂閱與用量閘', en: 'JWT · roles · feature permissions · subscription gates' }),
+    node('payroll', 60, 600, 230, 100, { zh: '薪資', en: 'Payroll' }, undefined, 'mine'),
+    node('invoice', 310, 600, 230, 100, { zh: '電子發票', en: 'E-invoicing' }, 'adapter × N', 'mine'),
+    node('subscription', 560, 600, 230, 100, { zh: '訂閱與用量', en: 'Subscriptions' }, undefined, 'mine'),
+    node('permissions', 810, 600, 230, 100, { zh: '角色權限', en: 'Permissions' }, undefined, 'mine'),
+    node('drive', 1060, 600, 230, 100, { zh: '雲端硬碟', en: 'Cloud drive' }, undefined, 'mine'),
+    node('partner', 1310, 600, 230, 100, { zh: '合作夥伴 API', en: 'Partner API' }, undefined, 'mine'),
+    node('pdf', 60, 800, 230, 90, 'PDF / Excel'),
+    node('einv', 310, 800, 230, 90, { zh: '發票平台', en: 'Invoice providers' }, undefined, 'grey'),
+    node('pay', 560, 800, 230, 90, { zh: '金流', en: 'Payment gateways' }, undefined, 'grey'),
+    node('mysql', 810, 800, 230, 90, 'MySQL'),
+    node('s3', 1060, 800, 230, 90, 'S3'),
+    node('ext', 1310, 800, 230, 90, { zh: '夥伴系統', en: 'Partner systems' }, undefined, 'grey'),
+  ],
+  edges: [
+    { from: 'firm', to: 'api', flow: true },
+    { from: 'client', to: 'api', flow: true },
+    { from: 'worker', to: 'api' },
+    { from: 'admin', to: 'api' },
+    { from: 'api', to: 'payroll' },
+    { from: 'api', to: 'invoice' },
+    { from: 'api', to: 'subscription' },
+    { from: 'api', to: 'permissions' },
+    { from: 'api', to: 'drive' },
+    { from: 'api', to: 'partner' },
+    { from: 'payroll', to: 'pdf' },
+    { from: 'invoice', to: 'einv', flow: true },
+    { from: 'subscription', to: 'pay', flow: true },
+    { from: 'permissions', to: 'mysql' },
+    { from: 'drive', to: 's3' },
+    { from: 'ext', to: 'partner', flow: true },
+  ],
+}
+
+/** Virsody：左邊是已上線的主產品（我做官網、方案、翻譯流程），右邊是沒上線的實景展間原型 */
+const virsody: ArchSpec = {
+  groups: [
+    { x: 40, y: 60, w: 900, h: 840, label: { zh: '已上線的主產品', en: 'Live product' } },
+    { x: 980, y: 60, w: 580, h: 840, label: { zh: '實景展間原型（未上線）', en: 'Showroom prototype (not shipped)' } },
+  ],
+  nodes: [
+    node('sheet', 70, 120, 250, 110, { zh: '翻譯試算表', en: 'Translation sheet' }, 'Google Sheets'),
+    node('sync', 70, 330, 250, 110, { zh: '同步腳本', en: 'Sync scripts' }, { zh: '試算表 ⇄ 語系檔', en: 'sheet ⇄ locale files' }, 'mine'),
+    node('site', 380, 120, 260, 110, { zh: '官網・定價頁', en: 'Home · pricing' }, 'Nuxt', 'mine'),
+    node('panel', 680, 120, 230, 110, { zh: '策展後台', en: 'Curator panel' }, 'Vue'),
+    node('engine', 380, 330, 260, 110, { zh: '3D 展間引擎', en: '3D exhibition engine' }, 'Babylon.js', 'grey'),
+    node('plans', 70, 560, 250, 120, { zh: '方案顯示模組', en: 'Plan-display module' }, { zh: '實體・API・migration', en: 'entities · API · migration' }, 'mine'),
+    node('api', 380, 560, 530, 120, { zh: '後端 API', en: 'Backend API' }, 'NestJS'),
+    node('mysql', 380, 770, 530, 90, 'MySQL'),
+    node('ui', 1020, 120, 500, 110, { zh: '自家介面', en: 'Our own UI' }, { zh: '工具列・抽屜・多語', en: 'toolbar · drawers · i18n' }, 'mine'),
+    node('state', 1020, 330, 500, 110, { zh: '連線與狀態層', en: 'Connection + state' }, { zh: '標記・站位・導覽', en: 'tags · sweeps · navigation' }, 'mine'),
+    node('viewer', 1020, 560, 270, 120, 'Matterport viewer', { zh: '同源內嵌', en: 'same-origin embed' }, 'grey'),
+    node('models', 1320, 560, 200, 120, { zh: '3D 模型層', en: '3D model layer' }, { zh: '元件／three.js', en: 'components / three.js' }, 'mine'),
+    node('scan', 1020, 770, 500, 90, { zh: '實景掃描空間', en: 'Scanned real-world space' }, undefined, 'grey'),
+  ],
+  edges: [
+    { from: 'sheet', to: 'sync', flow: true },
+    { from: 'sync', to: 'site', label: { zh: '語系檔', en: 'locales' } },
+    { from: 'site', to: 'engine' },
+    { from: 'engine', to: 'api', tone: 'grey' },
+    { from: 'panel', to: 'api' },
+    { from: 'api', to: 'plans', flow: true },
+    { from: 'api', to: 'mysql' },
+    { from: 'ui', to: 'state' },
+    { from: 'state', to: 'viewer', flow: true },
+    { from: 'state', to: 'models' },
+    { from: 'viewer', to: 'scan', tone: 'grey' },
+  ],
+}
+
 export const archSpecs: Record<string, ArchSpec> = {
   'cadasu-pro': cadasuPro,
   'cadasu-saas': cadasuSaas,
   ghost,
   'ceg-community': cegCommunity,
   shangliu,
+  laushu,
+  virsody,
 }

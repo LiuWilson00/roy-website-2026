@@ -40,9 +40,12 @@ export const BODY_ANCHORS: Record<BodyId, BodyAnchor> = {
   'planet-ghost': { pos: [-8, 1, -395], radius: 3.6, side: -1, accent: '#C9B8FF' },
   'planet-ceg-community': { pos: [8, -0.5, -445], radius: 3.6, side: 1, accent: '#FFB547' },
   'planet-shangliu': { pos: [-8, 0.5, -495], radius: 3.2, side: -1, accent: '#E8C98A' },
-  'planet-hypelink': { pos: [7.5, 1, -545], radius: 2.8, side: 1, accent: '#FF4FD8' },
-  'asteroid-belt': { pos: [0, -1, -612], radius: 14, side: 1 },
-  'signal-station': { pos: [2.6, 0, -690], radius: 2.2, side: 1 },
+  // MW-12：Laushu、Virsody 排在上流之後，維持左右交錯；後面的天體整段往 −Z 推 100
+  'planet-laushu': { pos: [8, -0.5, -545], radius: 3.4, side: 1, accent: '#FF8A7A' },
+  'planet-virsody': { pos: [-8, 1, -595], radius: 3.2, side: -1, accent: '#B6F35A' },
+  'planet-hypelink': { pos: [7.5, 1, -645], radius: 2.8, side: 1, accent: '#FF4FD8' },
+  'asteroid-belt': { pos: [0, -1, -712], radius: 14, side: 1 },
+  'signal-station': { pos: [2.6, 0, -790], radius: 2.2, side: 1 },
 }
 
 /**
@@ -58,9 +61,9 @@ export const BEACONS: readonly Vec3[] = Array.from({ length: BEACON_COUNT }, (_,
 })
 
 /** 訊號站背後的遠方恆星（也是主光源的方向） */
-export const FAR_STAR: Vec3 = [-22, 14, -900]
+export const FAR_STAR: Vec3 = [-22, 14, -1000]
 /** 星空圓筒的範圍 */
-export const STAR_TUBE = { zNear: 80, zFar: -980, rMin: 26, rMax: 220 }
+export const STAR_TUBE = { zNear: 80, zFar: -1080, rMin: 26, rMax: 220 }
 
 /** 天體的強調色：有對應專案用專案的，否則用上表，再否則用所在區域的 */
 export function bodyAccent(bodyId: BodyId, fallback: string): string {

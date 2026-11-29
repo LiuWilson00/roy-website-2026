@@ -71,8 +71,8 @@ export const SECTORS: readonly SectorDef[] = [
     id: 'works',
     code: '04',
     name: { zh: '作品星系', en: 'Works' },
-    // 80vh 曲速＋每顆 featured 星球 WORKS_PLANET_VH（6 顆時 = 680）。星球數變了由引擎用 worksScrollVh() 算
-    scrollVh: 680,
+    // 80vh 曲速＋每顆 featured 星球 WORKS_PLANET_VH（8 顆時 = 880）。星球數變了由引擎用 worksScrollVh() 算
+    scrollVh: 880,
     accent: '#3DE8FF',
     transitionIn: 'warp',
     bodies: [
@@ -81,6 +81,8 @@ export const SECTORS: readonly SectorDef[] = [
       'planet-ghost',
       'planet-ceg-community',
       'planet-shangliu',
+      'planet-laushu',
+      'planet-virsody',
       'planet-hypelink',
     ],
     owner: 'MW-6',

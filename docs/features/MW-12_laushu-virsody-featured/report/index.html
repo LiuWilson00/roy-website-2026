@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MW-12 Laushu、Virsody 升為 featured — 驗收報告</title>
+<style>
+  :root { --bg:#05070d; --panel:#0c111c; --line:#1d2738; --text:#e6ecf5; --dim:#9aa7bb; --faint:#62708a; --coral:#ff8a7a; --lime:#b6f35a; --amber:#ffb547; --cyan:#3de8ff; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font: 16px/1.7 -apple-system, "PingFang TC", "Noto Sans TC", "Segoe UI", sans-serif; }
+  main { max-width: 1080px; margin: 0 auto; padding: 48px 20px 96px; }
+  h1 { font-size: 30px; line-height: 1.3; margin: 0 0 8px; }
+  h2 { font-size: 22px; margin: 56px 0 12px; padding-top: 20px; border-top: 1px solid var(--line); }
+  h3 { font-size: 17px; margin: 28px 0 8px; }
+  p, li { color: var(--dim); }
+  strong { color: var(--text); }
+  code { font: 13px/1.5 ui-monospace, "JetBrains Mono", Menlo, monospace; background: var(--panel); border: 1px solid var(--line); padding: 1px 6px; border-radius: 4px; color: var(--text); }
+  .kicker { font: 12px ui-monospace, Menlo, monospace; letter-spacing: .14em; color: var(--cyan); }
+  .lead { font-size: 18px; color: var(--text); }
+  .callout { border: 1px solid var(--amber); background: rgba(255,181,71,.07); border-radius: 8px; padding: 14px 18px; margin: 18px 0; }
+  .callout p, .callout li { color: var(--text); }
+  .grid { display: grid; gap: 16px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  figure { margin: 0; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+  figure img, figure video { display: block; width: 100%; height: auto; }
+  figcaption { padding: 8px 12px; font-size: 13px; color: var(--faint); }
+  .poster { background: radial-gradient(circle at 50% 45%, #121a2b, #05070d 70%); }
+  .phone { max-width: 300px; }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 14px; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; color: var(--dim); }
+  th { color: var(--text); font-weight: 600; }
+  .ok { color: #5cffb0; } .la { color: var(--coral); } .vi { color: var(--lime); }
+  pre { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 14px; overflow-x: auto; font: 12.5px/1.6 ui-monospace, Menlo, monospace; color: var(--dim); }
+  @media (max-width: 760px) { .grid, .grid.three { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <p class="kicker">MW-12 · 2026-11-29</p>
+  <h1>Laushu、Virsody 升為 featured：兩顆新星球、完整 case study</h1>
+  <p class="lead">作品星系從 6 顆變 8 顆。兩案的事實重新從 repo 查證後改寫，補了產品畫面、主題插圖、架構圖，中英文與履歷資料同步。所有檢查都通過，首屏 JS 155.4 KB gz（預算 160）。</p>
+
+  <div class="callout">
+    <p><strong>先看這兩件查證後跟原本認知不同的事（文案已照實寫）：</strong></p>
+    <ul>
+      <li><strong class="vi">Virsody</strong>：主產品三個 repo 都查了。你可查證的貢獻是<strong>新版官網首頁與定價頁、後端的方案顯示模組、試算表翻譯流程、開發容器</strong>（都已上線），加上<strong>沒有合併的 Matterport 實景展間原型</strong>。3D 展間引擎（Babylon.js）、策展編輯器、多人連線是團隊 2022 年起做的，不是你的 commit。所以這一案寫成「加入成熟產品，做外圍與新方向的原型」，份量比其他星球薄。如果你有 repo 以外的工作，補給我就能加厚。</li>
+      <li><strong class="la">Laushu</strong>：React monorepo 主線 93% 的 commit 是你的，遷移文件全是你寫的——「主導遷移」站得住。但<strong>正式切換是同事 2026-09 在舊 repo 完成的</strong>（沿用你的程式碼當地基：第一筆 commit 540 個原始檔有 539 個原封不動）。文案寫成「主導遷移，切換由同事完成」。另外 MW-2 寫的「946／2231」是被併入的後端歷史灌水的數字，已改正為 544／583。</li>
+    </ul>
+  </div>
+
+  <h2>兩顆新星球</h2>
+  <div class="grid">
+    <figure><img src="img/works-laushu-desktop.jpg" alt="Laushu 星球與 HUD 卡（桌機）"><figcaption><span class="la">Laushu｜帳本行星</span>：球面是帳本的欄列與對帳掃描線，上面飄著雲，外圈繞著一帶單據。強調色 #FF8A7A（取自產品吉祥物）。</figcaption></figure>
+    <figure><img src="img/works-virsody-desktop.jpg" alt="Virsody 星球與 HUD 卡（桌機）"><figcaption><span class="vi">Virsody｜展間行星</span>：實景掃描的點雲球，一道掃描環上下掃過，外面浮著一圈畫框。強調色 #B6F35A。</figcaption></figure>
+  </div>
+  <h3>海報圖（low／static tier 用）與手機、static</h3>
+  <div class="grid three">
+    <figure class="poster"><img src="img/planet-laushu.webp" alt="Laushu 星球海報"><figcaption>planet-laushu.webp · 78 KB</figcaption></figure>
+    <figure class="poster"><img src="img/planet-virsody.webp" alt="Virsody 星球海報"><figcaption>planet-virsody.webp · 117 KB</figcaption></figure>
+    <figure><img src="img/works-laushu-static.jpg" alt="static tier 的 Laushu"><figcaption>static tier（減少動態）：不載 3D，內容照樣完整</figcaption></figure>
+  </div>
+  <div class="grid three" style="margin-top:16px">
+    <figure><img src="img/works-laushu-mobile.jpg" alt="Laushu iPhone"><figcaption>iPhone 14 · Laushu</figcaption></figure>
+    <figure><img src="img/works-virsody-mobile.jpg" alt="Virsody iPhone"><figcaption>iPhone 14 · Virsody</figcaption></figure>
+    <figure><img src="img/works-virsody-static.jpg" alt="static tier 的 Virsody"><figcaption>static tier · Virsody</figcaption></figure>
+  </div>
+  <p>順序：CADASU Pro → CADASU 雲端版 → Ghost → 全社區 → 上流物業 → <strong>Laushu → Virsody</strong> → HypeLink。HypeLink 的內容沒動，只是星球位置往後挪（維持左右交錯）；小行星帶與訊號站整段往後推，總捲動長度 1580 → 1780 vh。</p>
+
+  <h2 class="la">Laushu case study</h2>
+  <div class="grid">
+    <figure><img src="img/works-laushu-case-head-desktop.jpg" alt="Laushu case study 開頭"><figcaption>開頭：定位、角色、期間、四個已確認的數字</figcaption></figure>
+    <figure><img src="img/works-laushu-case-theme-desktop.jpg" alt="Laushu 主題插圖"><figcaption>主題插圖：單據 → 雲端事務所 → 四個端；下方是 Vue → React monorepo 的遷移帶</figcaption></figure>
+    <figure><img src="img/works-laushu-case-step-desktop.jpg" alt="Laushu 做法第一步"><figcaption>做法（共五步）：一支 API 四種角色／電子發票 adapter／先凍結地基再搬模組／一天換掉元件庫／多個 AI agent 平行搬家</figcaption></figure>
+    <figure><img src="img/works-laushu-case-arch-desktop.jpg" alt="Laushu 架構圖"><figcaption>架構圖：粉色框＝你負責的部分</figcaption></figure>
+  </div>
+  <h3>新素材：產品內部畫面（全部是虛構資料）</h3>
+  <p>把你的 React monorepo（<code>origin/main</code> 的乾淨副本，沒動原 repo）在本機跑起來，API 全部用 Playwright 攔下回假資料：虛構的「晴禾記帳士事務所」與 14 間虛構公司、假統編、<code>.example</code> 信箱。沒有連任何後端。共 6 張桌機、1 張手機、1 支錄影。</p>
+  <div class="grid">
+    <figure><img src="img/11-companies.webp" alt="公司客戶列表"><figcaption>事務所端：客戶總覽</figcaption></figure>
+    <figure><img src="img/13-cloud-drive.webp" alt="雲端硬碟"><figcaption>雲端硬碟（抽成共用套件的檔案總管）</figcaption></figure>
+    <figure><img src="img/12-company-payroll.webp" alt="薪資紀錄"><figcaption>逐月薪資與報表下載</figcaption></figure>
+    <figure><video src="img/18-flow-company-detail.mp4" muted loop playsinline controls></video><figcaption>錄影：點進一間客戶，切換勞報單、雲端硬碟、薪資分頁</figcaption></figure>
+  </div>
+  <table>
+    <tr><th>數字</th><th>值</th><th>出處</th></tr>
+    <tr><td>遷到 React 的頁面路由</td><td>91（事務所 50＋公司端 41）</td><td>monorepo 主線的 router</td></tr>
+    <tr><td>測試案例</td><td>4,285（381 個測試檔）</td><td>monorepo 主線</td></tr>
+    <tr><td>monorepo 主線 commit 佔比</td><td>93%（544／583，不含 merge）</td><td>git rev-list</td></tr>
+    <tr><td>由你建立的後端模組</td><td>12</td><td>各模組的第一筆 commit</td></tr>
+    <tr><td>事務所家數／使用者數</td><td>待確認（畫面不顯示）</td><td>repo 查不到</td></tr>
+  </table>
+
+  <h2 class="vi">Virsody case study</h2>
+  <div class="grid">
+    <figure><img src="img/works-virsody-case-head-desktop.jpg" alt="Virsody case study 開頭"><figcaption>開頭：定位直接寫明「我做官網改版、方案系統與實景展間原型」</figcaption></figure>
+    <figure><img src="img/works-virsody-case-theme-desktop.jpg" alt="Virsody 主題插圖"><figcaption>主題插圖：等角展間（畫框、掃描點、觀眾動線）＋實景掃描／展品層／介面三層</figcaption></figure>
+    <figure><img src="img/works-virsody-case-step-desktop.jpg" alt="Virsody 做法第一步"><figcaption>做法（共五步）：重做首頁／方案從寫死變成資料／翻譯交還給寫文案的人／實景展間原型／點一下走到展品前</figcaption></figure>
+    <figure><img src="img/works-virsody-case-arch-desktop.jpg" alt="Virsody 架構圖"><figcaption>架構圖：左邊已上線的主產品（3D 引擎標灰＝團隊做的），右邊未上線的原型</figcaption></figure>
+  </div>
+  <h3>新素材：你做的官網首頁與定價頁（公開頁）</h3>
+  <div class="grid">
+    <figure><img src="img/21-site-solutions.webp" alt="Virsody 首頁適用情境區塊"><figcaption>新版首頁：適用情境</figcaption></figure>
+    <figure><img src="img/23-site-pricing.webp" alt="Virsody 定價頁"><figcaption>定價頁：方案由後端資料驅動</figcaption></figure>
+  </div>
+  <p>原本就有的 3D 展間截圖與錄影（官方公開展間）留在畫廊，caption 標成「產品現況：展間引擎由團隊開發」。<strong>實景展間原型拍不到畫面</strong>：原型寫死的 Matterport SDK 金鑰已停用。你若有可用於 localhost 的金鑰，可以補錄「點一下飛到展品前面」那段；現在那兩步是純文字加插圖。</p>
+
+  <h2>驗證</h2>
+  <table>
+    <tr><th>項目</th><th>結果</th></tr>
+    <tr><td><code>npm ci &amp;&amp; npm run lint</code></td><td class="ok">通過</td></tr>
+    <tr><td><code>npm run build</code></td><td class="ok">通過；入口 chunk 155.38 KB gz（預算 160）、3D chunk 249.1 KB gz（預算 280）；新星球各 2.5 KB gz、新插圖各 1.5 KB gz，都在 lazy chunk</td></tr>
+    <tr><td><code>npm test</code></td><td class="ok">65／65（版面、相機路徑含桌機與手機、內容守門、架構圖 spec）</td></tr>
+    <tr><td><code>npm run content:check</code></td><td class="ok">error 0（warn 9：都是「數字待確認」與既有的 maritime）</td></tr>
+    <tr><td><code>node tools/perf/checks.mjs</code></td><td class="ok">15／15：英文版 8 顆星球沒有殘留中文、鍵盤、reduced-motion → static、27 個案例在手機寬度都開得起來、SEO</td></tr>
+    <tr><td><code>node tools/blender/check.mjs</code>、<code>node tools/capture/audit.mjs</code></td><td class="ok">3D 資產 1267／2560 KB；素材全部符合規格（laushu 1.1 MB、virsody 3.4 MB，上限 4 MB）</td></tr>
+    <tr><td>Playwright 截圖 <code>docs/features/MW-12_laushu-virsody-featured/screens.mjs</code></td><td class="ok">桌機／iPhone／static／英文深連結（<code>#works/laushu</code>、<code>#works/virsody</code>）共 24 張，console 無錯。放在 <code>docs/redesign/screens/works-{laushu,virsody}-*</code></td></tr>
+  </table>
+  <div class="grid">
+    <figure><img src="img/works-laushu-deeplink-en-desktop.jpg" alt="英文深連結 Laushu"><figcaption>英文版、深連結 #works/laushu 直接開案例</figcaption></figure>
+    <figure><img src="img/works-virsody-deeplink-en-desktop.jpg" alt="英文深連結 Virsody"><figcaption>英文版、深連結 #works/virsody</figcaption></figure>
+  </div>
+  <p>沒驗的：實體手機、Safari／Firefox、螢幕閱讀器、實際幀率（截圖是無頭 Chromium）；Lighthouse 沒重跑。</p>
+
+  <h2>替你做的假設</h2>
+  <ul>
+    <li><strong>順序</strong>：兩案排在上流物業之後、HypeLink 之前（HypeLink 是份量最輕的一顆，留在最後；它的內容與 featured 身分沒動）。要改成接在 HypeLink 後面只要改兩個 <code>order</code> 與錨點。</li>
+    <li><strong>強調色</strong>：Laushu <code>#FF8A7A</code>（吉祥物的珊瑚色）、Virsody <code>#B6F35A</code>（掃描雷射的黃綠）。Virsody 品牌的青色跟 CADASU Pro 撞色，所以沒用。</li>
+    <li><strong>期間</strong>：Laushu 寫 2025-07～2026-09（你最後一筆 commit），不寫「至今」；Virsody 寫 2025-02～2025-06。</li>
+    <li><strong>Laushu 的後端數字用你最後活躍時（2026-09）的快照</strong>，不用現況（之後三個月是同事的工作）。大量 commit 是你指揮 AI agent 產出的，文案寫「讓多個 AI agent 平行搬家」，沒有寫行數。</li>
+    <li>git 作者 <code>Roy</code>（另一個 gmail 信箱，出現在 Virsody 兩個 repo）判定是你本人。</li>
+    <li><strong>履歷</strong>：<code>resume.json</code> 兩案的名稱、描述、標籤照 repo 改了（拿掉 Laushu 的 Next.js、Virsody 的 Vue 3），PDF 已重產；履歷精選作品沒有加 Virsody（已經兩頁）。</li>
+    <li>研究筆記進了 repo（<code>docs/features/MW-12_laushu-virsody-featured/research-*.md</code>）。這個 repo 是公開的，所以同事的 git 帳號都改成「同事 A／B…」。</li>
+    <li>截圖裡的虛構公司名沒有查是否撞到真實客戶（列在待確認）。</li>
+  </ul>
+
+  <h2>要你確認／補充的（都寫進 <code>docs/redesign/content-todo.md</code>）</h2>
+  <ul>
+    <li>Virsody：有沒有 repo 以外的工作可以補；有沒有可用的 Matterport 金鑰；<code>Roy</code> 那個身分是不是你。</li>
+    <li>Laushu：你現在跟專案的關係（能不能寫「至今」）；「切換由同事完成」的寫法可不可以；事務所家數。</li>
+    <li>HypeLink 要不要降級仍未決定（沒動）。</li>
+    <li>另外提醒（與網站無關）：Virsody 主產品前台的 repo 裡有一個憑證類的檔案在版控中，建議請團隊處理。細節我沒有開啟、也沒有寫進這個公開 repo。</li>
+  </ul>
+</main>
+</body>
+</html>

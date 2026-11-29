@@ -514,16 +514,16 @@
   },
   {
    "slug": "laushu",
-   "tier": "archive",
-   "order": 30,
+   "tier": "featured",
+   "order": 52,
    "status": "ready",
    "title": {
-    "zh": "Laushu 雲端記帳事務所",
+    "zh": "Laushu 勞贖 雲端記帳事務所",
     "en": "Laushu: Cloud Platform for Accounting Firms"
    },
    "tagline": {
-    "zh": "會計師事務所的雲端作業平台：勞報單、收款對帳、線上開公司",
-    "en": "Cloud workspace for accounting firms: labor reports, reconciliation, company setup"
+    "zh": "事務所、公司客戶、工作者共用的雲端作業平台：一支 API、四個端",
+    "en": "One cloud workspace for accounting firms, clients and workers — one API, four front ends"
    },
    "category": "saas",
    "period": {
@@ -532,24 +532,67 @@
    },
    "experienceId": "beardo",
    "role": {
-    "zh": "全端工程師（技術夥伴）",
-    "en": "Full-stack Engineer (technical partner)"
+    "zh": "全端工程師（技術夥伴）：後端模組＋主導 Vue → React monorepo 遷移",
+    "en": "Full-stack engineer (technical partner): backend modules + led the Vue → React monorepo migration"
    },
    "responsibilities": [],
    "stack": [
     "React",
-    "Vue",
     "TypeScript",
+    "Vite",
+    "Tailwind CSS",
+    "shadcn/ui",
+    "TanStack Query",
+    "Zustand",
+    "Vitest",
+    "Vue",
     "NestJS",
     "TypeORM",
     "MySQL",
     "AWS S3"
    ],
-   "metrics": [],
+   "metrics": [
+    {
+     "value": "91",
+     "numeric": 91,
+     "label": {
+      "zh": "遷到 React 的頁面路由（事務所 50＋公司端 41）",
+      "en": "Routes ported to React (50 firm + 41 client)"
+     },
+     "confirmed": true
+    },
+    {
+     "value": "4,285",
+     "numeric": 4285,
+     "label": {
+      "zh": "測試案例（381 個測試檔）",
+      "en": "Test cases (381 test files)"
+     },
+     "confirmed": true
+    },
+    {
+     "value": "93%",
+     "numeric": 93,
+     "label": {
+      "zh": "monorepo 主線的 commit 出自我（544／583）",
+      "en": "Of monorepo mainline commits are mine (544 / 583)"
+     },
+     "confirmed": true
+    },
+    {
+     "value": "12",
+     "numeric": 12,
+     "label": {
+      "zh": "由我建立的後端模組",
+      "en": "Backend modules I created"
+     },
+     "confirmed": true
+    }
+   ],
    "highlights": [
     {
-     "zh": "四個前端收斂成一個 React monorepo，共用 UI 與表單套件",
-     "en": "Four front ends consolidated into one React monorepo with shared UI and form packages"
+     "zh": "主導 Vue 3 → React monorepo 遷移與設計系統重建",
+     "en": "Led the Vue 3 → React monorepo migration and design-system rebuild"
     }
    ],
    "links": [
@@ -562,7 +605,9 @@
      "href": "https://laushu.app/"
     }
    ],
-   "disclosure": "public"
+   "disclosure": "public",
+   "body": "planet-laushu",
+   "accent": "#FF8A7A"
   },
   {
    "slug": "educraft",
@@ -818,39 +863,74 @@
   },
   {
    "slug": "virsody",
-   "tier": "archive",
-   "order": 100,
+   "tier": "featured",
+   "order": 56,
    "status": "ready",
    "title": {
     "zh": "Virsody 線上策展平台",
     "en": "Virsody Virtual Exhibitions"
    },
    "tagline": {
-    "zh": "打開網頁就能佈展的 3D 虛擬展覽空間",
-    "en": "Browser-based 3D virtual exhibition spaces — no app required"
+    "zh": "打開瀏覽器就能佈展的 3D 展間：我做官網改版、方案系統與實景展間原型",
+    "en": "In-browser 3D exhibitions: I rebuilt the site and plans and prototyped scanned showrooms"
    },
-   "category": "web",
+   "category": "platform",
    "period": {
-    "start": "2025-03",
+    "start": "2025-02",
     "end": "2025-06"
    },
    "experienceId": "beardo",
    "role": {
-    "zh": "前端工程師（實景展間與後台）",
-    "en": "Frontend Engineer (real-world showrooms and admin)"
+    "zh": "全端工程師（技術夥伴）：官網、方案系統與實景展間原型",
+    "en": "Full-stack engineer (technical partner): site, plans and a showroom prototype"
    },
    "responsibilities": [],
    "stack": [
+    "Nuxt",
+    "Vue",
+    "NestJS",
+    "TypeORM",
+    "MySQL",
     "Next.js",
     "React",
+    "Matterport SDK",
     "three.js",
-    "Matterport SDK"
+    "Zustand",
+    "Google Sheets API"
    ],
-   "metrics": [],
+   "metrics": [
+    {
+     "value": "5",
+     "numeric": 5,
+     "label": {
+      "zh": "個 repo 都有我的程式碼（前台、後端、策展後台、管理後台、實景展間）",
+      "en": "Repos with my code (site, backend, curator panel, admin, showroom)"
+     },
+     "confirmed": true
+    },
+    {
+     "value": "4",
+     "numeric": 4,
+     "label": {
+      "zh": "種 Matterport 載入方式逐一實作比較",
+      "en": "Matterport loading methods built and compared"
+     },
+     "confirmed": true
+    },
+    {
+     "value": "3",
+     "numeric": 3,
+     "label": {
+      "zh": "個語系由試算表同步（中／英／日）",
+      "en": "Locales synced from a spreadsheet (zh / en / ja)"
+     },
+     "confirmed": true
+    }
+   ],
    "highlights": [
     {
-     "zh": "實景掃描展間與 3D 物件整合",
-     "en": "Combined scanned real-world spaces with 3D objects"
+     "zh": "新版官網首頁與定價頁（已上線）",
+     "en": "New home and pricing pages (live)"
     }
    ],
    "links": [
@@ -863,7 +943,9 @@
      "href": "https://virsody.io/"
     }
    ],
-   "disclosure": "public"
+   "disclosure": "public",
+   "body": "planet-virsody",
+   "accent": "#B6F35A"
   },
   {
    "slug": "mangachat",
@@ -1417,15 +1499,15 @@
    "demoData": true
   },
   "laushu": {
-   "id": "landing",
+   "id": "companies",
    "kind": "screenshot",
-   "src": "/media/projects/laushu/01-landing.webp",
+   "src": "/media/projects/laushu/11-companies.webp",
    "width": 1920,
    "height": 1200,
    "frame": "browser",
    "alt": {
-    "zh": "Laushu 勞贖官網首頁：打造未來雲端事務所",
-    "en": "Laushu marketing site hero: the cloud office for accounting firms"
+    "zh": "Laushu 事務所版的「公司客戶」列表：深色側欄、搜尋列，表格列出公司名稱、客戶代號、電子郵件、統一編號、勞報單匯出按鈕與帳號狀態；側欄底部是方案用量與 AI 點數",
+    "en": "Laushu firm app, \"Company clients\" list: dark sidebar, search bar and a table of company name, client code, email, tax ID, a labor-report export button and account status; plan usage and AI credits sit at the bottom of the sidebar"
    },
    "demoData": true
   },
@@ -1482,15 +1564,15 @@
    "demoData": true
   },
   "virsody": {
-   "id": "exhibition-3d",
+   "id": "site-solutions",
    "kind": "screenshot",
-   "src": "/media/projects/virsody/12-exhibition-3d.webp",
+   "src": "/media/projects/virsody/21-site-solutions.webp",
    "width": 1920,
    "height": 1200,
    "frame": "browser",
    "alt": {
-    "zh": "瀏覽器裡的 3D 線上展間",
-    "en": "In-browser 3D virtual gallery"
+    "zh": "Virsody 新版首頁的「適用情境」區塊：左邊四個可展開的情境卡（社團與畢業製作展、個人創作展、作品集展示、產品發表），右邊是深色 3D 展間的預覽圖",
+    "en": "The \"use cases\" section of the new Virsody home page: four expandable cards on the left (student showcases, solo shows, portfolios, product launches) and a dark 3D gallery preview on the right"
    },
    "demoData": true
   },

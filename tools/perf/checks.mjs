@@ -14,7 +14,7 @@ const { chromium } = createRequire(join(ROOT, 'tools/capture/'))('playwright')
 const out = join(ROOT, 'docs/redesign/report')
 mkdirSync(out, { recursive: true })
 const PORT = 5197
-const STOPS = ['launch', 'origin', 'trail', 'constellation', 'planet-cadasu-pro', 'planet-cadasu-saas', 'planet-ghost', 'planet-ceg-community', 'planet-shangliu', 'planet-hypelink', 'belt', 'signal']
+const STOPS = ['launch', 'origin', 'trail', 'constellation', 'planet-cadasu-pro', 'planet-cadasu-saas', 'planet-ghost', 'planet-ceg-community', 'planet-shangliu', 'planet-laushu', 'planet-virsody', 'planet-hypelink', 'belt', 'signal']
 const slugs = JSON.parse(readFileSync(join(ROOT, 'src/content/generated/summary.json'), 'utf8')).projects.map((p) => p.slug)
 
 const server = spawn('npx', ['vite', 'preview', '--port', String(PORT), '--strictPort'], { cwd: ROOT, stdio: 'ignore' })

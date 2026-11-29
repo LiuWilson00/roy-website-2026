@@ -27,6 +27,8 @@ export const STOPS = [
   'planet-ghost',
   'planet-ceg-community',
   'planet-shangliu',
+  'planet-laushu',
+  'planet-virsody',
   'planet-hypelink',
   'belt',
   'signal',
