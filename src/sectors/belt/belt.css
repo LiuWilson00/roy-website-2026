@@ -1,0 +1,364 @@
+/* 小行星帶（Archive）。擁有者：MW-6。顏色、字體、切角只用 token。 */
+
+.belt {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: minmax(320px, 440px) minmax(0, 1fr);
+  gap: var(--s-7);
+  align-items: center;
+  padding: var(--s-8) calc(var(--gutter) + var(--s-7)) var(--s-8) var(--gutter);
+  pointer-events: none;
+}
+
+.belt > * {
+  pointer-events: auto;
+  min-height: 0;
+}
+
+.belt-panel .glass__body {
+  gap: var(--s-3);
+}
+
+.belt-lead {
+  font-size: var(--t-small);
+}
+
+.belt-controls {
+  display: grid;
+  gap: var(--s-2);
+}
+
+.belt-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+}
+
+.belt-chips .hud-btn {
+  min-height: 30px;
+  padding: 0 var(--s-2);
+  letter-spacing: 0.08em;
+  cursor: pointer;
+}
+
+.belt-chips__n {
+  color: var(--c-text-faint);
+}
+
+/* ── 摘要卡 ── */
+.belt-summary {
+  display: grid;
+  gap: var(--s-2);
+  padding-top: var(--s-3);
+  border-top: 1px solid var(--c-line);
+}
+
+.belt-summary > * {
+  margin: 0;
+}
+
+.belt-summary__meta {
+  color: var(--c-accent);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.belt-summary__title {
+  font-size: var(--t-lead);
+  line-height: 1.3;
+}
+
+.belt-summary__points {
+  display: grid;
+  gap: var(--s-1);
+  padding: 0;
+  list-style: none;
+}
+
+.belt-summary__points li {
+  padding-left: var(--s-4);
+  background: linear-gradient(var(--c-accent), var(--c-accent)) 0 0.7em / var(--s-2) 1px no-repeat;
+}
+
+.belt-thumb {
+  aspect-ratio: 16 / 7;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--c-deep) 80%, transparent);
+  box-shadow: inset 0 0 0 1px var(--c-line);
+  clip-path: polygon(var(--cut-sm) 0, 100% 0, 100% calc(100% - var(--cut-sm)), calc(100% - var(--cut-sm)) 100%, 0 100%, 0 var(--cut-sm));
+}
+
+.belt-thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+.belt-thumb--glyph {
+  display: grid;
+  place-items: center;
+  padding: var(--s-3);
+}
+
+.belt-thumb--glyph .bp {
+  height: 100%;
+  width: auto;
+  max-width: 100%;
+}
+
+.belt-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-1) var(--s-3);
+  padding: 0;
+  list-style: none;
+  color: var(--c-text-faint);
+  letter-spacing: 0.08em;
+}
+
+.belt-more {
+  justify-self: start;
+  color: var(--c-cyan);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.belt-more:hover,
+.belt-more:focus-visible {
+  text-decoration: underline;
+}
+
+@media (max-height: 800px) {
+  .belt-lead,
+  .belt-summary__points {
+    display: none;
+  }
+}
+
+/* ── 石塊區 ── */
+.belt-field {
+  position: relative;
+  align-self: stretch;
+  --belt-p: 0;
+}
+
+.belt-rock {
+  position: absolute;
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: 50%;
+  color: var(--c-accent);
+  cursor: pointer;
+  translate: calc(var(--belt-p) * var(--depth, 0.5) * 140px) 0;
+}
+
+.belt-rock--dark {
+  color: var(--c-text-faint);
+}
+
+.belt-rock__body {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transition: opacity 0.4s;
+}
+
+.belt-rock svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  animation: belt-drift calc(9s + var(--depth, 0.5) * 8s) ease-in-out var(--delay, 0s) infinite alternate;
+}
+
+.belt-rock__fill {
+  fill: color-mix(in srgb, currentColor 10%, var(--c-void));
+  stroke: none;
+}
+
+.belt-rock__line {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.belt-rock__ridge {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+  opacity: 0.5;
+}
+
+.belt-rock.is-dim {
+  pointer-events: none;
+}
+
+.belt-rock.is-dim .belt-rock__body {
+  opacity: 0.14;
+}
+
+.belt-rock.is-on .belt-rock__fill,
+.belt-rock:hover .belt-rock__fill,
+.belt-rock:focus-visible .belt-rock__fill {
+  fill: color-mix(in srgb, currentColor 28%, var(--c-void));
+}
+
+.belt-rock.is-on .belt-rock__line {
+  stroke: var(--c-cyan);
+  stroke-width: 2;
+  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--c-cyan) 60%, transparent));
+}
+
+.belt-rock__label {
+  position: absolute;
+  top: calc(100% + var(--s-1));
+  left: 50%;
+  padding: 2px var(--s-2);
+  font-size: var(--t-hud);
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+  color: var(--c-text);
+  background: var(--c-panel-solid);
+  transform: translateX(-50%);
+  opacity: 0;
+  transition: opacity 0.18s;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.belt-rock:hover .belt-rock__label,
+.belt-rock:focus-visible .belt-rock__label,
+.belt-rock.is-on .belt-rock__label {
+  opacity: 1;
+}
+
+@keyframes belt-drift {
+  from {
+    transform: translate(-4px, 5px) rotate(-5deg);
+  }
+  to {
+    transform: translate(5px, -6px) rotate(6deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .belt-rock svg {
+    animation: none;
+  }
+}
+
+/* ── 清單檢視 ── */
+.belt-list {
+  align-self: stretch;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--c-panel-solid);
+  box-shadow: inset 0 0 0 1px var(--c-line);
+}
+
+.belt-list table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.belt-list thead th {
+  position: sticky;
+  top: 0;
+  padding: var(--s-3) var(--s-4);
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--c-text-faint);
+  background: var(--c-deep);
+  box-shadow: inset 0 -1px 0 var(--c-line);
+}
+
+.belt-list td,
+.belt-list tbody th {
+  padding: var(--s-3) var(--s-4);
+  vertical-align: top;
+  font-weight: 400;
+  border-bottom: 1px solid var(--c-line);
+}
+
+.belt-list tbody th {
+  display: grid;
+  gap: 2px;
+}
+
+.belt-list__year {
+  color: var(--c-accent);
+  white-space: nowrap;
+}
+
+.belt-list__name {
+  color: var(--c-text);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.belt-list__name:hover,
+.belt-list__name:focus-visible {
+  color: var(--c-cyan);
+}
+
+.belt-list tbody tr:hover {
+  background: color-mix(in srgb, var(--c-accent) 6%, transparent);
+}
+
+/* static tier：正常文件流 */
+.belt--flat {
+  position: relative;
+  min-height: 100svh;
+  align-items: start;
+}
+
+.belt--flat .belt-list {
+  overflow: visible;
+}
+
+@media (max-width: 1199px) {
+  .belt-list__wide:last-child {
+    display: none;
+  }
+}
+
+@media (max-width: 899px) {
+  .belt {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    gap: var(--s-3);
+    align-items: stretch;
+    padding: var(--s-8) var(--s-4) var(--s-9);
+  }
+  .belt--flat {
+    grid-template-rows: auto auto;
+  }
+  .belt-panel.glass {
+    padding: var(--s-4);
+  }
+  .belt-panel .glass__label {
+    margin-bottom: var(--s-2);
+  }
+  .belt-lead {
+    display: none;
+  }
+  .belt-list__wide {
+    display: none;
+  }
+  .belt-list td,
+  .belt-list tbody th,
+  .belt-list thead th {
+    padding: var(--s-2) var(--s-3);
+  }
+}
