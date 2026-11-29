@@ -25,3 +25,6 @@ dist-ssr
 
 # Window Seat worktrees
 worktrees/
+
+# Playwright MCP 的暫存輸出
+.playwright-mcp/

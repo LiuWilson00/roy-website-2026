@@ -5,58 +5,48 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## Commands
 
 ```bash
-npm run dev      # Start development server (http://localhost:5173)
-npm run build    # TypeScript check + Vite production build
-npm run lint     # ESLint
-npm run preview  # Preview production build
+npm run dev            # 開發伺服器（http://localhost:5173）
+npm run build          # tsc -b ＋ Vite production build
+npm run lint           # ESLint
+npm test               # vitest（引擎的純函式：版面、相機路徑、tier、深連結）
+npm run content:check  # 內容 schema 檢查（上線前加 -- --strict）
+npm run resume         # 履歷 HTML（讀 src/data/resume.json）
 ```
+
+網址參數：`?debug=1`（debug 面板）、`?tier=high|mid|low|static`（強制分級）、`#<區域 id>`／`#works/<slug>`（深連結）。
 
 ## Architecture Overview
 
-This is a scroll-driven portfolio with a custom particle animation system. The site has 4 stages (0-3) that transition as users scroll through 400vh of content.
-
-### Particle System Flow
+2026 改版「深空航行」：捲動驅動的 3D 星系作品集。**先讀** `docs/redesign/DESIGN.md`（設計聖經）、`docs/redesign/ENGINE.md`（引擎手冊：怎麼寫一個區域、API、3D 資產介面）、`docs/redesign/OWNERSHIP.md`（改版期間誰能改哪些檔）。
 
 ```
-ParticleCanvas.tsx (orchestrator)
-    │
-    ├── useScrollProgress → scrollProgress [0-3]
-    │
-    ├── useStageComputation
-    │       │
-    │       ├── stages[n].transform(particle, context) → ParticleState
-    │       └── interpolateState() for smooth transitions
-    │
-    └── GSAP ticker → updateAllParticles() → SVG DOM updates
+捲動（Lenis）→ voyage.state.s（航程位置，vh）→ 目前的區域／站／曲速強度
+   ├─ DOM 層：<main> 裡 7 個 <section>（launch → origin → trail → constellation → works → belt → signal），
+   │          每個是「高度＝捲動長度」＋ sticky 100svh 舞台；內容到站觸發進場（useEnterTimeline）
+   ├─ HUD 層：src/ui/Hud.tsx（頂列、星圖、航段讀數、IRIS 對話泡泡、準星）
+   └─ 3D 層：src/engine/scene/（lazy chunk；R3F）：相機沿路徑飛、星空、曲速、天體錨點、IRIS
 ```
 
-### Key Concepts
+- `src/content/`：內容與星系地圖（`voyage.ts` 是區域順序／捲動長度／顏色的來源；`schema.ts`）。`src/data/resume.json` 仍是經歷／技能／聯絡的唯一來源（履歷 PDF 也讀它）。
+- `src/engine/`：引擎，對外只有 `index.ts`。`layout.ts`、`galaxy.ts` 是純函式（有測試）。
+- `src/ui/`：共用小模組。`src/styles/tokens.css`：設計 token（色碼、字體、時長不准寫死在區域裡）。
+- `src/sectors/<id>/`：每個區域一個資料夾，`index.tsx` 預設匯出 `{ id, Dom, Scene? }`；註冊表 `src/sectors/index.ts`。
+- `src/assets3d/`（MW-4）：天體元件；引擎用 `import.meta.glob` 找，沒有就畫 placeholder。
 
-**Stage Transitions**: `scrollProgress` is a float from 0-3. `Math.floor(scrollProgress)` gives current stage, `scrollProgress % 1` gives transition progress. States interpolate between stages.
+### 硬規則
 
-**Transform Functions**: Each stage defines a `transform(particle, context) → ParticleState` function in `src/particles/transforms/`. These calculate x, y, r, opacity, color for each of the 80 particles based on time, mouse position, and scroll progress.
-
-**Overlay Components**: Each stage has an overlay component (`IntroOverlay`, `Stage1Overlay`, etc.) that fades in/out based on `scrollProgress`. They use visibility ranges defined in their `types.ts` files.
-
-### Adding a New Stage
-
-1. Create transform in `src/particles/transforms/stageN-name.ts`
-2. Export from `src/particles/transforms/index.ts`
-3. Add to `STAGES` array in `ParticleCanvas.tsx`
-4. Create overlay component if needed in `src/components/stageN/`
-
-### Content Customization
-
-- `src/components/stage1/data.ts` - Timeline & skills
-- `src/components/stage2/data.ts` - Projects
-- `src/components/stage4/data.ts` - Contact links
+- `three`／`@react-three/*` 只能在 `src/engine/scene/`、`src/assets3d/`、`src/sectors/<id>/Scene.tsx`（或 `scene/`）import，且從外面一律 `lazy()` 載入（ESLint 會擋；首屏 JS 預算 160KB gz）。
+- 每幀更新的值（捲動進度、滑鼠、proximity）走 ref／訂閱／直接改 DOM，不進 React state。
+- 四級 tier（`high`／`mid`／`low`／`static`）：`static`（reduced-motion、無 WebGL2、Save-Data）不載 three，內容必須照樣完整。
+- GSAP 是唯一的動畫引擎，從 `src/engine/gsap.ts` 拿；時長／easing 用 `motion` 常數。
+- 檔名注意：`src/engine/voyage.ts`（控制器）與 `VoyageRoot.tsx`（元件）——macOS 檔名不分大小寫，不要再建只差大小寫的檔。
 
 ## Tech Stack
 
-- React 18 + TypeScript + Vite
-- GSAP for animations (ticker-based particle updates, useGSAP hook)
-- Tailwind CSS v4
-- SVG rendering for particles (direct DOM manipulation for performance)
+- React 19 + TypeScript + Vite 6 + Tailwind CSS v4
+- GSAP 3.15（ScrollTrigger、SplitText、ScrambleText、DrawSVG）＋ Lenis
+- three + React Three Fiber v9 + drei v10；`@react-three/postprocessing`（只有 high tier）
+- Fontsource（Space Grotesk、Inter、JetBrains Mono、Noto Sans TC）；vitest
 
 ## Window Seat hub（跨 session 看板）
 

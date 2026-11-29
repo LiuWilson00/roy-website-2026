@@ -1,10 +1,13 @@
-import ParticleCanvas from './components/ParticleCanvas'
+import { Voyage } from './engine'
 import { I18nProvider } from './i18n'
+import { sectors } from './sectors'
+import { Hud } from './ui'
 
 function App() {
   return (
     <I18nProvider>
-      <ParticleCanvas />
+      <Hud />
+      <Voyage sectors={sectors} />
     </I18nProvider>
   )
 }

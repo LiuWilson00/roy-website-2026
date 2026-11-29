@@ -1,0 +1,266 @@
+/**
+ * 給區域用的 hooks（DESIGN.md §10）。
+ */
+import { createContext, useContext, useEffect, useRef, useState, useSyncExternalStore, type RefObject } from 'react'
+import type { BodyId, SectorId } from '../content/schema'
+import { SECTOR_IDS } from '../content'
+import { anchorStore, type ScreenAnchor } from './anchors'
+import { gsap, SCRAMBLE_CHARS, SplitText } from './gsap'
+import type { Station } from './layout'
+import { charStagger, motion } from './motion'
+import { isReduced } from './tier'
+import { voyage } from './voyage'
+
+/** <Voyage> 幫每一區包的 context：區域元件不用自己傳 id */
+export const SectorContext = createContext<SectorId | null>(null)
+
+export function useSectorId(): SectorId {
+  const id = useContext(SectorContext)
+  if (!id) throw new Error('useSectorId 要在區域的 Dom／Scene 元件裡用')
+  return id
+}
+
+/** 區域大標的 id（<section aria-labelledby> 指向它）。每一區的 <h2>（launch 是 <h1>）要掛這個 id */
+export const sectorTitleId = (id: SectorId): string => `${id}-title`
+
+/**
+ * 這一區的捲動進度與是否為目前區域。
+ * - `progress.current`：0–1，每幀更新，不觸發 re-render
+ * - `onChange`：每幀（有變時）呼叫，拿來直接改 DOM／驅動 scrub 的 timeline
+ * - `active`：是不是目前區域（變了才 re-render）
+ */
+export function useSectorProgress(
+  id: SectorId,
+  onChange?: (progress: number) => void,
+): { progress: RefObject<number>; active: boolean } {
+  const index = SECTOR_IDS.indexOf(id)
+  const progress = useRef(voyage.state.sectorProgress[index] ?? 0)
+  const cb = useRef(onChange)
+  cb.current = onChange
+  const [active, setActive] = useState(voyage.state.sectorId === id)
+
+  useEffect(() => {
+    const read = () => {
+      const p = voyage.state.sectorProgress[index] ?? 0
+      if (p === progress.current) return
+      progress.current = p
+      cb.current?.(p)
+    }
+    read()
+    cb.current?.(progress.current)
+    const offFrame = voyage.onFrame(read)
+    const sync = () => setActive(voyage.state.sectorId === id)
+    sync()
+    const offSector = voyage.onSector(sync)
+    return () => {
+      offFrame()
+      offSector()
+    }
+  }, [id, index])
+
+  return { progress, active }
+}
+
+const subscribeStation = (cb: () => void) => voyage.onStation(cb)
+
+/** 目前在場的站（區域 id 或作品星球的 BodyId）；換場中是 null。變了才 re-render */
+export function useStation(): Station | null {
+  return useSyncExternalStore(subscribeStation, () => voyage.state.station, () => null)
+}
+
+/** 某一站是不是在場（預設＝這一區的站） */
+export function useStationPresent(key: string): boolean {
+  return useSyncExternalStore(subscribeStation, () => voyage.state.station?.key === key, () => false)
+}
+
+/**
+ * 天體在螢幕上的位置。回傳 ref（每幀由場景更新，自己在 ticker／onChange 裡讀）；
+ * 沒有 3D（static tier、還沒載好）時 `.current` 是 null。
+ */
+export function useBodyAnchor(bodyId: BodyId | 'guide', onChange?: (a: ScreenAnchor | null) => void): RefObject<ScreenAnchor | null> {
+  const ref = useRef<ScreenAnchor | null>(null)
+  const cb = useRef(onChange)
+  cb.current = onChange
+  useEffect(() => {
+    const tick = () => {
+      ref.current = anchorStore.get(bodyId)
+      cb.current?.(ref.current)
+    }
+    gsap.ticker.add(tick)
+    return () => gsap.ticker.remove(tick)
+  }, [bodyId])
+  return ref
+}
+
+// ───────────────────────── 進場範本（DESIGN.md §5.5） ─────────────────────────
+
+type Targets = string | Element | Element[] | null | undefined
+
+export interface EnterBeats {
+  /** 第 1 拍：HUD 框與玻璃底。框線（`.hud-line`，HudFrame 會畫）用 DrawSVG 描出 */
+  frame: (targets: Targets) => void
+  /** 第 2 拍：字。kicker＝小標（Scramble）、title＝大標（逐字）、body＝內文（逐塊淡入上移） */
+  text: (parts: { kicker?: Targets; title?: Targets; body?: Targets }) => void
+  /** 第 3 拍：主視覺（卡片組、數字、素材…），依列表 stagger 出現 */
+  visual: (targets: Targets, vars?: gsap.TweenVars) => void
+  /** 要自己加東西時用：三拍的起點是 label 'frame'／'text'／'visual' */
+  tl: gsap.core.Timeline
+}
+
+export interface EnterOptions {
+  /** 跟哪一站一起進出場（預設＝這一區自己的站）。作品星球填 BodyId */
+  station?: string
+  /** 這些值變了就重建 timeline（文字換語言時一定要放 language） */
+  deps?: readonly unknown[]
+}
+
+/**
+ * 進出場範本：框 → 字 → 主視覺，每拍跟上一拍重疊 40%；退場整塊一起快退。
+ * 區域只填「哪些元素屬於哪一拍」。選擇器的範圍限在 scope 裡。
+ *
+ *   const scope = useRef<HTMLDivElement>(null)
+ *   useEnterTimeline(scope, ({ frame, text, visual }) => {
+ *     frame('.js-frame')
+ *     text({ kicker: '.js-kicker', title: '.js-title', body: '.js-body' })
+ *     visual('.js-card')
+ *   }, { deps: [language] })
+ *
+ * static tier（reduced-motion）：全部直接是最終狀態，不退場。
+ * 回傳目前是不是在場（變了才 re-render）。
+ */
+export function useEnterTimeline(
+  scope: RefObject<HTMLElement | null>,
+  build: (beats: EnterBeats) => void,
+  options: EnterOptions = {},
+): boolean {
+  const sectorId = useContext(SectorContext)
+  const key = options.station ?? sectorId ?? ''
+  const present = useStationPresent(key)
+  const buildRef = useRef(build)
+  buildRef.current = build
+  const deps = options.deps ?? []
+
+  useEffect(() => {
+    const el = scope.current
+    if (!el) return
+    if (isReduced()) {
+      gsap.set(el, { autoAlpha: 1, clearProps: 'transform' })
+      return
+    }
+    let exit: gsap.core.Tween | null = null
+    const ctx = gsap.context(() => {
+      const q = gsap.utils.selector(el)
+      const list = (t: Targets): Element[] => (!t ? [] : typeof t === 'string' ? q(t) : Array.isArray(t) ? t : [t])
+      const tl = gsap.timeline({ paused: true, defaults: { ease: motion.ease.enter } })
+      const { dur, stagger, beatOverlap } = motion
+      tl.addLabel('frame', 0)
+      tl.addLabel('text', dur.fast * (1 - beatOverlap))
+      tl.addLabel('visual', dur.fast * (1 - beatOverlap) + dur.base * (1 - beatOverlap))
+
+      const beats: EnterBeats = {
+        tl,
+        frame(targets) {
+          const els = list(targets)
+          if (!els.length) return
+          tl.fromTo(els, { autoAlpha: 0 }, { autoAlpha: 1, duration: dur.fast }, 'frame')
+          const lines = els.flatMap((e) => Array.from(e.querySelectorAll('.hud-line')))
+          if (lines.length) {
+            tl.fromTo(lines, { drawSVG: '0%' }, { drawSVG: '100%', duration: dur.fast, stagger: stagger.frame }, 'frame')
+          }
+        },
+        text({ kicker, title, body }) {
+          for (const k of list(kicker)) {
+            const final = k.textContent ?? ''
+            tl.fromTo(
+              k,
+              { autoAlpha: 0 },
+              { autoAlpha: 1, duration: dur.base, scrambleText: { text: final, chars: SCRAMBLE_CHARS, speed: 0.6 } },
+              'text',
+            )
+          }
+          for (const t of list(title)) {
+            const split = SplitText.create(t, { type: 'chars,lines', mask: 'lines', aria: 'auto' })
+            tl.set(t, { autoAlpha: 1 }, 0)
+            tl.fromTo(
+              split.chars,
+              { yPercent: 110 },
+              { yPercent: 0, duration: dur.base, stagger: charStagger(split.chars.length) },
+              'text+=0.08',
+            )
+          }
+          const blocks = list(body)
+          if (blocks.length) {
+            tl.fromTo(
+              blocks,
+              { autoAlpha: 0, y: 12 },
+              { autoAlpha: 1, y: 0, duration: dur.base, stagger: stagger.lines },
+              'text+=0.2',
+            )
+          }
+        },
+        visual(targets, vars) {
+          const els = list(targets)
+          if (!els.length) return
+          tl.fromTo(
+            els,
+            { autoAlpha: 0, y: 24 },
+            {
+              autoAlpha: 1,
+              y: 0,
+              duration: dur.slow,
+              stagger: (i: number) => Math.min(i, stagger.itemsMax) * stagger.items,
+              ...vars,
+            },
+            'visual',
+          )
+        },
+      }
+      buildRef.current(beats)
+
+      const isPresent = () => voyage.state.station?.key === key
+      const enter = () => {
+        exit?.kill()
+        gsap.set(el, { autoAlpha: 1, y: 0 })
+        // 一次甩過好幾站：中間的站直接跳到結束狀態，不排隊播
+        if (Math.abs(voyage.state.velocity) > 260 || voyage.state.jumping) tl.progress(1)
+        else tl.restart()
+      }
+      const leave = () => {
+        const dir = voyage.state.velocity >= 0 ? -1 : 1
+        exit?.kill()
+        exit = gsap.to(el, {
+          autoAlpha: 0,
+          y: dir * motion.exitShift,
+          duration: dur.fast,
+          ease: motion.ease.exit,
+          onComplete: () => {
+            tl.pause(0)
+          },
+        })
+      }
+      // 初始：不在場就藏起來
+      if (isPresent()) enter()
+      else {
+        gsap.set(el, { autoAlpha: 0 })
+        tl.pause(0)
+      }
+      let was = isPresent()
+      const off = voyage.onStation(() => {
+        const now = isPresent()
+        if (now === was) return
+        was = now
+        if (now) enter()
+        else leave()
+      })
+      return off
+    }, el)
+    return () => {
+      exit?.kill()
+      ctx.revert()
+      gsap.set(el, { clearProps: 'opacity,visibility,transform' })
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [scope, key, ...deps])
+
+  return present
+}

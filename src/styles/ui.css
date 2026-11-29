@@ -1,0 +1,439 @@
+/*
+ * 小模組（src/ui/*）的樣式。class 一律 ui- 開頭；顏色、字體、切角只用 tokens.css 的變數。
+ * CSS 這邊的時長／easing 對應 src/engine/motion.ts（micro、enter），改的時候兩邊一起改。
+ */
+
+:root {
+  --ui-dur-micro: 0.18s;
+  --ui-ease-enter: cubic-bezier(0.16, 1, 0.3, 1);
+  --ui-cut-xs: polygon(
+    var(--cut-xs) 0,
+    100% 0,
+    100% calc(100% - var(--cut-xs)),
+    calc(100% - var(--cut-xs)) 100%,
+    0 100%,
+    0 var(--cut-xs)
+  );
+  --ui-cut-sm: polygon(
+    var(--cut-sm) 0,
+    100% 0,
+    100% calc(100% - var(--cut-sm)),
+    calc(100% - var(--cut-sm)) 100%,
+    0 100%,
+    0 var(--cut-sm)
+  );
+}
+
+/* 只給讀屏 */
+.ui-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ───────── SplitReveal ───────── */
+.ui-split {
+  /* 拆字後字距才不會跳 */
+  font-kerning: none;
+}
+
+/* ───────── CountUp ───────── */
+.ui-countup {
+  position: relative;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ───────── MagneticButton ───────── */
+.ui-magnetic {
+  position: relative;
+  display: inline-flex;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 1px;
+  border: 0;
+  background: none;
+  color: var(--c-cyan);
+  font-family: var(--font-hud);
+  font-size: var(--t-hud);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  will-change: transform;
+}
+/* 光暈：box-shadow 固定，只動 opacity */
+.ui-magnetic::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  box-shadow: var(--glow-2);
+  opacity: 0;
+  transition: opacity var(--ui-dur-micro) var(--ui-ease-enter);
+  pointer-events: none;
+}
+/* 切角框線：底層是線色，上面的 label 內縮 1px 蓋住 */
+.ui-magnetic::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: currentColor;
+  clip-path: var(--ui-cut-xs);
+  pointer-events: none;
+}
+.ui-magnetic__label {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-2);
+  padding: var(--s-3) var(--s-5);
+  background: var(--c-deep);
+  clip-path: var(--ui-cut-xs);
+}
+.ui-magnetic--ghost {
+  color: var(--c-text);
+}
+.ui-magnetic--ghost::after {
+  background: var(--c-line-strong);
+}
+.ui-magnetic--ghost:hover,
+.ui-magnetic--ghost:focus-visible {
+  color: var(--c-cyan);
+}
+.ui-magnetic:hover::before,
+.ui-magnetic:focus-visible::before {
+  opacity: 1;
+}
+/* 外層沒有 clip-path，outline 不會被切掉 */
+.ui-magnetic:focus-visible {
+  outline: 2px solid var(--c-cyan);
+  outline-offset: 2px;
+}
+.ui-magnetic:disabled,
+.ui-magnetic[aria-disabled='true'] {
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+/* ───────── TiltCard ───────── */
+.ui-tilt {
+  perspective: 900px;
+}
+.ui-tilt__inner {
+  position: relative;
+  height: 100%;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+.ui-tilt__glare {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at var(--mx, 50%) var(--my, 50%),
+    color-mix(in srgb, var(--c-text) 22%, transparent),
+    transparent 55%
+  );
+  opacity: 0;
+  transition: opacity var(--ui-dur-micro) var(--ui-ease-enter);
+  pointer-events: none;
+}
+.ui-tilt[data-active] .ui-tilt__glare {
+  opacity: 1;
+}
+
+/* ───────── Marquee ───────── */
+.ui-marquee {
+  overflow: hidden;
+  font-family: var(--font-hud);
+  font-size: var(--t-hud);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--c-text-dim);
+}
+.ui-marquee__track {
+  display: flex;
+  width: max-content;
+  /* 內容不夠寬時每份也撐滿一個容器寬，接縫才不會露出來 */
+  min-width: 200%;
+  will-change: transform;
+}
+.ui-marquee__group {
+  display: flex;
+  flex: 1 0 auto;
+  justify-content: space-around;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ui-marquee__item {
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+}
+.ui-marquee__sep {
+  margin: 0 var(--s-5);
+  color: var(--c-text-faint);
+}
+/* reduced：不動，折行排好 */
+.ui-marquee--static .ui-marquee__track {
+  width: auto;
+  min-width: 0;
+}
+.ui-marquee--static .ui-marquee__group {
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  row-gap: var(--s-2);
+}
+
+/* ───────── ShinyText ───────── */
+.ui-shiny {
+  color: var(--c-text);
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((background-clip: text) or (-webkit-background-clip: text)) {
+    html:not([data-tier='static']) .ui-shiny {
+      /* 光帶佔中間 10%；背景三倍寬，兩端停下時都看不到光帶 */
+      background-image: linear-gradient(
+        100deg,
+        var(--c-text) 45%,
+        var(--c-cyan) 49%,
+        var(--c-magenta) 52%,
+        var(--c-text) 55%
+      );
+      background-size: 300% 100%;
+      background-position: 100% 0;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      -webkit-text-fill-color: transparent;
+      animation: ui-shiny-sweep 4s var(--ui-ease-enter) infinite;
+    }
+  }
+}
+@keyframes ui-shiny-sweep {
+  0% {
+    background-position: 100% 0;
+  }
+  45%,
+  100% {
+    background-position: 0% 0;
+  }
+}
+
+/* ───────── ClickSpark ───────── */
+.ui-spark {
+  position: relative;
+  display: inline-block;
+}
+.ui-spark__layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.ui-spark__line {
+  position: absolute;
+  width: 10px;
+  height: 2px;
+  margin: -1px 0 0 -5px;
+  background: var(--c-accent);
+  will-change: transform, opacity;
+}
+
+/* ───────── DeviceFrame ───────── */
+.ui-device {
+  position: relative;
+  padding: 1px;
+  background: var(--c-line);
+}
+.ui-device__body {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: var(--c-deep);
+}
+.ui-device--browser,
+.ui-device--desktop,
+.ui-device--browser .ui-device__body,
+.ui-device--desktop .ui-device__body {
+  clip-path: var(--ui-cut-sm);
+}
+.ui-device__bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  min-height: var(--s-6);
+  padding: var(--s-2) var(--s-4);
+  border-bottom: 1px solid var(--c-line);
+  font-family: var(--font-hud);
+  font-size: var(--t-hud);
+  color: var(--c-text-dim);
+}
+.ui-device__dots,
+.ui-device__controls {
+  display: flex;
+  flex: none;
+  gap: var(--s-1);
+}
+.ui-device__dots i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--c-line-strong);
+}
+.ui-device__controls {
+  position: absolute;
+  right: var(--s-4);
+}
+.ui-device__controls i {
+  width: 8px;
+  height: 8px;
+  border: 1px solid var(--c-line-strong);
+}
+.ui-device__url {
+  flex: 1;
+  min-width: 0;
+  padding: 2px var(--s-3);
+  overflow: hidden;
+  border: 1px solid var(--c-line);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ui-device__title {
+  flex: 1;
+  min-width: 0;
+  padding: 0 var(--s-7);
+  overflow: hidden;
+  letter-spacing: 0.12em;
+  text-align: center;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.ui-device__screen {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+}
+.ui-device__screen > img,
+.ui-device__screen > video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* 手機：圓角機身（§6.4 的例外），整體 780/1688 */
+.ui-device--phone {
+  aspect-ratio: 780 / 1688;
+  border-radius: 28px;
+  background: var(--c-line-strong);
+}
+.ui-device--phone .ui-device__body {
+  padding: 6px;
+  border-radius: 27px;
+}
+.ui-device--phone .ui-device__screen {
+  flex: 1;
+  aspect-ratio: auto;
+  border-radius: 21px;
+}
+.ui-device__notch {
+  position: absolute;
+  top: 14px;
+  left: 50%;
+  z-index: 1;
+  width: 28%;
+  height: 12px;
+  border-radius: 6px;
+  background: var(--c-void);
+  transform: translateX(-50%);
+}
+
+/* ───────── Reticle ───────── */
+.ui-reticle {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: var(--z-cursor);
+  width: 0;
+  height: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+.ui-reticle__aim,
+.ui-reticle__lock {
+  position: absolute;
+  top: 0;
+  left: 0;
+  will-change: transform;
+}
+.ui-reticle__ring,
+.ui-reticle__dot {
+  position: absolute;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+.ui-reticle__ring {
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--c-cyan);
+  transition:
+    opacity var(--ui-dur-micro) var(--ui-ease-enter),
+    transform var(--ui-dur-micro) var(--ui-ease-enter);
+}
+.ui-reticle__dot {
+  width: 4px;
+  height: 4px;
+  background: var(--c-cyan);
+}
+/* 鎖定時圓環收掉，只留中心點＋四個角 */
+.ui-reticle.is-locked .ui-reticle__ring {
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.4);
+}
+.ui-reticle__lock {
+  opacity: 0;
+}
+.ui-reticle__lock i {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border: 0 solid var(--c-cyan);
+}
+.ui-reticle__lock i:nth-child(1) {
+  top: 0;
+  left: 0;
+  border-width: 2px 0 0 2px;
+}
+.ui-reticle__lock i:nth-child(2) {
+  top: 0;
+  right: 0;
+  border-width: 2px 2px 0 0;
+}
+.ui-reticle__lock i:nth-child(3) {
+  right: 0;
+  bottom: 0;
+  border-width: 0 2px 2px 0;
+}
+.ui-reticle__lock i:nth-child(4) {
+  bottom: 0;
+  left: 0;
+  border-width: 0 0 2px 2px;
+}
+/* 準星啟用時藏系統游標；文字輸入保留 */
+html.has-reticle body,
+html.has-reticle :is(a, button, [role='button'], [data-reticle]) {
+  cursor: none;
+}
+html.has-reticle :is(input, textarea, select, [contenteditable]) {
+  cursor: auto;
+}

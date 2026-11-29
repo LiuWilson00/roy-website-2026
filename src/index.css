@@ -1,20 +1,6 @@
-@import "tailwindcss";
-
-html,
-body {
-  width: 100%;
-  min-height: 100vh;
-  background-color: #000;
-  color: #fff;
-  font-family: 'Inter', system-ui, -apple-system, sans-serif;
-}
-
-/* 隱藏滾動條 */
-.scrollbar-hide {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
-}
-
-.scrollbar-hide::-webkit-scrollbar {
-  display: none;
-}
+@import 'tailwindcss';
+@import './styles/tokens.css';
+@import 'lenis/dist/lenis.css';
+@import './styles/base.css';
+@import './styles/engine.css';
+@import './styles/ui.css';
