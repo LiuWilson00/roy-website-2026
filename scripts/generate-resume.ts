@@ -1,8 +1,12 @@
 /**
  * Resume PDF Generator
  * 從 resume.json 生成單頁式履歷 HTML/PDF
+ *
+ * --pdf：先試 puppeteer（沒裝就改用本機的 Chrome／Chromium headless，可用 CHROME_PATH 指定），
+ * 產出的 PDF 另外複製一份到 public/resume/ 給網站的訊號站下載。
  */
 
+import { execFileSync } from 'child_process'
 import fs from 'fs'
 import path from 'path'
 import { fileURLToPath } from 'url'
@@ -76,9 +80,9 @@ type Language = 'zh' | 'en'
 
 const CONFIG = {
   // 精選經歷 ID（按順序）
-  highlightExperience: ['beardo', 'yuntong', 'aiboda', 'authme'],
+  highlightExperience: ['cadasu', 'beardo', 'yuntong', 'aiboda'],
   // 精選作品 ID（按順序）
-  highlightPortfolio: ['laushu', 'virsody', 'authme', 'hanaline', 'better2025'],
+  highlightPortfolio: ['cadasu-pro', 'ceg-community', 'shangliu', 'laushu', 'authme'],
   // 個人資訊
   profile: {
     name: 'ROY.DEV',
@@ -747,6 +751,54 @@ const generateHTML = (data: ResumeData, lang: Language, qrCodeSvg: string): stri
 </html>`
 }
 
+// ============ PDF ============
+
+async function pdfWithPuppeteer(html: string, pdfPath: string): Promise<boolean> {
+  try {
+    // 選用相依：沒裝就回 false，改走本機 Chrome
+    const puppeteer = await import(/* @vite-ignore */ 'puppeteer' as string)
+    const browser = await puppeteer.default.launch({ headless: true })
+    const page = await browser.newPage()
+    await page.setContent(html, { waitUntil: 'networkidle0' })
+    await page.pdf({ path: pdfPath, format: 'A4', printBackground: true, margin: { top: 0, right: 0, bottom: 0, left: 0 } })
+    await browser.close()
+    return true
+  } catch {
+    return false
+  }
+}
+
+const CHROME_CANDIDATES = [
+  process.env.CHROME_PATH,
+  '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+  '/Applications/Chromium.app/Contents/MacOS/Chromium',
+  '/usr/bin/google-chrome',
+  '/usr/bin/chromium',
+  '/usr/bin/chromium-browser',
+].filter((p): p is string => !!p)
+
+function pdfWithChrome(htmlPath: string, pdfPath: string): boolean {
+  const chrome = CHROME_CANDIDATES.find((p) => fs.existsSync(p))
+  if (!chrome) return false
+  try {
+    execFileSync(
+      chrome,
+      [
+        '--headless=new',
+        '--disable-gpu',
+        '--no-pdf-header-footer',
+        '--virtual-time-budget=5000',
+        `--print-to-pdf=${pdfPath}`,
+        `file://${htmlPath}`,
+      ],
+      { stdio: 'ignore', timeout: 60_000 },
+    )
+    return fs.existsSync(pdfPath)
+  } catch {
+    return false
+  }
+}
+
 // ============ 主程式 ============
 
 async function main() {
@@ -786,22 +838,16 @@ async function main() {
 
     // 生成 PDF（如果有 --pdf 參數）
     if (generatePdf) {
-      try {
-        const puppeteer = await import('puppeteer')
-        const browser = await puppeteer.default.launch({ headless: true })
-        const page = await browser.newPage()
-        await page.setContent(html, { waitUntil: 'networkidle0' })
-        const pdfPath = path.join(distDir, `resume-${l}.pdf`)
-        await page.pdf({
-          path: pdfPath,
-          format: 'A4',
-          printBackground: true,
-          margin: { top: 0, right: 0, bottom: 0, left: 0 },
-        })
-        await browser.close()
+      const pdfPath = path.join(distDir, `resume-${l}.pdf`)
+      const ok = (await pdfWithPuppeteer(html, pdfPath)) || pdfWithChrome(htmlPath, pdfPath)
+      if (ok) {
         console.log(`✅ Generated: ${pdfPath}`)
-      } catch (err) {
-        console.error(`⚠️ PDF generation failed. Please install puppeteer: npm install -D puppeteer`)
+        const publicDir = path.resolve(__dirname, '../public/resume')
+        fs.mkdirSync(publicDir, { recursive: true })
+        fs.copyFileSync(pdfPath, path.join(publicDir, `resume-${l}.pdf`))
+        console.log(`✅ Copied: public/resume/resume-${l}.pdf`)
+      } else {
+        console.error('⚠️ PDF generation failed: install puppeteer (npm install -D puppeteer) or Chrome, or set CHROME_PATH.')
         console.log(`   You can also open ${htmlPath} in browser and print to PDF manually.`)
       }
     }

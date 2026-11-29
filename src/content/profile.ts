@@ -47,4 +47,6 @@ export const contact: ContactChannel[] = [
   { id: 'github', label: { zh: 'GitHub', en: 'GitHub' }, display: c.github.replace('https://github.com/', ''), href: c.github },
   { id: 'linkedin', label: { zh: 'LinkedIn', en: 'LinkedIn' }, display: 'Wei Liu', href: c.linkedin },
   { id: 'cake', label: { zh: 'Cake', en: 'Cake' }, display: 'CakeResume', href: c.cake },
+  // 履歷 PDF：npm run resume:pdf 產生並複製到 public/resume/。英文版是 /resume/resume-en.pdf（畫面依語言換檔名）
+  { id: 'resume', label: { zh: '履歷 PDF', en: 'Résumé PDF' }, display: 'resume-zh.pdf', href: '/resume/resume-zh.pdf' },
 ]
