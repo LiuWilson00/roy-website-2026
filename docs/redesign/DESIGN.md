@@ -2,7 +2,7 @@
 
 > MW-1 產出。改版鏈（MW-2 … MW-8）**只照這份做**，不各自發明。
 > 相關文件：[OWNERSHIP.md](./OWNERSHIP.md)（誰能改哪些檔）、[research.md](./research.md)（技術調查與來源）。
-> Moodboard／分鏡：<!--MOODBOARD_URL-->（原始檔 `docs/redesign/moodboard/index.html`）
+> Moodboard／分鏡：https://hub-share.roy-a7c.workers.dev/s/m3G6gaOxzr67JF4tS660pQ/（原始檔 `docs/redesign/moodboard/index.html`）
 > 文件裡寫「必須」的是硬規則；寫「建議」的，實作的票可以調，調了寫進自己的交接。
 
 ---
@@ -639,7 +639,7 @@ interface SectorModule {
 
 ## 11. Moodboard／分鏡
 
-<!--MOODBOARD_URL-->
+https://hub-share.roy-a7c.workers.dev/s/m3G6gaOxzr67JF4tS660pQ/
 
 每個星系一格關鍵畫面的草圖＋說明、作品星球六格、IRIS 設定、色彩與字體、動態節奏。原始檔在 `docs/redesign/moodboard/index.html`（單一 HTML，CSS 與 SVG 都在檔內）。草圖是方向，不是成品的精確版面。
 
