@@ -4,7 +4,7 @@
 
 輸出 iris.raw.glb（未壓縮；build.sh 再壓成 public/models/guide/iris.glb）。
 身長 1 單位、機頭朝 Blender +Y（＝glTF −Z）。節點：Body／LensRing／Lens／ThrusterL／ThrusterR／Antenna（引擎直接操作），
-另有 WingL／WingR、Collar、Nacelles、Stripe、Seams。clip 只動空節點 Rig 與各個樞紐（LensMount、LensSlide、AntennaPivot、
+另有 WingL／WingR、Collar、Nacelles、Stripe、Seams，以及空的掛點 CharmMount（掛件用）。clip 只動空節點 Rig 與各個樞紐（LensMount、LensSlide、AntennaPivot、
 ThrusterLMount／RMount、WingLPivot／RPivot）；有名字的網格本身不上動畫（LensRing 的 rotation.z 留給引擎轉）。
 clip：idle／cruise／boost／scan／dock，全部可循環、沒有根節點位移。
 """
@@ -150,6 +150,9 @@ for name, side in (("WingL", -1), ("WingR", 1)):
         box(bm, (0.004, 0.2 - i * 0.03, 0.016), trs((side * (0.1 + i * 0.09), -0.02 * i, 0)))
     wings[name] = pivot(name + "Pivot", (side * 0.285, -0.02, 0.03))
     obj_from_bmesh(name, bm, mat_wing, smooth=False, parent=wings[name])
+# ── CharmMount：機背上的掛件掛點（MW-20，LIFE.md §3.3）。空節點、不上動畫；機庫把 Part_charm_* 掛在這底下
+empty("CharmMount", parent=rig, location=(0, -0.3, 0.222))
+
 wing_l, wing_r = wings["WingL"], wings["WingR"]
 thr_l, thr_r = thrusters
 

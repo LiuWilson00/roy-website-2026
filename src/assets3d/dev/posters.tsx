@@ -14,11 +14,15 @@ import { bodies, POSTER_FRAME } from '../index'
 import { NOISE } from '../lib/glsl'
 import { KEY_LIGHT } from '../lib/kit'
 import { useRocks } from '../lib/rocks'
+import { IrisParts, LifeSubject } from './life'
 
 const params = new URLSearchParams(location.search)
 const bodyId = (params.get('body') ?? 'homeworld') as BodyId | 'iris'
 const tier = (params.get('tier') === 'mid' ? 'mid' : 'high') as BodyProps['tier']
 const clip = params.get('clip') ?? 'idle'
+/** MW-20：?life=<Node> 看生態資產（參數見 ./life.tsx）；?body=iris&parts=slot:id,… 把零件掛到 IRIS 上 */
+const lifeName = params.get('life')
+const partsSpec = params.get('parts')
 if (params.get('bg')) document.body.classList.add('bg')
 
 /** 作品星球的強調色（DESIGN.md §4.4）；其餘用所在區域的光色 */
@@ -49,12 +53,14 @@ const DIR: Partial<Record<BodyId | 'iris', [number, number, number]>> = {
   'planet-laushu': [0, 0.2, 1],
   'planet-ghost': [0, 0.1, 1],
 }
-const view = { frame: bodyId === 'iris' ? 0.78 : POSTER_FRAME[bodyId], dir: DIR[bodyId] ?? ([0, 0.15, 1] as [number, number, number]) }
+const dirOverride = params.get('dir')?.split(',').map(Number) as [number, number, number] | undefined
+const view = { frame: Number(params.get('frame')) || (bodyId === 'iris' ? 0.78 : POSTER_FRAME[bodyId]), dir: dirOverride ?? DIR[bodyId] ?? ([0, 0.15, 1] as [number, number, number]) }
 const FOV = 26
 
 function Framing() {
   const camera = useThree((s) => s.camera)
   useEffect(() => {
+    if (lifeName) return // LifeSubject 自己依包圍球取景
     const d = view.frame / Math.tan((FOV * Math.PI) / 360)
     camera.position.copy(new Vector3(...view.dir).normalize().multiplyScalar(d))
     camera.lookAt(0, 0, 0)
@@ -93,6 +99,7 @@ function Iris() {
   return (
     <group ref={group}>
       <primitive object={scene} />
+      {partsSpec && <IrisParts iris={scene} spec={partsSpec} />}
     </group>
   )
 }
@@ -171,7 +178,8 @@ function Subject() {
   const accent = accentOf(bodyId)
   const proximity = useRef(1)
   let node: ReactNode
-  if (bodyId === 'iris') node = <Iris />
+  if (lifeName) node = <LifeSubject name={lifeName} />
+  else if (bodyId === 'iris') node = <Iris />
   else if (bodyId === 'nebula') node = <NebulaPoster accent={accent} />
   else if (bodyId === 'asteroid-belt' && !params.get('raw')) node = <RockCluster accent={accent} />
   else {

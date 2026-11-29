@@ -2,7 +2,8 @@
 <!-- MW-4 海報圖／資產檢視頁（只在 dev server 用，不進 production build）。
      http://localhost:5173/src/assets3d/dev/posters.html?body=planet-ghost
      參數：body＝BodyId｜iris；tier＝high｜mid；bg＝1 顯示深色底；clip＝IRIS 的動畫（idle／cruise／boost／scan／dock）
-     截成海報：node tools/blender/posters/render.mjs -->
+     MW-20 生態資產：?life=Whale&clip=swim、?life=Jelly&inst=1、?body=iris&parts=thruster:ramjet,wing:delta（全部參數見 ./life.tsx）
+     截成海報：node tools/blender/posters/render.mjs；收集冊圖：node tools/blender/life/cards.mjs -->
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -16,6 +17,9 @@
   </head>
   <body>
     <div id="stage"></div>
+    <!-- vite.config.ts 的 hero-static-html（MW-9）會轉換每一個 HTML，沒有這個標記就丟錯（這頁從 MW-9 之後就開不起來）。
+         注入的 script 找不到 #root 會直接 return，對這頁沒有作用。 -->
+    <!--hero-static-->
     <script type="module" src="./posters.tsx"></script>
   </body>
 </html>
