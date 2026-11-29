@@ -1,0 +1,32 @@
+# MW-8 整合收尾 — 交接
+
+## 2026-11-29 12:25 MW-8 任務鏈
+- 做了：改版鏈的最後一輪收尾，已併回 `redesign` 並 push 到 GitHub（`master` 沒動）。commit：`53e7e8f`（首屏 JS 212 → 155 KB gz）、`97fee25`（一致性／手機／效能／無障礙／SEO）、`08e9770`（OG 圖、履歷 PDF、README、legacy、驗收工具與截圖）＋之後的報告 commit。驗收報告：https://hub-share.roy-a7c.workers.dev/s/DDALJfhMcpwtzC-JMhWClw/ ，文字版 `docs/redesign/REPORT.md`。
+- 怎麼跑／怎麼測：
+  - `npm ci && npm run lint && npm run build && npm test && npm run content:check`（全綠：65 個測試；content:check 0 error、7 個 warn 是待確認數字）
+  - 驗收工具（先 `npm run build`；第一次 `cd tools/capture && npm install`）：`node tools/perf/checks.mjs`（15 項行為檢查，有 fail exit 1）、`node tools/perf/shots.mjs`（四組巡迴截圖）、`node tools/perf/lighthouse.mjs [網址]`、`node tools/perf/tour.mjs [desktop|mobile]`（展示影片）、`node tools/perf/og.mjs`（OG 圖）
+  - 入口 chunk 裡有什麼：`npx vite build --config tools/perf/vite.analyze.config.ts`
+- 替使用者做的假設：
+  - 正式網域是 `https://roy-dev.com/`（照履歷 PDF 上的網址），寫進 canonical、`og:url`、`og:image`、JSON-LD
+  - 最淡的文字色 `--c-text-faint` 從 `#5E6A80` 調亮到 `#7886A0`（對比 3.7 → 5.5），DESIGN.md §6.1 跟著改
+  - 手機上 IRIS 的對話泡泡固定在底部、暫時蓋住航段讀數（不跟著 IRIS 跑）
+  - 觸控裝置的 3D 晚 0.9 秒才開始載；3D 天體飛到看得見的距離才掛（遠處第一次出現時可能有一瞬間的 shader 編譯卡頓）
+  - 作品區星球的站改排在舞台釘住的範圍內（桌機每顆的捲動長度約 93vh，原本 100vh）
+  - Hero 文字欄收窄到 `min(46vw, 640px)`，不壓到母星
+  - 下架 `public/images/portfolio/wanrui.png` 並拿掉 `resume.json` 裡對應的 thumbnail；其餘舊縮圖留著
+  - 舊站的設計筆記搬到 `docs/legacy/`；素材資料夾（`docs/old-website-backup` 等）沒動，因為 facts.md 有引用
+  - 內容待確認的題目（content-todo.md）一題都沒有替使用者決定
+- 後面的票要知道：
+  - **作品內容分三層**：`src/content/index.ts` 只匯出 `PLANETS`（引擎排站）；`content/catalog.ts` 是摘要（works／belt 用，資料在 `generated/summary.json`，`npm run build` 會先跑 `content:summary` 重產，測試會擋過期的）；`content/full.ts` 是全文與素材清單（只有 lazy 的 `CaseStudy.tsx`、scripts、測試可以 import）。**入口 chunk 不可以 import catalog／full**，不然首屏 JS 會爆預算。摘要的 `Project` 沒有 `story`、`responsibilities` 是空陣列、`highlights` 只有第一條、`metrics` 只有已確認的
+  - **區域註冊**：`src/sectors/index.ts` 只靜態載 launch；其餘六區的 Dom 在 `src/sectors/rest.ts`（一個 lazy chunk，`App.tsx` 一開始就預載）。新增區域要加在 rest.ts 與 index.ts 兩邊；Scene 的 lazy 寫在 index.ts
+  - token：`--dur-micro/fast/base/slow`、`--ease-enter/exit/move`、`--t-sector`、`--topbar-h` 在 `tokens.css`；`--mw7-*`、`--ui-dur-micro`、`--ui-ease-enter` 已經沒有了。每區大標用 `.sector-title`
+  - `hashRoute.openCase` 在已經開著案例時用 replaceState
+  - Vercel：`npm run build` 會跑 tsx（devDependency），這次 preview 部署成功
+  - 地雷：Vercel preview 有登入保護，自動化工具打不開（curl 302 到 vercel.com/sso-api）
+  - 地雷：`ffmpeg` 沒有 webp 編碼器，OG 圖是在瀏覽器裡用 canvas 轉的（og.mjs）
+- 還沒做到的驗收條件：
+  - 手機 Lighthouse 效能 73–78（目標 80）、手機 LCP 2.9–3.1s（預算 2.5s）→ MW-9
+  - Lighthouse 無障礙 98：heading-order 一條（沒輪到的區域是 visibility:hidden）→ MW-10
+  - 效能數字都是本機 production build 量的，線上 preview 量不到（登入保護）
+  - 「手機實測」只有 Playwright 模擬（iPhone 14、Pixel 7），沒有實體裝置、Safari、Firefox；幀率沒量 → MW-11（要使用者操作）
+  - 一致性審查沒有動的：手機經歷區的 3D 被面板蓋住、IRIS 尾跡／光錐、HUD 引線、13 個舊專案的專屬插圖、`MetricValue` 併回 `CountUp`、`trail/kit.ts` 搬進 engine

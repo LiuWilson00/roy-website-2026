@@ -115,7 +115,7 @@ export default sector
 規則：
 
 1. **`Dom` 不可以依賴 3D 才看得到內容**。static tier 沒有 canvas；`useBodyAnchor` 會是 null。
-2. **3D 的 import（`three`、`@react-three/*`）只能放在 `src/sectors/<id>/Scene.tsx` 或 `scene/` 資料夾**，而且 `Scene` 一定用 `lazy()`。寫在別處 ESLint 會擋（會把 three 拉進首屏，預算 160KB gz，現在 154KB）。
+2. **3D 的 import（`three`、`@react-three/*`）只能放在 `src/sectors/<id>/Scene.tsx` 或 `scene/` 資料夾**，而且 `Scene` 一定用 `lazy()`。寫在別處 ESLint 會擋（會把 three 拉進首屏，預算 160KB gz，現在 155KB）。
 3. 每一區要有一個標題掛 `id={sectorTitleId(id)}`（`<h2>`；launch 是全站唯一的 `<h1>`）——`<section aria-labelledby>` 指向它。用 `SectorIntro` 的話已經處理好。
 4. 區域自己的 UI 字放 `strings.ts`（`{ zh, en }`）；內容只從 `src/content` import；色碼、字體、時長用 token（§5）。
 5. 版面：`.sector-layout.sector-layout--left|right` 把面板放一側（最大寬 560px），另一側留給 3D；手機自動變成滿寬靠下。面板放哪側看 `BODY_ANCHORS[body].side`（天體在右 → 面板在左）。
@@ -232,8 +232,10 @@ export const bodies: Partial<Record<BodyId, LazyExoticComponent<ComponentType<Bo
 - 偵測（`decideTier`，有測試）：`?tier=` → reduced-motion／無 WebGL2／Save-Data／手動「減少動態」→ static；軟體繪製 → low；觸控最高 mid（記憶體 ≤4GB 或 ≤4 核 → low）；桌機獨顯或 Apple Silicon → high，其餘 mid。
 - 執行中：連續 3 個 2 秒視窗 < 45fps 降一級（只降不升，`?tier=` 鎖住時不動）。
 - 分頁不可見 `frameloop='never'`；case study 開著 `'demand'`。
-- 目前的大小（gz）：主 chunk 154KB（預算 160）、3D chunk 258KB（預算 280）、後製 41KB、IRIS glb 載入器（drei）22KB、CSS 12KB；中文字體 CSS 110KB（延後載，MW-8 可以再瘦）。
-- 寫區域時：每幀的值不進 React state；不對 `backdrop-filter`／`filter`／`box-shadow` 做動畫；一個畫面同時在動的小模組最多 2 種；主 chunk 只剩約 6KB 的空間——大的東西（插圖、case study 內容、額外的 GSAP 外掛）請 `lazy()`。
+- 目前的大小（gz，MW-8 量）：入口 chunk 155KB（預算 160）、其餘六區 DOM 14KB＋作品摘要 11KB（緊接著非同步載）、3D chunk 249KB（預算 280）、後製 41KB、glb 載入器 21KB、case study 55KB（打開才載）、首屏 CSS 14KB；中文字體 CSS 110KB（延後載）。
+- 入口 chunk 只帶引擎、HUD 與 launch 區：其餘六區在 `src/sectors/rest.ts`；作品內容分 `content/index`（`PLANETS`）／`catalog`（摘要）／`full`（全文）三層，入口不可以 import 後兩個。
+- 天體元件飛到看得見的距離（`CULL`）才掛，掛了就留著：開場只編譯前兩區的 shader。
+- 寫區域時：每幀的值不進 React state；不對 `backdrop-filter`／`filter`／`box-shadow` 做動畫；一個畫面同時在動的小模組最多 2 種；入口 chunk 只剩約 5KB 的空間——大的東西（插圖、case study 內容、額外的 GSAP 外掛）請 `lazy()`。
 
 ## 9. 跟 DESIGN.md §10 的差異
 
