@@ -1,11 +1,9 @@
 /*
  * 小模組（src/ui/*）的樣式。class 一律 ui- 開頭；顏色、字體、切角只用 tokens.css 的變數。
- * CSS 這邊的時長／easing 對應 src/engine/motion.ts（micro、enter），改的時候兩邊一起改。
+ * 時長／easing 用 tokens.css 的 --dur-*／--ease-*（對應 src/engine/motion.ts）。
  */
 
 :root {
-  --ui-dur-micro: 0.18s;
-  --ui-ease-enter: cubic-bezier(0.16, 1, 0.3, 1);
   --ui-cut-xs: polygon(
     var(--cut-xs) 0,
     100% 0,
@@ -74,7 +72,7 @@
   inset: 0;
   box-shadow: var(--glow-2);
   opacity: 0;
-  transition: opacity var(--ui-dur-micro) var(--ui-ease-enter);
+  transition: opacity var(--dur-micro) var(--ease-enter);
   pointer-events: none;
 }
 /* 切角框線：底層是線色，上面的 label 內縮 1px 蓋住 */
@@ -142,7 +140,7 @@
     transparent 55%
   );
   opacity: 0;
-  transition: opacity var(--ui-dur-micro) var(--ui-ease-enter);
+  transition: opacity var(--dur-micro) var(--ease-enter);
   pointer-events: none;
 }
 .ui-tilt[data-active] .ui-tilt__glare {
@@ -214,7 +212,7 @@
       background-clip: text;
       color: transparent;
       -webkit-text-fill-color: transparent;
-      animation: ui-shiny-sweep 4s var(--ui-ease-enter) infinite;
+      animation: ui-shiny-sweep 4s var(--ease-enter) infinite;
     }
   }
 }
@@ -387,8 +385,8 @@
   height: 28px;
   border: 1px solid var(--c-cyan);
   transition:
-    opacity var(--ui-dur-micro) var(--ui-ease-enter),
-    transform var(--ui-dur-micro) var(--ui-ease-enter);
+    opacity var(--dur-micro) var(--ease-enter),
+    transform var(--dur-micro) var(--ease-enter);
 }
 .ui-reticle__dot {
   width: 4px;

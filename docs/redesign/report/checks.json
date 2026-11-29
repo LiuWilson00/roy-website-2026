@@ -1,0 +1,95 @@
+{
+ "at": "2026-11-29T04:10:48.546Z",
+ "results": [
+  {
+   "id": "I18N-1",
+   "title": "英文版各站畫面上沒有殘留中文",
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "I18N-2",
+   "title": "切語言：<html lang>、title、description 跟著換，選擇有記住",
+   "status": "pass",
+   "note": "{\"en\":{\"lang\":\"en\",\"title\":\"Roy Liu — Full-Stack Engineer | ROY.DEV\"},\"zh\":{\"lang\":\"zh-Hant\",\"title\":\"劉為 Roy Liu — 全端工程師 | ROY.DEV\",\"desc\":\"劉為（Roy），台北的全端工程師。8 年經驗，做過製造業 AI 桌面工具、雲端 SaaS、住戶 App 與租屋平台——作品案例、經歷與聯絡方式。\",\"stored\":\"zh\"}}"
+  },
+  {
+   "id": "I18N-3",
+   "title": "中文版五區大標都是中文",
+   "status": "pass",
+   "note": "母星：關於我 | 航跡：經歷 | 星座：技能 | 小行星帶：歷年專案 | 一起把下一個產品做出來。"
+  },
+  {
+   "id": "ERR-1",
+   "title": "桌機巡迴＋切語言 console 沒有錯",
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "KEY-1",
+   "title": "第一個 Tab 是「跳到內容」",
+   "status": "pass",
+   "note": "{\"cls\":\"skip-link\",\"text\":\"Skip to content\"}"
+  },
+  {
+   "id": "KEY-2",
+   "title": "Tab 走得到頂列、Hero 按鈕、星圖，且都有 focus 外框",
+   "status": "pass",
+   "note": "走到 14 個：ROY.DEV › 中 › Reduce motion › Résumé › 00 Launch › 01 Origin › 02 Trail › 03 Constellation › 04 Works › 05 Archive Belt › 06 Signal › Begin the voyage › Download résumé › Get in touch →"
+  },
+  {
+   "id": "KEY-3",
+   "title": "數字鍵 1–7、Home 跳區",
+   "status": "pass",
+   "note": "{\"s5\":\"works\",\"s7\":\"signal\",\"s1\":\"launch\"}"
+  },
+  {
+   "id": "KEY-4",
+   "title": "Enter 開 case study（焦點進覆蓋層）、換案例後 Esc 一次就關",
+   "status": "pass",
+   "note": "{\"opened\":{\"hash\":\"#works/ghost\",\"dialog\":true,\"focusInside\":true},\"nextHash\":\"#works/ceg-community\",\"closed\":{\"hash\":\"#works\",\"dialog\":false}}"
+  },
+  {
+   "id": "ERR-2",
+   "title": "鍵盤操作 console 沒有錯",
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "RM-1",
+   "title": "prefers-reduced-motion → static tier，不載 three／glb、沒有 canvas",
+   "status": "pass",
+   "note": "{\"tier\":\"static\",\"canvas\":false,\"three\":0}"
+  },
+  {
+   "id": "RM-2",
+   "title": "static：一個 h1（Hero）＋其餘六區各一個看得到的 h2、七個 section 的 aria-labelledby 都對得上、沒有橫向捲動",
+   "status": "pass",
+   "note": "{\"tier\":\"static\",\"canvas\":false,\"h1\":1,\"h2\":6,\"scrollW\":1440,\"vw\":1440,\"sections\":[\"launch:launch-title:true\",\"origin:origin-title:true\",\"trail:trail-title:true\",\"constellation:constellation-title:true\",\"works:works-title:true\",\"belt:belt-title:true\",\"signal:signal-title:true\"]}"
+  },
+  {
+   "id": "ERR-3",
+   "title": "static tier console 沒有錯",
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "CASE-1",
+   "title": "27 個案例在手機寬度都開得起來；圖片有 alt 與寬高、插圖有標籤、沒有橫向溢出",
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "ERR-4",
+   "title": "逐一開案例 console 沒有錯",
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "SEO-1",
+   "title": "index.html 有 title／description／canonical／OG／Twitter／JSON-LD；OG 圖、favicon、robots、履歷 PDF 都抓得到",
+   "status": "pass",
+   "note": ""
+  }
+ ]
+}

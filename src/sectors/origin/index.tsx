@@ -90,7 +90,7 @@ function Dom() {
   return (
     <div ref={scope} className="sector-layout sector-layout--left origin">
       <GlassPanel label={`// SECTOR ${def.code} · ${def.name.en}`} code={`${def.code}-A`} className="origin__panel">
-        <h2 key={language} id={sectorTitleId('origin')} className="js-title origin__title font-display">
+        <h2 key={language} id={sectorTitleId('origin')} className="js-title sector-title origin__title font-display">
           {l(site.sectors.origin.title)}
         </h2>
 

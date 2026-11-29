@@ -22,6 +22,9 @@ export interface Translations {
   sector: string
   placeholder: string
   guideName: string
+  /** <title> 與 meta description（切語言時更新；index.html 放英文版） */
+  metaTitle: string
+  metaDescription: string
 }
 
 export const en: Translations = {
@@ -45,4 +48,7 @@ export const en: Translations = {
   sector: 'Sector',
   placeholder: 'Placeholder',
   guideName: 'IRIS',
+  metaTitle: 'Roy Liu — Full-Stack Engineer | ROY.DEV',
+  metaDescription:
+    'Roy Liu, full-stack engineer in Taipei. Eight years building manufacturing AI desktop tools, cloud SaaS, mobile apps and rental platforms — case studies, experience and contact.',
 }

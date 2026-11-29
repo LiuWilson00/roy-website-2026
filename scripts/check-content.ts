@@ -11,7 +11,8 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { SECTORS, experience, media, projects, site, validateContent, worksScrollVh, type Issue } from '../src/content/index'
+import { SECTORS, experience, site, validateContent, worksScrollVh, type Issue } from '../src/content/index'
+import { media, projects } from '../src/content/full'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const strict = process.argv.includes('--strict')

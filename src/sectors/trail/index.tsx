@@ -65,7 +65,7 @@ function Dom() {
     <div ref={scope} className={`sector-layout sector-layout--${SIDE} trail`}>
       <GlassPanel label={`// SECTOR ${def.code} · ${def.name.en}`} code={`${def.code}-A`} className="trail__panel">
         <header className="trail__head">
-          <h2 key={language} id={sectorTitleId('trail')} className="js-title trail__title font-display">
+          <h2 key={language} id={sectorTitleId('trail')} className="js-title sector-title trail__title font-display">
             {l(site.sectors.trail.title)}
           </h2>
           {!flat && (

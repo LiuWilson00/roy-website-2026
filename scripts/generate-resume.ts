@@ -317,7 +317,8 @@ body {
   height: 6px;
   background: var(--primary);
   border-radius: 50%;
-  box-shadow: 0 0 6px var(--primary);
+  /* 不加光暈：Chrome 把 box-shadow 印成點陣圖，macOS 預覽程式會顯示成一塊蓋住標題第一個字的方塊 */
+  flex: none;
 }
 
 /* ===== Experience ===== */

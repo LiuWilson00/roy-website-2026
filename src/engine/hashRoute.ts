@@ -1,7 +1,7 @@
 /**
  * 深連結（DESIGN.md §4.7）：`#origin`、`#works`、`#works/<slug>`（直接開 case study）。
  * - 換區時引擎用 replaceState 更新 hash（voyage.ts），不產生歷史紀錄
- * - case study 開啟用 pushState，所以瀏覽器上一頁可以關
+ * - case study 開啟用 pushState，所以瀏覽器上一頁可以關；開著的時候換案例用 replaceState
  */
 import { useSyncExternalStore } from 'react'
 import type { SectorId } from '../content/schema'
@@ -44,8 +44,14 @@ export const hashRoute = {
   openCase(slug: string) {
     if (caseSlug === slug) return
     const { pathname, search } = window.location
-    history.pushState({ case: slug }, '', `${pathname}${search}#works/${slug}`)
-    pushed = true
+    const url = `${pathname}${search}#works/${slug}`
+    if (caseSlug) {
+      // 已經開著一個案例（上一個／下一個）：換掉目前這筆，不疊歷史——關閉或上一頁一次就回到航程
+      history.replaceState(history.state, '', url)
+    } else {
+      history.pushState({ case: slug }, '', url)
+      pushed = true
+    }
     setCase(slug)
   },
   closeCase() {

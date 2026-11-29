@@ -6,7 +6,7 @@
  * 個別天體要特寫角度就給 pose。
  */
 import type { BodyId } from '../content/schema'
-import { experience, featuredProjects } from '../content'
+import { experience, PLANETS } from '../content'
 import type { Layout } from './layout'
 import { catmullRom, clamp, lerp, smoothstep, v3, type Vec3 } from './math'
 
@@ -64,7 +64,7 @@ export const STAR_TUBE = { zNear: 80, zFar: -980, rMin: 26, rMax: 220 }
 
 /** 天體的強調色：有對應專案用專案的，否則用上表，再否則用所在區域的 */
 export function bodyAccent(bodyId: BodyId, fallback: string): string {
-  const project = featuredProjects.find((p) => p.body === bodyId)
+  const project = PLANETS.find((p) => p.body === bodyId)
   return project?.accent ?? BODY_ANCHORS[bodyId].accent ?? fallback
 }
 

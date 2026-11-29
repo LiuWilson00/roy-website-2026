@@ -1,29 +1,20 @@
 /**
  * 內容的唯一入口。區域元件只從這裡 import，不要直接讀 projects/、media/ 或 resume.json。
- * 擁有者：MW-1（凍結）。
+ *
+ * 作品不從這裡匯出（首屏 JS 預算）：
+ * - 摘要（星球 HUD 卡、小行星帶；沒有 `story`、`responsibilities`、未確認的數字與完整素材清單）→ './catalog'
+ * - 完整資料（lazy 的 case study、scripts、測試）→ './full'
+ * - 引擎排站只用下面的 `PLANETS`
+ * 改了 projects/ 或 media/ 之後跑 `npm run content:summary`（`npm run build` 會自動跑；測試會擋過期的摘要）。
  */
-import { media } from './media'
-import { projects } from './projects'
-import type { Project, ProjectMedia } from './schema'
+import planetsJson from './generated/planets.json'
+import type { PlanetRef } from './summary'
 
 export * from './schema'
 export * from './voyage'
 export { contact, coreValues, experience, skills } from './profile'
 export { site } from './site'
-export { media, projects }
+export type { PlanetRef } from './summary'
 
-const byOrder = (a: Project, b: Project) => a.order - b.order
-
-export const featuredProjects: Project[] = projects.filter((p) => p.tier === 'featured').sort(byOrder)
-export const archiveProjects: Project[] = projects.filter((p) => p.tier === 'archive').sort(byOrder)
-
-const mediaBySlug = new Map<string, ProjectMedia>(media.map((m) => [m.slug, m]))
-
-export const getProject = (slug: string): Project | undefined => projects.find((p) => p.slug === slug)
-
-/** 沒有素材清單時回空清單（needsIllustration: true），畫面走插圖／佔位 */
-export const getMedia = (slug: string): ProjectMedia =>
-  mediaBySlug.get(slug) ?? { slug, items: [], needsIllustration: true, illustrationBrief: '（尚無素材）' }
-
-/** 畫面只顯示已確認的數字 */
-export const confirmedMetrics = (p: Project) => p.metrics.filter((m) => m.confirmed)
+/** featured 專案 ↔ 星球（依 order 排）。引擎排站只需要這個，不必帶整份作品摘要 */
+export const PLANETS = planetsJson as PlanetRef[]

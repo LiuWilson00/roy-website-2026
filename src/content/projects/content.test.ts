@@ -3,7 +3,11 @@
  * 以及網站上不能出現的字（客戶名、夥伴組織、內部網址、Ghost 不對外講的模組代號／供應商）。
  */
 import { describe, expect, it } from 'vitest'
-import { coreValues, experience, featuredProjects, media, projects, site, skills, validateContent } from '../index'
+import { coreValues, experience, site, skills, validateContent } from '../index'
+import { PLANETS } from '../index'
+import * as lite from '../catalog'
+import { featuredProjects, media, projects } from '../full'
+import { planetsOf, summarize } from '../summary'
 
 const allText = JSON.stringify({ projects, site, experience, skills, coreValues })
 const ghostText = JSON.stringify(projects.find((p) => p.slug === 'ghost'))
@@ -53,5 +57,18 @@ describe('content (MW-5)', () => {
   // Ghost 的產品規則：不對外講內部模組代號、模型與供應商
   it.each(['Petri', 'Culture', 'shifu', 'Claude', 'OpenAI', 'Anthropic', 'GPT'])('Ghost never names "%s"', (word) => {
     expect(ghostText.toLowerCase()).not.toContain(word.toLowerCase())
+  })
+
+  it('ships an up-to-date first-paint summary (run `npm run content:summary`)', () => {
+    expect(lite.projects).toEqual(summarize(projects, media).projects)
+    for (const p of projects) expect(lite.getCover(p.slug), p.slug).toEqual(summarize(projects, media).covers[p.slug])
+    expect(PLANETS).toEqual(planetsOf(projects))
+  })
+
+  it('keeps case study text out of the first-paint summary', () => {
+    for (const p of lite.projects) {
+      expect(p.story, p.slug).toBeUndefined()
+      expect(p.metrics.every((m) => m.confirmed && !m.source), p.slug).toBe(true)
+    }
   })
 })

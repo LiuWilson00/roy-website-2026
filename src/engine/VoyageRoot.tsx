@@ -9,7 +9,7 @@ import { guide } from './guide'
 import { hashRoute, mountHashRoute } from './hashRoute'
 import { SectorContext, sectorTitleId } from './hooks'
 import { MOBILE_SCROLL_SCALE, planHeights } from './layout'
-import { useTier } from './tier'
+import { isTouch, useTier } from './tier'
 import { mountVoyage, voyage } from './voyage'
 
 export interface SectorModule {
@@ -103,8 +103,8 @@ export function Voyage({ sectors }: { sectors: readonly SectorModule[] }) {
       said.add(st.sectorId)
       guide.say(line)
     })
-    // 3D 不擋首屏：等瀏覽器閒下來才載
-    const idle = window.setTimeout(() => setSceneOn(true), 120)
+    // 3D 不擋首屏：桌機幾乎馬上載；觸控裝置（CPU 慢）等 Hero 的字進場完再載，免得搶主執行緒
+    const idle = window.setTimeout(() => setSceneOn(true), isTouch() ? 900 : 120)
     return () => {
       offHash()
       offStation()
@@ -149,7 +149,10 @@ export function Voyage({ sectors }: { sectors: readonly SectorModule[] }) {
                 />
               )}
               <div className="sector-stage">
-                <SectorContext.Provider value={def.id}>{mod ? <mod.Dom /> : null}</SectorContext.Provider>
+                <SectorContext.Provider value={def.id}>
+                  {/* 首屏以外的區域是 lazy chunk（src/sectors/index.ts） */}
+                  <Suspense fallback={null}>{mod ? <mod.Dom /> : null}</Suspense>
+                </SectorContext.Provider>
               </div>
             </section>
           )

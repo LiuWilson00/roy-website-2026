@@ -75,7 +75,7 @@ function Dom() {
     <div ref={scope} className="constellation">
       <div className="constellation__panel">
         <GlassPanel label={`// SECTOR ${def.code} · ${def.name.en}`} code={`${def.code}-A`}>
-          <h2 key={language} id={sectorTitleId('constellation')} className="js-title constellation__title font-display">
+          <h2 key={language} id={sectorTitleId('constellation')} className="js-title sector-title constellation__title font-display">
             {l(site.sectors.constellation.title)}
           </h2>
           <p className="constellation__lead js-body text-dim">{l(site.sectors.constellation.lead)}</p>

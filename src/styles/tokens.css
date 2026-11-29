@@ -12,7 +12,7 @@
   --color-line-strong: rgba(140, 200, 255, 0.45);
   --color-text: #e8eef7;
   --color-dim: #9aa6bc;
-  --color-faint: #5e6a80;
+  --color-faint: #7886a0;
   --color-cyan: #3de8ff;
   --color-magenta: #ff4fd8;
   --color-amber: #ffb547;
@@ -56,7 +56,7 @@
   --c-line-strong: rgba(140, 200, 255, 0.45);
   --c-text: #e8eef7;
   --c-text-dim: #9aa6bc;
-  --c-text-faint: #5e6a80;
+  --c-text-faint: #7886a0;
   --c-cyan: #3de8ff;
   --c-magenta: #ff4fd8;
   --c-amber: #ffb547;
@@ -82,6 +82,21 @@
   --s-8: 64px;
   --s-9: 96px;
   --s-10: 128px;
+
+  /* 面板裡的區域大標：比 --t-display 小一號，560px 的面板放得下一行（七區共用） */
+  --t-sector: clamp(1.75rem, 3.4vw, 3rem);
+
+  /* 動態語言（DESIGN.md §5）：CSS 轉場用的時長與 easing，數值對應 src/engine/motion.ts，兩邊一起改 */
+  --dur-micro: 0.18s;
+  --dur-fast: 0.4s;
+  --dur-base: 0.8s;
+  --dur-slow: 1.4s;
+  --ease-enter: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-exit: cubic-bezier(0.55, 0.085, 0.68, 0.53);
+  --ease-move: cubic-bezier(0.65, 0, 0.35, 1);
+
+  /* 手機：頂列的高度（面板、覆蓋層不可以蓋到這裡） */
+  --topbar-h: 60px;
 
   --gutter: clamp(24px, 6vw, 96px);
   --panel-max: 560px;

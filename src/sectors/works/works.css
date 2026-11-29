@@ -109,7 +109,7 @@ html.is-flat .works-planet {
   color: var(--planet-accent, var(--c-accent));
   cursor: pointer;
   pointer-events: auto;
-  transition: opacity 0.4s;
+  transition: opacity var(--dur-fast);
 }
 
 .works-lock__ring {
@@ -150,7 +150,7 @@ html.is-flat .works-planet {
   background: var(--c-panel-solid);
   transform: translateX(-50%);
   opacity: 0;
-  transition: opacity 0.18s;
+  transition: opacity var(--dur-micro);
 }
 
 .works-lock:hover .works-lock__label,

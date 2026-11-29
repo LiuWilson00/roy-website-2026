@@ -1,0 +1,863 @@
+{
+ "desktop": {
+  "problems": [],
+  "audits": {
+   "launch": {
+    "scrollW": 1440,
+    "vw": 1440,
+    "small": [
+     "a.topbar__brand 81×31 “ROY.DEV”",
+     "button.hud-btn 37×36 “中”",
+     "button.hud-btn 136×36 “Reduce motion”",
+     "a.hud-btn 76×36 “Résumé”",
+     "button.starmap__node 166×24 “00 Launch”",
+     "button.starmap__node 166×24 “01 Origin”",
+     "button.starmap__node 166×24 “02 Trail”",
+     "button.starmap__node 166×24 “03 Constellation”",
+     "button.starmap__node 166×24 “04 Works”",
+     "button.starmap__node 166×24 “cadasu pro”",
+     "button.starmap__node 166×24 “cadasu saas”",
+     "button.starmap__node 166×24 “ghost”",
+     "button.starmap__node 166×24 “ceg community”",
+     "button.starmap__node 166×24 “shangliu”",
+     "button.starmap__node 166×24 “hypelink”",
+     "button.starmap__node 166×24 “05 Archive Belt”",
+     "button.starmap__node 166×24 “06 Signal”"
+    ],
+    "overflow": []
+   },
+   "origin": {
+    "scrollW": 1440,
+    "vw": 1440,
+    "small": [
+     "a.topbar__brand 81×31 “ROY.DEV”",
+     "button.hud-btn 37×36 “中”",
+     "button.hud-btn 136×36 “Reduce motion”",
+     "a.hud-btn 76×36 “Résumé”",
+     "button.starmap__node 166×24 “00 Launch”",
+     "button.starmap__node 166×24 “01 Origin”",
+     "button.starmap__node 166×24 “02 Trail”",
+     "button.starmap__node 166×24 “03 Constellation”",
+     "button.starmap__node 166×24 “04 Works”",
+     "button.starmap__node 166×24 “cadasu pro”",
+     "button.starmap__node 166×24 “cadasu saas”",
+     "button.starmap__node 166×24 “ghost”",
+     "button.starmap__node 166×24 “ceg community”",
+     "button.starmap__node 166×24 “shangliu”",
+     "button.starmap__node 166×24 “hypelink”",
+     "button.starmap__node 166×24 “05 Archive Belt”",
+     "button.starmap__node 166×24 “06 Signal”"
+    ],
+    "overflow": []
+   },
+   "trail": {
+    "scrollW": 1440,
+    "vw": 1440,
+    "small": [
+     "a.topbar__brand 81×31 “ROY.DEV”",
+     "button.hud-btn 37×36 “中”",
+     "button.hud-btn 136×36 “Reduce motion”",
+     "a.hud-btn 76×36 “Résumé”",
+     "button.starmap__node 166×24 “00 Launch”",
+     "button.starmap__node 166×24 “01 Origin”",
+     "button.starmap__node 166×24 “02 Trail”",
+     "button.starmap__node 166×24 “03 Constellation”",
+     "button.starmap__node 166×24 “04 Works”",
+     "button.starmap__node 166×24 “cadasu pro”",
+     "button.starmap__node 166×24 “cadasu saas”",
+     "button.starmap__node 166×24 “ghost”",
+     "button.starmap__node 166×24 “ceg community”",
+     "button.starmap__node 166×24 “shangliu”",
+     "button.starmap__node 166×24 “hypelink”",
+     "button.starmap__node 166×24 “05 Archive Belt”",
+     "button.starmap__node 166×24 “06 Signal”",
+     "button.trail__tick 58×30 “∞”",
+     "button.trail__tick 58×30 “2026”",
+     "button.trail__tick 58×30 “2023”",
+     "button.trail__tick 58×30 “2023”",
+     "button.trail__tick 58×30 “2022”",
+     "button.trail__tick 58×30 “2020”",
+     "button.trail__tick 58×30 “2020”",
+     "button.trail__tick 58×30 “2018”"
+    ],
+    "overflow": []
+   },
+   "constellation": {
+    "scrollW": 1440,
+    "vw": 1440,
+    "small": [
+     "a.topbar__brand 81×31 “ROY.DEV”",
+     "button.hud-btn 37×36 “中”",
+     "button.hud-btn 136×36 “Reduce motion”",
+     "a.hud-btn 76×36 “Résumé”",
+     "button.starmap__node 166×24 “00 Launch”",
+     "button.starmap__node 166×24 “01 Origin”",
+     "button.starmap__node 166×24 “02 Trail”",
+     "button.starmap__node 166×24 “03 Constellation”",
+     "button.starmap__node 166×24 “04 Works”",
+     "button.starmap__node 166×24 “cadasu pro”",
+     "button.starmap__node 166×24 “cadasu saas”",
+     "button.starmap__node 166×24 “ghost”",
+     "button.starmap__node 166×24 “ceg community”",
+     "button.starmap__node 166×24 “shangliu”",
+     "button.starmap__node 166×24 “hypelink”",
+     "button.starmap__node 166×24 “05 Archive Belt”",
+     "button.starmap__node 166×24 “06 Signal”",
+     "button.constellation__chip 62×30 “React”",
+     "button.constellation__chip 48×30 “Vue”",
+     "button.constellation__chip 99×30 “TypeScript”",
+     "button.constellation__chip 77×30 “Next.js”",
+     "button.constellation__chip 77×30 “Nuxt.js”",
+     "button.constellation__chip 113×30 “React Native”",
+     "button.constellation__chip 84×30 “Electron”",
+     "button.constellation__chip 77×30 “Angular”",
+     "button.constellation__chip 113×30 “Tailwind CSS”"
+    ],
+    "overflow": [
+     "div.ui-marquee__track",
+     "ul.ui-marquee__group",
+     "li.ui-marquee__item"
+    ]
+   },
+   "planet-cadasu-pro": {
+    "scrollW": 1440,
+    "vw": 1440,
+    "small": [
+     "a.topbar__brand 81×31 “ROY.DEV”",
+     "button.hud-btn 37×36 “中”",
+     "button.hud-btn 136×36 “Reduce motion”",
+     "a.hud-btn 76×36 “Résumé”",
+     "button.starmap__node 166×24 “00 Launch”",
+     "button.starmap__node 166×24 “01 Origin”",
+     "button.starmap__node 166×24 “02 Trail”",
+     "button.starmap__node 166×24 “03 Constellation”",
+     "button.starmap__node 166×24 “04 Works”",
+     "button.starmap__node 166×24 “cadasu pro”",
+     "button.starmap__node 166×24 “cadasu saas”",
+     "button.starmap__node 166×24 “ghost”",
+     "button.starmap__node 166×24 “ceg community”",
+     "button.starmap__node 166×24 “shangliu”",
+     "button.starmap__node 166×24 “hypelink”",
+     "button.starmap__node 166×24 “05 Archive Belt”",
+     "button.starmap__node 166×24 “06 Signal”"
+    ],
+    "overflow": [
+     "button.works-lock",
+     "svg.[object",
+     "circle.[object",
+     "path.[object",
+     "path.[object"
+    ]
+   },
+   "planet-cadasu-saas": {
+    "scrollW": 1440,
+    "vw": 1440,
+    "small": [
+     "a.topbar__brand 81×31 “ROY.DEV”",
+     "button.hud-btn 37×36 “中”",
+     "button.hud-btn 136×36 “Reduce motion”",
+     "a.hud-btn 76×36 “Résumé”",
+     "button.starmap__node 166×24 “00 Launch”",
+     "button.starmap__node 166×24 “01 Origin”",
+     "button.starmap__node 166×24 “02 Trail”",
+     "button.starmap__node 166×24 “03 Constellation”",
+     "button.starmap__node 166×24 “04 Works”",
+     "button.starmap__node 166×24 “cadasu pro”",
+     "button.starmap__node 166×24 “cadasu saas”",
+     "button.starmap__node 166×24 “ghost”",
+     "button.starmap__node 166×24 “ceg community”",
+     "button.starmap__node 166×24 “shangliu”",
+     "button.starmap__node 166×24 “hypelink”",
+     "button.starmap__node 166×24 “05 Archive Belt”",
+     "button.starmap__node 166×24 “06 Signal”"
+    ],
+    "overflow": []
+   },
+   "planet-ghost": {
+    "scrollW": 1440,
+    "vw": 1440,
+    "small": [
+     "a.topbar__brand 81×31 “ROY.DEV”",
+     "button.hud-btn 37×36 “中”",
+     "button.hud-btn 136×36 “Reduce motion”",
+     "a.hud-btn 76×36 “Résumé”",
+     "button.starmap__node 166×24 “00 Launch”",
+     "button.starmap__node 166×24 “01 Origin”",
+     "button.starmap__node 166×24 “02 Trail”",
+     "button.starmap__node 166×24 “03 Constellation”",
+     "button.starmap__node 166×24 “04 Works”",
+     "button.starmap__node 166×24 “cadasu pro”",
+     "button.starmap__node 166×24 “cadasu saas”",
+     "button.starmap__node 166×24 “ghost”",
+     "button.starmap__node 166×24 “ceg community”",
+     "button.starmap__node 166×24 “shangliu”",
+     "button.starmap__node 166×24 “hypelink”",
+     "button.starmap__node 166×24 “05 Archive Belt”",
+     "button.starmap__node 166×24 “06 Signal”"
+    ],
+    "overflow": [
+     "button.works-lock",
+     "svg.[object",
+     "circle.[object",
+     "path.[object",
+     "path.[object"
+    ]
+   },
+   "planet-ceg-community": {
+    "scrollW": 1440,
+    "vw": 1440,
+    "small": [
+     "a.topbar__brand 81×31 “ROY.DEV”",
+     "button.hud-btn 37×36 “中”",
+     "button.hud-btn 136×36 “Reduce motion”",
+     "a.hud-btn 76×36 “Résumé”",
+     "button.starmap__node 166×24 “00 Launch”",
+     "button.starmap__node 166×24 “01 Origin”",
+     "button.starmap__node 166×24 “02 Trail”",
+     "button.starmap__node 166×24 “03 Constellation”",
+     "button.starmap__node 166×24 “04 Works”",
+     "button.starmap__node 166×24 “cadasu pro”",
+     "button.starmap__node 166×24 “cadasu saas”",
+     "button.starmap__node 166×24 “ghost”",
+     "button.starmap__node 166×24 “ceg community”",
+     "button.starmap__node 166×24 “shangliu”",
+     "button.starmap__node 166×24 “hypelink”",
+     "button.starmap__node 166×24 “05 Archive Belt”",
+     "button.starmap__node 166×24 “06 Signal”"
+    ],
+    "overflow": [
+     "button.works-lock",
+     "svg.[object",
+     "circle.[object",
+     "path.[object",
+     "path.[object"
+    ]
+   },
+   "planet-shangliu": {
+    "scrollW": 1440,
+    "vw": 1440,
+    "small": [
+     "a.topbar__brand 81×31 “ROY.DEV”",
+     "button.hud-btn 37×36 “中”",
+     "button.hud-btn 136×36 “Reduce motion”",
+     "a.hud-btn 76×36 “Résumé”",
+     "button.starmap__node 166×24 “00 Launch”",
+     "button.starmap__node 166×24 “01 Origin”",
+     "button.starmap__node 166×24 “02 Trail”",
+     "button.starmap__node 166×24 “03 Constellation”",
+     "button.starmap__node 166×24 “04 Works”",
+     "button.starmap__node 166×24 “cadasu pro”",
+     "button.starmap__node 166×24 “cadasu saas”",
+     "button.starmap__node 166×24 “ghost”",
+     "button.starmap__node 166×24 “ceg community”",
+     "button.starmap__node 166×24 “shangliu”",
+     "button.starmap__node 166×24 “hypelink”",
+     "button.starmap__node 166×24 “05 Archive Belt”",
+     "button.starmap__node 166×24 “06 Signal”"
+    ],
+    "overflow": [
+     "button.works-lock",
+     "svg.[object",
+     "circle.[object",
+     "path.[object",
+     "path.[object"
+    ]
+   },
+   "planet-hypelink": {
+    "scrollW": 1440,
+    "vw": 1440,
+    "small": [
+     "a.topbar__brand 81×31 “ROY.DEV”",
+     "button.hud-btn 37×36 “中”",
+     "button.hud-btn 136×36 “Reduce motion”",
+     "a.hud-btn 76×36 “Résumé”",
+     "button.starmap__node 166×24 “00 Launch”",
+     "button.starmap__node 166×24 “01 Origin”",
+     "button.starmap__node 166×24 “02 Trail”",
+     "button.starmap__node 166×24 “03 Constellation”",
+     "button.starmap__node 166×24 “04 Works”",
+     "button.starmap__node 166×24 “cadasu pro”",
+     "button.starmap__node 166×24 “cadasu saas”",
+     "button.starmap__node 166×24 “ghost”",
+     "button.starmap__node 166×24 “ceg community”",
+     "button.starmap__node 166×24 “shangliu”",
+     "button.starmap__node 166×24 “hypelink”",
+     "button.starmap__node 166×24 “05 Archive Belt”",
+     "button.starmap__node 166×24 “06 Signal”"
+    ],
+    "overflow": [
+     "button.works-lock",
+     "svg.[object",
+     "circle.[object",
+     "path.[object",
+     "path.[object"
+    ]
+   },
+   "belt": {
+    "scrollW": 1440,
+    "vw": 1440,
+    "small": [
+     "a.topbar__brand 81×31 “ROY.DEV”",
+     "button.hud-btn 37×36 “中”",
+     "button.hud-btn 136×36 “Reduce motion”",
+     "a.hud-btn 76×36 “Résumé”",
+     "button.starmap__node 166×24 “00 Launch”",
+     "button.starmap__node 166×24 “01 Origin”",
+     "button.starmap__node 166×24 “02 Trail”",
+     "button.starmap__node 166×24 “03 Constellation”",
+     "button.starmap__node 166×24 “04 Works”",
+     "button.starmap__node 166×24 “cadasu pro”",
+     "button.starmap__node 166×24 “cadasu saas”",
+     "button.starmap__node 166×24 “ghost”",
+     "button.starmap__node 166×24 “ceg community”",
+     "button.starmap__node 166×24 “shangliu”",
+     "button.starmap__node 166×24 “hypelink”",
+     "button.starmap__node 166×24 “05 Archive Belt”",
+     "button.starmap__node 166×24 “06 Signal”",
+     "button.hud-btn 65×30 “All21”",
+     "button.hud-btn 57×30 “Web8”",
+     "button.hud-btn 97×30 “Products7”",
+     "button.hud-btn 106×30 “Real-time6”",
+     "button.hud-btn 49×30 “Belt”",
+     "button.hud-btn 49×30 “List”",
+     "a.belt-more 100×17 “Read more →”"
+    ],
+    "overflow": []
+   },
+   "signal": {
+    "scrollW": 1440,
+    "vw": 1440,
+    "small": [
+     "a.topbar__brand 81×31 “ROY.DEV”",
+     "button.hud-btn 37×36 “中”",
+     "button.hud-btn 136×36 “Reduce motion”",
+     "a.hud-btn 76×36 “Résumé”",
+     "button.starmap__node 166×24 “00 Launch”",
+     "button.starmap__node 166×24 “01 Origin”",
+     "button.starmap__node 166×24 “02 Trail”",
+     "button.starmap__node 166×24 “03 Constellation”",
+     "button.starmap__node 166×24 “04 Works”",
+     "button.starmap__node 166×24 “cadasu pro”",
+     "button.starmap__node 166×24 “cadasu saas”",
+     "button.starmap__node 166×24 “ghost”",
+     "button.starmap__node 166×24 “ceg community”",
+     "button.starmap__node 166×24 “shangliu”",
+     "button.starmap__node 166×24 “hypelink”",
+     "button.starmap__node 166×24 “05 Archive Belt”",
+     "button.starmap__node 166×24 “06 Signal”",
+     "a.signal__email-address 374×37 “liuwei811007@gmail”"
+    ],
+    "overflow": []
+   }
+  }
+ },
+ "iphone": {
+  "problems": [],
+  "audits": {
+   "launch": {
+    "scrollW": 390,
+    "vw": 390,
+    "small": [],
+    "overflow": []
+   },
+   "origin": {
+    "scrollW": 390,
+    "vw": 390,
+    "small": [],
+    "overflow": [
+     "article.origin__value",
+     "header.",
+     "div.",
+     "h3.origin__value-title",
+     "p.origin__value-sub"
+    ]
+   },
+   "trail": {
+    "scrollW": 390,
+    "vw": 390,
+    "small": [
+     "button.trail__tick 30×44 “∞”",
+     "button.trail__tick 30×44 “2026”",
+     "button.trail__tick 30×44 “2023”",
+     "button.trail__tick 30×44 “2023”",
+     "button.trail__tick 30×44 “2022”",
+     "button.trail__tick 30×44 “2020”",
+     "button.trail__tick 30×44 “2020”",
+     "button.trail__tick 30×44 “2018”"
+    ],
+    "overflow": []
+   },
+   "constellation": {
+    "scrollW": 390,
+    "vw": 390,
+    "small": [],
+    "overflow": []
+   },
+   "planet-cadasu-pro": {
+    "scrollW": 390,
+    "vw": 390,
+    "small": [],
+    "overflow": []
+   },
+   "planet-cadasu-saas": {
+    "scrollW": 390,
+    "vw": 390,
+    "small": [],
+    "overflow": []
+   },
+   "planet-ghost": {
+    "scrollW": 390,
+    "vw": 390,
+    "small": [],
+    "overflow": []
+   },
+   "planet-ceg-community": {
+    "scrollW": 390,
+    "vw": 390,
+    "small": [],
+    "overflow": []
+   },
+   "planet-shangliu": {
+    "scrollW": 390,
+    "vw": 390,
+    "small": [],
+    "overflow": []
+   },
+   "planet-hypelink": {
+    "scrollW": 390,
+    "vw": 390,
+    "small": [],
+    "overflow": []
+   },
+   "belt": {
+    "scrollW": 390,
+    "vw": 390,
+    "small": [],
+    "overflow": []
+   },
+   "signal": {
+    "scrollW": 390,
+    "vw": 390,
+    "small": [],
+    "overflow": []
+   }
+  }
+ },
+ "android": {
+  "problems": [],
+  "audits": {
+   "launch": {
+    "scrollW": 412,
+    "vw": 412,
+    "small": [],
+    "overflow": []
+   },
+   "origin": {
+    "scrollW": 412,
+    "vw": 412,
+    "small": [],
+    "overflow": [
+     "article.origin__value",
+     "header.",
+     "div.",
+     "h3.origin__value-title",
+     "p.origin__value-sub"
+    ]
+   },
+   "trail": {
+    "scrollW": 412,
+    "vw": 412,
+    "small": [
+     "button.trail__tick 30×44 “∞”",
+     "button.trail__tick 30×44 “2026”",
+     "button.trail__tick 30×44 “2023”",
+     "button.trail__tick 30×44 “2023”",
+     "button.trail__tick 30×44 “2022”",
+     "button.trail__tick 30×44 “2020”",
+     "button.trail__tick 30×44 “2020”",
+     "button.trail__tick 30×44 “2018”"
+    ],
+    "overflow": []
+   },
+   "constellation": {
+    "scrollW": 412,
+    "vw": 412,
+    "small": [],
+    "overflow": []
+   },
+   "planet-cadasu-pro": {
+    "scrollW": 412,
+    "vw": 412,
+    "small": [],
+    "overflow": []
+   },
+   "planet-cadasu-saas": {
+    "scrollW": 412,
+    "vw": 412,
+    "small": [],
+    "overflow": []
+   },
+   "planet-ghost": {
+    "scrollW": 412,
+    "vw": 412,
+    "small": [],
+    "overflow": []
+   },
+   "planet-ceg-community": {
+    "scrollW": 412,
+    "vw": 412,
+    "small": [],
+    "overflow": []
+   },
+   "planet-shangliu": {
+    "scrollW": 412,
+    "vw": 412,
+    "small": [],
+    "overflow": []
+   },
+   "planet-hypelink": {
+    "scrollW": 412,
+    "vw": 412,
+    "small": [],
+    "overflow": [
+     "svg.[object",
+     "path.[object"
+    ]
+   },
+   "belt": {
+    "scrollW": 412,
+    "vw": 412,
+    "small": [],
+    "overflow": []
+   },
+   "signal": {
+    "scrollW": 412,
+    "vw": 412,
+    "small": [],
+    "overflow": []
+   }
+  }
+ },
+ "static": {
+  "problems": [],
+  "audits": {
+   "launch": {
+    "scrollW": 1440,
+    "vw": 1440,
+    "small": [
+     "a.topbar__brand 81×33 “ROY.DEV”",
+     "button.hud-btn 41×36 “EN”",
+     "button.hud-btn 78×36 “減少動態”",
+     "a.hud-btn 51×36 “履歷”",
+     "button.starmap__node 138×24 “00 啟航”",
+     "button.starmap__node 138×24 “01 母星”",
+     "button.starmap__node 138×24 “02 航跡”",
+     "button.starmap__node 138×24 “03 星座”",
+     "button.starmap__node 138×24 “04 作品星系”",
+     "button.starmap__node 138×24 “cadasu pro”",
+     "button.starmap__node 138×24 “cadasu saas”",
+     "button.starmap__node 138×24 “ghost”",
+     "button.starmap__node 138×24 “ceg community”",
+     "button.starmap__node 138×24 “shangliu”",
+     "button.starmap__node 138×24 “hypelink”",
+     "button.starmap__node 138×24 “05 小行星帶”",
+     "button.starmap__node 138×24 “06 訊號站”"
+    ],
+    "overflow": []
+   },
+   "origin": {
+    "scrollW": 1440,
+    "vw": 1440,
+    "small": [
+     "a.topbar__brand 81×33 “ROY.DEV”",
+     "button.hud-btn 41×36 “EN”",
+     "button.hud-btn 78×36 “減少動態”",
+     "a.hud-btn 51×36 “履歷”",
+     "button.starmap__node 138×24 “00 啟航”",
+     "button.starmap__node 138×24 “01 母星”",
+     "button.starmap__node 138×24 “02 航跡”",
+     "button.starmap__node 138×24 “03 星座”",
+     "button.starmap__node 138×24 “04 作品星系”",
+     "button.starmap__node 138×24 “cadasu pro”",
+     "button.starmap__node 138×24 “cadasu saas”",
+     "button.starmap__node 138×24 “ghost”",
+     "button.starmap__node 138×24 “ceg community”",
+     "button.starmap__node 138×24 “shangliu”",
+     "button.starmap__node 138×24 “hypelink”",
+     "button.starmap__node 138×24 “05 小行星帶”",
+     "button.starmap__node 138×24 “06 訊號站”"
+    ],
+    "overflow": []
+   },
+   "trail": {
+    "scrollW": 1440,
+    "vw": 1440,
+    "small": [
+     "a.topbar__brand 81×33 “ROY.DEV”",
+     "button.hud-btn 41×36 “EN”",
+     "button.hud-btn 78×36 “減少動態”",
+     "a.hud-btn 51×36 “履歷”",
+     "button.starmap__node 138×24 “00 啟航”",
+     "button.starmap__node 138×24 “01 母星”",
+     "button.starmap__node 138×24 “02 航跡”",
+     "button.starmap__node 138×24 “03 星座”",
+     "button.starmap__node 138×24 “04 作品星系”",
+     "button.starmap__node 138×24 “cadasu pro”",
+     "button.starmap__node 138×24 “cadasu saas”",
+     "button.starmap__node 138×24 “ghost”",
+     "button.starmap__node 138×24 “ceg community”",
+     "button.starmap__node 138×24 “shangliu”",
+     "button.starmap__node 138×24 “hypelink”",
+     "button.starmap__node 138×24 “05 小行星帶”",
+     "button.starmap__node 138×24 “06 訊號站”"
+    ],
+    "overflow": []
+   },
+   "constellation": {
+    "scrollW": 1440,
+    "vw": 1440,
+    "small": [
+     "a.topbar__brand 81×33 “ROY.DEV”",
+     "button.hud-btn 41×36 “EN”",
+     "button.hud-btn 78×36 “減少動態”",
+     "a.hud-btn 51×36 “履歷”",
+     "button.starmap__node 138×24 “00 啟航”",
+     "button.starmap__node 138×24 “01 母星”",
+     "button.starmap__node 138×24 “02 航跡”",
+     "button.starmap__node 138×24 “03 星座”",
+     "button.starmap__node 138×24 “04 作品星系”",
+     "button.starmap__node 138×24 “cadasu pro”",
+     "button.starmap__node 138×24 “cadasu saas”",
+     "button.starmap__node 138×24 “ghost”",
+     "button.starmap__node 138×24 “ceg community”",
+     "button.starmap__node 138×24 “shangliu”",
+     "button.starmap__node 138×24 “hypelink”",
+     "button.starmap__node 138×24 “05 小行星帶”",
+     "button.starmap__node 138×24 “06 訊號站”",
+     "button.constellation__chip 62×30 “React”",
+     "button.constellation__chip 48×30 “Vue”",
+     "button.constellation__chip 99×30 “TypeScript”",
+     "button.constellation__chip 77×30 “Next.js”",
+     "button.constellation__chip 77×30 “Nuxt.js”",
+     "button.constellation__chip 113×30 “React Native”",
+     "button.constellation__chip 84×30 “Electron”",
+     "button.constellation__chip 77×30 “Angular”",
+     "button.constellation__chip 113×30 “Tailwind CSS”",
+     "button.constellation__chip 77×30 “Node.js”",
+     "button.constellation__chip 70×30 “NestJS”",
+     "button.constellation__chip 77×30 “Express”",
+     "button.constellation__chip 70×30 “Python”",
+     "button.constellation__chip 77×30 “FastAPI”",
+     "button.constellation__chip 70×30 “Django”"
+    ],
+    "overflow": []
+   },
+   "planet-cadasu-pro": {
+    "scrollW": 1440,
+    "vw": 1440,
+    "small": [
+     "a.topbar__brand 81×33 “ROY.DEV”",
+     "button.hud-btn 41×36 “EN”",
+     "button.hud-btn 78×36 “減少動態”",
+     "a.hud-btn 51×36 “履歷”",
+     "button.starmap__node 138×24 “00 啟航”",
+     "button.starmap__node 138×24 “01 母星”",
+     "button.starmap__node 138×24 “02 航跡”",
+     "button.starmap__node 138×24 “03 星座”",
+     "button.starmap__node 138×24 “04 作品星系”",
+     "button.starmap__node 138×24 “cadasu pro”",
+     "button.starmap__node 138×24 “cadasu saas”",
+     "button.starmap__node 138×24 “ghost”",
+     "button.starmap__node 138×24 “ceg community”",
+     "button.starmap__node 138×24 “shangliu”",
+     "button.starmap__node 138×24 “hypelink”",
+     "button.starmap__node 138×24 “05 小行星帶”",
+     "button.starmap__node 138×24 “06 訊號站”"
+    ],
+    "overflow": []
+   },
+   "planet-cadasu-saas": {
+    "scrollW": 1440,
+    "vw": 1440,
+    "small": [
+     "a.topbar__brand 81×33 “ROY.DEV”",
+     "button.hud-btn 41×36 “EN”",
+     "button.hud-btn 78×36 “減少動態”",
+     "a.hud-btn 51×36 “履歷”",
+     "button.starmap__node 138×24 “00 啟航”",
+     "button.starmap__node 138×24 “01 母星”",
+     "button.starmap__node 138×24 “02 航跡”",
+     "button.starmap__node 138×24 “03 星座”",
+     "button.starmap__node 138×24 “04 作品星系”",
+     "button.starmap__node 138×24 “cadasu pro”",
+     "button.starmap__node 138×24 “cadasu saas”",
+     "button.starmap__node 138×24 “ghost”",
+     "button.starmap__node 138×24 “ceg community”",
+     "button.starmap__node 138×24 “shangliu”",
+     "button.starmap__node 138×24 “hypelink”",
+     "button.starmap__node 138×24 “05 小行星帶”",
+     "button.starmap__node 138×24 “06 訊號站”"
+    ],
+    "overflow": []
+   },
+   "planet-ghost": {
+    "scrollW": 1440,
+    "vw": 1440,
+    "small": [
+     "a.topbar__brand 81×33 “ROY.DEV”",
+     "button.hud-btn 41×36 “EN”",
+     "button.hud-btn 78×36 “減少動態”",
+     "a.hud-btn 51×36 “履歷”",
+     "button.starmap__node 138×24 “00 啟航”",
+     "button.starmap__node 138×24 “01 母星”",
+     "button.starmap__node 138×24 “02 航跡”",
+     "button.starmap__node 138×24 “03 星座”",
+     "button.starmap__node 138×24 “04 作品星系”",
+     "button.starmap__node 138×24 “cadasu pro”",
+     "button.starmap__node 138×24 “cadasu saas”",
+     "button.starmap__node 138×24 “ghost”",
+     "button.starmap__node 138×24 “ceg community”",
+     "button.starmap__node 138×24 “shangliu”",
+     "button.starmap__node 138×24 “hypelink”",
+     "button.starmap__node 138×24 “05 小行星帶”",
+     "button.starmap__node 138×24 “06 訊號站”"
+    ],
+    "overflow": []
+   },
+   "planet-ceg-community": {
+    "scrollW": 1440,
+    "vw": 1440,
+    "small": [
+     "a.topbar__brand 81×33 “ROY.DEV”",
+     "button.hud-btn 41×36 “EN”",
+     "button.hud-btn 78×36 “減少動態”",
+     "a.hud-btn 51×36 “履歷”",
+     "button.starmap__node 138×24 “00 啟航”",
+     "button.starmap__node 138×24 “01 母星”",
+     "button.starmap__node 138×24 “02 航跡”",
+     "button.starmap__node 138×24 “03 星座”",
+     "button.starmap__node 138×24 “04 作品星系”",
+     "button.starmap__node 138×24 “cadasu pro”",
+     "button.starmap__node 138×24 “cadasu saas”",
+     "button.starmap__node 138×24 “ghost”",
+     "button.starmap__node 138×24 “ceg community”",
+     "button.starmap__node 138×24 “shangliu”",
+     "button.starmap__node 138×24 “hypelink”",
+     "button.starmap__node 138×24 “05 小行星帶”",
+     "button.starmap__node 138×24 “06 訊號站”"
+    ],
+    "overflow": []
+   },
+   "planet-shangliu": {
+    "scrollW": 1440,
+    "vw": 1440,
+    "small": [
+     "a.topbar__brand 81×33 “ROY.DEV”",
+     "button.hud-btn 41×36 “EN”",
+     "button.hud-btn 78×36 “減少動態”",
+     "a.hud-btn 51×36 “履歷”",
+     "button.starmap__node 138×24 “00 啟航”",
+     "button.starmap__node 138×24 “01 母星”",
+     "button.starmap__node 138×24 “02 航跡”",
+     "button.starmap__node 138×24 “03 星座”",
+     "button.starmap__node 138×24 “04 作品星系”",
+     "button.starmap__node 138×24 “cadasu pro”",
+     "button.starmap__node 138×24 “cadasu saas”",
+     "button.starmap__node 138×24 “ghost”",
+     "button.starmap__node 138×24 “ceg community”",
+     "button.starmap__node 138×24 “shangliu”",
+     "button.starmap__node 138×24 “hypelink”",
+     "button.starmap__node 138×24 “05 小行星帶”",
+     "button.starmap__node 138×24 “06 訊號站”"
+    ],
+    "overflow": []
+   },
+   "planet-hypelink": {
+    "scrollW": 1440,
+    "vw": 1440,
+    "small": [
+     "a.topbar__brand 81×33 “ROY.DEV”",
+     "button.hud-btn 41×36 “EN”",
+     "button.hud-btn 78×36 “減少動態”",
+     "a.hud-btn 51×36 “履歷”",
+     "button.starmap__node 138×24 “00 啟航”",
+     "button.starmap__node 138×24 “01 母星”",
+     "button.starmap__node 138×24 “02 航跡”",
+     "button.starmap__node 138×24 “03 星座”",
+     "button.starmap__node 138×24 “04 作品星系”",
+     "button.starmap__node 138×24 “cadasu pro”",
+     "button.starmap__node 138×24 “cadasu saas”",
+     "button.starmap__node 138×24 “ghost”",
+     "button.starmap__node 138×24 “ceg community”",
+     "button.starmap__node 138×24 “shangliu”",
+     "button.starmap__node 138×24 “hypelink”",
+     "button.starmap__node 138×24 “05 小行星帶”",
+     "button.starmap__node 138×24 “06 訊號站”"
+    ],
+    "overflow": []
+   },
+   "belt": {
+    "scrollW": 1440,
+    "vw": 1440,
+    "small": [
+     "a.topbar__brand 81×33 “ROY.DEV”",
+     "button.hud-btn 41×36 “EN”",
+     "button.hud-btn 78×36 “減少動態”",
+     "a.hud-btn 51×36 “履歷”",
+     "button.starmap__node 138×24 “00 啟航”",
+     "button.starmap__node 138×24 “01 母星”",
+     "button.starmap__node 138×24 “02 航跡”",
+     "button.starmap__node 138×24 “03 星座”",
+     "button.starmap__node 138×24 “04 作品星系”",
+     "button.starmap__node 138×24 “cadasu pro”",
+     "button.starmap__node 138×24 “cadasu saas”",
+     "button.starmap__node 138×24 “ghost”",
+     "button.starmap__node 138×24 “ceg community”",
+     "button.starmap__node 138×24 “shangliu”",
+     "button.starmap__node 138×24 “hypelink”",
+     "button.starmap__node 138×24 “05 小行星帶”",
+     "button.starmap__node 138×24 “06 訊號站”",
+     "button.hud-btn 66×30 “全部21”",
+     "button.hud-btn 58×30 “網站8”",
+     "button.hud-btn 58×30 “產品7”",
+     "button.hud-btn 84×30 “即時平台6”",
+     "a.belt-list__name 220×31 “key-man AI 打單工具”",
+     "a.belt-list__name 220×31 “用講的做歌 App”",
+     "a.belt-list__name 220×31 “月半烘焙 線上預購系統”",
+     "a.belt-list__name 220×31 “數位教科書編輯平台”",
+     "a.belt-list__name 220×31 “田尾公路花園 觀光網站”",
+     "a.belt-list__name 220×31 “Gummy B 線上試聽會”",
+     "a.belt-list__name 220×31 “Laushu 雲端記帳事務所”",
+     "a.belt-list__name 220×31 “Hanaline 實境解謎設計平台”",
+     "a.belt-list__name 220×31 “Virsody 線上策展平台”"
+    ],
+    "overflow": []
+   },
+   "signal": {
+    "scrollW": 1440,
+    "vw": 1440,
+    "small": [
+     "a.topbar__brand 81×33 “ROY.DEV”",
+     "button.hud-btn 41×36 “EN”",
+     "button.hud-btn 78×36 “減少動態”",
+     "a.hud-btn 51×36 “履歷”",
+     "button.starmap__node 138×24 “00 啟航”",
+     "button.starmap__node 138×24 “01 母星”",
+     "button.starmap__node 138×24 “02 航跡”",
+     "button.starmap__node 138×24 “03 星座”",
+     "button.starmap__node 138×24 “04 作品星系”",
+     "button.starmap__node 138×24 “cadasu pro”",
+     "button.starmap__node 138×24 “cadasu saas”",
+     "button.starmap__node 138×24 “ghost”",
+     "button.starmap__node 138×24 “ceg community”",
+     "button.starmap__node 138×24 “shangliu”",
+     "button.starmap__node 138×24 “hypelink”",
+     "button.starmap__node 138×24 “05 小行星帶”",
+     "button.starmap__node 138×24 “06 訊號站”",
+     "a.signal__email-address 374×40 “liuwei811007@gmail”"
+    ],
+    "overflow": []
+   }
+  }
+ }
+}

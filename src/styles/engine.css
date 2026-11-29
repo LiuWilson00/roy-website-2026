@@ -40,7 +40,7 @@
 
 .voyage-canvas > div {
   opacity: 0;
-  transition: opacity 0.8s;
+  transition: opacity var(--dur-base);
 }
 
 .voyage-canvas > div.is-ready {
@@ -142,19 +142,32 @@ html.is-flat .sector-layout {
   }
 }
 
+/* 每一區面板裡的大標（h2）：七區同一個字級 */
+.sector-title {
+  margin: 0;
+  font-size: var(--t-sector);
+  line-height: 1.05;
+  text-wrap: balance;
+}
+
+@media (max-width: 899px) {
+  .sector-title {
+    font-size: var(--t-title);
+    line-height: 1.2;
+  }
+  /* 手機：面板不可以長到頂列底下；放不下就在面板裡捲 */
+  html:not(.is-flat) .sector-layout > * {
+    max-height: calc(100svh - var(--topbar-h) - var(--s-8));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: none;
+  }
+}
+
 .sector-actions {
   display: flex;
   flex-wrap: wrap;
   gap: var(--s-4);
-}
-
-.placeholder-list {
-  display: grid;
-  gap: var(--s-2);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  font-size: var(--t-small);
 }
 
 .works-stack {
@@ -169,10 +182,6 @@ html.is-flat .sector-layout {
 
 .works-stack--flat > h2 {
   padding: 0 var(--gutter);
-}
-
-html.is-flat .works-card {
-  min-height: 70svh;
 }
 
 /* ── 玻璃面板＋HUD 框 ── */
@@ -207,7 +216,7 @@ html:is([data-tier='low'], [data-tier='static']) .glass__bg {
   inset: 0;
   background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 0%), color-mix(in srgb, var(--c-accent) 14%, transparent), transparent 70%);
   opacity: 0;
-  transition: opacity 0.4s;
+  transition: opacity var(--dur-fast);
 }
 
 .glass:hover .glass__bg::after {
@@ -268,7 +277,7 @@ html:is([data-tier='low'], [data-tier='static']) .glass__bg {
   justify-content: space-between;
   gap: var(--s-4);
   padding: var(--s-5) var(--gutter);
-  transition: padding 0.4s;
+  transition: padding var(--dur-fast);
   pointer-events: none;
 }
 
@@ -306,6 +315,15 @@ html:is([data-tier='low'], [data-tier='static']) .glass__bg {
   }
   .topbar__map {
     display: inline-flex;
+  }
+  .topbar__brand {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  /* 可點區域 ≥ 44px（DESIGN.md §9.2） */
+  .hud-btn {
+    min-height: 44px;
   }
   .topbar__motion {
     display: none;
@@ -366,7 +384,7 @@ html:is([data-tier='low'], [data-tier='static']) .glass__bg {
   grid-template-rows: 0fr;
   overflow: hidden;
   max-height: 0;
-  transition: max-height 0.4s;
+  transition: max-height var(--dur-fast);
 }
 
 .starmap li.is-current > .starmap__sub {
@@ -519,7 +537,7 @@ html:is([data-tier='low'], [data-tier='static']) .glass__bg {
   box-shadow: inset 0 0 0 1px var(--c-line);
   clip-path: polygon(var(--cut-xs) 0, 100% 0, 100% calc(100% - var(--cut-xs)), calc(100% - var(--cut-xs)) 100%, 0 100%, 0 var(--cut-xs));
   opacity: 0;
-  transition: opacity 0.18s;
+  transition: opacity var(--dur-micro);
   pointer-events: none;
 }
 
@@ -532,6 +550,23 @@ html:is([data-tier='low'], [data-tier='static']) .glass__bg {
 
 .guide-bubble.is-on {
   opacity: 1;
+}
+
+@media (max-width: 899px) {
+  /* 手機：不跟著 IRIS 跑（會蓋到頂列與面板），固定在底部、暫時蓋住航段讀數 */
+  .guide-bubble,
+  .guide-bubble.is-anchored {
+    top: auto;
+    left: var(--s-4);
+    right: var(--s-4);
+    bottom: var(--s-2);
+    max-width: none;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    gap: var(--s-2);
+    transform: none !important;
+  }
 }
 
 .guide-bubble__name {
@@ -561,13 +596,6 @@ html:is([data-tier='low'], [data-tier='static']) .glass__bg {
 .case-overlay__body {
   max-width: var(--case-max);
   margin: 0 auto;
-}
-
-.case-placeholder {
-  display: grid;
-  gap: var(--s-5);
-  min-height: 160svh;
-  align-content: start;
 }
 
 /* ── Debug 面板（?debug=1） ── */

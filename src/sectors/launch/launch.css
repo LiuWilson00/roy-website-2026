@@ -1,14 +1,7 @@
 /*
  * 00 launch｜啟航。顏色、字體、間距只用 tokens.css 的變數。
- * 時長對應 src/engine/motion.ts：--ui-dur-micro（micro）；--mw7-dur-fast＝dur.fast。
+ * 時長／easing 用 tokens.css 的 --dur-*／--ease-*。
  */
-:root {
-  --mw7-dur-fast: 0.4s;
-  --mw7-dur-base: 0.8s;
-  /* 面板裡的區域大標：比 --t-display 小一號，560px 的面板放得下一行 */
-  --mw7-title: clamp(2rem, 3.4vw, 3rem);
-  --mw7-ease-move: cubic-bezier(0.65, 0, 0.35, 1);
-}
 
 .launch {
   position: absolute;
@@ -21,7 +14,8 @@
 .launch__copy {
   display: grid;
   gap: var(--s-4);
-  max-width: min(52vw, 760px);
+  /* 右半邊留給母星與發射台：文字不要壓到星球上 */
+  max-width: min(46vw, 640px);
 }
 
 .launch__copy > * {
@@ -89,7 +83,7 @@ html[lang^='zh'] .launch__sub {
   letter-spacing: 0.12em;
   text-transform: uppercase;
   text-decoration: none;
-  transition: color var(--ui-dur-micro) var(--ui-ease-enter);
+  transition: color var(--dur-micro) var(--ease-enter);
 }
 
 .launch__contact:hover,
@@ -188,7 +182,7 @@ html[lang^='zh'] .launch__sub {
   position: absolute;
   inset: 0;
   background: var(--c-accent);
-  animation: launch-hint 1.8s var(--mw7-ease-move) infinite;
+  animation: launch-hint 1.8s var(--ease-move) infinite;
 }
 
 @keyframes launch-hint {

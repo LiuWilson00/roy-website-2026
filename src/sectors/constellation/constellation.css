@@ -16,11 +16,6 @@
   pointer-events: auto;
 }
 
-.constellation__title {
-  font-size: var(--mw7-title);
-  line-height: 1.05;
-}
-
 .constellation__lead {
   font-size: var(--t-small);
 }
@@ -44,9 +39,9 @@
   clip-path: var(--ui-cut-sm);
   cursor: pointer;
   transition:
-    color var(--ui-dur-micro) var(--ui-ease-enter),
-    border-color var(--ui-dur-micro) var(--ui-ease-enter),
-    background-color var(--ui-dur-micro) var(--ui-ease-enter);
+    color var(--dur-micro) var(--ease-enter),
+    border-color var(--dur-micro) var(--ease-enter),
+    background-color var(--dur-micro) var(--ease-enter);
 }
 
 .constellation__tab:hover {
@@ -102,9 +97,9 @@
   visibility: hidden;
   transform: translateY(12px);
   transition:
-    opacity var(--mw7-dur-fast) var(--ui-ease-enter),
-    transform var(--mw7-dur-fast) var(--ui-ease-enter),
-    visibility 0s var(--mw7-dur-fast);
+    opacity var(--dur-fast) var(--ease-enter),
+    transform var(--dur-fast) var(--ease-enter),
+    visibility 0s var(--dur-fast);
 }
 
 .constellation__group[data-active] {
@@ -166,8 +161,8 @@
   letter-spacing: 0.06em;
   cursor: default;
   transition:
-    color var(--ui-dur-micro) var(--ui-ease-enter),
-    border-color var(--ui-dur-micro) var(--ui-ease-enter);
+    color var(--dur-micro) var(--ease-enter),
+    border-color var(--dur-micro) var(--ease-enter);
 }
 
 .constellation__chip[data-hot],
@@ -185,7 +180,7 @@
 
 .constellation__figure {
   opacity: 0.32;
-  transition: opacity var(--mw7-dur-base) var(--ui-ease-enter);
+  transition: opacity var(--dur-base) var(--ease-enter);
 }
 
 .constellation__figure[data-active] {
@@ -207,7 +202,7 @@
   stroke: var(--c-line-strong);
   stroke-width: 1.2;
   stroke-linecap: round;
-  transition: stroke var(--ui-dur-micro) var(--ui-ease-enter);
+  transition: stroke var(--dur-micro) var(--ease-enter);
 }
 
 .constellation__figure[data-active] .constellation__link {
@@ -233,8 +228,8 @@
   transform-box: fill-box;
   transform-origin: center;
   transition:
-    opacity var(--mw7-dur-fast) var(--ui-ease-enter),
-    transform var(--mw7-dur-fast) var(--ui-ease-enter);
+    opacity var(--dur-fast) var(--ease-enter),
+    transform var(--dur-fast) var(--ease-enter);
 }
 
 .constellation__label {
@@ -244,8 +239,8 @@
   text-transform: none;
   opacity: 0;
   transition:
-    opacity var(--mw7-dur-fast) var(--ui-ease-enter),
-    fill var(--ui-dur-micro) var(--ui-ease-enter);
+    opacity var(--dur-fast) var(--ease-enter),
+    fill var(--dur-micro) var(--ease-enter);
   /* 疊在星雲上也讀得到 */
   filter: drop-shadow(0 0 3px var(--c-void));
 }
@@ -337,9 +332,6 @@ html.is-flat .constellation__group {
   }
   .constellation__panel .glass__body {
     gap: var(--s-3);
-  }
-  .constellation__title {
-    font-size: var(--t-title);
   }
   .constellation__lead,
   html:not(.is-flat) .constellation__chips {

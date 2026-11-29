@@ -165,7 +165,7 @@
   display: block;
   width: 100%;
   height: 100%;
-  transition: opacity 0.4s;
+  transition: opacity var(--dur-fast);
 }
 
 .belt-rock svg {
@@ -230,7 +230,7 @@
   background: var(--c-panel-solid);
   transform: translateX(-50%);
   opacity: 0;
-  transition: opacity 0.18s;
+  transition: opacity var(--dur-micro);
   pointer-events: none;
   z-index: 1;
 }
@@ -355,6 +355,16 @@
   }
   .belt-list__wide {
     display: none;
+  }
+  /* 可點區域 ≥ 44px */
+  .belt-chips .hud-btn {
+    min-height: 44px;
+    padding: 0 var(--s-3);
+  }
+  .belt-list__name {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
   }
   .belt-list td,
   .belt-list tbody th,
