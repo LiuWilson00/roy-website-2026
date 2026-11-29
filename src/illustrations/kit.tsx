@@ -28,7 +28,7 @@ export const VIEW_H = 1000
 const SHAPES = 'path, line, circle, rect, ellipse, polyline, polygon'
 
 /** 捲進視窗時依 data-step 描出。reduced-motion／static：直接是最終狀態 */
-export function useBlueprint(ref: RefObject<SVGSVGElement | null>, deps: readonly unknown[] = []) {
+export function useBlueprint(ref: RefObject<SVGSVGElement | null>, deps: readonly unknown[] = [], replayOnHover = false) {
   const reduced = useReducedMotion()
   useGSAP(
     () => {
@@ -68,9 +68,17 @@ export function useBlueprint(ref: RefObject<SVGSVGElement | null>, deps: readonl
         { threshold: 0.25 },
       )
       io.observe(svg)
-      return () => io.disconnect()
+      // 小行星帶的小插圖：滑鼠移上去再描一次（描完才會重播，不打斷進場）
+      const replay = () => {
+        if (tl.progress() === 1) tl.restart()
+      }
+      if (replayOnHover) svg.addEventListener('pointerenter', replay)
+      return () => {
+        io.disconnect()
+        svg.removeEventListener('pointerenter', replay)
+      }
     },
-    { dependencies: [reduced, ...deps], revertOnUpdate: true },
+    { dependencies: [reduced, replayOnHover, ...deps], revertOnUpdate: true },
   )
 }
 
@@ -81,13 +89,15 @@ interface BlueprintProps extends IllustrationProps {
   height?: number
   /** 畫 40px 格線底（預設 true） */
   grid?: boolean
+  /** 滑鼠移上去重播描線（預設 false） */
+  replayOnHover?: boolean
 }
 
 /** 插圖的外框：<svg>＋格線＋進場動畫 */
-export function Blueprint({ accent, lang, label, className, children, width = VIEW_W, height = VIEW_H, grid = true }: BlueprintProps) {
+export function Blueprint({ accent, lang, label, className, children, width = VIEW_W, height = VIEW_H, grid = true, replayOnHover = false }: BlueprintProps) {
   const ref = useRef<SVGSVGElement | null>(null)
   const id = useId().replace(/:/g, '')
-  useBlueprint(ref, [lang])
+  useBlueprint(ref, [lang], replayOnHover)
   return (
     <svg
       ref={ref}

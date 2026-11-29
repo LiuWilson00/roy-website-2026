@@ -1,13 +1,13 @@
 /**
- * 小行星帶（archive）用的小插圖：沒有截圖、或不能放截圖（匿名）的專案，依類型畫一個抽象線框。
- * 320×200、沒有文字、不出現任何品牌或博弈字樣。
+ * 依類型的抽象線框（320×200、沒有文字、不出現任何品牌或博弈字樣）。
+ * MW-15 之後每個舊專案都有專屬插圖（belt/），這裡只當後備：新加的專案還沒畫插圖時用。
  */
 import type { ReactNode } from 'react'
-import { Blueprint, Flow, Node, Step, chamfer, rounded, type IllustrationProps } from './kit'
+import { Flow, Node, Step, chamfer, rounded } from './kit'
 
 export type GlyphKind = 'lobby' | 'chart' | 'chat' | 'dashboard' | 'form' | 'page' | 'nodes'
 
-const GLYPHS: Record<GlyphKind, ReactNode> = {
+export const GLYPHS: Record<GlyphKind, ReactNode> = {
   // 手機外框裡的入口格，三格各連到外面的獨立服務
   lobby: (
     <>
@@ -134,12 +134,4 @@ const GLYPHS: Record<GlyphKind, ReactNode> = {
       </Step>
     </>
   ),
-}
-
-export default function Glyph({ kind, ...props }: IllustrationProps & { kind: GlyphKind }) {
-  return (
-    <Blueprint {...props} width={320} height={200} grid={false}>
-      {GLYPHS[kind]}
-    </Blueprint>
-  )
 }

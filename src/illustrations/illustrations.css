@@ -184,6 +184,9 @@
   .bp-pulse {
     opacity: 0.3;
   }
+  .bp--glyph .bp-flow > * {
+    animation-name: none;
+  }
 }
 
 html.is-flat .bp-flow > *,
@@ -192,4 +195,34 @@ html.is-flat .bp-spin,
 html.is-flat .bp-scan,
 html.is-flat .bp-blink {
   animation: none;
+}
+
+/* 小行星帶的小插圖（320×200，MW-15）：字跟著畫布縮小 */
+.bp--glyph .bp-label {
+  font-size: 9px;
+  letter-spacing: 0.06em;
+}
+
+.bp--glyph .bp-label--strong {
+  font-size: 9.5px;
+}
+
+.bp--glyph .bp-label--small {
+  font-size: 7.5px;
+}
+
+.bp--glyph .bp-flow > * {
+  stroke-dasharray: 4 5;
+  animation-name: bp-flow-sm;
+  animation-duration: 1.2s;
+}
+
+.bp--glyph .bp-scan {
+  animation-duration: 2.4s;
+}
+
+@keyframes bp-flow-sm {
+  to {
+    stroke-dashoffset: -18;
+  }
 }

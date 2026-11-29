@@ -98,15 +98,14 @@
 }
 
 .belt-thumb--glyph {
-  display: grid;
-  place-items: center;
-  padding: var(--s-3);
+  /* 專屬插圖（320×200）要整張看得到：框比截圖高一點，SVG 塞滿框、等比縮放 */
+  aspect-ratio: 2 / 1;
+  padding: var(--s-2) var(--s-3);
 }
 
 .belt-thumb--glyph .bp {
+  width: 100%;
   height: 100%;
-  width: auto;
-  max-width: 100%;
 }
 
 .belt-tags {
