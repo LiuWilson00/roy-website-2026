@@ -1,0 +1,9 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><title>MW-18 修正前後對照</title>
+<style>body{font:15px/1.6 system-ui,sans-serif;background:#0b0f1c;color:#dde3f0;max-width:1200px;margin:2rem auto;padding:0 1rem}h1{font-size:1.4rem}h2{font-size:1.1rem;margin-top:2rem;color:#9cb8ff}.row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}figure{margin:0}img{width:100%;border:1px solid #2a3350;border-radius:4px}figcaption{font-size:13px;color:#8a93ab}.m img{max-height:640px;object-fit:contain}code{background:#1a2036;padding:0 .3em;border-radius:3px}</style>
+<h1>MW-18 修正前後對照</h1>
+<p>1) 手機直式經歷區：航跡線在底部抽屜範圍內淡出（<code>src/sectors/trail/Scene.tsx</code>）。2) 作品卡：卡片底改成較不透明的 panel 色（<code>src/sectors/works/works.css</code>）。判定：PASS（vitest 93/93、lint、build、shots、xbrowser 全過）。</p>
+<h2>手機經歷區 · WebKit（沒有 backdrop blur）</h2><div class="row m"><figure><img src="shots/before-webkit-mobile-trail.jpg"><figcaption>修正前</figcaption></figure><figure><img src="shots/after-webkit-mobile-trail.jpg"><figcaption>修正後</figcaption></figure></div>
+<h2>手機經歷區 · Chromium iPhone 14</h2><div class="row m"><figure><img src="shots/before-chromium-iphone-trail.jpg"><figcaption>修正前</figcaption></figure><figure><img src="shots/after-chromium-iphone-trail.jpg"><figcaption>修正後</figcaption></figure></div>
+<h2>作品卡 Laushu · WebKit 桌機</h2><div class="row"><figure><img src="shots/before-webkit-desktop-laushu.jpg"><figcaption>修正前</figcaption></figure><figure><img src="shots/after-webkit-desktop-laushu.jpg"><figcaption>修正後</figcaption></figure></div>
+<h2>作品卡 Laushu · Chromium 桌機</h2><div class="row"><figure><img src="shots/before-chromium-desktop-laushu.jpg"><figcaption>修正前</figcaption></figure><figure><img src="shots/after-chromium-desktop-laushu.jpg"><figcaption>修正後</figcaption></figure></div>
+</html>
