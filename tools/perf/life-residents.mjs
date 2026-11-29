@@ -124,6 +124,15 @@ for (const [name, set] of Object.entries(SETS)) {
     // 作品星球：在地居民點得到、有台詞
     const local = LOCALS[stop]
     if (local) {
+      // 手機到站後卡片佔掉大半個畫面（居民讓位給內容）：在地居民要在飛近星球的那一段點
+      if (set.touch) {
+        await page.evaluate((k) => {
+          const v = window.__voyage.state
+          window.scrollTo(0, (v.layout.stations.find((s) => s.key === k).fromVh - 14) * v.vhPx)
+        }, stop)
+        await page.waitForTimeout(2600)
+        if (stop === 'planet-ceg-community') await page.screenshot({ path: join(shots, `life-residents-${name}-approach.jpg`), type: 'jpeg', quality: 70 })
+      }
       let poked = false
       let line = ''
       for (let attempt = 0; attempt < 12 && !poked; attempt++) {
@@ -157,6 +166,12 @@ for (const [name, set] of Object.entries(SETS)) {
 
   // G 鍵／打招呼鈕
   await go(page, 'planet-ceg-community', 4000)
+  if (set.touch)
+    await page.evaluate(() => {
+      const v = window.__voyage.state
+      window.scrollTo(0, (v.layout.stations.find((s) => s.key === 'planet-ceg-community').fromVh - 14) * v.vhPx)
+    })
+  await page.waitForTimeout(set.touch ? 2600 : 0)
   const n0 = (await events(page, 'resident:poke')).length
   const btn = page.locator('.life-greet')
   check(name, '打招呼鈕在有可點居民時出現', (await btn.count()) === 1, (await btn.count()) ? await btn.getAttribute('aria-label') : '')

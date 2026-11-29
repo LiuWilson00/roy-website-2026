@@ -31,7 +31,7 @@ class FarLane extends Flock {
     for (let i = 0; i < this.actors.length; i++) {
       const a = this.actors[i]
       const lane = this.lanes[i % this.lanes.length]
-      const fade = laneShip(P, lane, this.kind, a.seed, ctx.t, camZ)
+      const fade = laneShip(P, lane, this.kind, a.seed, ctx.t, camZ, ctx.portrait)
       a.pos.set(P[0], P[1], P[2])
       a.quat.copy(lane.dir === -1 ? FWD : BACK)
       a.scale = FAR_SCALE[this.kind]
@@ -53,7 +53,7 @@ class InnerScouts extends Flock {
   update(ctx: Ctx): void {
     const on = MID_SCOUT_SECTORS.includes(ctx.sectorId) ? 1 : 0
     for (const a of this.actors) {
-      const r = innerLaneShip(P, 'scout', a.seed, ctx.t, ctx.camera.position.z)
+      const r = innerLaneShip(P, 'scout', a.seed, ctx.t, ctx.camera.position.z, ctx.portrait)
       a.pos.set(P[0], P[1], P[2])
       a.quat.copy(r.dir === -1 ? FWD : BACK)
       a.scale = 1.5
@@ -76,6 +76,7 @@ class Tenders extends Flock {
       lifeMaterial({ strength: 1.2 }),
       Array.from({ length: Math.min(count, TENDER_SPOTS.length) }, (_, i) => makeActor('tender', 'mid', 60 + i, 1.2)),
     )
+    for (const a of this.actors) a.lift = true
   }
   update(ctx: Ctx): void {
     for (let i = 0; i < this.actors.length; i++) {

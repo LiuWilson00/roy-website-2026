@@ -37,6 +37,7 @@ class Jellies extends Flock {
       Array.from({ length: count }, (_, i) => makeActor('jelly', 'mid', 500 + i * 4.3, 0.55)),
       'none',
     )
+    for (const a of this.actors) a.lift = true
     this.mesh.renderOrder = 1
   }
   update(ctx: Ctx): void {
@@ -110,6 +111,7 @@ class Plankton implements System {
     this.gp = glowPoints(swarms * per)
     this.objects = [this.gp.points]
     this.actors = Array.from({ length: swarms }, (_, i) => makeActor('plankton', 'mid', 700 + i * 9.1, SWARM_SPREAD))
+    for (const a of this.actors) a.lift = true
     this.spot = this.actors.map((_, i) => i)
     this.off = this.actors.map(() => new Vector3())
   }
@@ -257,6 +259,7 @@ class Whale implements System {
     this.objects = [this.solo.model.root]
     this.actors = [makeActor('whale', 'mid', 1, 4)]
     this.actors[0].b = -1e6
+    this.actors[0].lift = true
     // 腹部斑點（頭 → 尾）各自一份材質：唱歌時依序亮
     const found: { i: number; mesh: Mesh }[] = []
     this.solo.model.root.traverse((o) => {

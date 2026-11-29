@@ -55,6 +55,25 @@ function Layer() {
     [],
   )
 
+  // 直式的保險：量面板（.glass）實際的上緣，3D 那邊的禁區照這個（有些站的卡片比 58% 高）
+  useEffect(() => {
+    const measure = () => {
+      let top = 1
+      if (window.innerWidth / window.innerHeight < 0.8) {
+        for (const el of document.querySelectorAll<HTMLElement>('main .glass')) {
+          const r = el.getBoundingClientRect()
+          if (r.width < window.innerWidth * 0.5 || r.height < 40 || r.bottom < 0 || r.top > window.innerHeight) continue
+          if (el.closest('[data-absent]')) continue
+          top = Math.min(top, Math.max(0, r.top) / window.innerHeight)
+        }
+      }
+      bridge.state.panelTop = top
+    }
+    measure()
+    const id = window.setInterval(measure, 300)
+    return () => window.clearInterval(id)
+  }, [])
+
   // 點到居民：迸幾道短線（跟 ClickSpark 同一個樣式）
   useEffect(
     () =>

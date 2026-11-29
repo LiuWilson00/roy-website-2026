@@ -29,6 +29,9 @@ export const LANES = {
 /** C 內航道（mid）：離航線多遠、多高。每一段走在該站天體的同一側（bodySideAt） */
 export const LANE_C = { dist: [14, 22], y: [5, 9] } as const
 
+/** 直式：航道的 x 縮成幾倍、y 縮成幾倍再往上抬多少 */
+export const PORTRAIT_LANE = { x: 0.28, y: 0.5, lift: 6 } as const
+
 /** 單位／秒 */
 export const SPEED: Record<ShipKind, readonly [number, number]> = {
   ark: [1.2, 1.2],
@@ -73,12 +76,17 @@ export function windowFade(z: number, camZ: number): number {
  * 遠景航道上的一艘船：位置＝(時間, 種子) 的純函式，在視窗內循環；出視窗就帶著新的 x／y 從另一頭回來。
  * 回傳淡入淡出（0…1）。
  */
-export function laneShip(out: Out3, lane: LaneDef, kind: ShipKind, seed: number, t: number, camZ: number): number {
+export function laneShip(out: Out3, lane: LaneDef, kind: ShipKind, seed: number, t: number, camZ: number, portrait = false): number {
   const speed = mix(SPEED[kind][0], SPEED[kind][1], hash(seed, 1))
   const { z, lap } = wrapZ(hash(seed, 2) * SPAN + lane.dir * speed * t, camZ)
   out[0] = mix(lane.x[0], lane.x[1], hash(seed + lap * 0.37, 3))
   out[1] = mix(lane.y[0], lane.y[1], hash(seed + lap * 0.37, 4))
   out[2] = z
+  if (portrait) {
+    // 直式畫面很窄（水平視角只有橫式的 1/4）：航道往中間收，南航道翻到上面（下面是抽屜）
+    out[0] *= PORTRAIT_LANE.x
+    out[1] = Math.abs(out[1]) * PORTRAIT_LANE.y + PORTRAIT_LANE.lift
+  }
   return windowFade(z, camZ)
 }
 
@@ -106,7 +114,7 @@ export function bodySideAt(z: number): number {
 }
 
 /** 內航道（mid）上的一艘船。dir：1 逆向、−1 同向（由種子決定）。回傳淡入淡出 */
-export function innerLaneShip(out: Out3, kind: ShipKind, seed: number, t: number, camZ: number): { fade: number; dir: 1 | -1 } {
+export function innerLaneShip(out: Out3, kind: ShipKind, seed: number, t: number, camZ: number, portrait = false): { fade: number; dir: 1 | -1 } {
   const dir = hash(seed, 5) < 0.5 ? 1 : -1
   const speed = mix(SPEED[kind][0], SPEED[kind][1], hash(seed, 1)) * 0.6
   const { z, lap } = wrapZ(hash(seed, 2) * SPAN + dir * speed * t, camZ)
@@ -114,6 +122,10 @@ export function innerLaneShip(out: Out3, kind: ShipKind, seed: number, t: number
   out[0] = side * mix(LANE_C.dist[0], LANE_C.dist[1], hash(seed + lap * 0.37, 3))
   out[1] = mix(LANE_C.y[0], LANE_C.y[1], hash(seed + lap * 0.37, 4))
   out[2] = z
+  if (portrait) {
+    out[0] *= PORTRAIT_LANE.x
+    out[1] += PORTRAIT_LANE.lift
+  }
   // 換邊的那一小段（|side| 小）會橫越航線：淡掉
   INNER.fade = windowFade(z, camZ) * smooth((Math.abs(side) - 0.55) / 0.3)
   INNER.dir = dir

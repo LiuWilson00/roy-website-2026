@@ -32,6 +32,7 @@ class Billboards implements System {
 
   add(kind: ResidentKind, layer: 'far' | 'mid', size: number, hitR: number, place: Card['place']) {
     const actor = makeActor(kind, layer, this.cards.length * 3.3 + 1, hitR, layer === 'mid')
+    actor.lift = layer === 'mid'
     const sprite = new Sprite(new SpriteMaterial({ transparent: true, depthWrite: false, opacity: 0 }))
     sprite.visible = false
     this.cards.push({ actor, sprite, loaded: false, size, place })
@@ -82,7 +83,7 @@ export function createBillboards(touch: boolean): System {
   ]
   for (const [kind, lane, index, size] of far) {
     b.add(kind, 'far', size, 2, (ctx, a) => {
-      const fade = laneShip(P, lane, kind, a.seed, ctx.t, ctx.camera.position.z)
+      const fade = laneShip(P, lane, kind, a.seed, ctx.t, ctx.camera.position.z, ctx.portrait)
       a.pos.set(P[0], P[1], P[2])
       a.want = index < Math.min(FAR_DENSITY[ctx.sectorId][kind] ?? 0, 2) ? fade : 0
     })

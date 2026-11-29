@@ -56,6 +56,8 @@ const state = {
   /** 離畫面中心最近的可點居民（打招呼鈕、G 鍵） */
   nearest: null as Anchor | null,
   bubble: null as Bubble | null,
+  /** 直式：DOM 量到的面板上緣（由上往下的比例，0…1）；沒有面板是 1。Dom.tsx 定時量 */
+  panelTop: 1,
 }
 
 const listeners = new Set<Listener>()

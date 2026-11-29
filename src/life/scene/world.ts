@@ -43,6 +43,8 @@ export interface Actor extends Anchor {
   pokeT: number
   /** 近景事件的船在等回應：G 鍵優先選它 */
   priority: boolean
+  /** 定點的居民（不是繞著星球轉的）：直式時搬進畫面上方的帶子（下方是抽屜） */
+  lift: boolean
   /** 各系統自己用的數字 */
   a: number
   b: number
@@ -69,6 +71,7 @@ export function makeActor(kind: ResidentKind, layer: ResidentLayer, seed: number
     onScreen: false,
     pokeT: -1e6,
     priority: false,
+    lift: false,
     a: 0,
     b: 0,
     c: 0,

@@ -69,6 +69,8 @@ class Locals extends Flock {
     )
     this.center = body.pos
     this.radius = body.radius
+    // 停泊的（浮標、採礦機、引導員）是定點：直式時搬進畫面上方
+    if (spec.mode.type === 'moor') for (const a of this.actors) a.lift = true
   }
   update(ctx: Ctx): void {
     const [cx, cy, cz] = this.center

@@ -6,8 +6,8 @@ import { BODY_ANCHORS } from '../../engine/galaxy'
 import { RESIDENTS } from '../catalog'
 import { SPEECH, speechVerdict } from '../residents/bridge'
 import { figure8, flicker, hash, hop, orbit, pingPong, pokeBump, rise, type Out3 } from './behaviors'
-import { KEEP_OUT, keepOut } from './keepOut'
-import { bodySideAt, FAR_DENSITY, innerLaneShip, LANES, laneShip, WINDOW, wrapZ } from './lanes'
+import { aboveDrawer, bandBottom, KEEP_OUT, keepOut, liftToBand, PORTRAIT_BAND } from './keepOut'
+import { bodySideAt, FAR_DENSITY, innerLaneShip, LANES, laneShip, PORTRAIT_LANE, WINDOW, wrapZ } from './lanes'
 import { allocate, canStartEncounter, ENCOUNTER_RULES, ENCOUNTERS, residentCount, TOTAL_CAP } from './plan'
 
 const ndc = (fraction: number) => fraction * 2 - 1
@@ -50,6 +50,44 @@ describe('keepOut：居民不壓在面板上', () => {
       expect(v).toBeLessThanOrEqual(prev + 1e-9)
       prev = v
     }
+  })
+})
+
+describe('直式：量到的面板上緣與上方的帶子', () => {
+  it('aboveDrawer：面板上緣以上才看得見，邊緣 6% 內淡出', () => {
+    // 面板上緣在 23%（作品區的卡片）
+    expect(aboveDrawer(1 - 2 * 0.1, 0.23)).toBe(1)
+    expect(aboveDrawer(1 - 2 * 0.2, 0.23)).toBeCloseTo(0.5, 5)
+    expect(aboveDrawer(1 - 2 * 0.23, 0.23)).toBeCloseTo(0, 5)
+    expect(aboveDrawer(1 - 2 * 0.6, 0.23)).toBe(0)
+    // 沒有面板
+    expect(aboveDrawer(-0.9, 1)).toBeCloseTo(0.83, 1)
+  })
+  it('liftToBand：不管原本在哪（包括畫面外），都落在帶子裡、不壓到面板', () => {
+    const out: [number, number] = [0, 0]
+    for (const panelTop of [1, 0.42, 0.23, 0.12]) {
+      for (const hasStation of [true, false]) {
+        const bottom = bandBottom(hasStation, panelTop)
+        for (let x = -6; x <= 6; x += 0.5) {
+          for (let y = -3; y <= 3; y += 0.5) {
+            liftToBand(x, y, bottom, out)
+            const v = (1 - out[1]) / 2
+            expect(Math.abs(out[0])).toBeLessThanOrEqual(PORTRAIT_BAND.xMax)
+            expect(v).toBeGreaterThanOrEqual(PORTRAIT_BAND.top - 1e-9)
+            expect(v).toBeLessThanOrEqual(Math.max(PORTRAIT_BAND.top, bottom) + 1e-9)
+            if (hasStation && bottom > PORTRAIT_BAND.top) expect(aboveDrawer(out[1], panelTop)).toBe(1)
+          }
+        }
+      }
+    }
+  })
+  it('liftToBand：保留左右與上下的順序', () => {
+    const a: [number, number] = [0, 0]
+    const b: [number, number] = [0, 0]
+    liftToBand(-2, -0.5, 0.32, a)
+    liftToBand(3, 0.5, 0.32, b)
+    expect(b[0]).toBeGreaterThan(a[0])
+    expect(b[1]).toBeGreaterThan(a[1])
   })
 })
 
@@ -111,6 +149,16 @@ describe('航道', () => {
       expect(fade).toBeLessThanOrEqual(1)
     }
     expect(min).toBeLessThan(0.01)
+  })
+
+  it('直式：航道往中間收、都在上半部（下面是抽屜）', () => {
+    for (const lane of [LANES.A, LANES.B]) {
+      for (let t = 0; t < 60; t += 3) {
+        laneShip(out, lane, 'hauler', 2, t, -300, true)
+        expect(Math.abs(out[0])).toBeLessThanOrEqual(85 * PORTRAIT_LANE.x + 1e-9)
+        expect(out[1]).toBeGreaterThan(0)
+      }
+    }
   })
 
   it('bodySideAt：站的位置＝那顆天體的那一側', () => {

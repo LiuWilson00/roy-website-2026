@@ -13,7 +13,7 @@ import { getSector, SECTORS } from '../../content'
 import { BODY_ANCHORS, bodyAccent, guide, isTouch, voyage } from '../../engine'
 import { bridge } from '../residents/bridge'
 import { createInteraction } from './interaction'
-import { keepOut } from './keepOut'
+import { aboveDrawer, bandBottom, keepOut, liftToBand, PORTRAIT_BAND } from './keepOut'
 import { ENCOUNTERS, type LiveTier } from './plan'
 import { createBillboards } from './residents/billboards'
 import { createCreatures, createPlankton } from './residents/creatures'
@@ -121,6 +121,8 @@ export default function LifeScene({ tier }: { tier: LiveTier }) {
       arrivedAt: -1e6,
       hadStation: false,
       v: new Vector3(),
+      band: [0, 0] as [number, number],
+      bottom: PORTRAIT_BAND.bottom as number,
       target: new Color(),
       ctx: {
         t: 0,
@@ -197,13 +199,26 @@ export default function LifeScene({ tier }: { tier: LiveTier }) {
 
     for (const sys of registry) sys.update(ctx)
 
+    // 直式的帶子下緣：跟著面板上緣走（平滑過，到站／離站時不會跳）
+    mem.bottom += (bandBottom(ctx.hasStation, bridge.state.panelTop) - mem.bottom) * (1 - Math.exp(-dt * 3))
+
     // 投影到螢幕＋禁區＋淡入淡出
     const perUnit = ctx.height / (2 * Math.tan((camera.fov * Math.PI) / 360))
     for (const sys of registry) {
       for (const a of sys.actors) {
         mem.v.copy(a.pos).project(camera)
+        // 直式：定點的居民搬進畫面上方（下方是抽屜、畫面又窄），深度不變
+        if (ctx.portrait && a.lift && mem.v.z > -1 && mem.v.z < 1) {
+          liftToBand(mem.v.x, mem.v.y, mem.bottom, mem.band)
+          mem.v.x = mem.band[0]
+          mem.v.y = mem.band[1]
+          a.pos.copy(mem.v).unproject(camera)
+          mem.v.copy(a.pos).project(camera)
+        }
         a.depth = a.pos.distanceTo(camera.position)
-        const clear = a.layer === 'far' ? 1 : keepOut(mem.v.x, mem.v.y, ctx.side, ctx.portrait, ctx.hasStation, v.locked)
+        let clear = a.layer === 'far' ? 1 : keepOut(mem.v.x, mem.v.y, ctx.side, ctx.portrait, ctx.hasStation, v.locked)
+        // 保險：有些站的卡片比規格的 58% 高，照 DOM 量到的面板上緣
+        if (ctx.portrait && ctx.hasStation && a.layer !== 'far') clear = Math.min(clear, aboveDrawer(mem.v.y, bridge.state.panelTop))
         const target = a.want * clear * ctx.fade
         // 淡出 0.3 秒、淡入 0.8 秒
         a.vis += (target - a.vis) * (1 - Math.exp(-dt * (target < a.vis ? 10 : 3.6)))
