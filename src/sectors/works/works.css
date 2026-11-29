@@ -163,6 +163,53 @@ html.is-flat .works-planet {
   stroke-width: 1;
 }
 
+/* ── 引線：卡片 → 星球邊緣（MW-14）。座標由 LeaderLine.tsx 每幀寫 ── */
+.works-leader {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  color: var(--planet-accent, var(--c-accent));
+  transition: opacity var(--dur-fast);
+}
+
+.works-leader__line {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  opacity: 0.7;
+}
+
+.works-leader__tap,
+.works-leader__dot {
+  fill: currentColor;
+}
+
+.works-leader__halo {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1;
+  opacity: 0.6;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: works-leader-ping 2.4s var(--ease-enter, ease-out) infinite;
+}
+
+@keyframes works-leader-ping {
+  from {
+    transform: scale(0.4);
+    opacity: 0.9;
+  }
+  to {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+}
+
 @keyframes works-lock-spin {
   to {
     transform: rotate(360deg);
@@ -170,7 +217,8 @@ html.is-flat .works-planet {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .works-lock__ring {
+  .works-lock__ring,
+  .works-leader__halo {
     animation: none;
   }
 }
