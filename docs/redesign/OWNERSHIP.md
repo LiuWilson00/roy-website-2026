@@ -50,3 +50,49 @@
 - commit 只 `git add` 自己的檔（不要 `git add -A`）；不 force push；不 rebase 別人的 commit。
 - merge 回 `redesign` 之前：把最新的 `redesign` merge 進自己的分支 → `npm run lint && npm run build`（有動內容的再加 `npm run content:check`）全綠 → 到 base 的 checkout `git merge --no-ff`。
 - 不放客戶真實資料、金鑰、內部網址；截圖用 demo 資料。
+
+## 5. 生態與彩蛋鏈（MW-19 … MW-24）
+
+> MW-19 加。設計在 [LIFE.md](./LIFE.md)。§1–§4 的規則照舊（只改分給自己的路徑、動別人的先在板上問、不 push `master`）；改版鏈 MW-1…MW-8 已經結束，它們的路徑現在照下表分給本鏈，表上沒列的既有檔**不要動**（要動先在板上 `ask`，MW-24 還沒開就留在板上）。
+
+### 5.1 每張票擁有的路徑
+
+| 票 | 擁有（可以建立、修改、刪除） | 可以動的既有檔（只限寫明的範圍） |
+|---|---|---|
+| **MW-19** 設計（已完成，以下**凍結**） | `docs/redesign/LIFE.md`、`docs/redesign/life/**`、本表<br>`src/life/types.ts`、`catalog.ts`、`bus.ts`、`store.ts`、`index.ts`、`LifeRoot.tsx`、`life.test.ts`<br>`docs/features/MW-19_life-design/**` | `src/App.tsx`（`<LifeRoot />` 那一行，已加）<br>`eslint.config.js`（three 的允許清單多 `src/life/scene/**`，已加） |
+| **MW-20** 3D 資產 | `public/models/life/**`<br>`src/assets3d/life/**`<br>`tools/blender/life/**` | `tools/blender/iris.py`、`build.sh`、`check.mjs`、`README.md`（加零件與 life 的規則）<br>`public/models/guide/iris.glb`（重產：只多 `CharmMount`）<br>`src/assets3d/dev/**`（檢視頁加 `?life=`）、`docs/redesign/assets-credits.md` |
+| **MW-21** 宇宙居民 | `src/life/residents/**`<br>`src/life/scene/**`（**不含** `scene/iris/`、`scene/eggs/`）<br>`docs/redesign/screens/life-residents-*` | `src/engine/scene/index.tsx`（只加 lazy 掛 `life/scene` 的那幾行） |
+| **MW-22** IRIS 機庫 | `src/life/hangar/**`<br>`src/life/scene/iris/**`<br>`docs/redesign/screens/life-hangar-*` | `src/engine/scene/Guide.tsx`、`GuideGlb.tsx`、`GuideFx.tsx`、`guideFxMath.ts`（外觀套用、機庫姿勢、睡／醒事件）<br>`src/engine/guide.ts`<br>`src/ui/Hud.tsx`（只改 IRIS 對話泡泡的名字顯示）<br>`tools/perf/a11y.mjs`（加機庫的檢查） |
+| **MW-23** 彩蛋與成就 | `src/life/eggs/**`<br>`src/life/scene/eggs/**`<br>`tools/perf/eggs.mjs`<br>`docs/redesign/screens/life-eggs-*` | MW-22 merge 之後：`src/life/hangar/**`（加收集冊分頁）<br>`tools/perf/a11y.mjs`（加收集冊、深空信箱的檢查） |
+| **MW-24** 收尾 | MW-23 merge 之後，**全部路徑**都可以改（一致性修正）<br>`docs/redesign/REPORT.md`、`docs/redesign/report/**` | — |
+
+每張票自己的交接：`docs/features/MW-<n>_<短名>/handoff.md`。
+
+### 5.2 共用介面由誰定義
+
+| 介面 | 在哪 | 誰定義 | 別人要改時 |
+|---|---|---|---|
+| 居民／零件／塗裝／彩蛋的清單與台詞 | `src/life/catalog.ts` | MW-19（凍結） | 板上 `ask`（to MW-24；還沒開就留在板上）。**例外**：純數值微調（數量、三角面上限、字句錯字）可以直接改，改完發一則 `info`，並確認 `npx vitest run src/life` 還是綠的 |
+| 型別、事件 `LifeEvent` | `src/life/types.ts` | MW-19（凍結） | 加事件／欄位：板上 `ask`，由**需要它的那張票**加（只加不改、不刪既有成員），加完發 `info` |
+| 事件 bus `life` | `src/life/bus.ts` | MW-19（凍結） | 不改 |
+| 外觀與進度 `lifeStore`（`localStorage` `life-v1`） | `src/life/store.ts` | MW-19（凍結） | 同型別 |
+| DOM 掛載的縫 | `src/life/LifeRoot.tsx` → `./{residents,hangar,eggs}/Dom.tsx` | MW-19 | 不改；各票只要放自己的 `Dom.tsx`（預設匯出 `ComponentType<LifeDomProps>`） |
+| 3D 掛載點 | `src/engine/scene/index.tsx` → `src/life/scene/index.tsx` | MW-21 | MW-22／MW-23 的 3D 放自己的 `scene/iris/`、`scene/eggs/`，由 `scene/index.tsx` 用 `import.meta.glob('./{iris,eggs}/index.tsx')` 掛（MW-21 先寫好這個 glob，檔不存在就不掛） |
+| 資產清單（pack、節點、clip、大小） | `src/assets3d/life/index.ts` | MW-20 | 板上 `ask` MW-20；MW-20 結束後由用的人改並發 `info` |
+| IRIS 外觀怎麼套到模型 | `src/life/scene/iris/**` | MW-22 | MW-23 只透過 `lifeStore` 與 bus，不直接動模型 |
+
+### 5.3 並行時段（MW-21 ∥ MW-22）
+
+| 交界 | 怎麼避開 |
+|---|---|
+| 都要在 3D 場景裡加東西 | MW-21 只碰 `src/engine/scene/index.tsx`；MW-22 只碰 `Guide*.tsx`。MW-22 的 3D（機庫轉盤、零件）放 `src/life/scene/iris/index.tsx`，等 MW-21 的 glob 掛上；**MW-21 還沒 merge 時**，MW-22 先從 `Guide.tsx` 裡 `lazy()` 掛自己的元件，MW-24 再收斂 |
+| 都要在 DOM 加東西 | 各自的 `Dom.tsx`，`LifeRoot` 會找到；都不用改 `App.tsx`、`Hud.tsx`（MW-22 改 `Hud.tsx` 只限名字顯示） |
+| 主捲動鎖住時 `frameloop` 變 `'demand'`（在 `scene/index.tsx`，MW-21 的檔） | MW-22 在機庫模式每幀 `invalidate()`，不改那個檔（LIFE.md §4.4） |
+| 鍵盤快捷鍵 | `G`＝MW-21、`H`＝MW-22、`L`＝MW-23；各自在自己的 `Dom.tsx` 掛 `keydown`，不改 `VoyageRoot.tsx` |
+| `docs/redesign/screens/` | 檔名以 `life-residents-`／`life-hangar-`／`life-eggs-` 開頭 |
+| `package.json` | 本鏈**不加套件**。真的需要：板上 `ask`（to MW-24），照 §2 的規則只加自己那一行 |
+
+### 5.4 Git 與驗證（本鏈）
+
+- base 是 `redesign`；merge 回 `redesign` 並 push `redesign`。**絕對不要 push `master`**。push `redesign` 被權限擋下：分支先 push，`hub_note` 寫清楚分支名與驗證結果，由總管代為 merge。
+- merge 前：`npm run lint && npm run build && npm test && node tools/perf/checks.mjs` 全綠（`checks.mjs` 要先 `cd tools/capture && npm install`）；首屏入口 chunk ≤ 160 KB gz（MW-19 做完時 138.0）。
