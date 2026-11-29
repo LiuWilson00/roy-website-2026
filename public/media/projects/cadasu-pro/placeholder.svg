@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" fill="none" stroke="#3DE8FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <rect width="1600" height="1000" fill="#070A12" stroke="none"/>
+  <g opacity=".18" stroke-width="1">
+    <path d="M0 200H1600M0 400H1600M0 600H1600M0 800H1600M200 0V1000M400 0V1000M600 0V1000M800 0V1000M1000 0V1000M1200 0V1000M1400 0V1000"/>
+  </g>
+  <path d="M420 680V380l180-90h400l180 90v300z"/>
+  <circle cx="800" cy="520" r="90"/>
+  <circle cx="800" cy="520" r="34"/>
+  <path d="M800 400v240M680 520h240" stroke-dasharray="14 10" opacity=".6"/>
+  <g stroke="#FFB547" stroke-width="1.5">
+    <path d="M420 740h760M420 725v30M1180 725v30"/>
+    <path d="M1240 380v300M1225 380h30M1225 680h30"/>
+  </g>
+  <g fill="#8A94A8" stroke="none" font-family="monospace" font-size="22">
+    <text x="770" y="775">760.00</text>
+    <text x="1262" y="538">300.00</text>
+    <text x="60" y="70" fill="#3DE8FF">PLACEHOLDER · CADASU PRO</text>
+  </g>
+</svg>
