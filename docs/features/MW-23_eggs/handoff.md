@@ -1,0 +1,33 @@
+# MW-23 彩蛋與成就 — 交接
+
+## 2026-11-30 00:50 MW-23 任務鏈
+- 做了：LIFE.md §5 的 14 個彩蛋（偵測、回饋、解鎖）、通知小卡（排隊、role=status）、找到過才出現的計數 `◈ n/14`、快捷鍵 `L`、機庫的「收集冊」分頁（彩蛋 14 格＋居民圖鑑 19 格＋進度＋重新開始）、深空信箱 dialog、console `window.iris`、3D 回饋（彩虹星線、極光、八角框、訊號站脈衝）。commit：`feat/MW-23` 上 `7039b70..HEAD`（486a7ac 起）。
+  - `src/life/eggs/`：`detectors.ts`（純函式）＋`eggs.test.ts`（15）、`Dom.tsx`（偵測器接線、通知、計數、深夜、全程）、`Logbook.tsx`（lazy，機庫分頁）、`DeepField.tsx`（lazy）、`console.ts`、`fx.ts`（DOM→3D 的共用狀態）、`names.ts`、`strings.ts`、`eggs.css`
+  - `src/life/scene/eggs/index.tsx`：被 MW-21 的 glob 自動掛；平常全部 visible=false
+  - `src/life/hangar/Panel.tsx`：TABS 加 `'logbook'`、lazy 載 `../eggs/Logbook`
+  - `tools/perf/eggs.mjs`（新）、`tools/perf/a11y.mjs`（加 EGG-1～3）
+- 怎麼跑／怎麼測：
+  - `npm run dev` → 鍵盤 ↑↑↓↓←→←→BA；`?life-hour=2` 停 10 秒看極光；`?debug=1` 時 `__life.store.findEgg(id)`；console `iris.help()`
+  - 單元：`npx vitest run src/life/eggs`；整包 174 全過
+  - `npm run build && node tools/perf/eggs.mjs [desktop|mobile|static]`（:5201）→ 43/43；截圖 `docs/redesign/screens/life-eggs-*`、結果 `docs/features/MW-23_eggs/report/checks.json`
+  - `node tools/perf/a11y.mjs` 32/32、`node tools/perf/checks.mjs` 15/15、lint 綠
+  - chunk：eggs/Dom 3.9KB gz（≤7）、Logbook 1.6、DeepField 1.1；入口 138.45KB gz（沒有增加）
+  - 報告：https://hub-share.roy-a7c.workers.dev/s/33bFs4MR8CwpiGMUVt07GQ/
+- 替使用者做的假設：
+  - 通知與計數：桌機預設左下角讀數上方；每 400ms 量一次，左下角被可見的 `.glass` 蓋到就換到右側（`html.egg-dodge`，疊在 `.life-greet` 上方）；手機（<900px）固定在頂列下面，計數在右上（通知出來時讓位）。
+  - 觸控裝置的收集冊：沒找到的彩蛋有 `touch` 的話直接顯示觸控說明（比較像答案，但 catalog 的 `touch` 註解就是給收集冊用的）。
+  - 深夜時段一進來就開極光（3D）／CSS 極光（static），停滿 10 秒（分頁看不到不算）才算找到。
+  - konami 的 HUD 彩虹框在所有 tier 都掃（設計只寫 static）。
+  - console 彩蛋：IRIS 的發光件變綠 1 秒再換回原本的 look（會觸發 IrisLook chunk 載入）。
+  - 皮普小跟班：找到時自動裝上掛件 `charm:pip`（照設計）。
+  - static 觸發不了的彩蛋（`worksInStatic:false`）在 static 下就算事件進來也不算。
+  - 全程航行：`voyage.onStation` 看到的每個 station index 都算（跳站也算），要停在最後一站那一刻才成立。
+  - 驗收腳本、a11y 一律帶 `?life-hour=12`：半夜跑時真的深夜彩蛋會跳出來干擾。
+- 後面的票要知道：
+  - **MW-24**：記錄「遇過誰」在這裡（`resident:poke` → `lifeStore.meet`）。彩蛋 3D 回饋只在作用中才 visible（極光開著時 +2 draw call、約 1.1k 三角面；其餘 ≤ 2 秒）。報告頁要列 14 個彩蛋：可以直接用本票報告的表格。`logbook:open` 已發。
+  - `window.iris` 由 `eggs/Dom.tsx` 掛；`window.__hangar.open('logbook')` 開收集冊；`eggFx.focusEgg` 設了再開會聚焦那一格。
+  - 地雷：Lenis 的 touchstart 讀 `targetTouches[0]`，合成觸控事件要帶齊（eggs.mjs 裡有範例）。同 worktree 跑驗收腳本時不要同時 build。
+- 還沒做到的驗收條件：
+  - 驗收條件本身都到了（lint／build／test／checks／a11y 綠、eggs.mjs 逐一觸發 14 個、截圖）。
+  - 設計細節沒做（寫在單子「後續」）：dizzy 頭上三顆星、敲星球時在地居民轉過來與星球本體抖動（只有八角框）、星圖八顆節點依序亮、皮普坐到背上冒愛心、睡著時生物聚過來／醒來伸展、IRIS 立正、航段讀數改成 VOYAGE COMPLETE（Hud 不屬本票，改在通知裡顯示）、流星 ×4、點遠方恆星開深空信箱、四張收集冊圖翻開的通知動畫。
+  - dizzy、planet-knock、whale-song、wave-back、pip、lullaby、all-* 是用 bus 事件餵的（真的發事件的是 MW-21／22，各自已驗）；實機觸控沒測。

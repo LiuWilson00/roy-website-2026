@@ -1,0 +1,263 @@
+{
+  "at": "2026-11-29T16:47:05.144Z",
+  "results": [
+    {
+      "id": "D-COUNTER-0",
+      "title": "還沒找到任何彩蛋時看不到計數入口",
+      "status": "pass",
+      "note": ""
+    },
+    {
+      "id": "D-CONSOLE-0",
+      "title": "console 印出 IRIS online 的招呼與 iris.help() 提示",
+      "status": "pass",
+      "note": ""
+    },
+    {
+      "id": "D-NORMAL-arrow",
+      "title": "方向鍵 ↓ 照常跳到下一站",
+      "status": "pass",
+      "note": "origin → trail"
+    },
+    {
+      "id": "D-konami",
+      "title": "konami：鍵盤 ↑↑↓↓←→←→BA → 找到、解鎖 trail:rainbow",
+      "status": "pass",
+      "note": "{\"found\":true,\"unlock\":\"trail:rainbow\",\"unlocked\":true}"
+    },
+    {
+      "id": "D-TOAST",
+      "title": "通知：role=status／aria-live=polite、// LOG +1＋名稱＋解鎖、寬 ≤ 320、不壓面板",
+      "status": "pass",
+      "note": "{\"role\":\"status\",\"live\":\"polite\",\"text\":\"// LOG +1作弊碼解鎖：彩虹\",\"w\":320,\"overlapsPanel\":false}"
+    },
+    {
+      "id": "D-COUNTER-1",
+      "title": "找到第一個之後出現 ◈ 1/14 計數（button、aria-label、≥ 44×44）",
+      "status": "pass",
+      "note": "{\"label\":\"航行日誌：找到 1 個，共 14 個\",\"text\":\"◈ 1/14\",\"w\":73.03125,\"h\":44}"
+    },
+    {
+      "id": "D-TOAST-auto",
+      "title": "通知 4 秒後自己收掉",
+      "status": "pass",
+      "note": ""
+    },
+    {
+      "id": "D-console",
+      "title": "console：console 輸入 iris.hello() → 找到、解鎖 paint:terminal",
+      "status": "pass",
+      "note": "{\"found\":true,\"unlock\":\"paint:terminal\",\"unlocked\":true}"
+    },
+    {
+      "id": "D-captain-name",
+      "title": "captain-name：機庫命名 roy → 找到",
+      "status": "pass",
+      "note": "{\"found\":true,\"unlock\":null,\"unlocked\":true}"
+    },
+    {
+      "id": "D-NORMAL-name",
+      "title": "命名照樣存檔（appearance.name＝roy）",
+      "status": "pass",
+      "note": ""
+    },
+    {
+      "id": "D-dizzy",
+      "title": "dizzy：hangar:spin turns 1→3 → 找到、解鎖 charm:flag",
+      "status": "pass",
+      "note": "{\"found\":true,\"unlock\":\"charm:flag\",\"unlocked\":true}"
+    },
+    {
+      "id": "D-planet-knock",
+      "title": "planet-knock：body:knock ×7 → 找到、解鎖 paint:blueprint",
+      "status": "pass",
+      "note": "{\"found\":true,\"unlock\":\"paint:blueprint\",\"unlocked\":true}"
+    },
+    {
+      "id": "D-whale-song",
+      "title": "whale-song：resident:hold whale 3000ms → 找到、解鎖 antenna:halo",
+      "status": "pass",
+      "note": "{\"found\":true,\"unlock\":\"antenna:halo\",\"unlocked\":true}"
+    },
+    {
+      "id": "D-wave-back",
+      "title": "wave-back：flash 被回應 → 找到、解鎖 antenna:twin-whip",
+      "status": "pass",
+      "note": "{\"found\":true,\"unlock\":\"antenna:twin-whip\",\"unlocked\":true}"
+    },
+    {
+      "id": "D-pip-friend",
+      "title": "pip-friend：pip:follow ×3 → 找到、解鎖 charm:pip",
+      "status": "pass",
+      "note": "{\"found\":true,\"unlock\":\"charm:pip\",\"unlocked\":true}"
+    },
+    {
+      "id": "D-pip-equip",
+      "title": "小跟班：皮普自動裝上掛件",
+      "status": "pass",
+      "note": ""
+    },
+    {
+      "id": "D-lullaby",
+      "title": "lullaby：iris:wake sleptMs 41000 → 找到、解鎖 wing:solar",
+      "status": "pass",
+      "note": "{\"found\":true,\"unlock\":\"wing:solar\",\"unlocked\":true}"
+    },
+    {
+      "id": "D-all-creatures",
+      "title": "all-creatures：四種生物都點過 → 找到、解鎖 wing:fin",
+      "status": "pass",
+      "note": "{\"found\":true,\"unlock\":\"wing:fin\",\"unlocked\":true}"
+    },
+    {
+      "id": "D-all-locals",
+      "title": "all-locals：八種在地居民都點過 → 找到、解鎖 thruster:ramjet",
+      "status": "pass",
+      "note": "{\"found\":true,\"unlock\":\"thruster:ramjet\",\"unlocked\":true}"
+    },
+    {
+      "id": "D-MET",
+      "title": "resident:poke 有記進 progress.met（12 種）",
+      "status": "pass",
+      "note": "met 12"
+    },
+    {
+      "id": "D-full-voyage",
+      "title": "full-voyage：依序跳過 14 站、停在訊號站 → 找到、解鎖 paint:gold",
+      "status": "pass",
+      "note": "{\"found\":true,\"unlock\":\"paint:gold\",\"unlocked\":true}"
+    },
+    {
+      "id": "D-hidden-lane",
+      "title": "hidden-lane：訊號站之後 4 秒內按 3 次 ↓ → 找到、解鎖 thruster:warp-coil",
+      "status": "pass",
+      "note": "{\"found\":true,\"unlock\":\"thruster:warp-coil\",\"unlocked\":true}"
+    },
+    {
+      "id": "D-DEEP",
+      "title": "深空信箱：modal dialog、焦點在裡面、有站數與彩蛋進度、鎖捲動",
+      "status": "pass",
+      "note": "{\"modal\":\"true\",\"focusIn\":true,\"text\":\"DF-00// UNCHARTED · 0x0000深空信箱 DEEP FIELD謝謝你看到最後。這條航線之外沒有作品了，只有一個小信箱，留給願意多飛一段的人。這個網站用 React 19、three.js（React Three Fibe\",\"locked\":true}"
+    },
+    {
+      "id": "D-DEEP-esc",
+      "title": "Esc 關掉深空信箱、捲動解鎖",
+      "status": "pass",
+      "note": ""
+    },
+    {
+      "id": "D-LOGBOOK",
+      "title": "按 L 開收集冊：14 格彩蛋（13 找到、沒找到的是 ???＋模糊提示）、19 格居民（12 遇過）",
+      "status": "pass",
+      "note": "{\"eggs\":14,\"found\":13,\"hiddenHint\":\"???：有些天空，只有睡不著的人看得到。\",\"mons\":19,\"met\":12,\"focusable\":true,\"counter\":\"◈ 13/14\"}"
+    },
+    {
+      "id": "D-LOGBOOK-jump",
+      "title": "點「解鎖：彩虹」跳到機庫的光色分頁",
+      "status": "pass",
+      "note": ""
+    },
+    {
+      "id": "D-ERR",
+      "title": "桌機：console 沒有錯",
+      "status": "pass",
+      "note": ""
+    },
+    {
+      "id": "N-night-sky",
+      "title": "night-sky：?life-hour=2 停留 10 秒 → 找到、解鎖 paint:aurora",
+      "status": "pass",
+      "note": "{\"found\":true,\"unlock\":\"paint:aurora\",\"unlocked\":true}"
+    },
+    {
+      "id": "N-crown",
+      "title": "14 個都找到：解鎖船長冠",
+      "status": "pass",
+      "note": ""
+    },
+    {
+      "id": "N-stamp",
+      "title": "收集冊封面蓋 ALL FOUND",
+      "status": "pass",
+      "note": ""
+    },
+    {
+      "id": "N-ERR",
+      "title": "深夜：console 沒有錯",
+      "status": "pass",
+      "note": ""
+    },
+    {
+      "id": "M-konami",
+      "title": "konami：連點 ROY.DEV 字標 7 下 → 找到、解鎖 trail:rainbow",
+      "status": "pass",
+      "note": "{\"found\":true,\"unlock\":\"trail:rainbow\",\"unlocked\":true}"
+    },
+    {
+      "id": "M-TOAST",
+      "title": "手機：通知出現在頂列下面、不壓卡片",
+      "status": "pass",
+      "note": "{\"shown\":true,\"overlaps\":false,\"top\":64}"
+    },
+    {
+      "id": "M-console",
+      "title": "console：機庫命名 SUDO → 找到、解鎖 paint:terminal",
+      "status": "pass",
+      "note": "{\"found\":true,\"unlock\":\"paint:terminal\",\"unlocked\":true}"
+    },
+    {
+      "id": "M-touch-hint",
+      "title": "收集冊在觸控裝置顯示觸控版提示",
+      "status": "pass",
+      "note": "???觸控：長按星鯨 3 秒。"
+    },
+    {
+      "id": "M-hidden-lane",
+      "title": "hidden-lane：訊號站到底後往上滑 3 次 → 找到、解鎖 thruster:warp-coil",
+      "status": "pass",
+      "note": "{\"found\":true,\"unlock\":\"thruster:warp-coil\",\"unlocked\":true}"
+    },
+    {
+      "id": "M-ERR",
+      "title": "手機：console 沒有錯",
+      "status": "pass",
+      "note": ""
+    },
+    {
+      "id": "S-konami",
+      "title": "konami：static 鍵盤 konami → 找到、解鎖 trail:rainbow",
+      "status": "pass",
+      "note": "{\"found\":true,\"unlock\":\"trail:rainbow\",\"unlocked\":true}"
+    },
+    {
+      "id": "S-sweep",
+      "title": "static：HUD 框線彩虹掃一圈（html.egg-rainbow）",
+      "status": "pass",
+      "note": ""
+    },
+    {
+      "id": "S-no-3d-eggs",
+      "title": "static：需要 3D 的彩蛋（whale-song）不算",
+      "status": "pass",
+      "note": ""
+    },
+    {
+      "id": "S-hidden-lane",
+      "title": "hidden-lane：static 頁面到底再按 3 次 ↓ → 找到、解鎖 thruster:warp-coil",
+      "status": "pass",
+      "note": "{\"found\":true,\"unlock\":\"thruster:warp-coil\",\"unlocked\":true}"
+    },
+    {
+      "id": "S-needs-motion",
+      "title": "static 收集冊：觸發不了的標「需要開啟動態」（8 個）",
+      "status": "pass",
+      "note": "labelled 8"
+    },
+    {
+      "id": "S-ERR",
+      "title": "static：console 沒有錯",
+      "status": "pass",
+      "note": ""
+    }
+  ]
+}

@@ -1,0 +1,399 @@
+/* 彩蛋與收集冊（MW-23，LIFE.md §5）。顏色、時長、切角都用 tokens.css 的變數。 */
+
+/* ── 通知小卡：左下角航段讀數上方 ── */
+.egg-toast-host {
+  position: fixed;
+  left: var(--gutter);
+  bottom: calc(var(--s-5) + 112px);
+  z-index: var(--z-top);
+  width: min(320px, calc(100vw - 2 * var(--s-4)));
+  pointer-events: none;
+}
+
+.egg-toast {
+  display: grid;
+  gap: 2px;
+  width: 100%;
+  padding: var(--s-3) var(--s-4);
+  text-align: left;
+  font-size: var(--t-hud);
+  color: var(--c-text);
+  background: var(--c-panel-solid);
+  border: 0;
+  clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+  box-shadow: inset 0 0 0 1px var(--c-line-strong);
+  cursor: pointer;
+  pointer-events: auto;
+  animation: egg-toast-in var(--dur-fast) var(--ease-enter) both;
+}
+
+.egg-toast.is-flat {
+  animation: none;
+}
+
+.egg-toast:focus-visible {
+  outline: 2px solid var(--c-cyan);
+  outline-offset: 2px;
+}
+
+.egg-toast__label {
+  color: var(--c-cyan);
+  letter-spacing: 0.12em;
+}
+
+.egg-toast__name {
+  font-size: 0.95rem;
+  color: var(--c-text);
+}
+
+.egg-toast__unlock {
+  color: var(--c-text-dim);
+}
+
+@keyframes egg-toast-in {
+  from {
+    opacity: 0;
+    transform: translateX(-24px);
+  }
+}
+
+/* ── 計數入口：找到過才出現 ── */
+.egg-counter {
+  position: fixed;
+  left: var(--gutter);
+  bottom: calc(var(--s-5) + 60px);
+  z-index: var(--z-hud);
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 var(--s-3);
+  font-size: var(--t-hud);
+  letter-spacing: 0.08em;
+  color: var(--c-cyan);
+  background: color-mix(in srgb, var(--c-deep) 70%, transparent);
+  border: 0;
+  box-shadow: inset 0 0 0 1px var(--c-line);
+  cursor: pointer;
+}
+
+.egg-counter:hover {
+  box-shadow: inset 0 0 0 1px var(--c-line-strong);
+}
+
+.egg-counter:focus-visible {
+  outline: 2px solid var(--c-cyan);
+  outline-offset: 2px;
+}
+
+/* 機庫／case study 開著時跟著內容一起退開 */
+.is-hangar .egg-counter,
+.is-locked .egg-counter {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* 左下角被面板蓋到（Dom.tsx 量的）：換到右側，疊在居民的「打招呼」鈕（.life-greet）上方 */
+.egg-dodge .egg-toast-host {
+  left: auto;
+  right: var(--gutter);
+  bottom: calc(var(--s-9) + 184px);
+}
+.egg-dodge .egg-counter {
+  left: auto;
+  right: var(--gutter);
+  bottom: calc(var(--s-9) + 128px);
+}
+
+/* 手機：到站後卡片從螢幕上段一路蓋到底，下方沒有空位 → 放頂列下面（3D 那一段） */
+@media (max-width: 899px) {
+  .egg-toast-host,
+  .egg-dodge .egg-toast-host {
+    left: var(--s-4);
+    right: auto;
+    top: calc(env(safe-area-inset-top, 0px) + 64px);
+    bottom: auto;
+  }
+  .egg-counter,
+  .egg-dodge .egg-counter {
+    left: auto;
+    right: var(--s-4);
+    top: calc(env(safe-area-inset-top, 0px) + 64px);
+    bottom: auto;
+  }
+  /* 通知出來時計數讓位 */
+  .egg-toast-host:has(.egg-toast) ~ .egg-counter {
+    opacity: 0;
+  }
+}
+
+/* ── konami：HUD 框線彩虹掃一圈（1.5 秒） ── */
+.egg-rainbow body::after {
+  content: '';
+  position: fixed;
+  inset: 6px;
+  z-index: var(--z-top);
+  pointer-events: none;
+  border: 2px solid transparent;
+  border-image: conic-gradient(from var(--egg-a, 0deg), #ff4fd8, #ffb547, #5cffb0, #3de8ff, #9b7bff, #ff4fd8) 1;
+  animation: egg-sweep 1.5s linear both;
+}
+
+@property --egg-a {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@keyframes egg-sweep {
+  0% {
+    --egg-a: 0deg;
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    --egg-a: 360deg;
+    opacity: 0;
+  }
+}
+
+/* ── 深夜特別天空（static：CSS 星空底多一層極光漸層；3D 由 scene/eggs 畫） ── */
+.is-flat.is-aurora body::before {
+  content: '';
+  position: fixed;
+  inset: 0 0 auto;
+  height: 45vh;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(120% 60% at 30% 0%, color-mix(in srgb, var(--c-signal) 22%, transparent), transparent 70%),
+    radial-gradient(100% 50% at 75% 0%, color-mix(in srgb, #9b7bff 26%, transparent), transparent 70%);
+}
+
+/* ── 深空信箱 ── */
+.deep-field {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-case);
+  display: grid;
+  place-items: center;
+  padding: var(--s-4);
+}
+
+.deep-field__backdrop {
+  position: absolute;
+  inset: 0;
+  background: color-mix(in srgb, var(--c-void) 72%, transparent);
+}
+
+.deep-field__card {
+  position: relative;
+  display: grid;
+  gap: var(--s-3);
+  width: min(520px, 100%);
+  padding: var(--s-6);
+  background: var(--c-panel-solid);
+  animation: egg-toast-in var(--dur-fast) var(--ease-enter) both;
+}
+
+.deep-field__label {
+  font-size: var(--t-hud);
+  color: var(--c-cyan);
+  letter-spacing: 0.12em;
+}
+
+.deep-field__title {
+  font-size: 1.6rem;
+  color: var(--c-text);
+}
+
+.deep-field__text {
+  color: var(--c-text-dim);
+  line-height: 1.7;
+}
+
+.deep-field__tech {
+  font-size: 0.875rem;
+}
+
+.deep-field__stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-4);
+  font-size: var(--t-hud);
+  color: var(--c-text);
+}
+
+.deep-field__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+}
+
+.deep-field__close {
+  margin-left: auto;
+}
+
+/* ── 收集冊（機庫分頁） ── */
+.logbook {
+  display: grid;
+  gap: var(--s-3);
+}
+
+.logbook__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-2);
+}
+
+.logbook__count {
+  font-size: var(--t-hud);
+  color: var(--c-text-dim);
+  letter-spacing: 0.08em;
+}
+
+.logbook__stamp {
+  padding: 2px var(--s-2);
+  font-size: var(--t-hud);
+  letter-spacing: 0.16em;
+  color: var(--c-amber);
+  box-shadow: inset 0 0 0 1px var(--c-amber);
+  transform: rotate(-4deg);
+}
+
+.logbook__eggs {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: var(--s-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.logbook__egg {
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  min-height: 44px;
+  padding: var(--s-2) var(--s-3);
+  font-size: 0.8rem;
+  color: var(--c-text-faint);
+  box-shadow: inset 0 0 0 1px var(--c-line);
+}
+
+.logbook__egg.is-found {
+  color: var(--c-text-dim);
+  box-shadow: inset 0 0 0 1px var(--c-line-strong);
+}
+
+.logbook__egg-name {
+  color: var(--c-text-dim);
+}
+
+.logbook__egg.is-found .logbook__egg-name {
+  color: var(--c-text);
+}
+
+.logbook__egg-meta {
+  font-size: var(--t-hud);
+  color: var(--c-text-faint);
+}
+
+.logbook__jump {
+  justify-self: start;
+  min-height: 32px;
+  padding: 0;
+  font-size: var(--t-hud);
+  color: var(--c-cyan);
+  background: none;
+  border: 0;
+  cursor: pointer;
+  text-align: left;
+}
+
+.logbook__dex {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: var(--s-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.logbook__mon {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  min-height: 44px;
+  padding: var(--s-1);
+  font-size: 0.75rem;
+  color: var(--c-text-faint);
+  box-shadow: inset 0 0 0 1px var(--c-line);
+}
+
+.logbook__mon img {
+  flex: none;
+  width: 48px;
+  height: 48px;
+  filter: brightness(0) drop-shadow(0 0 1px var(--c-accent));
+  opacity: 0.8;
+}
+
+.logbook__mon.is-met img {
+  filter: none;
+  opacity: 1;
+}
+
+.logbook__mon span {
+  display: grid;
+  gap: 2px;
+}
+
+.logbook__mon b {
+  font-weight: 500;
+  color: var(--c-text-dim);
+}
+
+.logbook__mon.is-met b {
+  color: var(--c-text);
+}
+
+.logbook__egg:focus-visible,
+.logbook__mon:focus-visible,
+.logbook__jump:focus-visible {
+  outline: 2px solid var(--c-cyan);
+  outline-offset: 2px;
+}
+
+.logbook__foot {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+}
+
+.logbook__bar {
+  flex: 1;
+  height: 4px;
+  background: var(--c-line);
+}
+
+.logbook__bar i {
+  display: block;
+  height: 100%;
+  background: var(--c-cyan);
+  transition: width var(--dur-base) var(--ease-enter);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .egg-toast,
+  .deep-field__card {
+    animation: none;
+  }
+  .logbook__bar i {
+    transition: none;
+  }
+}
