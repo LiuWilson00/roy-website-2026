@@ -1,0 +1,1411 @@
+[
+ {
+  "name": "Hauler",
+  "query": "life=Hauler",
+  "life": {
+   "node": "Hauler",
+   "clips": [
+    "Hauler.cruise",
+    "Hauler.flash"
+   ],
+   "playing": null,
+   "verts": 1070,
+   "glowVerts": 128
+  },
+  "parts": null
+ },
+ {
+  "name": "Hauler.cruise-1",
+  "query": "life=Hauler&clip=Hauler.cruise&t=1.20",
+  "life": {
+   "node": "Hauler",
+   "clips": [
+    "Hauler.cruise",
+    "Hauler.flash"
+   ],
+   "playing": "Hauler.cruise",
+   "verts": 1070,
+   "glowVerts": 128
+  },
+  "parts": null
+ },
+ {
+  "name": "Hauler.cruise-2",
+  "query": "life=Hauler&clip=Hauler.cruise&t=2.80",
+  "life": {
+   "node": "Hauler",
+   "clips": [
+    "Hauler.cruise",
+    "Hauler.flash"
+   ],
+   "playing": "Hauler.cruise",
+   "verts": 1070,
+   "glowVerts": 128
+  },
+  "parts": null
+ },
+ {
+  "name": "Hauler.flash-1",
+  "query": "life=Hauler&clip=Hauler.flash&t=0.30",
+  "life": {
+   "node": "Hauler",
+   "clips": [
+    "Hauler.cruise",
+    "Hauler.flash"
+   ],
+   "playing": "Hauler.flash",
+   "verts": 1070,
+   "glowVerts": 128
+  },
+  "parts": null
+ },
+ {
+  "name": "Hauler.flash-2",
+  "query": "life=Hauler&clip=Hauler.flash&t=0.70",
+  "life": {
+   "node": "Hauler",
+   "clips": [
+    "Hauler.cruise",
+    "Hauler.flash"
+   ],
+   "playing": "Hauler.flash",
+   "verts": 1070,
+   "glowVerts": 128
+  },
+  "parts": null
+ },
+ {
+  "name": "Hauler_LOD1",
+  "query": "life=Hauler_LOD1",
+  "life": {
+   "node": "Hauler_LOD1",
+   "clips": [],
+   "playing": null,
+   "verts": 214,
+   "glowVerts": 28
+  },
+  "parts": null
+ },
+ {
+  "name": "Scout",
+  "query": "life=Scout",
+  "life": {
+   "node": "Scout",
+   "clips": [
+    "Scout.cruise",
+    "Scout.roll",
+    "Scout.flash"
+   ],
+   "playing": null,
+   "verts": 442,
+   "glowVerts": 92
+  },
+  "parts": null
+ },
+ {
+  "name": "Scout.cruise-1",
+  "query": "life=Scout&clip=Scout.cruise&t=0.30",
+  "life": {
+   "node": "Scout",
+   "clips": [
+    "Scout.cruise",
+    "Scout.roll",
+    "Scout.flash"
+   ],
+   "playing": "Scout.cruise",
+   "verts": 442,
+   "glowVerts": 92
+  },
+  "parts": null
+ },
+ {
+  "name": "Scout.cruise-2",
+  "query": "life=Scout&clip=Scout.cruise&t=0.70",
+  "life": {
+   "node": "Scout",
+   "clips": [
+    "Scout.cruise",
+    "Scout.roll",
+    "Scout.flash"
+   ],
+   "playing": "Scout.cruise",
+   "verts": 442,
+   "glowVerts": 92
+  },
+  "parts": null
+ },
+ {
+  "name": "Scout.flash-1",
+  "query": "life=Scout&clip=Scout.flash&t=0.30",
+  "life": {
+   "node": "Scout",
+   "clips": [
+    "Scout.cruise",
+    "Scout.roll",
+    "Scout.flash"
+   ],
+   "playing": "Scout.flash",
+   "verts": 442,
+   "glowVerts": 92
+  },
+  "parts": null
+ },
+ {
+  "name": "Scout.flash-2",
+  "query": "life=Scout&clip=Scout.flash&t=0.70",
+  "life": {
+   "node": "Scout",
+   "clips": [
+    "Scout.cruise",
+    "Scout.roll",
+    "Scout.flash"
+   ],
+   "playing": "Scout.flash",
+   "verts": 442,
+   "glowVerts": 92
+  },
+  "parts": null
+ },
+ {
+  "name": "Scout.roll-1",
+  "query": "life=Scout&clip=Scout.roll&t=0.24",
+  "life": {
+   "node": "Scout",
+   "clips": [
+    "Scout.cruise",
+    "Scout.roll",
+    "Scout.flash"
+   ],
+   "playing": "Scout.roll",
+   "verts": 442,
+   "glowVerts": 92
+  },
+  "parts": null
+ },
+ {
+  "name": "Scout.roll-2",
+  "query": "life=Scout&clip=Scout.roll&t=0.55",
+  "life": {
+   "node": "Scout",
+   "clips": [
+    "Scout.cruise",
+    "Scout.roll",
+    "Scout.flash"
+   ],
+   "playing": "Scout.roll",
+   "verts": 442,
+   "glowVerts": 92
+  },
+  "parts": null
+ },
+ {
+  "name": "Scout_LOD1",
+  "query": "life=Scout_LOD1",
+  "life": {
+   "node": "Scout_LOD1",
+   "clips": [],
+   "playing": null,
+   "verts": 154,
+   "glowVerts": 28
+  },
+  "parts": null
+ },
+ {
+  "name": "Tender",
+  "query": "life=Tender",
+  "life": {
+   "node": "Tender",
+   "clips": [
+    "Tender.cruise",
+    "Tender.flash"
+   ],
+   "playing": null,
+   "verts": 732,
+   "glowVerts": 166
+  },
+  "parts": null
+ },
+ {
+  "name": "Tender.cruise-1",
+  "query": "life=Tender&clip=Tender.cruise&t=1.80",
+  "life": {
+   "node": "Tender",
+   "clips": [
+    "Tender.cruise",
+    "Tender.flash"
+   ],
+   "playing": "Tender.cruise",
+   "verts": 732,
+   "glowVerts": 166
+  },
+  "parts": null
+ },
+ {
+  "name": "Tender.cruise-2",
+  "query": "life=Tender&clip=Tender.cruise&t=4.20",
+  "life": {
+   "node": "Tender",
+   "clips": [
+    "Tender.cruise",
+    "Tender.flash"
+   ],
+   "playing": "Tender.cruise",
+   "verts": 732,
+   "glowVerts": 166
+  },
+  "parts": null
+ },
+ {
+  "name": "Tender.flash-1",
+  "query": "life=Tender&clip=Tender.flash&t=0.30",
+  "life": {
+   "node": "Tender",
+   "clips": [
+    "Tender.cruise",
+    "Tender.flash"
+   ],
+   "playing": "Tender.flash",
+   "verts": 732,
+   "glowVerts": 166
+  },
+  "parts": null
+ },
+ {
+  "name": "Tender.flash-2",
+  "query": "life=Tender&clip=Tender.flash&t=0.70",
+  "life": {
+   "node": "Tender",
+   "clips": [
+    "Tender.cruise",
+    "Tender.flash"
+   ],
+   "playing": "Tender.flash",
+   "verts": 732,
+   "glowVerts": 166
+  },
+  "parts": null
+ },
+ {
+  "name": "Tender_LOD1",
+  "query": "life=Tender_LOD1",
+  "life": {
+   "node": "Tender_LOD1",
+   "clips": [],
+   "playing": null,
+   "verts": 172,
+   "glowVerts": 48
+  },
+  "parts": null
+ },
+ {
+  "name": "Ark",
+  "query": "life=Ark",
+  "life": {
+   "node": "Ark",
+   "clips": [
+    "Ark.cruise"
+   ],
+   "playing": null,
+   "verts": 2728,
+   "glowVerts": 2008
+  },
+  "parts": null
+ },
+ {
+  "name": "Ark.cruise-1",
+  "query": "life=Ark&clip=Ark.cruise&t=1.20",
+  "life": {
+   "node": "Ark",
+   "clips": [
+    "Ark.cruise"
+   ],
+   "playing": "Ark.cruise",
+   "verts": 2728,
+   "glowVerts": 2008
+  },
+  "parts": null
+ },
+ {
+  "name": "Ark.cruise-2",
+  "query": "life=Ark&clip=Ark.cruise&t=2.80",
+  "life": {
+   "node": "Ark",
+   "clips": [
+    "Ark.cruise"
+   ],
+   "playing": "Ark.cruise",
+   "verts": 2728,
+   "glowVerts": 2008
+  },
+  "parts": null
+ },
+ {
+  "name": "Ark_LOD1",
+  "query": "life=Ark_LOD1",
+  "life": {
+   "node": "Ark_LOD1",
+   "clips": [],
+   "playing": null,
+   "verts": 568,
+   "glowVerts": 304
+  },
+  "parts": null
+ },
+ {
+  "name": "Whale",
+  "query": "life=Whale",
+  "life": {
+   "node": "Whale",
+   "clips": [
+    "Whale.swim",
+    "Whale.sing",
+    "Whale.turn"
+   ],
+   "playing": null,
+   "verts": 2066,
+   "glowVerts": 708
+  },
+  "parts": null
+ },
+ {
+  "name": "Whale.swim-1",
+  "query": "life=Whale&clip=Whale.swim&t=1.80",
+  "life": {
+   "node": "Whale",
+   "clips": [
+    "Whale.swim",
+    "Whale.sing",
+    "Whale.turn"
+   ],
+   "playing": "Whale.swim",
+   "verts": 2066,
+   "glowVerts": 708
+  },
+  "parts": null
+ },
+ {
+  "name": "Whale.swim-2",
+  "query": "life=Whale&clip=Whale.swim&t=4.20",
+  "life": {
+   "node": "Whale",
+   "clips": [
+    "Whale.swim",
+    "Whale.sing",
+    "Whale.turn"
+   ],
+   "playing": "Whale.swim",
+   "verts": 2066,
+   "glowVerts": 708
+  },
+  "parts": null
+ },
+ {
+  "name": "Whale.sing-1",
+  "query": "life=Whale&clip=Whale.sing&t=1.20",
+  "life": {
+   "node": "Whale",
+   "clips": [
+    "Whale.swim",
+    "Whale.sing",
+    "Whale.turn"
+   ],
+   "playing": "Whale.sing",
+   "verts": 2066,
+   "glowVerts": 708
+  },
+  "parts": null
+ },
+ {
+  "name": "Whale.sing-2",
+  "query": "life=Whale&clip=Whale.sing&t=2.80",
+  "life": {
+   "node": "Whale",
+   "clips": [
+    "Whale.swim",
+    "Whale.sing",
+    "Whale.turn"
+   ],
+   "playing": "Whale.sing",
+   "verts": 2066,
+   "glowVerts": 708
+  },
+  "parts": null
+ },
+ {
+  "name": "Whale.turn-1",
+  "query": "life=Whale&clip=Whale.turn&t=0.35",
+  "life": {
+   "node": "Whale",
+   "clips": [
+    "Whale.swim",
+    "Whale.sing",
+    "Whale.turn"
+   ],
+   "playing": "Whale.turn",
+   "verts": 2066,
+   "glowVerts": 708
+  },
+  "parts": null
+ },
+ {
+  "name": "Whale.turn-2",
+  "query": "life=Whale&clip=Whale.turn&t=0.82",
+  "life": {
+   "node": "Whale",
+   "clips": [
+    "Whale.swim",
+    "Whale.sing",
+    "Whale.turn"
+   ],
+   "playing": "Whale.turn",
+   "verts": 2066,
+   "glowVerts": 708
+  },
+  "parts": null
+ },
+ {
+  "name": "Whale_LOD1",
+  "query": "life=Whale_LOD1",
+  "life": {
+   "node": "Whale_LOD1",
+   "clips": [],
+   "playing": null,
+   "verts": 644,
+   "glowVerts": 176
+  },
+  "parts": null
+ },
+ {
+  "name": "Jelly",
+  "query": "life=Jelly",
+  "life": {
+   "node": "Jelly",
+   "clips": [
+    "Jelly.pulse",
+    "Jelly.startle"
+   ],
+   "playing": null,
+   "verts": 342,
+   "glowVerts": 150
+  },
+  "parts": null
+ },
+ {
+  "name": "Jelly.pulse-1",
+  "query": "life=Jelly&clip=Jelly.pulse&t=0.90",
+  "life": {
+   "node": "Jelly",
+   "clips": [
+    "Jelly.pulse",
+    "Jelly.startle"
+   ],
+   "playing": "Jelly.pulse",
+   "verts": 342,
+   "glowVerts": 150
+  },
+  "parts": null
+ },
+ {
+  "name": "Jelly.pulse-2",
+  "query": "life=Jelly&clip=Jelly.pulse&t=2.10",
+  "life": {
+   "node": "Jelly",
+   "clips": [
+    "Jelly.pulse",
+    "Jelly.startle"
+   ],
+   "playing": "Jelly.pulse",
+   "verts": 342,
+   "glowVerts": 150
+  },
+  "parts": null
+ },
+ {
+  "name": "Jelly.startle-1",
+  "query": "life=Jelly&clip=Jelly.startle&t=0.15",
+  "life": {
+   "node": "Jelly",
+   "clips": [
+    "Jelly.pulse",
+    "Jelly.startle"
+   ],
+   "playing": "Jelly.startle",
+   "verts": 342,
+   "glowVerts": 150
+  },
+  "parts": null
+ },
+ {
+  "name": "Jelly.startle-2",
+  "query": "life=Jelly&clip=Jelly.startle&t=0.35",
+  "life": {
+   "node": "Jelly",
+   "clips": [
+    "Jelly.pulse",
+    "Jelly.startle"
+   ],
+   "playing": "Jelly.startle",
+   "verts": 342,
+   "glowVerts": 150
+  },
+  "parts": null
+ },
+ {
+  "name": "Jelly_LOD1",
+  "query": "life=Jelly_LOD1",
+  "life": {
+   "node": "Jelly_LOD1",
+   "clips": [],
+   "playing": null,
+   "verts": 112,
+   "glowVerts": 8
+  },
+  "parts": null
+ },
+ {
+  "name": "Pip",
+  "query": "life=Pip",
+  "life": {
+   "node": "Pip",
+   "clips": [
+    "Pip.hover",
+    "Pip.peek",
+    "Pip.dash"
+   ],
+   "playing": null,
+   "verts": 362,
+   "glowVerts": 126
+  },
+  "parts": null
+ },
+ {
+  "name": "Pip.hover-1",
+  "query": "life=Pip&clip=Pip.hover&t=0.60",
+  "life": {
+   "node": "Pip",
+   "clips": [
+    "Pip.hover",
+    "Pip.peek",
+    "Pip.dash"
+   ],
+   "playing": "Pip.hover",
+   "verts": 362,
+   "glowVerts": 126
+  },
+  "parts": null
+ },
+ {
+  "name": "Pip.hover-2",
+  "query": "life=Pip&clip=Pip.hover&t=1.40",
+  "life": {
+   "node": "Pip",
+   "clips": [
+    "Pip.hover",
+    "Pip.peek",
+    "Pip.dash"
+   ],
+   "playing": "Pip.hover",
+   "verts": 362,
+   "glowVerts": 126
+  },
+  "parts": null
+ },
+ {
+  "name": "Pip.peek-1",
+  "query": "life=Pip&clip=Pip.peek&t=0.36",
+  "life": {
+   "node": "Pip",
+   "clips": [
+    "Pip.hover",
+    "Pip.peek",
+    "Pip.dash"
+   ],
+   "playing": "Pip.peek",
+   "verts": 362,
+   "glowVerts": 126
+  },
+  "parts": null
+ },
+ {
+  "name": "Pip.peek-2",
+  "query": "life=Pip&clip=Pip.peek&t=0.85",
+  "life": {
+   "node": "Pip",
+   "clips": [
+    "Pip.hover",
+    "Pip.peek",
+    "Pip.dash"
+   ],
+   "playing": "Pip.peek",
+   "verts": 362,
+   "glowVerts": 126
+  },
+  "parts": null
+ },
+ {
+  "name": "Pip.dash-1",
+  "query": "life=Pip&clip=Pip.dash&t=0.13",
+  "life": {
+   "node": "Pip",
+   "clips": [
+    "Pip.hover",
+    "Pip.peek",
+    "Pip.dash"
+   ],
+   "playing": "Pip.dash",
+   "verts": 362,
+   "glowVerts": 126
+  },
+  "parts": null
+ },
+ {
+  "name": "Pip.dash-2",
+  "query": "life=Pip&clip=Pip.dash&t=0.29",
+  "life": {
+   "node": "Pip",
+   "clips": [
+    "Pip.hover",
+    "Pip.peek",
+    "Pip.dash"
+   ],
+   "playing": "Pip.dash",
+   "verts": 362,
+   "glowVerts": 126
+  },
+  "parts": null
+ },
+ {
+  "name": "SurveyDrone",
+  "query": "life=SurveyDrone",
+  "life": {
+   "node": "SurveyDrone",
+   "clips": [
+    "SurveyDrone.scan"
+   ],
+   "playing": null,
+   "verts": 316,
+   "glowVerts": 76
+  },
+  "parts": null
+ },
+ {
+  "name": "SurveyDrone.scan-1",
+  "query": "life=SurveyDrone&clip=SurveyDrone.scan&t=0.60",
+  "life": {
+   "node": "SurveyDrone",
+   "clips": [
+    "SurveyDrone.scan"
+   ],
+   "playing": "SurveyDrone.scan",
+   "verts": 316,
+   "glowVerts": 76
+  },
+  "parts": null
+ },
+ {
+  "name": "SurveyDrone.scan-2",
+  "query": "life=SurveyDrone&clip=SurveyDrone.scan&t=1.40",
+  "life": {
+   "node": "SurveyDrone",
+   "clips": [
+    "SurveyDrone.scan"
+   ],
+   "playing": "SurveyDrone.scan",
+   "verts": 316,
+   "glowVerts": 76
+  },
+  "parts": null
+ },
+ {
+  "name": "SyncShuttle",
+  "query": "life=SyncShuttle",
+  "life": {
+   "node": "SyncShuttle",
+   "clips": [],
+   "playing": null,
+   "verts": 208,
+   "glowVerts": 96
+  },
+  "parts": null
+ },
+ {
+  "name": "LanternFerry",
+  "query": "life=LanternFerry",
+  "life": {
+   "node": "LanternFerry",
+   "clips": [],
+   "playing": null,
+   "verts": 298,
+   "glowVerts": 50
+  },
+  "parts": null
+ },
+ {
+  "name": "RingButler",
+  "query": "life=RingButler",
+  "life": {
+   "node": "RingButler",
+   "clips": [],
+   "playing": null,
+   "verts": 238,
+   "glowVerts": 96
+  },
+  "parts": null
+ },
+ {
+  "name": "LedgerFreighter",
+  "query": "life=LedgerFreighter",
+  "life": {
+   "node": "LedgerFreighter",
+   "clips": [],
+   "playing": null,
+   "verts": 704,
+   "glowVerts": 408
+  },
+  "parts": null
+ },
+ {
+  "name": "ExhibitBuoy",
+  "query": "life=ExhibitBuoy",
+  "life": {
+   "node": "ExhibitBuoy",
+   "clips": [
+    "ExhibitBuoy.turn"
+   ],
+   "playing": null,
+   "verts": 190,
+   "glowVerts": 40
+  },
+  "parts": null
+ },
+ {
+  "name": "ExhibitBuoy.turn-1",
+  "query": "life=ExhibitBuoy&clip=ExhibitBuoy.turn&t=0.90",
+  "life": {
+   "node": "ExhibitBuoy",
+   "clips": [
+    "ExhibitBuoy.turn"
+   ],
+   "playing": "ExhibitBuoy.turn",
+   "verts": 190,
+   "glowVerts": 40
+  },
+  "parts": null
+ },
+ {
+  "name": "ExhibitBuoy.turn-2",
+  "query": "life=ExhibitBuoy&clip=ExhibitBuoy.turn&t=2.10",
+  "life": {
+   "node": "ExhibitBuoy",
+   "clips": [
+    "ExhibitBuoy.turn"
+   ],
+   "playing": "ExhibitBuoy.turn",
+   "verts": 190,
+   "glowVerts": 40
+  },
+  "parts": null
+ },
+ {
+  "name": "PadTug",
+  "query": "life=PadTug",
+  "life": {
+   "node": "PadTug",
+   "clips": [],
+   "playing": null,
+   "verts": 470,
+   "glowVerts": 42
+  },
+  "parts": null
+ },
+ {
+  "name": "RockMiner",
+  "query": "life=RockMiner",
+  "life": {
+   "node": "RockMiner",
+   "clips": [
+    "RockMiner.drill"
+   ],
+   "playing": null,
+   "verts": 358,
+   "glowVerts": 124
+  },
+  "parts": null
+ },
+ {
+  "name": "RockMiner.drill-1",
+  "query": "life=RockMiner&clip=RockMiner.drill&t=0.30",
+  "life": {
+   "node": "RockMiner",
+   "clips": [
+    "RockMiner.drill"
+   ],
+   "playing": "RockMiner.drill",
+   "verts": 358,
+   "glowVerts": 124
+  },
+  "parts": null
+ },
+ {
+  "name": "RockMiner.drill-2",
+  "query": "life=RockMiner&clip=RockMiner.drill&t=0.70",
+  "life": {
+   "node": "RockMiner",
+   "clips": [
+    "RockMiner.drill"
+   ],
+   "playing": "RockMiner.drill",
+   "verts": 358,
+   "glowVerts": 124
+  },
+  "parts": null
+ },
+ {
+  "name": "DockHand",
+  "query": "life=DockHand",
+  "life": {
+   "node": "DockHand",
+   "clips": [
+    "DockHand.wave"
+   ],
+   "playing": null,
+   "verts": 190,
+   "glowVerts": 64
+  },
+  "parts": null
+ },
+ {
+  "name": "DockHand.wave-1",
+  "query": "life=DockHand&clip=DockHand.wave&t=0.47",
+  "life": {
+   "node": "DockHand",
+   "clips": [
+    "DockHand.wave"
+   ],
+   "playing": "DockHand.wave",
+   "verts": 190,
+   "glowVerts": 64
+  },
+  "parts": null
+ },
+ {
+  "name": "DockHand.wave-2",
+  "query": "life=DockHand&clip=DockHand.wave&t=1.11",
+  "life": {
+   "node": "DockHand",
+   "clips": [
+    "DockHand.wave"
+   ],
+   "playing": "DockHand.wave",
+   "verts": 190,
+   "glowVerts": 64
+  },
+  "parts": null
+ },
+ {
+  "name": "inst-Jelly",
+  "query": "life=Jelly&inst=1&accent=%23FF4FD8",
+  "life": {
+   "node": "Jelly",
+   "instanced": true,
+   "tris": 584,
+   "drawCalls": 1
+  },
+  "parts": null
+ },
+ {
+  "name": "inst-Hauler_LOD1",
+  "query": "life=Hauler_LOD1&inst=1",
+  "life": {
+   "node": "Hauler_LOD1",
+   "instanced": true,
+   "tris": 184,
+   "drawCalls": 1
+  },
+  "parts": null
+ },
+ {
+  "name": "inst-SyncShuttle",
+  "query": "life=SyncShuttle&inst=1&accent=%235B8CFF",
+  "life": {
+   "node": "SyncShuttle",
+   "instanced": true,
+   "tris": 396,
+   "drawCalls": 1
+  },
+  "parts": null
+ },
+ {
+  "name": "inst-Scout",
+  "query": "life=Scout&inst=1&accent=%23FFB547",
+  "life": {
+   "node": "Scout",
+   "instanced": true,
+   "tris": 476,
+   "drawCalls": 1
+  },
+  "parts": null
+ },
+ {
+  "name": "iris-std-front",
+  "query": "body=iris&dir=-0.62%2C0.3%2C-1&frame=0.95",
+  "life": null,
+  "parts": null
+ },
+ {
+  "name": "iris-std-rear",
+  "query": "body=iris&dir=0.7%2C0.45%2C1&frame=0.95",
+  "life": null,
+  "parts": null
+ },
+ {
+  "name": "iris-std-top",
+  "query": "body=iris&dir=0.25%2C1%2C0.45&frame=0.95",
+  "life": null,
+  "parts": null
+ },
+ {
+  "name": "iris-a-front",
+  "query": "body=iris&parts=thruster%3Aion-twin%2Cantenna%3Adish%2Cwing%3Adelta%2Ccharm%3Aflag&dir=-0.62%2C0.3%2C-1&frame=0.95",
+  "life": null,
+  "parts": [
+   {
+    "name": "Part_thruster_ion-twin_L",
+    "parent": "ThrusterLMount",
+    "meshes": 3
+   },
+   {
+    "name": "Part_thruster_ion-twin_R",
+    "parent": "ThrusterRMount",
+    "meshes": 3
+   },
+   {
+    "name": "Part_antenna_dish",
+    "parent": "AntennaPivot",
+    "meshes": 3
+   },
+   {
+    "name": "Part_wing_delta_L",
+    "parent": "WingLPivot",
+    "meshes": 2
+   },
+   {
+    "name": "Part_wing_delta_R",
+    "parent": "WingRPivot",
+    "meshes": 2
+   },
+   {
+    "name": "Part_charm_flag",
+    "parent": "CharmMount",
+    "meshes": 3
+   }
+  ]
+ },
+ {
+  "name": "iris-a-rear",
+  "query": "body=iris&parts=thruster%3Aion-twin%2Cantenna%3Adish%2Cwing%3Adelta%2Ccharm%3Aflag&dir=0.7%2C0.45%2C1&frame=0.95",
+  "life": null,
+  "parts": [
+   {
+    "name": "Part_thruster_ion-twin_L",
+    "parent": "ThrusterLMount",
+    "meshes": 3
+   },
+   {
+    "name": "Part_thruster_ion-twin_R",
+    "parent": "ThrusterRMount",
+    "meshes": 3
+   },
+   {
+    "name": "Part_antenna_dish",
+    "parent": "AntennaPivot",
+    "meshes": 3
+   },
+   {
+    "name": "Part_wing_delta_L",
+    "parent": "WingLPivot",
+    "meshes": 2
+   },
+   {
+    "name": "Part_wing_delta_R",
+    "parent": "WingRPivot",
+    "meshes": 2
+   },
+   {
+    "name": "Part_charm_flag",
+    "parent": "CharmMount",
+    "meshes": 3
+   }
+  ]
+ },
+ {
+  "name": "iris-a-top",
+  "query": "body=iris&parts=thruster%3Aion-twin%2Cantenna%3Adish%2Cwing%3Adelta%2Ccharm%3Aflag&dir=0.25%2C1%2C0.45&frame=0.95",
+  "life": null,
+  "parts": [
+   {
+    "name": "Part_thruster_ion-twin_L",
+    "parent": "ThrusterLMount",
+    "meshes": 3
+   },
+   {
+    "name": "Part_thruster_ion-twin_R",
+    "parent": "ThrusterRMount",
+    "meshes": 3
+   },
+   {
+    "name": "Part_antenna_dish",
+    "parent": "AntennaPivot",
+    "meshes": 3
+   },
+   {
+    "name": "Part_wing_delta_L",
+    "parent": "WingLPivot",
+    "meshes": 2
+   },
+   {
+    "name": "Part_wing_delta_R",
+    "parent": "WingRPivot",
+    "meshes": 2
+   },
+   {
+    "name": "Part_charm_flag",
+    "parent": "CharmMount",
+    "meshes": 3
+   }
+  ]
+ },
+ {
+  "name": "iris-b-front",
+  "query": "body=iris&parts=thruster%3Aramjet%2Cantenna%3Atwin-whip%2Cwing%3Asolar%2Ccharm%3Apip&dir=-0.62%2C0.3%2C-1&frame=0.95",
+  "life": null,
+  "parts": [
+   {
+    "name": "Part_thruster_ramjet_L",
+    "parent": "ThrusterLMount",
+    "meshes": 3
+   },
+   {
+    "name": "Part_thruster_ramjet_R",
+    "parent": "ThrusterRMount",
+    "meshes": 3
+   },
+   {
+    "name": "Part_antenna_twin-whip",
+    "parent": "AntennaPivot",
+    "meshes": 3
+   },
+   {
+    "name": "Part_wing_solar_L",
+    "parent": "WingLPivot",
+    "meshes": 3
+   },
+   {
+    "name": "Part_wing_solar_R",
+    "parent": "WingRPivot",
+    "meshes": 3
+   },
+   {
+    "name": "Part_charm_pip",
+    "parent": "CharmMount",
+    "meshes": 3
+   }
+  ]
+ },
+ {
+  "name": "iris-b-rear",
+  "query": "body=iris&parts=thruster%3Aramjet%2Cantenna%3Atwin-whip%2Cwing%3Asolar%2Ccharm%3Apip&dir=0.7%2C0.45%2C1&frame=0.95",
+  "life": null,
+  "parts": [
+   {
+    "name": "Part_thruster_ramjet_L",
+    "parent": "ThrusterLMount",
+    "meshes": 3
+   },
+   {
+    "name": "Part_thruster_ramjet_R",
+    "parent": "ThrusterRMount",
+    "meshes": 3
+   },
+   {
+    "name": "Part_antenna_twin-whip",
+    "parent": "AntennaPivot",
+    "meshes": 3
+   },
+   {
+    "name": "Part_wing_solar_L",
+    "parent": "WingLPivot",
+    "meshes": 3
+   },
+   {
+    "name": "Part_wing_solar_R",
+    "parent": "WingRPivot",
+    "meshes": 3
+   },
+   {
+    "name": "Part_charm_pip",
+    "parent": "CharmMount",
+    "meshes": 3
+   }
+  ]
+ },
+ {
+  "name": "iris-b-top",
+  "query": "body=iris&parts=thruster%3Aramjet%2Cantenna%3Atwin-whip%2Cwing%3Asolar%2Ccharm%3Apip&dir=0.25%2C1%2C0.45&frame=0.95",
+  "life": null,
+  "parts": [
+   {
+    "name": "Part_thruster_ramjet_L",
+    "parent": "ThrusterLMount",
+    "meshes": 3
+   },
+   {
+    "name": "Part_thruster_ramjet_R",
+    "parent": "ThrusterRMount",
+    "meshes": 3
+   },
+   {
+    "name": "Part_antenna_twin-whip",
+    "parent": "AntennaPivot",
+    "meshes": 3
+   },
+   {
+    "name": "Part_wing_solar_L",
+    "parent": "WingLPivot",
+    "meshes": 3
+   },
+   {
+    "name": "Part_wing_solar_R",
+    "parent": "WingRPivot",
+    "meshes": 3
+   },
+   {
+    "name": "Part_charm_pip",
+    "parent": "CharmMount",
+    "meshes": 3
+   }
+  ]
+ },
+ {
+  "name": "iris-c-front",
+  "query": "body=iris&parts=thruster%3Awarp-coil%2Cantenna%3Ahalo%2Cwing%3Afin%2Ccharm%3Acrown&dir=-0.62%2C0.3%2C-1&frame=0.95",
+  "life": null,
+  "parts": [
+   {
+    "name": "Part_thruster_warp-coil_L",
+    "parent": "ThrusterLMount",
+    "meshes": 3
+   },
+   {
+    "name": "Part_thruster_warp-coil_R",
+    "parent": "ThrusterRMount",
+    "meshes": 3
+   },
+   {
+    "name": "Part_antenna_halo",
+    "parent": "AntennaPivot",
+    "meshes": 1
+   },
+   {
+    "name": "Part_wing_fin_L",
+    "parent": "WingLPivot",
+    "meshes": 2
+   },
+   {
+    "name": "Part_wing_fin_R",
+    "parent": "WingRPivot",
+    "meshes": 2
+   },
+   {
+    "name": "Part_charm_crown",
+    "parent": "CharmMount",
+    "meshes": 2
+   }
+  ]
+ },
+ {
+  "name": "iris-c-rear",
+  "query": "body=iris&parts=thruster%3Awarp-coil%2Cantenna%3Ahalo%2Cwing%3Afin%2Ccharm%3Acrown&dir=0.7%2C0.45%2C1&frame=0.95",
+  "life": null,
+  "parts": [
+   {
+    "name": "Part_thruster_warp-coil_L",
+    "parent": "ThrusterLMount",
+    "meshes": 3
+   },
+   {
+    "name": "Part_thruster_warp-coil_R",
+    "parent": "ThrusterRMount",
+    "meshes": 3
+   },
+   {
+    "name": "Part_antenna_halo",
+    "parent": "AntennaPivot",
+    "meshes": 1
+   },
+   {
+    "name": "Part_wing_fin_L",
+    "parent": "WingLPivot",
+    "meshes": 2
+   },
+   {
+    "name": "Part_wing_fin_R",
+    "parent": "WingRPivot",
+    "meshes": 2
+   },
+   {
+    "name": "Part_charm_crown",
+    "parent": "CharmMount",
+    "meshes": 2
+   }
+  ]
+ },
+ {
+  "name": "iris-c-top",
+  "query": "body=iris&parts=thruster%3Awarp-coil%2Cantenna%3Ahalo%2Cwing%3Afin%2Ccharm%3Acrown&dir=0.25%2C1%2C0.45&frame=0.95",
+  "life": null,
+  "parts": [
+   {
+    "name": "Part_thruster_warp-coil_L",
+    "parent": "ThrusterLMount",
+    "meshes": 3
+   },
+   {
+    "name": "Part_thruster_warp-coil_R",
+    "parent": "ThrusterRMount",
+    "meshes": 3
+   },
+   {
+    "name": "Part_antenna_halo",
+    "parent": "AntennaPivot",
+    "meshes": 1
+   },
+   {
+    "name": "Part_wing_fin_L",
+    "parent": "WingLPivot",
+    "meshes": 2
+   },
+   {
+    "name": "Part_wing_fin_R",
+    "parent": "WingRPivot",
+    "meshes": 2
+   },
+   {
+    "name": "Part_charm_crown",
+    "parent": "CharmMount",
+    "meshes": 2
+   }
+  ]
+ },
+ {
+  "name": "iris-c-cruise",
+  "query": "body=iris&parts=thruster%3Awarp-coil%2Cantenna%3Ahalo%2Cwing%3Afin%2Ccharm%3Acrown&clip=cruise&dir=0.7%2C0.45%2C1&frame=0.95",
+  "life": null,
+  "parts": [
+   {
+    "name": "Part_thruster_warp-coil_L",
+    "parent": "ThrusterLMount",
+    "meshes": 3
+   },
+   {
+    "name": "Part_thruster_warp-coil_R",
+    "parent": "ThrusterRMount",
+    "meshes": 3
+   },
+   {
+    "name": "Part_antenna_halo",
+    "parent": "AntennaPivot",
+    "meshes": 1
+   },
+   {
+    "name": "Part_wing_fin_L",
+    "parent": "WingLPivot",
+    "meshes": 2
+   },
+   {
+    "name": "Part_wing_fin_R",
+    "parent": "WingRPivot",
+    "meshes": 2
+   },
+   {
+    "name": "Part_charm_crown",
+    "parent": "CharmMount",
+    "meshes": 2
+   }
+  ]
+ },
+ {
+  "name": "iris-c-boost",
+  "query": "body=iris&parts=thruster%3Awarp-coil%2Cantenna%3Ahalo%2Cwing%3Afin%2Ccharm%3Acrown&clip=boost&dir=0.7%2C0.45%2C1&frame=0.95",
+  "life": null,
+  "parts": [
+   {
+    "name": "Part_thruster_warp-coil_L",
+    "parent": "ThrusterLMount",
+    "meshes": 3
+   },
+   {
+    "name": "Part_thruster_warp-coil_R",
+    "parent": "ThrusterRMount",
+    "meshes": 3
+   },
+   {
+    "name": "Part_antenna_halo",
+    "parent": "AntennaPivot",
+    "meshes": 1
+   },
+   {
+    "name": "Part_wing_fin_L",
+    "parent": "WingLPivot",
+    "meshes": 2
+   },
+   {
+    "name": "Part_wing_fin_R",
+    "parent": "WingRPivot",
+    "meshes": 2
+   },
+   {
+    "name": "Part_charm_crown",
+    "parent": "CharmMount",
+    "meshes": 2
+   }
+  ]
+ },
+ {
+  "name": "iris-c-dock",
+  "query": "body=iris&parts=thruster%3Awarp-coil%2Cantenna%3Ahalo%2Cwing%3Afin%2Ccharm%3Acrown&clip=dock&dir=0.7%2C0.45%2C1&frame=0.95",
+  "life": null,
+  "parts": [
+   {
+    "name": "Part_thruster_warp-coil_L",
+    "parent": "ThrusterLMount",
+    "meshes": 3
+   },
+   {
+    "name": "Part_thruster_warp-coil_R",
+    "parent": "ThrusterRMount",
+    "meshes": 3
+   },
+   {
+    "name": "Part_antenna_halo",
+    "parent": "AntennaPivot",
+    "meshes": 1
+   },
+   {
+    "name": "Part_wing_fin_L",
+    "parent": "WingLPivot",
+    "meshes": 2
+   },
+   {
+    "name": "Part_wing_fin_R",
+    "parent": "WingRPivot",
+    "meshes": 2
+   },
+   {
+    "name": "Part_charm_crown",
+    "parent": "CharmMount",
+    "meshes": 2
+   }
+  ]
+ }
+]

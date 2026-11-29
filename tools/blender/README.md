@@ -6,6 +6,9 @@
 bash tools/blender/build.sh            # Blender headless 產 glb → Meshopt 壓縮 → public/models/，最後跑 check
 bash tools/blender/build.sh iris       # 只做 IRIS
 bash tools/blender/build.sh bodies     # 只做網格天體
+bash tools/blender/build.sh life       # 只做生態資產（MW-20）：ships／creatures／locals／iris-parts → public/models/life/，並更新 src/assets3d/life/manifest.ts
+node tools/blender/life/cards.mjs [kind…]      # 收集冊圖 public/models/life/cards/<kind>.webp ×19（256²、透明底、≤10KB）
+node tools/blender/life/cards.mjs --shots <資料夾>   # 驗收用截圖：每個節點／clip／LOD／instancing／IRIS 掛零件
 node tools/blender/check.mjs           # 檢查大小上限、IRIS 節點／clip／獨立材質、Meshopt、海報圖
 cd tools/capture && npm install        # （一次）海報與冒煙腳本借用 MW-2 的 playwright
 node tools/blender/posters/render.mjs [id…]    # 海報圖 public/models/posters/<BodyId>.webp（1024²、透明底）
@@ -19,6 +22,10 @@ node tools/blender/posters/smoke.mjs [輸出資料夾] [tier]   # 在真正的�
 | `common.py` | 共用：bmesh 基本形、材質、動畫 clip（每個 clip 一條同名 NLA 軌）、匯出 |
 | `iris.py` | `public/models/guide/iris.glb`：導引探測器，clip `idle`／`cruise`／`boost`／`scan`／`dock` |
 | `bodies.py` | `public/models/bodies/{launchpad,beacon,signal-station,asteroids}.glb` |
+| `life/kit.py` | 生態資產的共用積木：`Model`（根節點＋Rig＋樞紐，同一個樞紐底下的幾何自動合併）、`paint`／`mark`（頂點色）、`Anim` |
+| `life/ships.py`／`creatures.py`／`locals.py` | `public/models/life/{ships,creatures,locals}.glb`：16 種居民＋6 個 `_LOD1`，clip 名稱 `<Node>.<clip>` |
+| `life/parts.py` | `public/models/life/iris-parts.glb`：12 個 IRIS 零件（18 個節點），以掛點的 local 原點建模 |
+| `life/cards.mjs` | 收集冊圖與驗收截圖（Playwright 開 `src/assets3d/dev/posters.html?life=…`） |
 | `build.sh` | 產生＋壓縮（`resample` → `weld` → `meshopt`；**不 join、不 dedup**） |
 | `check.mjs` | 規格檢查（不用任何套件，直接讀 glb 的 JSON） |
 
@@ -31,3 +38,19 @@ node tools/blender/posters/smoke.mjs [輸出資料夾] [tier]   # 在真正的�
 - 引擎分開調 emissive 的零件各自一份材質；數值故意差一點，避免之後有人加 `dedup` 被合併。
 - 場景沒有環境貼圖：metallic 高的材質會變黑，所以都壓在 0.3 以下。
 - 材質名稱以 `Glow` 開頭的是發光件，`src/assets3d/lib/kit.tsx` 的 `useBodyModel` 會把 emissive 換成該區的強調色。
+
+## 生態資產（MW-20，`life/`）要知道
+
+規格 `docs/redesign/LIFE.md` §3；程式端的用法寫在 `src/assets3d/life/index.ts` 的檔頭。
+
+- **居民只有兩個材質 `Life`／`LifeGlass`，顏色全部在頂點色**：`COLOR_0.rgb`＝底色，`a＝0` 的是發光件（rgb 是預設發光色）。
+  原因是大小：一個 pack 有十幾個居民、每個又分好幾個會動的零件，glb 的 JSON 每多一個網格／材質就多 1KB 以上，
+  照 IRIS 那樣逐件分 `Hull`／`Glow*` 材質會超過 LIFE.md §3.1 的上限（ships 第一版 149KB／上限 110）。
+  程式端用 `lifeMaterial()` 把遮罩變成 emissive 並換成區域強調色。LIFE.md §3.2 寫的 `GlowSpots`／`GlowRim`…這些具名材質**沒有做**；
+  要單獨控制的發光件改成獨立的網格（例：星鯨腹部斑點 `Whale_Spots1…6`，由頭到尾）。
+- IRIS 的零件（`parts.py`）不走上面那套：照 IRIS 本體用具名材質（塗裝與發光色要照名字換）。
+- 根節點（`Hauler`、`Whale`…）是空節點、**不上動畫**；clip 動 `<Node>_Rig` 與樞紐。`check.mjs` 會擋。
+- 生態 pack 用 `meshopt --level high`，動畫不保留「固定值的軌」（clip 只寫真的會動的樞紐）——這兩點跟 IRIS 不同，都是為了大小。
+- 塗頂點色用 `s = mark(bm)` → 加形狀 → `paint(bm, s, 顏色)`。不要用 `bm.faces[n:]` 切新加的面：bmesh 的面不照建立順序排。
+- `src/assets3d/dev/posters.html` 要留著 `<!--hero-static-->`：`vite.config.ts` 的 hero-static-html 會轉換每一個 HTML，沒有標記就 500。
+- 改了模型：`bash tools/blender/build.sh life`（會重寫 manifest）→ `node tools/blender/life/cards.mjs` → `npx vitest run src/assets3d/life`。
