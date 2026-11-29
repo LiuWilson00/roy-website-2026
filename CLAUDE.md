@@ -41,6 +41,7 @@ npm run resume         # 履歷 HTML（讀 src/data/resume.json）
 - 每幀更新的值（捲動進度、滑鼠、proximity）走 ref／訂閱／直接改 DOM，不進 React state。
 - 四級 tier（`high`／`mid`／`low`／`static`）：`static`（reduced-motion、無 WebGL2、Save-Data）不載 three，內容必須照樣完整。
 - GSAP 是唯一的動畫引擎，從 `src/engine/gsap.ts` 拿；時長／easing 用 `motion` 常數。
+- Hero 的靜態 HTML（MW-9）：`src/sectors/launch/staticHtml.ts` 在 build 時把 launch 區的 DOM 寫進 index.html，React 接手時不重播文字。改 `src/sectors/launch/index.tsx` 的 JSX（或 Hero 文案的結構）要一起改 staticHtml.ts，`staticHtml.test.ts` 會比對兩邊；入口 JS 會等靜態 Hero 被記成 LCP 才載（`vite.config.ts` 的 `deferEntryUntilPaint`）。
 - 檔名注意：`src/engine/voyage.ts`（控制器）與 `VoyageRoot.tsx`（元件）——macOS 檔名不分大小寫，不要再建只差大小寫的檔。
 
 ## Tech Stack

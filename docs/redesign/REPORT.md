@@ -7,7 +7,7 @@
 
 - **可以看了**：七個區域從頭滑到尾都能動，桌機、手機（模擬）、減少動態三種版本都完整，中英文都有。
 - **還不能直接上線的原因只有內容**：`content-todo.md` 有 9 個要你拍板的決定（公司名稱、能不能列名、HypeLink 要不要換掉…），見 §5。不回答也能上線，現在的寫法都是保守的。
-- **沒達標的效能預算一項**：手機 Lighthouse 效能 73–78（目標 80）、手機 LCP 約 3 秒（預算 2.5 秒）。桌機 99–100。原因與後續見 §4、§6。
+- **效能預算**：MW-9 之後手機 Lighthouse 效能 81–84（目標 80）、手機 LCP 1.66 秒（預算 2.5 秒）。桌機 100。見 §4。
 
 ## 2. Preview 與展示
 
@@ -57,13 +57,13 @@
 
 | 項目 | 預算 | 實測 | |
 |---|---|---|---|
-| Lighthouse 手機 Performance | ≥ 80 | **73–78**（兩次） | ✗ |
+| Lighthouse 手機 Performance | ≥ 80 | 81–84（MW-9 後三次；之前 73–78） | ✓ |
 | Lighthouse 手機 Accessibility／Best Practices／SEO | ≥ 95／—／≥ 95 | 98／100／100 | ✓ |
-| Lighthouse 桌機 Performance／Accessibility／BP／SEO | — | 99–100／98／100／100 | ✓ |
-| LCP 桌機 | ≤ 1.8s | 0.65s | ✓ |
-| LCP 手機 | ≤ 2.5s | **2.9–3.1s** | ✗ |
+| Lighthouse 桌機 Performance／Accessibility／BP／SEO | — | 100／98／100／100 | ✓ |
+| LCP 桌機 | ≤ 1.8s | 0.37–0.41s | ✓ |
+| LCP 手機 | ≤ 2.5s | 1.66s（之前 2.9–3.1s） | ✓ |
 | CLS | ≤ 0.05 | 手機 0、桌機 0.004 | ✓ |
-| TBT（代替 INP，實驗室量不到 INP） | — | 手機 0.6–0.75s、桌機 0.06s | — |
+| TBT（代替 INP，實驗室量不到 INP） | — | 手機 0.58–0.73s、桌機 0.07s | — |
 | 首屏 JS（入口 chunk，gz） | ≤ 160 KB | 155.3 KB | ✓ |
 | 　緊接著非同步載的：其餘六區 DOM＋作品摘要 | — | 13.8＋10.9 KB | — |
 | 3D chunk（gz） | ≤ 280 KB | 249 KB（＋glb 載入器 21 KB） | ✓ |
@@ -74,7 +74,7 @@
 | case study 內容（打開才載，gz） | — | 54.6 KB（27 個案例的全文與素材清單） | — |
 | 幀率（high 60／mid ≥ 50／low ≥ 30） | | **沒量**：需要實體裝置 | — |
 
-手機沒達標的原因：LCP 的元素是 Hero 副標，85% 的時間在等 JS 跑完才畫第一個字（這是純前端渲染的結構問題，不是檔案太大）。要過 2.5 秒得把 Hero 的字預先輸出在 HTML 裡，已開 MW-9。
+手機 LCP 原本 85% 的時間在等 JS 跑完才畫第一個字（純前端渲染的結構問題）。MW-9 把 Hero 的字在 build 時寫進 index.html（`src/sectors/launch/staticHtml.ts`＋`vite.config.ts`），入口 JS 等靜態 Hero 被瀏覽器記成 LCP 之後才下載、執行，React 接手時不重播文字進場。MW-9 的量測是在機器負載很高（load 16–32）的時候跑的，數字偏保守。
 
 行為檢查（`node tools/perf/checks.mjs`，結果在 `docs/redesign/report/checks.json`）15 項全過：英文版沒有殘留中文、切語言會換 `<html lang>`／title／description、Tab 順序與 focus 外框、數字鍵跳區、Enter 開案例／Esc 關、reduced-motion 不載 three、27 個案例在手機寬度都開得起來且圖片都有 alt 與寬高、SEO 靜態檔齊全。四組巡迴截圖 console 都沒有錯。
 
@@ -94,7 +94,6 @@
 
 | 問題 | 影響 | 後續 |
 |---|---|---|
-| 手機 Lighthouse 效能 73–78、LCP 約 3 秒 | 慢網路的手機首屏晚約半秒 | MW-9 |
 | 螢幕閱讀器在一般模式只讀得到目前這一站（沒輪到的區域是 `visibility: hidden`）；Lighthouse 因此報一條 heading-order | 讀屏使用者要開「減少動態」才有完整頁面 | MW-10 |
 | 沒在實體手機、Safari、Firefox 上看過；幀率沒量 | 不確定 iOS Safari 的 blur、網址列伸縮、低階機降級是否正常 | MW-11（要你拿手機操作） |
 | 手機的經歷區：航標在畫面中央被面板蓋住，只看得到航跡線；不是垂直時間軸 | 手機這一區的 3D 比較弱 | 要改引擎的手機相機，沒排 |

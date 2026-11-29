@@ -57,12 +57,14 @@
         </p>
       </div>
     </noscript>
-    <!-- 開機畫面：JS 還沒跑完前先有東西（React 掛上後整塊換掉） -->
+    <!-- 開機畫面：inline script 沒跑時的後備（正常會被 Hero 靜態 HTML 換掉；React 掛上後整塊換掉） -->
     <div id="root">
       <p style="position: fixed; left: clamp(24px, 6vw, 96px); bottom: 24px; margin: 0; font: 12px/1.4 ui-monospace, Menlo, monospace; letter-spacing: 0.12em; color: #9aa6bc">
         ROY.DEV <span style="color: #3de8ff">//</span> PREPARING VOYAGE…
       </p>
     </div>
+    <!-- MW-9：build 時換成 Hero 的靜態 HTML（vite.config.ts heroStaticHtml；依 localStorage 選中／英） -->
+    <!--hero-static-->
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
