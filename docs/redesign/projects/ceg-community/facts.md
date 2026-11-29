@@ -1,0 +1,62 @@
+# 全社區（slug: ceg-community）
+
+> 來源：`~/CEG-Community`（已確認就是「全社區」：`CEG-web/README.md` 標題「CEG-web — 全社區住戶前端」、`docs/prd_v1.md` 標題「『全社區』APP 產品需求規格書」）。
+> 擷取版本：CEG-web `67dace6`（2026-11-28，已 `git pull`，與 origin/main 同步）、CEG-app `f5f2d2d`（2026-10-11）。副本在 `worktrees/_sources/CEG-web`、`_sources/CEG-app`，原 repo 沒動。`~/CEG-private` 沒讀。
+
+- 一句話：社區管理／住戶服務平台「全社區」的**住戶端 App**——公告、包裹、管理費、公設預約、報修、訪客、瓦斯抄表、巡邏、雲端對講機全在一支 App 裡，取代紙本與櫃台口頭通知。
+- 給誰用：整個產品串四種角色——系統管理員（平台營運方）、管委會／總幹事、物業人員（警衛、秘書）、住戶（戶長與家屬／租客）（`docs/prd_v1.md` §2）。**使用者做的這一塊是給住戶用的 App**；管委會與物業用的是另一套管理後台（網頁版，不在這個 repo）。
+- 問題：傳統社區靠紙本與櫃台作業，效率低；PRD 開宗明義「解決傳統紙本作業效率低落問題……實現無紙化管理、即時通知」「能夠節省人力是最重要的」（`docs/prd_v1.md` §1）。住戶端要解的是：包裹到了不知道、管理費繳了沒對帳、公設要到櫃台登記、公告貼在電梯沒人看。
+- 我的角色與負責範圍：**住戶端前端主力（Web＋App 殼）**（推斷，待確認職稱）。
+  - CEG-web（住戶端 Next.js）：304 個 commit 裡 `LiuWilson00` 287 個、另一位協作者 17 個（`git shortlog -sne HEAD`，副本 `_sources/CEG-web`）。
+  - CEG-app（Expo WebView 殼）：38 個 commit 裡 `LiuWilson00` 28 個、另一位 10 個（同上指令，`_sources/CEG-app`）。
+  - 本機 docs repo（API 規格比對、Figma 對齊、QA、code review 紀錄）295 個 commit 全是 `LiuWilson00`（`git -C ~/CEG-Community/docs shortlog -sne HEAD`）。
+  - 範圍：住戶端全部頁面、API 串接層（mock → 真實後端逐條切換）、登入與 token refresh、WebView bridge（推播、相機、狀態列、safe-area）、雲端對講機的 WebRTC／signaling 前端、App 殼的版號與上架打包流程、CI。
+  - **不是**使用者做的：後端 API、管理後台（PRD 與 `docs/frontend-design.md` 提到 admin 是獨立 repo；本機沒有這個 repo，skill 文件也寫「只負責住戶 APP 前端，不產出 Admin 後台任務」）。
+  - 接案身分：GitHub remote 是 `BearDBT/CEG-web`、`BearDBT/CEG-app`，repo 內 agent 設定寫「熊熊團隊」（`.agents/skills/*/SKILL.md`）→ 是「熊熊幹大事」夥伴的案子（推斷，待確認對外怎麼稱呼這層關係）。
+- 團隊規模：前端這兩個 repo 的 git 作者 2 人（出處同上）；後端、後台、設計、PM 另有其人，人數**待確認**。
+- 時間：2026-04 起（CEG-web 與 CEG-app 第一個 commit 都是 2026-04-07）～進行中（CEG-web 最新 commit 2026-11-28）。出處：`git log --format=%ad --date=short | sort | sed -n '1p;$p'`。PRD v1.0 日期 2026-01-09（`docs/prd_v1.md`），使用者何時加入**待確認**。
+- 技術棧：
+  - 住戶端 Web：Next.js 16（App Router、Turbopack、`output: standalone`）、React 19、TypeScript、Tailwind CSS v4、TanStack Query 5、MSW 2（mock）、Vitest、ESLint＋husky＋lint-staged、Firebase JS SDK、`@zxing`（條碼掃描）、`qrcode.react`（`CEG-web/package.json`）。
+  - App 殼：Expo SDK 54、React Native 0.81、react-native-webview、`@react-native-firebase/messaging`（FCM 推播）、expo-camera／image-picker／local-authentication／secure-store／notifications（`CEG-app/package.json`）。
+  - 部署：Web 在 Zeabur，push `main` 自動部署；Docker `node:22-alpine`；GitHub Actions CI（typecheck → lint → test → build）（`CEG-web/README.md`、`.github/workflows/ci.yml`）。
+- 架構重點：
+  - **WebView 殼＋Web 本體**：畫面全部是 mobile-first 的 Next.js（設計稿 393×852），Expo 殼只負責原生能力，兩邊用 bridge 訊息溝通（`OPEN_URL`、`SET_STATUS_BAR`、推播 token、safe-area）（`CEG-web/README.md`「目錄」、`src/lib/native/`）。好處：改畫面不用重新送審。
+  - **mock → 真實後端逐條切換**：後端還沒好時前端先用 MSW 把所有頁面做完；`src/lib/api/routing.ts` 一張路由表決定每條 API 走 mock 還是真後端，加一行就切過去、註解掉就切回來，apiClient 不用改（`docs/mock-api-design.md`、`routing.ts` 檔頭）。
+  - **adapter 層吸收後端格式漂移**：各模組在 `src/lib/api/*.ts` 做 envelope unwrap、snake/camel 轉換、enum 攤平，頁面與型別不用跟著後端改（例 `fees.ts`、`parcels.ts` 的 normalize）。
+  - **同源 rewrite 避開 CORS**：`/external-api/*` 由 Next rewrite 轉到後端；發簡訊的 endpoint 例外改瀏覽器直連，讓後端 rate limit 看得到使用者真實 IP（`next.config.ts`、`routing.ts` 的 `direct`）。
+  - **401 自動 refresh**：同時多個 401 只打一次 refresh；結果分三態（換到新 token 重送／被拒才清 token／網路不通不清 token），避免手機網路一抖就被登出（`src/lib/api/client.ts`）。
+  - **冷啟動秒開**：user 快照存本機，先畫殼再背景重抓 `/auth/me`（`src/lib/auth/auth-provider.tsx`）。
+  - **雲端對講機**：REST 編排通話生命週期＋WebSocket signaling＋WebRTC，含背景喚醒／未接來電（`src/lib/intercom/`、`docs/architecture/2026-09-02-cloud-intercom-background-call`）。
+- 規模數字：
+  - 43 個頁面路由 —— `find src/app -name page.tsx | wc -l`（CEG-web `67dace6`）。
+  - 80 條 API 路由已接真實後端 —— `grep -c "^  { pattern" src/lib/api/routing.ts` = 80；README 也寫「80 條路由已全接真後端」。
+  - 住戶端（`/app/*`）後端 API 82 支（全系統 307 個 path、381 支 operation）—— 數 `~/CEG-Community/docs/api_actual/openapi.json` 的 paths（這是後端的規模，不是使用者寫的）。
+  - 約 3.9 萬行 TypeScript／TSX —— `git ls-files 'src/**/*.ts' 'src/**/*.tsx' | xargs cat | wc -l` = 38,959（含測試與 mock）。
+  - 16 個單元測試檔 —— `git ls-files 'src/**/*.test.ts' 'src/**/*.test.tsx' | wc -l`。
+  - 17 組 MSW mock handler —— `ls src/mocks/handlers | wc -l`。
+  - commit 數：CEG-web 304、CEG-app 38 —— `git rev-list --count HEAD`。
+  - App 版本 1.0.3、build 13 —— `CEG-app/app.json`。
+  - 社區數、住戶數、下載數、DAU：**待確認**（repo 裡查不到）。
+- 亮點功能（住戶端模組，出處 `src/app/` 路由與社區頁卡片）：
+  - 社區公告（置頂、標籤、附件）、通知中心（批次已讀／刪除、點通知深連結到對應單據）
+  - 我的包裹（待領／已領／待退／已退、領取條碼、申請退貨）
+  - 繳費中心（各期管理費、匯款帳號、回報末五碼對帳）
+  - 公設預約（點數制、逐日可預約時段、取消）
+  - 即時通報／報修（照片上傳、進度追蹤）、訪客登記（預約＋現場掃 QR 免登入登記）
+  - 瓦斯抄表（拍照回報、歷史紀錄）、社區規約（電子簽署）、巡邏紀錄、特約商家
+  - 雲端對講機（WebRTC 通話、通話紀錄）
+  - 帳號：簡訊註冊／開通碼、忘記密碼、多社區多戶切換、家庭成員管理、推播設定
+- 是否已上線：Web 有正式站並自動部署（`CEG-web/README.md`：「正式站：community.ceg.com.tw（Zeabur，push 到 main 自動部署）」），App 有 TestFlight／Google Play 上傳流程且已到 build 13（`CEG-app/README.md`、`app.json`）。**App 是否已在商店公開上架、是否已有真實社區在用：待確認**。
+- 素材清單：（對應 `src/content/media/ceg-community.ts`）
+  - `home` 01-home.webp（手機）首頁——封面
+  - `community-hub` 02-community-hub.webp（手機）社區功能總覽
+  - `parcels` 03-parcels.webp（手機）我的包裹
+  - `fees` 04-fees.webp（手機）繳費中心
+  - `announcements` 05-announcements.webp（手機）社區公告
+  - `notifications` 06-notifications.webp（手機）通知中心
+  - `flow-tour` 07-flow-tour.mp4＋poster（1600×1000，四個手機畫面並排，10 秒）
+  - 全部是本機 dev server＋假資料（虛構社區「青禾苑」、住戶「林雅婷」、A棟 12樓之3）；沒有登入任何真帳號、沒有連正式後端。
+  - **沒有管理後台畫面**：後台不是使用者做的、本機也沒有那個 repo。原本想要的「後台 2–4 張網頁」做不到，也不該放。
+- 需要插圖：否（手機截圖夠用）。但沒有橫式畫面，case study 若需要橫圖就靠主題插圖與架構圖——brief 寫在 media 檔的 `illustrationBrief`（等角社區樓棟＋手機線框＋包裹／公告／繳費／對講／訪客五條資料流；架構圖畫 Expo 殼包 Next.js Web、bridge、REST＋WebSocket/WebRTC）。
+- 可公開程度：**masked**。接案客戶的產品、使用者是透過夥伴團隊參與；產品名「全社區」本身是對外的 App 名稱可以寫，但不放連結、不提客戶公司名與夥伴團隊的 GitHub 組織名；畫面只用這批 demo 資料。若使用者確認客戶同意，可升 public（正式站與商店連結**待確認**）。
+- 建議 tier：**featured**（幾乎一人完成的完整住戶端、模組多、有 WebView 殼／API 切換／WebRTC 對講這些可講的架構點；星球「聚落行星」#FFB547）。文案要寫清楚是「住戶端 App」，不要寫成整個平台含後台都是自己做的。

@@ -1,0 +1,32 @@
+# key-man（slug: key-man）
+- 一句話：讓 AI 助理（Ghost、Claude、Codex…）透過 MCP 在使用者電腦上把客戶單據打進 ERP 的桌面 RPA 工具；寫進 ERP 前一定先問人。（出處：`key-man/README.md` 首段）
+- 給誰用：還在用傳統桌面 ERP、每天要人工把詢價單／採購單／訂購單打進系統的製造業內勤與業務助理（推斷自 `docs/features/KEY-24_e2e/demo/script.md` 的展示對象與測試題庫；目標客群待確認）。
+- 問題：打單能力原本綁在 Kame Taro 桌面程式裡、只能由人操作，外部 AI agent 叫不到；而且依賴常駐的 Python sidecar。需要拆成獨立、單一程式、任何 agent 都能經 MCP 呼叫的產品。（出處：`docs/features/KEY-1_bootstrap/requirement.md` §1、§2.1）
+- 我的角色與負責範圍：主要開發者（幾乎唯一作者）。`git shortlog -sne HEAD`：LiuWilson00 727＋royliu1992 161（同一人的兩個身分，推斷，待確認）＝888／889 commits，另 1 筆 Lylianna。從規格分析、架構（Rust 核心＋Tauri 2＋agent-desktop 原生層）、MCP 工具、流程引擎、測試 ERP 與題庫、e2e、到 Windows／macOS 打包發版都在這個 repo 裡。開發流程是「一張票一個 spec 資料夾」的 spec-driven＋AI 協作（`docs/tickets/` 218 個檔、`docs/features/` 173 個資料夾；`ls | wc -l`），AI 協作占比待確認。
+- 團隊規模：1 人為主（推斷自 git 作者；產品／測試是否另有人參與待確認）。
+- 時間：2026-11-03 – 2026-11-17（本機 git 首末 commit；`git log --reverse | head -1`、`git log -1`，本地版本 `3a50053a`）。之後是否持續開發待確認（end 建議寫 `present`，待確認）。
+- 技術棧：Rust（workspace 8 個 crate：keyman-core／native／mcp／flow／erp／tools／web／e2e）、Tauri 2、React 18＋TypeScript＋Vite（視窗 UI）、MCP（rmcp：stdio 與 Streamable HTTP）、agent-desktop（無障礙樹／原生輸入）、Playwright（e2e）、pnpm。
+- 架構重點：
+  - 七層：接入（MCP／CLI）→ 介面（Tauri）→ 應用服務 → 任務佇列（桌面道一次一個、背景道可並行）→ 執行引擎 → 原生層 → 本機儲存（預留雲端）。（`requirement.md`「結論」）
+  - `keyman-core` 平台無關、不得依賴平台 crate，有腳本守門（`scripts/check-core-deps.sh`；`CLAUDE.md` 結構表）。
+  - 單一程式、沒有常駐 sidecar：stdio 模式壽命跟著 agent；托盤模式開 Streamable HTTP（:47821）給 Ghost 等助理接。
+  - 寫入前一律跳確認窗、F8 隨時暫停；拿不準（品號兩個候選、料號停用）就停下來交回給人；7 天內同一張單會擋重複。（`KEY-24_e2e/demo/script.md` §8、§9）
+  - repo 自帶測試 ERP「翔翔」（四級難度：彈窗、陷阱越來越多；有／無無障礙兩種模式）與 21 題模擬單據題庫，自動對答案。（`README.md`、`testbeds/`）
+- 規模數字：
+  - 889 commits／15 天（`git rev-list --count HEAD`；首末日期同上）。
+  - Rust 約 10.7 萬行（`find crates apps/keyman/src-tauri/src -name '*.rs' | xargs cat | wc -l` = 107,477，不含 target；含測試）。前端 TS／TSX 約 2,700 行（同法 2,668）。
+  - 21 張模擬客戶單、難度前三級 21/21 通過（18 張存對、3 張該問人的有停下來問）；第四級（突然跳公告）21 張只過 3 張、但沒有一張存錯。（`KEY-24_e2e/demo/script.md` §3、§11，2026-11-04 第二輪，版本 24c99465）
+  - 38 列的訂單 36 秒打完（同上 §4；實際速度錄影）。
+  - 已發版到 v0.1.9（`git tag | tail`、`docs/features/KEY-206_release-0.1.9`）。
+  - 實際客戶／使用者數：待確認（script.md §12 寫「還沒接過客戶真實 ERP」，之後狀況待確認）。
+- 亮點功能：
+  - 「開始使用」精靈：自動偵測本機的 AI 助理（Claude、Claude Code、Codex、Cursor、Ghost），一鍵接上 MCP。
+  - 流程庫與小精靈（`keyman_guide`）：帶人一步步教它一種新單，存成 `.flow.ts` 之後重跑；批次多張單一次確認。
+  - 亂寫的單也能對到品號（異體字、中英混寫、只有統編找客戶）。
+  - 像素風終端機視覺（團隊 design system「DS-B」），深淺兩套。
+- 素材清單：
+  - `wizard-hello`（01）精靈歡迎頁；`wizard-pick-agent`（02）選 AI 助理；`order-entry`（03）客戶單 ↔ 測試 ERP 對照；`flow-order-entry`（04，錄影 10 秒）38 列訂單自動打進測試 ERP。
+  - 01–02 是用 repo 自己的 e2e mock（假的助理清單）在 headless Chromium 截的；03–04 是 repo 內現成展示素材裁切（模擬單據＋測試 ERP，公司名「台台實業」、聯絡人、電話皆為題庫虛構）。03／04 來源解析度 1560×708，放大後略軟、右側金額欄被裁掉。
+- 需要插圖：否（但建議畫一張主題插圖：左邊一張客戶訂購單（表格線稿），中間 key-man 的鑰匙吉祥物與「確認開跑？」對話框，右邊老式 ERP 視窗的欄位一格一格被填入；上方一條 MCP 連線接到 AI 助理節點；重點脈動放在「寫入前先問人」的確認節點）。
+- 可公開程度：masked（公司內部產品，repo 私有 `remotenc/key-man`；名稱與 demo 畫面可否對外待使用者確認。畫面全是測試資料）。
+- 建議 tier：archive（可考慮併入 Ghost 的 case study 當「Ghost 生態的打單外掛」；若使用者想強調 Rust／RPA／MCP，素材足夠升 featured，但要加星球）。
