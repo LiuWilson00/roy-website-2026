@@ -120,6 +120,14 @@ export interface EnterOptions {
 }
 
 /**
+ * 不在場的內容掛這個屬性：看不到（opacity 0）、點不到（engine.css 設 pointer-events: none），
+ * 但螢幕閱讀器照樣讀得到、Tab 照樣進得去（MW-10：不用 visibility／display 藏）。
+ * Tab 進到不在場的站時，<Voyage> 的 focusin 會把航程跳過去（VoyageRoot.tsx）。
+ * 區域自己的進場動畫也請用 opacity，不要用 autoAlpha（會設 visibility: hidden）。
+ */
+export const ABSENT = 'data-absent'
+
+/**
  * 進出場範本：框 → 字 → 主視覺，每拍跟上一拍重疊 40%；退場整塊一起快退。
  * 區域只填「哪些元素屬於哪一拍」。選擇器的範圍限在 scope 裡。
  *
@@ -131,6 +139,7 @@ export interface EnterOptions {
  *   }, { deps: [language] })
  *
  * static tier（reduced-motion）：全部直接是最終狀態，不退場。
+ * 不在場時只是透明＋點不到（ABSENT），不從無障礙樹拿掉。
  * 回傳目前是不是在場（變了才 re-render）。
  */
 export function useEnterTimeline(
@@ -150,7 +159,7 @@ export function useEnterTimeline(
     const el = scope.current
     if (!el) return
     if (isReduced()) {
-      gsap.set(el, { autoAlpha: 1, clearProps: 'transform' })
+      gsap.set(el, { opacity: 1, clearProps: 'transform' })
       return
     }
     let exit: gsap.core.Tween | null = null
@@ -168,7 +177,7 @@ export function useEnterTimeline(
         frame(targets) {
           const els = list(targets)
           if (!els.length) return
-          tl.fromTo(els, { autoAlpha: 0 }, { autoAlpha: 1, duration: dur.fast }, 'frame')
+          tl.fromTo(els, { opacity: 0 }, { opacity: 1, duration: dur.fast }, 'frame')
           const lines = els.flatMap((e) => Array.from(e.querySelectorAll('.hud-line')))
           if (lines.length) {
             tl.fromTo(lines, { drawSVG: '0%' }, { drawSVG: '100%', duration: dur.fast, stagger: stagger.frame }, 'frame')
@@ -179,14 +188,14 @@ export function useEnterTimeline(
             const final = k.textContent ?? ''
             tl.fromTo(
               k,
-              { autoAlpha: 0 },
-              { autoAlpha: 1, duration: dur.base, scrambleText: { text: final, chars: SCRAMBLE_CHARS, speed: 0.6 } },
+              { opacity: 0 },
+              { opacity: 1, duration: dur.base, scrambleText: { text: final, chars: SCRAMBLE_CHARS, speed: 0.6 } },
               'text',
             )
           }
           for (const t of list(title)) {
             const split = SplitText.create(t, { type: 'chars,lines', mask: 'lines', aria: 'auto' })
-            tl.set(t, { autoAlpha: 1 }, 0)
+            tl.set(t, { opacity: 1 }, 0)
             tl.fromTo(
               split.chars,
               { yPercent: 110 },
@@ -198,8 +207,8 @@ export function useEnterTimeline(
           if (blocks.length) {
             tl.fromTo(
               blocks,
-              { autoAlpha: 0, y: 12 },
-              { autoAlpha: 1, y: 0, duration: dur.base, stagger: stagger.lines },
+              { opacity: 0, y: 12 },
+              { opacity: 1, y: 0, duration: dur.base, stagger: stagger.lines },
               'text+=0.2',
             )
           }
@@ -209,9 +218,9 @@ export function useEnterTimeline(
           if (!els.length) return
           tl.fromTo(
             els,
-            { autoAlpha: 0, y: 24 },
+            { opacity: 0, y: 24 },
             {
-              autoAlpha: 1,
+              opacity: 1,
               y: 0,
               duration: dur.slow,
               stagger: (i: number) => Math.min(i, stagger.itemsMax) * stagger.items,
@@ -226,7 +235,8 @@ export function useEnterTimeline(
       const isPresent = () => voyage.state.station?.key === key
       const enter = () => {
         exit?.kill()
-        gsap.set(el, { autoAlpha: 1, y: 0 })
+        el.removeAttribute(ABSENT)
+        gsap.set(el, { opacity: 1, y: 0 })
         // 一次甩過好幾站：中間的站直接跳到結束狀態，不排隊播
         if (Math.abs(voyage.state.velocity) > 260 || voyage.state.jumping) tl.progress(1)
         else tl.restart()
@@ -234,8 +244,9 @@ export function useEnterTimeline(
       const leave = () => {
         const dir = voyage.state.velocity >= 0 ? -1 : 1
         exit?.kill()
+        el.setAttribute(ABSENT, '')
         exit = gsap.to(el, {
-          autoAlpha: 0,
+          opacity: 0,
           y: dir * motion.exitShift,
           duration: dur.fast,
           ease: motion.ease.exit,
@@ -248,7 +259,8 @@ export function useEnterTimeline(
       const startPresent = isPresent() || (startPresentOpt && voyage.state.station === null)
       if (startPresent) enter()
       else {
-        gsap.set(el, { autoAlpha: 0 })
+        el.setAttribute(ABSENT, '')
+        gsap.set(el, { opacity: 0 })
         tl.pause(0)
       }
       let was = startPresent
@@ -264,6 +276,7 @@ export function useEnterTimeline(
     return () => {
       exit?.kill()
       ctx.revert()
+      el.removeAttribute(ABSENT)
       gsap.set(el, { clearProps: 'opacity,visibility,transform' })
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps

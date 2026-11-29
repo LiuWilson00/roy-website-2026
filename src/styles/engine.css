@@ -66,6 +66,15 @@
   overflow: hidden;
 }
 
+/*
+ * 不在場的內容（hooks.ts 的 ABSENT）：透明而且點不到，但留在無障礙樹裡，螢幕閱讀器讀得到（MW-10）。
+ * 子元素自己設了 pointer-events: auto 也要壓掉，所以加 !important。
+ */
+[data-absent],
+[data-absent] * {
+  pointer-events: none !important;
+}
+
 /* static tier：正常的直向頁面，高度由內容決定 */
 html.is-flat .sector {
   height: auto;

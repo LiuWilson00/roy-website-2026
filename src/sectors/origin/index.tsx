@@ -127,7 +127,13 @@ function Dom() {
           </section>
 
           {/* 第 3 頁：核心價值 */}
-          <section className="origin__page origin__page--values" data-active={page === 2 || undefined} aria-label={s.values}>
+          <section
+            className="origin__page origin__page--values"
+            data-active={page === 2 || undefined}
+            aria-label={s.values}
+            // Tab 進到這頁的月亮按鈕時切過來（沒輪到的頁只是透明，焦點進得去；MW-10）
+            onFocus={() => page !== 2 && goPage(2)}
+          >
             <p className="origin__hint font-hud">{s.valuesHint}</p>
             {!flat && (
               <div className="origin__moons" role="group" aria-label={s.values}>

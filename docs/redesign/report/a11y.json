@@ -1,0 +1,89 @@
+{
+  "at": "2026-11-29T12:25:07.451Z",
+  "results": [
+    {
+      "id": "D-TREE-1",
+      "title": "desktop：在 launch 時，六區大標＋8 張作品卡標題都在無障礙樹裡",
+      "status": "pass",
+      "note": "{\"titles\":6,\"cards\":8,\"missing\":[]}"
+    },
+    {
+      "id": "D-TREE-2",
+      "title": "desktop：main 裡沒有用 visibility:hidden 藏的內容（aria-hidden 裝飾除外）",
+      "status": "pass",
+      "note": ""
+    },
+    {
+      "id": "D-PE-1",
+      "title": "desktop：不在場的作品卡（ghost）掛 data-absent、點不到",
+      "status": "pass",
+      "note": "{\"absent\":true,\"hitInside\":false}"
+    },
+    {
+      "id": "D-TAB-1",
+      "title": "desktop：從 launch 按 Tab 進到 origin 的按鈕 → 航程跳到 origin",
+      "status": "pass",
+      "note": "{\"presses\":5,\"station\":\"origin\"}"
+    },
+    {
+      "id": "D-TAB-2",
+      "title": "desktop：焦點移到第 3 張作品卡（planet-ghost）的按鈕 → voyage 跳到那顆星球、卡片出現",
+      "status": "pass",
+      "note": "{\"station\":\"planet-ghost\",\"opacity\":\"1\",\"absent\":false,\"focusInside\":true}"
+    },
+    {
+      "id": "D-TAB-3",
+      "title": "desktop：再按 Tab 到下一張卡（planet-ceg-community）→ 跟著跳過去",
+      "status": "pass",
+      "note": "{\"presses\":1,\"station\":\"planet-ceg-community\"}"
+    },
+    {
+      "id": "D-ERR",
+      "title": "desktop：console 沒有錯",
+      "status": "pass",
+      "note": ""
+    },
+    {
+      "id": "M-TREE-1",
+      "title": "mobile：在 launch 時，六區大標＋8 張作品卡標題都在無障礙樹裡",
+      "status": "pass",
+      "note": "{\"titles\":6,\"cards\":8,\"missing\":[]}"
+    },
+    {
+      "id": "M-TREE-2",
+      "title": "mobile：main 裡沒有用 visibility:hidden 藏的內容（aria-hidden 裝飾除外）",
+      "status": "pass",
+      "note": ""
+    },
+    {
+      "id": "M-PE-1",
+      "title": "mobile：不在場的作品卡（ghost）掛 data-absent、點不到",
+      "status": "pass",
+      "note": "{\"absent\":true,\"hitInside\":false}"
+    },
+    {
+      "id": "M-TAB-1",
+      "title": "mobile：從 launch 按 Tab 進到 origin 的按鈕 → 航程跳到 origin",
+      "status": "pass",
+      "note": "{\"presses\":5,\"station\":\"origin\"}"
+    },
+    {
+      "id": "M-TAB-2",
+      "title": "mobile：焦點移到第 3 張作品卡（planet-ghost）的按鈕 → voyage 跳到那顆星球、卡片出現",
+      "status": "pass",
+      "note": "{\"station\":\"planet-ghost\",\"opacity\":\"1\",\"absent\":false,\"focusInside\":true}"
+    },
+    {
+      "id": "M-TAB-3",
+      "title": "mobile：再按 Tab 到下一張卡（planet-ceg-community）→ 跟著跳過去",
+      "status": "pass",
+      "note": "{\"presses\":1,\"station\":\"planet-ceg-community\"}"
+    },
+    {
+      "id": "M-ERR",
+      "title": "mobile：console 沒有錯",
+      "status": "pass",
+      "note": ""
+    }
+  ]
+}

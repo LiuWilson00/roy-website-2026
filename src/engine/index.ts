@@ -5,6 +5,7 @@
 export { Voyage, type SectorModule } from './VoyageRoot'
 export { voyage, scrollLock, type VoyageState, type GoToOptions } from './voyage'
 export {
+  ABSENT,
   SectorContext,
   sectorTitleId,
   useBodyAnchor,

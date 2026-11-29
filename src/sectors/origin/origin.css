@@ -54,17 +54,17 @@
   gap: var(--s-4);
   min-width: 0;
   opacity: 0;
-  visibility: hidden;
+  /* MW-10：不用 visibility 藏，螢幕閱讀器才讀得到；只是透明＋點不到 */
+  pointer-events: none;
   transform: translateY(12px);
   transition:
     opacity var(--dur-fast) var(--ease-enter),
-    transform var(--dur-fast) var(--ease-enter),
-    visibility 0s var(--dur-fast);
+    transform var(--dur-fast) var(--ease-enter);
 }
 
 .origin__page[data-active] {
   opacity: 1;
-  visibility: visible;
+  pointer-events: inherit;
   transform: none;
   transition-delay: 0s;
 }
@@ -152,17 +152,17 @@
   border-left: 2px solid var(--c-accent);
   background: color-mix(in srgb, var(--c-deep) 55%, transparent);
   opacity: 0;
-  visibility: hidden;
+  /* MW-10：不用 visibility 藏，螢幕閱讀器才讀得到；只是透明＋點不到 */
+  pointer-events: none;
   transform: translateX(16px);
   transition:
     opacity var(--dur-fast) var(--ease-enter),
-    transform var(--dur-fast) var(--ease-enter),
-    visibility 0s var(--dur-fast);
+    transform var(--dur-fast) var(--ease-enter);
 }
 
 .origin__value[data-active] {
   opacity: 1;
-  visibility: visible;
+  pointer-events: inherit;
   transform: none;
   transition-delay: 0s;
 }
@@ -231,7 +231,7 @@ html.is-flat .origin__page,
 html.is-flat .origin__value {
   grid-area: auto;
   opacity: 1;
-  visibility: visible;
+  pointer-events: inherit;
   transform: none;
   transition: none;
 }
@@ -286,7 +286,7 @@ html.is-flat .origin__values {
     flex: 0 0 86%;
     scroll-snap-align: start;
     opacity: 0.45;
-    visibility: visible;
+    pointer-events: inherit;
     transform: none;
   }
   html:not(.is-flat) .origin__value[data-active] {

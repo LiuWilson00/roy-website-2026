@@ -63,8 +63,8 @@ function Dom() {
       tl.fromTo('.js-link', { drawSVG: '0%' }, { drawSVG: '100%', duration: motion.dur.slow, stagger: motion.stagger.grid }, 'visual')
       tl.fromTo(
         '.js-star',
-        { autoAlpha: 0, scale: 0, transformOrigin: '50% 50%' },
-        { autoAlpha: 1, scale: 1, duration: motion.dur.base, stagger: { each: motion.stagger.grid, from: 'center' } },
+        { opacity: 0, scale: 0, transformOrigin: '50% 50%' },
+        { opacity: 1, scale: 1, duration: motion.dur.base, stagger: { each: motion.stagger.grid, from: 'center' } },
         'visual',
       )
     },
@@ -100,7 +100,14 @@ function Dom() {
 
           <div className="constellation__groups js-card">
             {groups.map(({ group }, i) => (
-              <section key={group.id} className="constellation__group" data-active={current === i || undefined} aria-label={l(group.name)}>
+              <section
+                key={group.id}
+                className="constellation__group"
+                data-active={current === i || undefined}
+                aria-label={l(group.name)}
+                // Tab 進到沒輪到的群組（只是透明，焦點進得去）就切過去（MW-10）
+                onFocus={() => current !== i && setManual(i)}
+              >
                 {flat && (
                   <h3 className="constellation__group-name font-display">
                     {l(group.name)} <small className="font-hud">{group.years} {s.years}</small>
