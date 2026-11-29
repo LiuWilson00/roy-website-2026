@@ -25,6 +25,14 @@ html.is-flat .works-planet {
   left: var(--gutter);
 }
 
+/*
+ * MW-18：卡片底用較不透明的 panel 色（low tier 原本就是這個）。鄰近的小星球（上一顆／下一顆）會落在卡片右緣，
+ * 0.55 的底＋沒有 backdrop blur 的環境（WebKit／Firefox headless、某些手機）星球會清楚壓在副標／ROLE 的字上。
+ */
+.works-card .glass__bg {
+  background: var(--c-panel-solid);
+}
+
 .works-card__title {
   color: var(--planet-accent, var(--c-accent));
   text-shadow: var(--glow-1);

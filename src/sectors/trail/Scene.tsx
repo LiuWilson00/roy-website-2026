@@ -5,13 +5,28 @@
  * - 第一顆（長期合作）多兩圈環，跟其他顆的單環區分
  * - 手機直式（MW-13）：每顆航標外面一圈面向相機的定位環（飛過的亮、還沒到的暗），
  *   並把每顆航標投影到螢幕，直接寫 Dom 那邊 .trail__label 的 transform／opacity（年份標籤跟著航標走）
+ * - 手機直式（MW-18）：航跡線在底部抽屜的範圍內淡出（靠近相機那段很粗，會斜穿過抽屜裡的字；
+ *   沒有 backdrop blur 的環境是一條清楚的亮線），見 drawerFade.ts
  * 航標本體由引擎掛（assets3d/bodies/beacon，每段經歷一顆）。
  */
 import { useEffect, useMemo, useRef } from 'react'
 import { useFrame, useThree } from '@react-three/fiber'
-import { AdditiveBlending, CatmullRomCurve3, DoubleSide, TubeGeometry, Vector3, type Group, type Mesh, type MeshBasicMaterial, type PerspectiveCamera } from 'three'
+import {
+  AdditiveBlending,
+  CatmullRomCurve3,
+  DoubleSide,
+  TubeGeometry,
+  Vector2,
+  Vector3,
+  type Group,
+  type Mesh,
+  type MeshBasicMaterial,
+  type PerspectiveCamera,
+  type WebGLProgramParametersWithUniforms,
+} from 'three'
 import { experience, getSector } from '../../content'
 import { BEACONS, BODY_ANCHORS, useTier } from '../../engine'
+import { drawerFadeLine } from './drawerFade'
 import { activeBeacon } from './store'
 
 const def = getSector('trail')
@@ -19,6 +34,20 @@ const RADIAL = 6
 const SEGMENTS = 240
 const beaconRadius = BODY_ANCHORS.beacon.radius
 const longTermIndex = experience.findIndex((e) => e.period === 'long-term')
+// 抽屜上方多少 CSS px 開始淡：線到抽屜上緣時已經完全看不見
+const FADE_PX = 48
+
+/** 兩條航跡線共用：x＝抽屜上緣的 gl_FragCoord.y（0＝不淡出），y＝淡出距離（framebuffer px） */
+const drawerFade = { value: new Vector2(0, 0) }
+function fadeInDrawer(shader: WebGLProgramParametersWithUniforms) {
+  shader.uniforms.uDrawerFade = drawerFade
+  shader.fragmentShader = shader.fragmentShader
+    .replace('void main() {', 'uniform vec2 uDrawerFade;\nvoid main() {')
+    .replace(
+      '#include <dithering_fragment>',
+      '#include <dithering_fragment>\n  if (uDrawerFade.x > 0.0) gl_FragColor.a *= smoothstep(uDrawerFade.x, uDrawerFade.x + uDrawerFade.y, gl_FragCoord.y);',
+    )
+}
 
 export default function TrailScene() {
   const tier = useTier()
@@ -28,7 +57,10 @@ export default function TrailScene() {
   const pulse = useRef<Mesh | null>(null)
   const rings = useRef<Group | null>(null)
   const markers = useRef<Group | null>(null)
-  const mem = useMemo(() => ({ frac: 0, at: -1, t: 0, v: new Vector3(), labels: null as HTMLElement | null }), [])
+  const mem = useMemo(
+    () => ({ frac: 0, at: -1, t: 0, v: new Vector3(), labels: null as HTMLElement | null, drawer: null as HTMLElement | null }),
+    [],
+  )
 
   const { geometry, litGeometry } = useMemo(() => {
     const pts = BEACONS.map((b) => new Vector3(b[0], b[1], b[2]))
@@ -52,7 +84,7 @@ export default function TrailScene() {
     [geometry, litGeometry],
   )
 
-  useFrame((_, dt) => {
+  useFrame((state, dt) => {
     const active = activeBeacon.value
     const n = BEACONS.length
     // 已飛過的比例（頭尾延伸段各佔一點）
@@ -92,6 +124,13 @@ export default function TrailScene() {
         })
       }
     }
+    // 航跡線在抽屜範圍內淡出（MW-18）
+    let fadeY = 0
+    if (portrait) {
+      if (!mem.drawer?.isConnected) mem.drawer = document.querySelector<HTMLElement>('.trail__panel')
+      fadeY = drawerFadeLine(mem.drawer?.getBoundingClientRect() ?? null, size.height, state.viewport.dpr)
+    }
+    drawerFade.value.set(fadeY, FADE_PX * state.viewport.dpr)
     if (portrait) {
       if (!mem.labels?.isConnected) mem.labels = document.querySelector<HTMLElement>('.trail__labels')
       const box = mem.labels
@@ -132,10 +171,10 @@ export default function TrailScene() {
   return (
     <>
       <mesh geometry={geometry}>
-        <meshBasicMaterial color={def.accent} transparent opacity={0.28} blending={AdditiveBlending} depthWrite={false} />
+        <meshBasicMaterial color={def.accent} transparent opacity={0.28} blending={AdditiveBlending} depthWrite={false} onBeforeCompile={fadeInDrawer} />
       </mesh>
       <mesh ref={lit} geometry={litGeometry}>
-        <meshBasicMaterial color={def.accent} transparent opacity={0.75} blending={AdditiveBlending} depthWrite={false} />
+        <meshBasicMaterial color={def.accent} transparent opacity={0.75} blending={AdditiveBlending} depthWrite={false} onBeforeCompile={fadeInDrawer} />
       </mesh>
       <mesh ref={pulse} visible={false}>
         <ringGeometry args={[0.94, 1, 64]} />
