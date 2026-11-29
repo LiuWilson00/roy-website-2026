@@ -182,7 +182,7 @@
 | 居民：14 站都看得到、面板上沒有居民壓字、8 顆星球的在地居民點得到與台詞、`G`、第一次打招呼；桌機＋iPhone＋Android＋static | 149／149（50＋49＋48＋2） | `node tools/perf/life-residents.mjs` |
 | 小行星帶：綠色光束、大型相遇時不壓面板與被選中的石頭 | 5／5 | `node tools/perf/life-final.mjs` |
 | 跨瀏覽器：WebKit 27.2＋Firefox 159 × 桌機／手機寬度，每組 10 項（原本 7 項＋居民看得到、機庫開關與存檔、彩蛋觸發） | 40／40 | `node tools/perf/xbrowser.mjs` |
-| 首屏 JS（入口 chunk） | 138.45 KB gz（預算 160；生態鏈之前 137.8） | build 輸出 |
+| 首屏 JS（入口 chunk） | 138.47 KB gz（預算 160；生態鏈之前 137.8） | build 輸出 |
 | Lighthouse 桌機 | 100／100／100／100，LCP 0.41 秒 | `node tools/perf/lighthouse.mjs` |
 | Lighthouse 手機（慢 4G＋CPU 4×） | Performance 93–96（門檻 90）；a11y／BP／SEO 100／100／100；LCP 1.66 秒、CLS 0.005 | 同上；見下方說明 |
 | 幀率（整趟等速滑，CPU 1×／降速） | high 60／59.4（2×）、mid 59.9／55.2（4×）、low 60／48.7（6×），都達標 | `node tools/perf/fps.mjs` |

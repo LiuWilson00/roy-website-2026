@@ -49,7 +49,7 @@
    {
     "name": "planet-cadasu-pro：看得到居民",
     "ok": true,
-    "note": "hauler, scout, pip, survey-drone, sync-shuttle, lantern-ferry"
+    "note": "hauler, scout, survey-drone, sync-shuttle, lantern-ferry"
    },
    {
     "name": "planet-cadasu-pro：點得到 survey-drone",
@@ -69,7 +69,7 @@
    {
     "name": "planet-cadasu-saas：看得到居民",
     "ok": true,
-    "note": "pip, survey-drone, sync-shuttle"
+    "note": "survey-drone, sync-shuttle"
    },
    {
     "name": "planet-cadasu-saas：點得到 sync-shuttle",
@@ -89,7 +89,7 @@
    {
     "name": "planet-ghost：看得到居民",
     "ok": true,
-    "note": "wisp, hauler, scout, pip, ring-butler"
+    "note": "wisp, hauler, scout, ring-butler"
    },
    {
     "name": "planet-ghost：點得到 wisp",
@@ -99,7 +99,7 @@
    {
     "name": "planet-ghost：台詞（en）",
     "ok": true,
-    "note": "// WISPCall me when you need a hand.Call me when you need a "
+    "note": "// WISPAlways here. Just transparent.Always here. Just trans"
    },
    {
     "name": "planet-ceg-community：居民沒有壓在面板上",
@@ -139,7 +139,7 @@
    {
     "name": "planet-shangliu：台詞（en）",
     "ok": true,
-    "note": "// RING BUTLERThis ring is spotless.This ring is spotless."
+    "note": "// RING BUTLERYour booking is confirmed.Your booking is conf"
    },
    {
     "name": "planet-laushu：居民沒有壓在面板上",
@@ -204,7 +204,7 @@
    {
     "name": "belt：看得到居民",
     "ok": true,
-    "note": "plankton, hauler, scout, tender, jelly, rock-miner"
+    "note": "plankton, hauler, scout, tender, jelly, pip, rock-miner"
    },
    {
     "name": "signal：居民沒有壓在面板上",
@@ -278,13 +278,11 @@
    "planet-cadasu-pro": [
     "hauler",
     "scout",
-    "pip",
     "survey-drone",
     "sync-shuttle",
     "lantern-ferry"
    ],
    "planet-cadasu-saas": [
-    "pip",
     "survey-drone",
     "sync-shuttle"
    ],
@@ -292,7 +290,6 @@
     "wisp",
     "hauler",
     "scout",
-    "pip",
     "ring-butler"
    ],
    "planet-ceg-community": [
@@ -335,6 +332,7 @@
     "scout",
     "tender",
     "jelly",
+    "pip",
     "rock-miner"
    ],
    "signal": [
@@ -355,7 +353,6 @@
    "hauler",
    "whale",
    "ark",
-   "pip",
    "survey-drone",
    "sync-shuttle",
    "lantern-ferry",
@@ -365,6 +362,7 @@
    "exhibit-buoy",
    "link-courier",
    "rock-miner",
+   "pip",
    "dock-hand"
   ]
  },
@@ -448,7 +446,7 @@
    {
     "name": "planet-cadasu-saas：台詞（zh）",
     "ok": true,
-    "note": "// SYNC SHUTTLE同步完成，零衝突。同步完成，零衝突。"
+    "note": "// SYNC SHUTTLE雲端那邊收到了。雲端那邊收到了。"
    },
    {
     "name": "planet-ghost：居民沒有壓在面板上",
@@ -488,7 +486,7 @@
    {
     "name": "planet-ceg-community：台詞（zh）",
     "ok": true,
-    "note": "// LANTERN FERRY今晚社區有公告喔。今晚社區有公告喔。"
+    "note": "// LANTERN FERRY包裹到了，請簽收。包裹到了，請簽收。"
    },
    {
     "name": "planet-shangliu：居民沒有壓在面板上",
@@ -508,7 +506,7 @@
    {
     "name": "planet-shangliu：台詞（zh）",
     "ok": true,
-    "note": "// RING BUTLER已為您預約完成。已為您預約完成。"
+    "note": "// RING BUTLER這一圈，一塵不染。這一圈，一塵不染。"
    },
    {
     "name": "planet-laushu：居民沒有壓在面板上",
@@ -822,7 +820,7 @@
    {
     "name": "planet-ceg-community：台詞（en）",
     "ok": true,
-    "note": "// LANTERN FERRYParcel arrived. Please sign.Parcel arrived. "
+    "note": "// LANTERN FERRYThere is a notice tonight.There is a notice "
    },
    {
     "name": "planet-shangliu：居民沒有壓在面板上",
@@ -862,7 +860,7 @@
    {
     "name": "planet-laushu：台詞（en）",
     "ok": true,
-    "note": "// LEDGER FREIGHTERThat slip is reconciled.That slip is reco"
+    "note": "// LEDGER FREIGHTERBooks balanced. Cleared to sail.Books bal"
    },
    {
     "name": "planet-virsody：居民沒有壓在面板上",

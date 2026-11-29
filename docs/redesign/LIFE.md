@@ -428,7 +428,7 @@ tools/blender/life/  產生腳本                                               
 | `life/eggs/Logbook`（打開才載） | ≤ 8 KB | MW-23 |
 | CSS | 各自的 chunk，合計 ≤ 6 KB | 各自 |
 
-**實測（MW-24，2026-11-30，`npm run build` 的 gz）**：入口 138.45 KB（鏈開始前 137.8，+0.66）｜共用的 catalog＋bus＋store 9.73｜`residents/Dom` 1.74（含共用 11.5，超過 9 的上限，是文案量）｜`life/scene` 21.80（上限 22，**再加東西要先拆**）｜`hangar/Dom` 3.09（上限 2，多的是外觀解析與睡／醒事件）｜`hangar/Panel` 5.97＋`IrisLook` 2.28｜`eggs/Dom` 5.24｜`Logbook` 1.56、`DeepField` 1.05｜`scene/eggs` 2.4｜CSS 2.63＋2.05＋0.61＝5.3。
+**實測（MW-24，2026-11-30，`npm run build` 的 gz）**：入口 138.47 KB（鏈開始前 137.8，+0.66）｜共用的 catalog＋bus＋store 9.73｜`residents/Dom` 1.74（含共用 11.5，超過 9 的上限，是文案量）｜`life/scene` 21.80（上限 22，**再加東西要先拆**）｜`hangar/Dom` 3.09（上限 2，多的是外觀解析與睡／醒事件）｜`hangar/Panel` 5.97＋`IrisLook` 2.28｜`eggs/Dom` 5.24｜`Logbook` 1.56、`DeepField` 1.05｜`scene/eggs` 2.4｜CSS 2.63＋2.05＋0.61＝5.3。
 
 `catalog.ts` 原估 4 KB gz，**共用 chunk 實測 9.73 KB gz**（catalog＋bus＋store；19 種居民＋14 個彩蛋＋零件／塗裝的中英文案。MW-21 交接寫的 11.7 是把作品摘要的 `catalog` chunk 看成這一個；MW-24 接受這個數字：它不在首屏、閒置後才載），會被三個 Dom chunk 共用成一個共享 chunk——可以，但**不可以**被入口 import（`LifeRoot.tsx` 只 import `types`，那是型別，build 後消失）。
 

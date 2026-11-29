@@ -122,8 +122,9 @@ export function createInteraction(systems: Set<System>): Interaction {
   }
   const onClick = (e: MouseEvent) => {
     if (!ctx || ctx.fade < 0.5 || overUi(e.target)) return
-    // 連敲同一顆天體的途中（1.5 秒內、還點在它身上）：優先算敲門——螢游群會追著游標聚過來，不然敲到第 3 下就被牠們接走（MW-24）
-    const k = knock.body && performance.now() - knock.at < 1500 ? anchorStore.get(knock.body) : null
+    // 連敲同一顆天體的途中（已敲兩下、1.5 秒內、還點在它身上）：優先算敲門——螢游群會追著游標聚過來，不然敲到第 3 下就被牠們接走（MW-24）
+    // 已經連敲兩下以上才優先（只點過一下星球、接著去點居民的人不受影響）
+    const k = knock.body && knock.count >= 2 && performance.now() - knock.at < 1500 ? anchorStore.get(knock.body) : null
     if (k?.visible && Math.hypot(e.clientX - k.x, e.clientY - k.y) < k.r && !(e.target instanceof Element && e.target.closest('.works-lock'))) knockAt(e.clientX, e.clientY)
     else if (pick(e.clientX, e.clientY) && hit.actor && hit.sys) {
       // 居民飄在星球前面時，底下是星球的鎖定環（會開 case study）：點到居民就由居民收下，不往下傳
