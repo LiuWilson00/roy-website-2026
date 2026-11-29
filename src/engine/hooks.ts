@@ -112,6 +112,11 @@ export interface EnterOptions {
   station?: string
   /** 這些值變了就重建 timeline（文字換語言時一定要放 language） */
   deps?: readonly unknown[]
+  /**
+   * 一開始就當作在場（MW-9：Hero 的靜態 HTML 已經畫在畫面上）。
+   * 引擎第一幀才算出目前的站；沒有這個選項時，掛上那一刻會先藏起來、下一幀再進場（字會閃一下）。
+   */
+  startPresent?: boolean
 }
 
 /**
@@ -139,6 +144,7 @@ export function useEnterTimeline(
   const buildRef = useRef(build)
   buildRef.current = build
   const deps = options.deps ?? []
+  const startPresentOpt = options.startPresent === true
 
   useEffect(() => {
     const el = scope.current
@@ -239,12 +245,13 @@ export function useEnterTimeline(
         })
       }
       // 初始：不在場就藏起來
-      if (isPresent()) enter()
+      const startPresent = isPresent() || (startPresentOpt && voyage.state.station === null)
+      if (startPresent) enter()
       else {
         gsap.set(el, { autoAlpha: 0 })
         tl.pause(0)
       }
-      let was = isPresent()
+      let was = startPresent
       const off = voyage.onStation(() => {
         const now = isPresent()
         if (now === was) return
@@ -260,7 +267,7 @@ export function useEnterTimeline(
       gsap.set(el, { clearProps: 'opacity,visibility,transform' })
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [scope, key, ...deps])
+  }, [scope, key, startPresentOpt, ...deps])
 
   return present
 }

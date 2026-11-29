@@ -2,38 +2,55 @@
  * 00 launch｜啟航（Hero）— DESIGN.md §4.2。
  * 開機序列：HUD 角框描出 → 名字逐字 → 標語／按鈕；3D 那邊（Scene.tsx）粒子聚成虹膜環、鎖進 IRIS 的鏡頭。
  * 名字與標語是 LCP 元素：只靠 DOM，不等 3D。
+ * MW-9：首屏的 HTML 在 build 時就寫進 index.html（staticHtml.ts）。React 接手（handoff）時字已經在畫面上，
+ * 第一次進場只描 HUD 框線；離開過一次、或換語言之後，才回到完整的進場。改這裡的 JSX 要一起改 staticHtml.ts。
  */
-import { lazy, useRef } from 'react'
+import { lazy, useEffect, useRef, useState } from 'react'
 import { getSector, site } from '../../content'
 import { sectorTitleId, useEnterTimeline, type SectorModule } from '../../engine'
 import { useLanguage, useLocalize } from '../../i18n'
 import { ClickSpark, MagneticButton } from '../../ui'
+import { STATIC_MARK } from './staticHtml'
 import { strings } from './strings'
 import './launch.css'
 
 const def = getSector('launch')
 const CORNERS = ['tl', 'tr', 'bl', 'br'] as const
 
+/** index.html 裡有 Hero 的靜態 HTML（module 載入時 React 還沒換掉它） */
+const prerendered = typeof document !== 'undefined' && document.querySelector(`[${STATIC_MARK}]`) !== null
+
 function Dom() {
   const { language } = useLanguage()
   const l = useLocalize()
   const s = strings[language]
   const scope = useRef<HTMLDivElement | null>(null)
+  const [firstLanguage] = useState(language)
+  const [prerenderLive, setPrerenderLive] = useState(prerendered)
+  const handoff = prerenderLive && language === firstLanguage
+  const seen = useRef(false)
 
-  useEnterTimeline(
+  const present = useEnterTimeline(
     scope,
     ({ frame, text, visual }) => {
       frame('.js-frame')
+      if (handoff) return // 字是靜態 HTML 畫的，不重播
       text({ kicker: '.js-kicker', title: '.js-title', body: '.js-body' })
       visual('.js-card')
     },
-    { deps: [language] },
+    { deps: [language, handoff], startPresent: handoff },
   )
+
+  // 第一次離開 Hero 之後，回來就播完整的進場
+  useEffect(() => {
+    if (present) seen.current = true
+    else if (seen.current && prerenderLive) setPrerenderLive(false)
+  }, [present, prerenderLive])
 
   return (
     <div ref={scope} className="launch">
       {/* 第 1 拍：四個角的 HUD 框線 */}
-      <div className="launch__frame js-frame" aria-hidden="true">
+      <div className="launch__frame js-frame" aria-hidden="true" style={handoff ? { visibility: 'hidden' } : undefined}>
         {CORNERS.map((c) => (
           <svg key={c} className={`launch__corner launch__corner--${c}`} viewBox="0 0 56 56">
             <path className="hud-line" d="M1,24 V1 H24" />
