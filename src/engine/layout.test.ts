@@ -21,6 +21,9 @@ describe('planHeights', () => {
     expect(h[1]).toBe(140)
     expect(h[0]).toBe(100)
   })
+  it('手機的航跡不縮短（MW-13：8 顆航標要有捲動長度）', () => {
+    expect(planHeights(MOBILE_SCROLL_SCALE)[2]).toBe(240)
+  })
 })
 
 describe('buildLayout', () => {

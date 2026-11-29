@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { SECTORS } from '../content/voyage'
-import { BODY_ANCHORS, buildCameraKeys, sampleCamera, stationPose } from './galaxy'
+import { BEACONS, BODY_ANCHORS, buildCameraKeys, sampleCamera, stationPose, trailPose } from './galaxy'
 import { buildLayout, MOBILE_SCROLL_SCALE, planHeights } from './layout'
 import { v3 } from './math'
 
@@ -38,5 +38,48 @@ describe.each([
       expect(v3.dist(pose.cam, want.cam)).toBeLessThan(BODY_ANCHORS[st.bodyId].radius * 1.2)
     }
     expect(sampleCamera(keys, layout.maxVh).cam[2]).toBeLessThan(sampleCamera(keys, 0).cam[2] - 500)
+  })
+})
+
+/** 把世界座標投影到 NDC（−1…1；y 往上為正），不依賴 three */
+function project(pose: { cam: readonly number[]; look: readonly number[] }, p: readonly number[], aspect: number, fovDeg = 50) {
+  const sub = (a: readonly number[], b: readonly number[]) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]]
+  const dot = (a: readonly number[], b: readonly number[]) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2]
+  const cross = (a: readonly number[], b: readonly number[]) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]
+  const norm = (a: readonly number[]) => a.map((n) => n / Math.hypot(...a))
+  const f = norm(sub(pose.look, pose.cam))
+  const r = norm(cross(f, [0, 1, 0]))
+  const u = cross(r, f)
+  const d = sub(p, pose.cam)
+  const depth = dot(d, f)
+  const tan = Math.tan((fovDeg * Math.PI) / 360)
+  return { x: dot(d, r) / (depth * tan * aspect), y: dot(d, u) / (depth * tan), depth }
+}
+
+describe('手機直式的航跡構圖（MW-13）', () => {
+  const ASPECT = 390 / 844
+  it('相機經過每顆航標時，那顆在畫面上半部（底部抽屜上方）、不出左右邊', () => {
+    BEACONS.forEach((b, i) => {
+      const p = project(trailPose(i, true), b, ASPECT)
+      expect(p.depth).toBeGreaterThan(0)
+      // 抽屜上緣約在 NDC y 0.16（畫面 42% 處），頂列下緣約 0.86
+      expect(p.y).toBeGreaterThan(0.25)
+      expect(p.y).toBeLessThan(0.8)
+      expect(Math.abs(p.x)).toBeLessThan(0.75)
+    })
+  })
+  it('下一顆航標也在畫面裡、比目前這顆高（航跡往前往上延伸）', () => {
+    for (let i = 0; i < BEACONS.length - 1; i++) {
+      const pose = trailPose(i, true)
+      const now = project(pose, BEACONS[i], ASPECT)
+      const next = project(pose, BEACONS[i + 1], ASPECT)
+      expect(Math.abs(next.x)).toBeLessThan(0.95)
+      expect(next.y).toBeGreaterThan(now.y)
+      expect(next.y).toBeLessThan(0.9)
+    }
+  })
+  it('橫式的姿勢沒變：航標仍在面板的另一側', () => {
+    const p = project(trailPose(0, false), BEACONS[0], 1440 / 900)
+    expect(p.x * BODY_ANCHORS.beacon.side).toBeGreaterThan(0)
   })
 })

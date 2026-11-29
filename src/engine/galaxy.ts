@@ -102,6 +102,38 @@ export function stationPose(a: BodyAnchor, portrait: boolean): { cam: Vec3; look
   return { cam, look: [cam[0], cam[1] - r * 0.2, a.pos[2]] }
 }
 
+/**
+ * 直式航跡的構圖參數（MW-13）：內容面板是底部抽屜，3D 只剩上半部，
+ * 所以相機拉高、往下俯視，沿航跡「往前飛」：目前的航標落在畫面上方約 1/4 處（NDC y ≈ 0.47），後面幾顆往地平線排上去。
+ */
+export const TRAIL_PORTRAIT = {
+  /** 相機在目前航標後方多遠、上方多高 */
+  back: 13,
+  up: 2.2,
+  /** 俯角（度）：地平線因此落在頂列下緣附近 */
+  pitch: 22,
+  /** 相機往下一顆航標的 x 偏多少（0–1）：左右擺動的航跡才不會跑出窄畫面 */
+  lead: 0.25,
+  /** 視線再往下一顆偏多少：目前這顆與下一顆左右對稱地落在畫面兩側 */
+  aim: 0.4,
+} as const
+
+/** 相機經過第 i 顆航標時的姿勢 */
+export function trailPose(i: number, portrait: boolean): { cam: Vec3; look: Vec3 } {
+  const b = BEACONS[i]
+  if (!portrait) {
+    // 相機固定在航標的同一側：航標才會一直落在 BODY_ANCHORS.beacon.side 那一側、不被另一側的面板擋住（MW-7 改；原本左右交替）
+    const side = -BODY_ANCHORS.beacon.side
+    return { cam: [b[0] + side * 2.4, b[1] + 0.9, b[2] + 8.5], look: [b[0], b[1] + 0.2, b[2] - 9] }
+  }
+  const P = TRAIL_PORTRAIT
+  const next = BEACONS[Math.min(i + 1, BEACONS.length - 1)]
+  const dx = next[0] - b[0]
+  const cam: Vec3 = [b[0] + dx * P.lead, b[1] + P.up, b[2] + P.back]
+  const reach = 20
+  return { cam, look: [b[0] + dx * P.aim, cam[1] - Math.tan((P.pitch * Math.PI) / 180) * reach, cam[2] - reach] }
+}
+
 /** 停留期間的微幅漂移（讓「停」的時候畫面也還在動） */
 const drift = (p: { cam: Vec3; look: Vec3 }, a: BodyAnchor, portrait: boolean): { cam: Vec3; look: Vec3 } => ({
   cam: v3.add(p.cam, [portrait ? a.radius * 0.25 : a.side * a.radius * 0.5, a.radius * 0.12, -a.radius * 0.45]),
@@ -140,16 +172,13 @@ export function buildCameraKeys(layout: Layout, portrait = false): CameraKey[] {
 
   const trail = sector('trail')
   if (trail) {
-    BEACONS.forEach((b, i) => {
+    BEACONS.forEach((_, i) => {
       const t = i / (BEACONS.length - 1)
-      // 相機固定在航標的同一側：航標才會一直落在 BODY_ANCHORS.beacon.side 那一側、不被另一側的面板擋住（MW-7 改；原本左右交替）
-      const side = -BODY_ANCHORS.beacon.side
       push({
         at: lerp(trail.pinStartVh, trail.pinEndVh, t),
-        cam: [b[0] + x(side * 2.4), b[1] + 0.9, b[2] + 8.5],
-        look: [b[0], b[1] + 0.2, b[2] - 9],
+        ...trailPose(i, portrait),
         mode: 'pass',
-        bank: i === 0 ? -6 : 0,
+        bank: i === 0 && !portrait ? -6 : 0,
       })
     })
   }
