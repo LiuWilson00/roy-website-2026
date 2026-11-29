@@ -7,6 +7,7 @@
   - `npm run lint && npm run build && npm test && npm run content:check && npm run resume`（全綠；test 88 個，本票新增 5 個在 `src/illustrations/illustrations.test.ts`）
   - `npm run dev` → `/?debug=1#belt` 滑過石頭；直接開 `/#works/hr`、`/#works/game-platform-a` 看展開後的插圖
   - 重截驗收圖：`cd tools/capture && npm install`（一次）→ `node docs/features/MW-15_belt-illustrations/screens.mjs`（自己起 vite :5197，console 有錯 exit 1）→ `docs/redesign/screens/belt-illus-*`（每張插圖一張 png＋4 張 hover＋2 張 case study）
+  - 驗收報告：https://hub-share.roy-a7c.workers.dev/s/thhIotRI_ViI690dhbjAyw/ （原始檔 `docs/redesign/screens/belt-illus-report.html`）
 - 替使用者做的假設：
   - 「每個專案」＝目前 archive 的 19 個（laushu、virsody 已升 featured，不在內）。原本有截圖的 8 個（moonhalf、key-man、educraft、hanaline、better2025、lonely-island、mangachat、authme）也畫了。
   - 小行星帶摘要的小圖：**有公開截圖的專案維持顯示截圖**，沒有截圖的 11 個顯示專屬插圖；**展開的 case study 開頭，19 個都顯示專屬插圖**（有截圖的專案，截圖照舊在下面的畫面區）。想讓星帶摘要一律用插圖，改 `src/sectors/belt/index.tsx` 的 `Thumb`（拿掉 `getCover` 那段）即可。
