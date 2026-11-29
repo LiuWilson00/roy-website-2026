@@ -1,0 +1,222 @@
+/* 作品星系：星球 HUD 卡與鎖定環。擁有者：MW-6。顏色、字體、切角只用 token。 */
+
+.works-planet {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+html.is-flat .works-planet {
+  position: relative;
+  min-height: 80svh;
+}
+
+.works-planet__poster {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.works-planet__poster--right {
+  right: var(--gutter);
+}
+
+.works-planet__poster--left {
+  left: var(--gutter);
+}
+
+.works-card__title {
+  color: var(--planet-accent, var(--c-accent));
+  text-shadow: var(--glow-1);
+}
+
+.works-card__meta,
+.case-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2) var(--s-6);
+  margin: 0;
+  letter-spacing: 0.08em;
+}
+
+.works-card__meta dt,
+.case-meta dt {
+  color: var(--c-text-faint);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+.works-card__meta dd,
+.case-meta dd {
+  margin: 0;
+  color: var(--c-text);
+}
+
+.works-card__metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s-4);
+  margin: 0;
+  padding: var(--s-4) 0;
+  list-style: none;
+  border-block: 1px solid var(--c-line);
+}
+
+.works-card__metrics li {
+  display: grid;
+  gap: var(--s-1);
+  align-content: start;
+}
+
+.works-card__num {
+  font-size: var(--t-title);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--c-amber);
+  font-variant-numeric: tabular-nums;
+}
+
+.works-card__num-label {
+  line-height: 1.35;
+}
+
+.works-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  letter-spacing: 0.08em;
+}
+
+.works-tags li {
+  padding: var(--s-1) var(--s-2);
+  color: var(--c-text-dim);
+  box-shadow: inset 0 0 0 1px var(--c-line);
+  clip-path: polygon(var(--cut-xs) 0, 100% 0, 100% calc(100% - var(--cut-xs)), calc(100% - var(--cut-xs)) 100%, 0 100%, 0 var(--cut-xs));
+}
+
+/* ── 鎖定環：跟著星球，點了展開 case study ── */
+.works-lock {
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: 50%;
+  color: var(--planet-accent, var(--c-accent));
+  cursor: pointer;
+  pointer-events: auto;
+  transition: opacity 0.4s;
+}
+
+.works-lock__ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  animation: works-lock-spin 40s linear infinite;
+}
+
+.works-lock__orbit {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 0.5;
+  stroke-dasharray: 1.5 3;
+  vector-effect: non-scaling-stroke;
+  opacity: 0.55;
+}
+
+.works-lock__tick {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+}
+
+.works-lock__label {
+  position: absolute;
+  top: calc(100% + var(--s-2));
+  left: 50%;
+  padding: var(--s-1) var(--s-2);
+  font-size: var(--t-hud);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--c-text-dim);
+  background: var(--c-panel-solid);
+  transform: translateX(-50%);
+  opacity: 0;
+  transition: opacity 0.18s;
+}
+
+.works-lock:hover .works-lock__label,
+.works-lock:focus-visible .works-lock__label {
+  opacity: 1;
+}
+
+.works-lock:hover .works-lock__orbit {
+  opacity: 1;
+  stroke-width: 1;
+}
+
+@keyframes works-lock-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .works-lock__ring {
+    animation: none;
+  }
+}
+
+@media (max-width: 899px) {
+  /* 手機：面板在下半部，內容收緊；星球在上半部 */
+  .works-card.glass {
+    padding: var(--s-4);
+  }
+  .works-card .glass__body {
+    gap: var(--s-3);
+  }
+  .works-card .glass__label {
+    margin-bottom: var(--s-2);
+  }
+  .works-card__tagline {
+    font-size: var(--t-body);
+    line-height: 1.5;
+  }
+  .works-card__metrics {
+    padding: var(--s-3) 0;
+    gap: var(--s-3);
+  }
+  .works-card__num {
+    font-size: 1.25rem;
+  }
+  .works-card__num-label {
+    font-size: var(--t-hud);
+  }
+  .works-card .works-tags li:nth-child(n + 5) {
+    display: none;
+  }
+  .works-lock__label {
+    display: none;
+  }
+  .works-planet__poster {
+    position: relative;
+    top: auto;
+    left: auto;
+    right: auto;
+    display: block;
+    margin: var(--s-7) auto 0;
+    width: min(60vw, 280px);
+    transform: none;
+  }
+  html.is-flat .works-planet .sector-layout {
+    min-height: 0;
+  }
+}

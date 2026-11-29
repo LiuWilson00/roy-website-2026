@@ -1,40 +1,83 @@
 /**
- * 04 works｜作品星系（Featured）— 佔位。MW-6 接手：這個資料夾裡的東西都可以改，id 與預設匯出的形狀不要變。
- * 示範：每顆星球一站（station key＝BodyId）、useEnterTimeline 的 station 選項、case study 覆蓋層與深連結。
+ * 04 works｜作品星系（Featured）。MW-6。
+ * 每顆星球一站：HUD 卡（專案名、定位、角色／期間、已確認的數字、技術）＋星球上的鎖定環（點了展開 case study）。
+ * case study 的內容（CaseStudy.tsx）與插圖都是 lazy chunk，不進首屏。
  * 怎麼寫一個區域：docs/redesign/ENGINE.md。
  */
-import { useRef } from 'react'
-import type { BodyId } from '../../content'
-import { featuredProjects, getSector, site } from '../../content'
+import { lazy, Suspense, useRef } from 'react'
+import type { BodyId, Project } from '../../content'
+import { confirmedMetrics, featuredProjects, getProject, getSector, site } from '../../content'
 import {
   BODY_ANCHORS,
   bodyAccent,
   bodySlug,
   sectorTitleId,
+  useBodyAnchor,
   useEnterTimeline,
   useHashRoute,
   useTier,
   type SectorModule,
 } from '../../engine'
 import { useLanguage, useLocalize } from '../../i18n'
-import { CaseOverlay, GlassPanel, MagneticButton } from '../../ui'
+import { BodyPoster, CaseOverlay, ClickSpark, GlassPanel, MagneticButton } from '../../ui'
+import { formatPeriod } from './format'
+import { MetricValue } from './MetricValue'
 import { strings } from './strings'
+import './works.css'
+
+const CaseStudy = lazy(() => import('./CaseStudy'))
 
 const def = getSector('works')
-const projectOf = (bodyId: BodyId) => featuredProjects.find((p) => p.body === bodyId)
-const slugOf = (bodyId: BodyId) => projectOf(bodyId)?.slug ?? bodySlug(bodyId)
-const nameOf = (bodyId: BodyId) => bodySlug(bodyId).replace(/-/g, ' ').toUpperCase()
+const projectOf = (bodyId: BodyId): Project | undefined => featuredProjects.find((p) => p.body === bodyId)
 
-function PlanetCard({ bodyId, index }: { bodyId: BodyId; index: number }) {
+/** 星球上的鎖定環：跟著天體在螢幕上的位置，點了展開 case study。沒有 3D（static tier）時不畫 */
+function PlanetLock({ bodyId, label, onOpen }: { bodyId: BodyId; label: string; onOpen: () => void }) {
+  const ref = useRef<HTMLButtonElement | null>(null)
+  useBodyAnchor(bodyId, (a) => {
+    const el = ref.current
+    if (!el) return
+    if (!a?.visible) {
+      el.style.opacity = '0'
+      el.style.pointerEvents = 'none'
+      return
+    }
+    // 星球很近時環不要大過畫面
+    const size = Math.min(Math.max(88, a.r * 2.3), window.innerHeight * 0.62)
+    el.style.opacity = ''
+    el.style.pointerEvents = ''
+    el.style.width = `${size}px`
+    el.style.height = `${size}px`
+    el.style.transform = `translate3d(${a.x - size / 2}px, ${a.y - size / 2}px, 0)`
+  })
+  return (
+    <button ref={ref} type="button" className="works-lock" onClick={onOpen} aria-label={label} tabIndex={-1} style={{ opacity: 0 }}>
+      <svg className="works-lock__ring" viewBox="0 0 100 100" aria-hidden="true">
+        <circle cx="50" cy="50" r="48" className="works-lock__orbit" />
+        <path d="M50 0v7M100 50h-7M50 100v-7M0 50h7" className="works-lock__tick" />
+        <path d="M14 22L8 16M86 22l6 -6M14 78l-6 6M86 78l6 6" className="works-lock__tick" />
+      </svg>
+      <span className="works-lock__label font-hud" aria-hidden="true">
+        {label}
+      </span>
+    </button>
+  )
+}
+
+function PlanetCard({ bodyId, index, total }: { bodyId: BodyId; index: number; total: number }) {
   const { language, t } = useLanguage()
   const l = useLocalize()
+  const s = strings[language]
+  const tier = useTier()
   const { openCase } = useHashRoute()
   const scope = useRef<HTMLDivElement | null>(null)
   const project = projectOf(bodyId)
+  const slug = project?.slug ?? bodySlug(bodyId)
+  const accent = bodyAccent(bodyId, def.accent)
   // 面板放在星球的另一側
   const side = BODY_ANCHORS[bodyId].side === 1 ? 'left' : 'right'
+  const metrics = project ? confirmedMetrics(project).slice(0, 3) : []
 
-  useEnterTimeline(
+  const present = useEnterTimeline(
     scope,
     ({ frame, text, visual }) => {
       frame('.js-frame')
@@ -44,22 +87,54 @@ function PlanetCard({ bodyId, index }: { bodyId: BodyId; index: number }) {
     { station: bodyId, deps: [language] },
   )
 
+  const no = String(index + 1).padStart(2, '0')
   return (
-    <div ref={scope} className={`sector-layout sector-layout--${side} works-card`} data-station={bodyId}>
-      <GlassPanel label={`// SECTOR ${def.code} · PLANET ${String(index + 1).padStart(2, '0')}`} code={`${def.code}-${String.fromCharCode(65 + index)}`}>
-        <h3 key={language} className="js-title text-title font-display" style={{ color: bodyAccent(bodyId, def.accent) }}>
-          {project ? l(project.title) : nameOf(bodyId)}
-        </h3>
-        <p className="js-body text-lead text-dim">{project ? l(project.tagline) : strings[language].pending}</p>
-        {project && (
-          <p className="js-body font-hud text-hud text-faint">
-            {l(project.role)} · {project.stack.slice(0, 5).join(' / ')}
-          </p>
-        )}
-        <div className="js-card sector-actions">
-          <MagneticButton onClick={() => openCase(slugOf(bodyId))}>{t.viewCase}</MagneticButton>
-        </div>
-      </GlassPanel>
+    <div ref={scope} className="works-planet" data-station={bodyId} style={{ ['--planet-accent' as string]: accent }}>
+      {tier === 'static' && <BodyPoster body={bodyId} className={`works-planet__poster works-planet__poster--${side === 'left' ? 'right' : 'left'}`} />}
+      {/* 鎖定環放在面板前面（DOM 順序）：重疊時面板在上 */}
+      {tier !== 'static' && <PlanetLock bodyId={bodyId} label={`${s.lock} · ${no} · ${s.openCase}`} onOpen={() => openCase(slug)} />}
+      <div className={`sector-layout sector-layout--${side}`}>
+        <GlassPanel label={`// SECTOR ${def.code} · PLANET ${no} / ${String(total).padStart(2, '0')}`} code={`${def.code}-${String.fromCharCode(65 + index)}`} className="works-card">
+          <h3 key={language} className="js-title text-title font-display works-card__title">
+            {project ? l(project.title) : bodySlug(bodyId).replace(/-/g, ' ').toUpperCase()}
+          </h3>
+          {project && (
+            <>
+              <p className="js-body text-lead text-dim works-card__tagline">{l(project.tagline)}</p>
+              <dl className="js-body works-card__meta font-hud text-hud">
+                <div>
+                  <dt>{s.role}</dt>
+                  <dd>{l(project.role)}</dd>
+                </div>
+                <div>
+                  <dt>{s.period}</dt>
+                  <dd>{formatPeriod(project.period, s.now)}</dd>
+                </div>
+              </dl>
+              {metrics.length > 0 && (
+                <ul className="works-card__metrics">
+                  {metrics.map((m) => (
+                    <li key={m.label.en} className="js-card">
+                      <MetricValue metric={m} play={present} className="works-card__num font-display" />
+                      <span className="works-card__num-label text-small text-dim">{l(m.label)}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+              <ul className="js-card works-tags font-hud text-hud" aria-label="Tech stack">
+                {project.stack.slice(0, 6).map((tech) => (
+                  <li key={tech}>{tech}</li>
+                ))}
+              </ul>
+            </>
+          )}
+          <div className="js-card sector-actions">
+            <ClickSpark>
+              <MagneticButton href={`#works/${slug}`}>{t.viewCase}</MagneticButton>
+            </ClickSpark>
+          </div>
+        </GlassPanel>
+      </div>
     </div>
   )
 }
@@ -68,21 +143,25 @@ function Dom() {
   const { language } = useLanguage()
   const l = useLocalize()
   const flat = useTier() === 'static'
+  const s = strings[language]
   return (
     <div className={flat ? 'works-stack works-stack--flat' : 'works-stack'}>
       <h2 id={sectorTitleId('works')} className={flat ? 'text-display font-display' : 'sr-only'}>
         {l(site.sectors.works.title)}
       </h2>
       {def.bodies.map((bodyId, i) => (
-        <PlanetCard key={bodyId} bodyId={bodyId} index={i} />
+        <PlanetCard key={bodyId} bodyId={bodyId} index={i} total={def.bodies.length} />
       ))}
-      <CaseOverlay label={(slug) => slug}>
+      <CaseOverlay
+        label={(slug) => {
+          const p = getProject(slug)
+          return p ? `${s.caseStudy}：${l(p.title)}` : slug
+        }}
+      >
         {(slug) => (
-          <article className="case-placeholder">
-            <p className="font-hud text-hud text-faint">// CASE STUDY · {slug.toUpperCase()}</p>
-            <h2 className="text-display font-display">{slug.replace(/-/g, ' ')}</h2>
-            <p className="text-lead text-dim">{strings[language].caseNote}</p>
-          </article>
+          <Suspense fallback={<p className="font-hud text-hud text-faint">{s.loading}</p>}>
+            <CaseStudy key={slug} slug={slug} />
+          </Suspense>
         )}
       </CaseOverlay>
     </div>
