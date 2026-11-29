@@ -7,7 +7,7 @@
  */
 import { lazy, useEffect, useRef, useState } from 'react'
 import { getSector, site } from '../../content'
-import { sectorTitleId, useEnterTimeline, type SectorModule } from '../../engine'
+import { sectorTitleId, useEnterTimeline, useReducedMotion, type SectorModule } from '../../engine'
 import { useLanguage, useLocalize } from '../../i18n'
 import { ClickSpark, MagneticButton } from '../../ui'
 import { STATIC_MARK } from './staticHtml'
@@ -28,6 +28,7 @@ function Dom() {
   const [firstLanguage] = useState(language)
   const [prerenderLive, setPrerenderLive] = useState(prerendered)
   const handoff = prerenderLive && language === firstLanguage
+  const reduced = useReducedMotion()
   const seen = useRef(false)
 
   const present = useEnterTimeline(
@@ -50,7 +51,8 @@ function Dom() {
   return (
     <div ref={scope} className="launch">
       {/* 第 1 拍：四個角的 HUD 框線 */}
-      <div className="launch__frame js-frame" aria-hidden="true" style={handoff ? { visibility: 'hidden' } : undefined}>
+      {/* handoff：角框先藏著，等進場描出來（static tier 沒有進場，直接顯示） */}
+      <div className="launch__frame js-frame" aria-hidden="true" style={handoff && !reduced ? { visibility: 'hidden' } : undefined}>
         {CORNERS.map((c) => (
           <svg key={c} className={`launch__corner launch__corner--${c}`} viewBox="0 0 56 56">
             <path className="hud-line" d="M1,24 V1 H24" />
