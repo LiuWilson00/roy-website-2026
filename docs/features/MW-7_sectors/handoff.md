@@ -5,7 +5,7 @@
 - 怎麼跑／怎麼測：
   - `npm ci && npm run lint && npm run build && npm test && npm run content:check`（全綠；content:check 的 7 個 warn 是 MW-5 的待確認數字）
   - `npm run dev` → `/?debug=1`；`?tier=static` 看 reduced-motion 版；手機版把視窗縮到 < 900px 寬（或 `?tier=mid`＋390×844）
-  - 截圖：`docs/redesign/screens/<區域>-{desktop,mobile}.png`（桌機 1440×900 high 英文、手機 390×844 mid 中文），另有 `origin-static-desktop.png`、`trail-static-mobile.png`。報告頁原始檔 `docs/features/MW-7_sectors/report/index.html`
+  - 截圖：`docs/redesign/screens/<區域>-{desktop,mobile}.png`（桌機 1440×900 high 英文、手機 390×844 mid 中文），另有 `origin-static-desktop.png`、`trail-static-mobile.png`。報告頁原始檔 `docs/features/MW-7_sectors/report/index.html`，分享連結 https://hub-share.roy-a7c.workers.dev/s/WFrgQ91B-kcmJiXXZ5Mvfw/
 - 替使用者做的假設：
   - 區域大標在面板裡用比 `--t-display` 小一號的字（`--mw7-title`，clamp 2–3rem），560px 的面板才放得下一行
   - origin：釘住的捲動切成「關於我 → 怎麼工作 → 5 個核心價值」共 7 格（手機 3 格，核心價值改左右滑的輪播）；面板大標固定是「母星：關於我」，三頁用分頁標示
