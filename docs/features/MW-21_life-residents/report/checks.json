@@ -39,7 +39,7 @@
    {
     "name": "constellation：看得到居民",
     "ok": true,
-    "note": "plankton, hauler, ark, whale"
+    "note": "plankton, hauler, ark, whale, pip"
    },
    {
     "name": "planet-cadasu-pro：居民沒有壓在面板上",
@@ -49,7 +49,7 @@
    {
     "name": "planet-cadasu-pro：看得到居民",
     "ok": true,
-    "note": "hauler, scout, survey-drone, sync-shuttle, lantern-ferry"
+    "note": "hauler, scout, pip, survey-drone, sync-shuttle, lantern-ferry"
    },
    {
     "name": "planet-cadasu-pro：點得到 survey-drone",
@@ -59,7 +59,7 @@
    {
     "name": "planet-cadasu-pro：台詞（en）",
     "ok": true,
-    "note": "// SURVEY DRONETolerance ±0.02. Pass.Tolerance ±0.02. Pass."
+    "note": "// SURVEY DRONEI can find that drawing.I can find that drawi"
    },
    {
     "name": "planet-cadasu-saas：居民沒有壓在面板上",
@@ -79,7 +79,7 @@
    {
     "name": "planet-cadasu-saas：台詞（en）",
     "ok": true,
-    "note": "// SYNC SHUTTLESynced. Zero conflicts.Synced. Zero conflicts"
+    "note": "// SYNC SHUTTLEThe cloud has it.The cloud has it."
    },
    {
     "name": "planet-ghost：居民沒有壓在面板上",
@@ -159,7 +159,7 @@
    {
     "name": "planet-laushu：台詞（en）",
     "ok": true,
-    "note": "// LEDGER FREIGHTERThat slip is reconciled.That slip is reco"
+    "note": "// LEDGER FREIGHTERBooks balanced. Cleared to sail.Books bal"
    },
    {
     "name": "planet-virsody：居民沒有壓在面板上",
@@ -179,7 +179,7 @@
    {
     "name": "planet-virsody：台詞（en）",
     "ok": true,
-    "note": "// EXHIBIT BUOYDo not touch the exhibits. Except me.Do not t"
+    "note": "// EXHIBIT BUOYNext room, this way.Next room, this way."
    },
    {
     "name": "planet-hypelink：居民沒有壓在面板上",
@@ -204,7 +204,7 @@
    {
     "name": "belt：看得到居民",
     "ok": true,
-    "note": "plankton, hauler, scout, tender, jelly, pip, rock-miner"
+    "note": "plankton, hauler, scout, tender, jelly, rock-miner"
    },
    {
     "name": "signal：居民沒有壓在面板上",
@@ -273,11 +273,13 @@
     "plankton",
     "hauler",
     "ark",
-    "whale"
+    "whale",
+    "pip"
    ],
    "planet-cadasu-pro": [
     "hauler",
     "scout",
+    "pip",
     "survey-drone",
     "sync-shuttle",
     "lantern-ferry"
@@ -332,7 +334,6 @@
     "scout",
     "tender",
     "jelly",
-    "pip",
     "rock-miner"
    ],
    "signal": [
@@ -351,6 +352,7 @@
    "scout",
    "jelly",
    "hauler",
+   "pip",
    "whale",
    "ark",
    "survey-drone",
@@ -362,7 +364,6 @@
    "exhibit-buoy",
    "link-courier",
    "rock-miner",
-   "pip",
    "dock-hand"
   ]
  },
@@ -486,7 +487,7 @@
    {
     "name": "planet-ceg-community：台詞（zh）",
     "ok": true,
-    "note": "// LANTERN FERRY包裹到了，請簽收。包裹到了，請簽收。"
+    "note": "// LANTERN FERRY今晚社區有公告喔。今晚社區有公告喔。"
    },
    {
     "name": "planet-shangliu：居民沒有壓在面板上",
@@ -526,7 +527,7 @@
    {
     "name": "planet-laushu：台詞（zh）",
     "ok": true,
-    "note": "// LEDGER FREIGHTER借貸平衡，可以出航。借貸平衡，可以出航。"
+    "note": "// LEDGER FREIGHTER這張單，我對過了。這張單，我對過了。"
    },
    {
     "name": "planet-virsody：居民沒有壓在面板上",
@@ -760,7 +761,7 @@
    {
     "name": "planet-cadasu-pro：台詞（en）",
     "ok": true,
-    "note": "// SURVEY DRONETolerance ±0.02. Pass.Tolerance ±0.02. Pass."
+    "note": "// SURVEY DRONEI can find that drawing.I can find that drawi"
    },
    {
     "name": "planet-cadasu-saas：居民沒有壓在面板上",
@@ -820,7 +821,7 @@
    {
     "name": "planet-ceg-community：台詞（en）",
     "ok": true,
-    "note": "// LANTERN FERRYThere is a notice tonight.There is a notice "
+    "note": "// LANTERN FERRYParcel arrived. Please sign.Parcel arrived. "
    },
    {
     "name": "planet-shangliu：居民沒有壓在面板上",
@@ -840,7 +841,7 @@
    {
     "name": "planet-shangliu：台詞（en）",
     "ok": true,
-    "note": "// RING BUTLERThis ring is spotless.This ring is spotless."
+    "note": "// RING BUTLERYour booking is confirmed.Your booking is conf"
    },
    {
     "name": "planet-laushu：居民沒有壓在面板上",
@@ -880,7 +881,7 @@
    {
     "name": "planet-virsody：台詞（en）",
     "ok": true,
-    "note": "// EXHIBIT BUOYDo not touch the exhibits. Except me.Do not t"
+    "note": "// EXHIBIT BUOYNext room, this way.Next room, this way."
    },
    {
     "name": "planet-hypelink：居民沒有壓在面板上",

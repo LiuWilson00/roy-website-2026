@@ -2,7 +2,7 @@
  * 外星生物（LIFE.md §2.3）：光水母（instancing）、螢游群（發光點）、星鯨（單獨一隻＋clip）。
  * 皮普在 ./near.ts（牠住在相機 local 空間）。
  */
-import { AnimationMixer, Color, LoopOnce, Matrix4, Vector3, type AnimationAction, type AnimationClip, type Mesh, type Object3D } from 'three'
+import { AnimationMixer, Color, LoopOnce, Matrix4, Vector3, type AnimationAction, type AnimationClip, type Object3D } from 'three'
 import { cloneLifeNode, lifeGeometry, lifeMaterial, type LifeMaterial, type LifeModel } from '../../../assets3d/life'
 import { anchorStore, guide } from '../../../engine'
 import { BEACONS, BODY_ANCHORS } from '../../../engine/galaxy'
@@ -248,8 +248,8 @@ export class Solo {
   mixer: AnimationMixer
   mats: LifeMaterial[]
   strength: number
-  constructor(scene: Object3D, animations: AnimationClip[], node: string, accent: string | undefined, strength: number, rim = 0.4) {
-    this.model = cloneLifeNode(scene, animations, node, { accent, strength, rim })
+  constructor(scene: Object3D, animations: AnimationClip[], node: string, accent: string | undefined, strength: number, rim = 0.4, sing = false) {
+    this.model = cloneLifeNode(scene, animations, node, { accent, strength, rim, sing })
     this.mixer = new AnimationMixer(this.model.root)
     this.mats = this.model.glass ? [this.model.material, this.model.glass] : [this.model.material]
     this.strength = strength
@@ -304,7 +304,6 @@ class Whale implements System {
   actors: Actor[]
   objects: Object3D[]
   private solo: Solo
-  private spots: LifeMaterial[] = []
   private sing: AnimationAction | null
   private slow = 1
   /** MW-25：星塵尾跡（尾鰭一路灑）＋被點到時從背上噴的水氣 */
@@ -317,23 +316,12 @@ class Whale implements System {
   private anchor = new Anchor()
   constructor(scene: Object3D, animations: AnimationClip[], lod: boolean) {
     // 輪廓光開大：深色的身體邊緣透出紫光，看起來是半透明的（真的半透明會看到剛體分段互相穿過）
-    this.solo = new Solo(scene, animations, lod ? 'Whale_LOD1' : 'Whale', WHALE_ACCENT, 1.7, 1.25)
+    // 腹部斑點（頭 → 尾）併在各分段裡（MW-26），頂點色 a 帶編號：唱歌時材質的 sing 進度讓它們依序亮
+    this.solo = new Solo(scene, animations, lod ? 'Whale_LOD1' : 'Whale', WHALE_ACCENT, 1.7, 1.25, true)
     this.objects = [this.solo.model.root, this.wake.points, this.mist.points]
     this.actors = [makeActor('whale', 'mid', 1, 4)]
     this.actors[0].b = -1e6
     this.actors[0].lift = true
-    // 腹部斑點（頭 → 尾）各自一份材質：唱歌時依序亮
-    const found: { i: number; mesh: Mesh }[] = []
-    this.solo.model.root.traverse((o) => {
-      const m = /^Whale_Spots(\d)/.exec(o.name)
-      if (m && (o as Mesh).isMesh) found.push({ i: Number(m[1]), mesh: o as Mesh })
-    })
-    for (const f of found.sort((x, y) => x.i - y.i)) {
-      const mat = lifeMaterial({ accent: WHALE_ACCENT, strength: 1.7 })
-      f.mesh.material = mat
-      this.spots.push(mat)
-    }
-    this.solo.mats.push(...this.spots)
     this.solo.action('Whale.swim')?.play()
     this.sing = this.solo.action('Whale.sing', true)
     stageReady.add('creatures')
@@ -405,15 +393,11 @@ class Whale implements System {
     this.wake.commit(ctx, STARDUST, 0.75 * ctx.fade)
     this.mist.commit(ctx, MIST, 0.9 * ctx.fade)
     if (stage.piece === 'constellation') stage.visible = a.vis > 0.3 && a.onScreen ? 1 : 0
-    // 唱歌：斑點由頭到尾依序亮
+    // 唱歌：斑點由頭到尾依序亮（shader 照編號算，見 lifeMaterial 的 sing）
     const u = (ctx.t - a.b) / SING_DUR
-    if (u > 0 && u < 1) {
-      for (let i = 0; i < this.spots.length; i++) {
-        const local = u * 1.6 - (i / this.spots.length) * 0.8
-        const glow = local > 0 && local < 0.6 ? Math.sin((local / 0.6) * Math.PI) : 0
-        this.spots[i].userData.life.strength.value = (1.7 + glow * 5) * a.vis
-      }
-    }
+    const life = this.solo.model.material.userData.life
+    life.sing.value = u > 0 && u < 1 ? u : -1
+    life.singGain.value = 5 * a.vis
   }
   /** 點：從背上噴一道發光的水氣（LIFE.md §2.3） */
   onPoke(a: Actor): void {

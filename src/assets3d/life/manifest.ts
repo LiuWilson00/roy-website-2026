@@ -8,7 +8,7 @@ export const LIFE_MANIFEST = {
     },
     "creatures": {
       "url": "/models/life/creatures.glb",
-      "sizeKB": 178.3
+      "sizeKB": 161.8
     },
     "locals": {
       "url": "/models/life/locals.glb",
@@ -69,7 +69,7 @@ export const LIFE_MANIFEST = {
       "pack": "creatures",
       "tris": 6116,
       "lod1": 756,
-      "meshes": 17,
+      "meshes": 10,
       "clips": {
         "Whale.swim": 6,
         "Whale.sing": 4,
@@ -92,7 +92,7 @@ export const LIFE_MANIFEST = {
       "pack": "creatures",
       "tris": 1264,
       "lod1": null,
-      "meshes": 5,
+      "meshes": 2,
       "clips": {
         "Pip.hover": 2,
         "Pip.peek": 1.21,

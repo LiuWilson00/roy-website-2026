@@ -1,9 +1,9 @@
 {
- "at": "2026-11-29T19:32:27.335Z",
+ "at": "2026-11-29T20:23:04.989Z",
  "loadavg": [
-  20.7,
-  19.5,
-  19.5
+  16.4,
+  18.3,
+  20
  ],
  "browser": "159.0.8154.6",
  "runs": [
@@ -16,31 +16,31 @@
    "avgFps": 60,
    "p95Ms": 16.7,
    "p99Ms": 16.8,
-   "maxMs": 17,
+   "maxMs": 33,
    "over33Pct": 0,
    "over50": 0,
    "panel": {
     "samples": 50,
-    "minFps": 59,
+    "minFps": 58,
     "medianFps": 60,
     "maxCalls": 119,
-    "maxTrisK": 238.6
+    "maxTrisK": 239.2
    },
-   "slowestSector": "launch",
+   "slowestSector": "works",
    "sectors": {
     "launch": {
-     "frames": 48,
+     "frames": 49,
      "avgFps": 60,
-     "p95Ms": 16.7,
+     "p95Ms": 16.8,
      "p99Ms": 16.8,
      "maxMs": 17,
      "over33Pct": 0,
      "over50": 0
     },
     "origin": {
-     "frames": 170,
+     "frames": 169,
      "avgFps": 60,
-     "p95Ms": 16.8,
+     "p95Ms": 16.7,
      "p99Ms": 16.8,
      "maxMs": 17,
      "over33Pct": 0,
@@ -58,7 +58,7 @@
     "constellation": {
      "frames": 136,
      "avgFps": 60,
-     "p95Ms": 16.7,
+     "p95Ms": 16.8,
      "p99Ms": 16.8,
      "maxMs": 17,
      "over33Pct": 0,
@@ -66,15 +66,15 @@
     },
     "works": {
      "frames": 745,
-     "avgFps": 60,
+     "avgFps": 59.9,
      "p95Ms": 16.7,
      "p99Ms": 16.8,
-     "maxMs": 17,
+     "maxMs": 33,
      "over33Pct": 0,
      "over50": 0
     },
     "belt": {
-     "frames": 153,
+     "frames": 152,
      "avgFps": 60,
      "p95Ms": 16.8,
      "p99Ms": 16.8,
@@ -83,7 +83,7 @@
      "over50": 0
     },
     "signal": {
-     "frames": 53,
+     "frames": 54,
      "avgFps": 60,
      "p95Ms": 16.8,
      "p99Ms": 16.8,
@@ -99,19 +99,19 @@
    "cpu": 2,
    "budget": 60,
    "pass": true,
-   "frames": 1494,
+   "frames": 1496,
    "avgFps": 59.4,
    "p95Ms": 16.8,
    "p99Ms": 16.8,
    "maxMs": 50,
-   "over33Pct": 0.3,
+   "over33Pct": 0.2,
    "over50": 0,
    "panel": {
     "samples": 50,
     "minFps": 56,
     "medianFps": 60,
     "maxCalls": 119,
-    "maxTrisK": 239.2
+    "maxTrisK": 238.6
    },
    "slowestSector": "signal",
    "sectors": {
@@ -125,11 +125,11 @@
      "over50": 0
     },
     "origin": {
-     "frames": 170,
-     "avgFps": 60,
-     "p95Ms": 16.8,
+     "frames": 169,
+     "avgFps": 59.6,
+     "p95Ms": 16.7,
      "p99Ms": 16.8,
-     "maxMs": 17,
+     "maxMs": 33,
      "over33Pct": 0,
      "over50": 0
     },
@@ -143,7 +143,7 @@
      "over50": 0
     },
     "constellation": {
-     "frames": 136,
+     "frames": 135,
      "avgFps": 60,
      "p95Ms": 16.7,
      "p99Ms": 16.8,
@@ -152,12 +152,12 @@
      "over50": 0
     },
     "works": {
-     "frames": 732,
-     "avgFps": 58.9,
+     "frames": 736,
+     "avgFps": 59.1,
      "p95Ms": 16.8,
      "p99Ms": 33.3,
      "maxMs": 50,
-     "over33Pct": 0.7,
+     "over33Pct": 0.4,
      "over50": 0
     },
     "belt": {
@@ -186,18 +186,18 @@
    "cpu": 1,
    "budget": 50,
    "pass": true,
-   "frames": 1106,
+   "frames": 1107,
    "avgFps": 59.9,
-   "p95Ms": 16.8,
+   "p95Ms": 16.7,
    "p99Ms": 16.8,
    "maxMs": 33,
-   "over33Pct": 0,
+   "over33Pct": 0.1,
    "over50": 0,
    "panel": {
     "samples": 36,
     "minFps": 58,
     "medianFps": 60,
-    "maxCalls": 112,
+    "maxCalls": 111,
     "maxTrisK": 101.3
    },
    "slowestSector": "works",
@@ -205,8 +205,8 @@
     "launch": {
      "frames": 46,
      "avgFps": 60,
-     "p95Ms": 16.8,
-     "p99Ms": 16.8,
+     "p95Ms": 16.7,
+     "p99Ms": 16.7,
      "maxMs": 17,
      "over33Pct": 0,
      "over50": 0
@@ -223,7 +223,7 @@
     "trail": {
      "frames": 199,
      "avgFps": 60,
-     "p95Ms": 16.7,
+     "p95Ms": 16.8,
      "p99Ms": 16.8,
      "maxMs": 17,
      "over33Pct": 0,
@@ -232,19 +232,19 @@
     "constellation": {
      "frames": 93,
      "avgFps": 60,
-     "p95Ms": 16.7,
+     "p95Ms": 16.8,
      "p99Ms": 16.8,
      "maxMs": 17,
      "over33Pct": 0,
      "over50": 0
     },
     "works": {
-     "frames": 509,
-     "avgFps": 59.8,
-     "p95Ms": 16.8,
+     "frames": 510,
+     "avgFps": 59.9,
+     "p95Ms": 16.7,
      "p99Ms": 16.8,
      "maxMs": 33,
-     "over33Pct": 0,
+     "over33Pct": 0.2,
      "over50": 0
     },
     "belt": {
@@ -260,7 +260,7 @@
      "frames": 38,
      "avgFps": 60,
      "p95Ms": 16.7,
-     "p99Ms": 16.7,
+     "p99Ms": 16.8,
      "maxMs": 17,
      "over33Pct": 0,
      "over50": 0
@@ -273,19 +273,19 @@
    "cpu": 4,
    "budget": 50,
    "pass": true,
-   "frames": 1037,
-   "avgFps": 55.2,
+   "frames": 1047,
+   "avgFps": 55.8,
    "p95Ms": 16.8,
-   "p99Ms": 50.1,
+   "p99Ms": 50,
    "maxMs": 100,
-   "over33Pct": 2.9,
-   "over50": 13,
+   "over33Pct": 2.4,
+   "over50": 10,
    "panel": {
     "samples": 37,
-    "minFps": 44,
+    "minFps": 46,
     "medianFps": 56,
-    "maxCalls": 112,
-    "maxTrisK": 99.9
+    "maxCalls": 111,
+    "maxTrisK": 99.7
    },
    "slowestSector": "signal",
    "sectors": {
@@ -299,26 +299,26 @@
      "over50": 0
     },
     "origin": {
-     "frames": 113,
-     "avgFps": 58.4,
+     "frames": 110,
+     "avgFps": 56.9,
      "p95Ms": 16.8,
-     "p99Ms": 33.3,
-     "maxMs": 33,
-     "over33Pct": 0,
+     "p99Ms": 49.9,
+     "maxMs": 50,
+     "over33Pct": 1.8,
      "over50": 0
     },
     "trail": {
-     "frames": 194,
-     "avgFps": 58.2,
+     "frames": 191,
+     "avgFps": 57.3,
      "p95Ms": 16.8,
      "p99Ms": 50,
      "maxMs": 50,
-     "over33Pct": 1,
-     "over50": 1
+     "over33Pct": 1.6,
+     "over50": 0
     },
     "constellation": {
-     "frames": 89,
-     "avgFps": 57.4,
+     "frames": 90,
+     "avgFps": 58.1,
      "p95Ms": 16.8,
      "p99Ms": 50,
      "maxMs": 50,
@@ -326,30 +326,30 @@
      "over50": 0
     },
     "works": {
-     "frames": 462,
-     "avgFps": 52.4,
-     "p95Ms": 33.4,
-     "p99Ms": 83.3,
+     "frames": 476,
+     "avgFps": 54.4,
+     "p95Ms": 33.3,
+     "p99Ms": 66.7,
      "maxMs": 100,
-     "over33Pct": 4.8,
-     "over50": 11
+     "over33Pct": 3.2,
+     "over50": 9
     },
     "belt": {
      "frames": 103,
      "avgFps": 58.9,
-     "p95Ms": 16.7,
+     "p95Ms": 16.8,
      "p99Ms": 16.8,
      "maxMs": 50,
      "over33Pct": 1,
      "over50": 0
     },
     "signal": {
-     "frames": 30,
-     "avgFps": 46.1,
+     "frames": 31,
+     "avgFps": 46.5,
      "p95Ms": 50,
-     "p99Ms": 66.7,
-     "maxMs": 67,
-     "over33Pct": 13.3,
+     "p99Ms": 83.3,
+     "maxMs": 83,
+     "over33Pct": 9.7,
      "over50": 1
     }
    },
@@ -369,7 +369,7 @@
    "over50": 0,
    "panel": {
     "samples": 37,
-    "minFps": 60,
+    "minFps": 59,
     "medianFps": 60,
     "maxCalls": 68,
     "maxTrisK": 43.5
@@ -424,7 +424,7 @@
     "belt": {
      "frames": 106,
      "avgFps": 60,
-     "p95Ms": 16.7,
+     "p95Ms": 16.8,
      "p99Ms": 16.8,
      "maxMs": 17,
      "over33Pct": 0,
@@ -433,8 +433,8 @@
     "signal": {
      "frames": 42,
      "avgFps": 60,
-     "p95Ms": 16.8,
-     "p99Ms": 16.8,
+     "p95Ms": 16.7,
+     "p99Ms": 16.7,
      "maxMs": 17,
      "over33Pct": 0,
      "over50": 0
@@ -447,26 +447,26 @@
    "cpu": 6,
    "budget": 30,
    "pass": true,
-   "frames": 961,
-   "avgFps": 48.7,
+   "frames": 931,
+   "avgFps": 46.6,
    "p95Ms": 33.4,
    "p99Ms": 83.4,
-   "maxMs": 150,
-   "over33Pct": 6.9,
-   "over50": 29,
+   "maxMs": 200,
+   "over33Pct": 6.7,
+   "over50": 34,
    "panel": {
     "samples": 39,
-    "minFps": 27,
-    "medianFps": 51,
+    "minFps": 26,
+    "medianFps": 47,
     "maxCalls": 68,
     "maxTrisK": 43.5
    },
-   "slowestSector": "signal",
+   "slowestSector": "works",
    "sectors": {
     "launch": {
      "frames": 41,
      "avgFps": 58.6,
-     "p95Ms": 16.8,
+     "p95Ms": 16.7,
      "p99Ms": 33.3,
      "maxMs": 33,
      "over33Pct": 0,
@@ -474,57 +474,57 @@
     },
     "origin": {
      "frames": 102,
-     "avgFps": 51.4,
+     "avgFps": 51.9,
      "p95Ms": 33.4,
-     "p99Ms": 50.1,
-     "maxMs": 67,
-     "over33Pct": 6.9,
-     "over50": 2
+     "p99Ms": 49.9,
+     "maxMs": 50,
+     "over33Pct": 4.9,
+     "over50": 0
     },
     "trail": {
-     "frames": 188,
-     "avgFps": 55.8,
+     "frames": 187,
+     "avgFps": 54.7,
      "p95Ms": 33.3,
-     "p99Ms": 50,
-     "maxMs": 50,
-     "over33Pct": 2.7,
-     "over50": 0
+     "p99Ms": 66.7,
+     "maxMs": 83,
+     "over33Pct": 2.1,
+     "over50": 3
     },
     "constellation": {
      "frames": 87,
-     "avgFps": 55.5,
+     "avgFps": 55,
      "p95Ms": 33.3,
-     "p99Ms": 50,
-     "maxMs": 50,
-     "over33Pct": 3.4,
-     "over50": 0
+     "p99Ms": 66.6,
+     "maxMs": 67,
+     "over33Pct": 2.3,
+     "over50": 1
     },
     "works": {
-     "frames": 410,
-     "avgFps": 43.3,
-     "p95Ms": 50.1,
-     "p99Ms": 116.6,
-     "maxMs": 150,
-     "over33Pct": 10.7,
-     "over50": 21
+     "frames": 383,
+     "avgFps": 39.6,
+     "p95Ms": 66.7,
+     "p99Ms": 133.3,
+     "maxMs": 200,
+     "over33Pct": 11.5,
+     "over50": 25
     },
     "belt": {
-     "frames": 100,
-     "avgFps": 55.1,
-     "p95Ms": 16.8,
+     "frames": 98,
+     "avgFps": 53.5,
+     "p95Ms": 33.3,
      "p99Ms": 83.3,
      "maxMs": 83,
-     "over33Pct": 2,
+     "over33Pct": 3.1,
      "over50": 2
     },
     "signal": {
      "frames": 33,
-     "avgFps": 40.4,
-     "p95Ms": 83.4,
-     "p99Ms": 83.4,
-     "maxMs": 83,
-     "over33Pct": 15.2,
-     "over50": 4
+     "avgFps": 41.2,
+     "p95Ms": 83.3,
+     "p99Ms": 99.9,
+     "maxMs": 100,
+     "over33Pct": 12.1,
+     "over50": 3
     }
    },
    "tierAtEnd": "low"
