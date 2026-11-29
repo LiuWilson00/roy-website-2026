@@ -1,0 +1,24 @@
+# 孤獨搖滾 bocchi-rock（slug: bocchi-rock）
+- 一句話：用講話的方式做歌的桌面 app——跟語音助理「洛菲」說想 cover 哪首歌，她幫你找 key、數拍、放伴奏、一段一段引導你錄，記下走音落拍，拼成 demo 再邊聽邊把編曲疊上去。（出處：`bocchi-rock/README.md` 首段）
+- 給誰用：對樂器不熟、稍微會唱歌的一般大眾；長期目標是任何音樂人。（`docs/features/ROCK-1_bootstrap/requirement.md` 使用者原話）
+- 問題：語音介面對非開發者很友善，但缺少一個真正適合的場景；Jam／做 demo 時需要鼓、節奏、和弦一層層疊，一般人不會用 DAW。把「GarageBand 的音軌控制」藏到語音 agent 後面。（同上）
+- 我的角色與負責範圍：發想者與主要開發者。`git log --format=%an | sort | uniq -c`：Wei Liu（（公司信箱））851、stevenleeRNC 516、Lylianna(z) 10；其中 stevenleeRNC 的 commits 是從 Ghost Desktop fork 帶進來的歷史（首筆 `390e4b65 2026-10-09 Ghost Desktop: initial import`；README 寫「從 Ghost Desktop fork（ROCK-2）」），本專案自己的開發從 2026-10-25 起幾乎都是使用者（推斷，待確認）。規格、音樂領域功能（音軌板、錄音引導、混音台、和弦／歌詞譜、lo-fi 吉祥物 UI、Suno 串接）、評測腳本、打包。開發方式是 spec-driven＋AI 協作（`docs/features/` 131 個資料夾、`docs/tickets/` 154 個檔），AI 協作占比待確認。
+- 團隊規模：1 人為主（推斷；底層沿用 Ghost Desktop 團隊的成果）。
+- 時間：2026-10-25 – 2026-10-29（使用者 commits 的首末日期：`git log --author='Wei Liu' --reverse --format=%ad --date=short`；本地 HEAD `dbdba497`。主 checkout 還有 53 個未 commit 的改動，之後是否續做待確認）。
+- 技術棧：Electron、TypeScript、React（renderer）、Tone.js（合成與播放）、OpenAI Realtime 語音（README：「GPT-Live 委派給 Claude」）、Claude Agent SDK（agent 迴圈與背景任務）、Suno（使用者自帶 API key，選用）、Vite、Python 輔助腳本（`scripts/setup-python.mjs`）。
+- 架構重點：
+  - fork Ghost Desktop：語音對話、agent 迴圈、背景任務、設定與鑰匙圈沿用，領域功能換成音樂。（README）
+  - 語音模型負責即時對話，重活（編曲、分析、產生伴奏）委派給 Claude 的背景任務，可同時派多個。（requirement.md「ghost 會派很多任務出來的架構就有優勢」）
+  - 內建音樂 app（`src/apps/music`）：段落（verse／chorus）× 音軌（鼓、和弦墊、Bass、主唱）的板子、每軌音量／聲相／M／S、fx 鏈、主輸出響度目標（-14 LUFS 串流預設）。（`docs/features/ROCK-36_mixer-board`、`ROCK-34_master-loudness`、既有截圖）
+  - 錄音不打斷：走音落拍只做標記（flag），之後回頭重錄一段補上。（README、`ROCK-5_recording`）
+  - 大量離線評測腳本（哼唱定位、轉譜、風格、平衡…：`scripts/*-eval.ts`）。
+- 規模數字：
+  - 使用者 851 commits／5 天（出處同上）。
+  - TypeScript 約 7.6 萬行（`find src -name '*.ts' -o -name '*.tsx' | xargs cat | wc -l` = 76,418；含從 Ghost 繼承的部分，音樂專屬行數待確認）。
+  - 測試檔 250 個（`ls tests | wc -l`）；ROCK-10 當時 `npm test` 512 過、1 skip（`docs/features/ROCK-10_ui/handoff.md`）。
+  - 使用者數／是否對外發佈：待確認（看起來是個人實驗專案）。
+- 亮點功能：語音引導錄音（預備小節、先放前 2 小節、click）；歌詞＋和弦對齊的段落譜；混音台與響度表；lo-fi 女孩 ASCII 吉祥物狀態窗；YouTube／91 譜 cover 流程；Suno 產生伴奏。（各 `docs/features/ROCK-*` 資料夾名）
+- 素材清單：無（items 為空）。repo 內有 QA 煙霧測試截圖可參考（`docs/features/ROCK-10_ui/shots/ui-board-dark.png`、`docs/features/ROCK-36_mixer-board/smoke-runs/dark/ui-mixer-dark.png`、`docs/fix/ROCK-95_round3-small-issues/smoke/mixer-panel-after.png`），但都是 650×640 的小視窗（近正方形、圓角、標題是「介面測試」「混音台煙霧」這類測試字樣），裁成 16:10 不好看，所以沒收。要真截圖需在本機跑 Electron（`GHOST_SMOKE=1 … BOCCHI_SMOKE_SHOTS=<dir> GHOST_SMOKE_THEME=dark npx electron .`）並先塞一首像樣的 demo 歌，這次沒做。
+- 需要插圖：是（見 `src/content/media/bocchi-rock.ts` 的 illustrationBrief）。
+- 可公開程度：masked（個人點子，但 fork 自公司的 Ghost Desktop，repo 沒有 remote；名稱借用動畫《孤獨搖滾！》，對外是否改名、可否公開待使用者確認）。
+- 建議 tier：archive（技術多元性高：語音 agent × 音樂，是小行星帶裡很有記憶點的一顆）。

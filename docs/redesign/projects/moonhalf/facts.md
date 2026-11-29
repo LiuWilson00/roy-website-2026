@@ -1,0 +1,55 @@
+# 月半烘焙 線上訂購系統（slug: moonhalf）
+
+> 來源：`~/Desktop/Projects/MoonHalf`（remote `LiuWilson00/MoonHalf`），`main` @ `988d7cf`（2026-11-28）。
+> 以下指令都是在副本 `worktrees/_sources/MoonHalf` 的 `main` 上跑的；沒有動原 repo。
+
+- 一句話：麵包與克非爾優格專賣店的預購制線上訂購系統——前台商店＋後台管理，不串金流，走「下單 → 上傳匯款截圖 → 人工確認 → 出貨」。（README.md 第 3 行）
+- 給誰用：一間小型烘焙店的顧客（手機為主）與店家本人（桌機後台）。（docs/01-architecture.md §2 架構圖的標註）店家是不是真實營運中的店、跟使用者的關係：**待確認**。
+- 問題：小店用預購制接單，每個出貨日有產能上限、宅配與自取並行、不想付金流手續費所以用銀行轉帳。需要一套能管「哪天出爐、還剩幾份、誰匯款了沒、哪批該出貨」的系統，而且熱門梯次開賣時不能超賣。（docs/03-order-flow.md §1、§4；docs/09-tech-decisions.md ADR-002～004）
+- 我的角色與負責範圍：獨立完成——系統設計文件、資料模型、前台、後台、測試、CI 與部署設定。（推斷，待確認）依據：`git shortlog -sne HEAD` 只有三個身分：`roy liu <（個人信箱）>` 169、`LiuWilson00 <（個人信箱）>` 22、`MoonHalf <（公司信箱）>` 10，前兩個是同一個 email。
+  - `MoonHalf <（公司信箱）>` 的 10 筆都在 2026-08-11～08-12，內容是設計文件、實作計畫與環境變數產生器（`git log --author='（公司信箱）' --format='%h %ad %s' --date=short`）。看起來是使用者在另一台機器／另一個 git 設定下的身分，不像機器人帳號，但**待確認**。
+  - **AI 協作**：201 筆 commit 裡有 180 筆帶 `Co-Authored-By: Claude …`（158 筆 Opus 5 (1M context)、22 筆 Opus 5.5；`git log --format='%b' | grep -i co-authored-by | sort | uniq -c`）。這是用 Claude Code 協作開發的專案，文案要怎麼描述（例如「以 AI 協作流程獨力交付」）請使用者決定：**待確認**。
+- 團隊規模：1 人（推斷，待確認；依據同上）。
+- 時間：2026-08-11～2026-11-28（`git log --reverse --format=%ad --date=short | head -1`、`git log -1 --format=%ad --date=short`）。實際有 commit 的只有 6 天：08-11～08-15 共 179 筆、11-28 一天 22 筆（`git log --format=%ad --date=short | sort | uniq -c`）。所以是「8 月中五天衝完主體，11 月底補一輪功能（MH-4～MH-14 票）」，period 建議寫 2026-08～2026-11，是否仍在進行：**待確認**。
+- 技術棧：Next.js 16（App Router、Server Components、Server Actions）、React 19、TypeScript、Tailwind CSS 4、Prisma 6、PostgreSQL 16、Auth.js v5（Credentials）、Cloudflare R2（presigned URL 直傳，公開／私有雙 bucket）、Resend（交易信）、Zod 4、@dnd-kit、Vitest 4＋Testing Library、pnpm、GitHub Actions、Zeabur 部署。（package.json、README.md「技術棧」、docs/08-infrastructure.md）
+- 架構重點：
+  - 單體 Next.js：前台 `(shop)`、後台 `admin`、Route Handlers、Server Actions 同一個 app、同一個 PostgreSQL。（docs/01 §1、ADR-001）
+  - 分層：`src/app` 不直接 import Prisma，只呼叫 `features/*/queries.ts`；商業邏輯依領域放 `src/features/`（14 個領域：`ls src/features`），純邏輯放 `src/server/services/`。（README.md「專案結構」）
+  - 一張訂單多個出貨批次（`Order` → `OrderShipment` → `OrderItem`），運費依批次各算、只匯一次款；訂單狀態由批次狀態推導。（ADR-002、docs/03 §3）
+  - 兩個狀態機：訂單 7 個狀態（PENDING_PAYMENT／PAYMENT_SUBMITTED／PAID／FULFILLING／COMPLETED／CANCELLED／EXPIRED）、批次 6 個狀態。（prisma/schema.prisma `enum OrderStatus`、`enum ShipmentStatus`；`src/server/services/order-state-machine.ts`、`shipment-state-machine.ts`）
+  - 建立訂單時就扣名額，用條件式 UPDATE 防超賣（不用 `SELECT … FOR UPDATE`）；逾期未匯款由外部 Cron 每 10 分鐘打 API 取消並回補名額。（ADR-003、ADR-004、ADR-011；`src/app/api/cron/expire-orders/route.ts`）
+  - 匯款截圖走私有 bucket，後台看圖時才簽 5 分鐘的 presigned GET；檔案不經過 server。（docs/01 架構圖、ADR-007）
+  - 金額一律整數（NT$1 為單位）。（ADR-008）
+  - 顧客與後台共用一個 Auth.js 實例，用 `kind` 區分。（ADR-013）
+  - CSP 每個請求一個 nonce，在 `src/proxy.ts` 產生。（next.config.ts 的註解）
+  - 13 則 ADR 記錄技術決策。（`grep -c '^## ADR-' docs/09-tech-decisions.md`）
+- 規模數字：
+  - commit：201（`git rev-list --count HEAD`）
+  - 頁面：31 個 `page.tsx`（`find src/app -name page.tsx | wc -l`）——前台 15、登入註冊 4、後台 12；另有 6 個 Route Handler（`find src/app -name route.ts`）
+  - 資料模型：26 個 Prisma model、13 個 enum、18 個 migration（`grep -c '^model ' prisma/schema.prisma`、`grep -c '^enum '`、`ls -d prisma/migrations/*/ | wc -l`）
+  - 測試：196 個測試檔，其中 43 個是打真實資料庫的整合測試（`find src -name '*.test.ts' -o -name '*.test.tsx' | wc -l`、`find src -name '*.int.test.ts*' | wc -l`）；`it(`／`test(` 約 3,443 處（`grep -rE "^\s*(it|test)(\.each\([^)]*\))?\(" src --include='*.test.ts' --include='*.test.tsx' | wc -l`，是靜態計數，不是實際跑出來的通過數——沒有跑整包測試，**實際通過數待確認**）
+  - 程式碼：`src` 非測試的 .ts/.tsx 約 43,800 行、測試約 55,600 行（`git ls-files 'src/**/*.ts' 'src/**/*.tsx' | grep -v '\.test\.' | xargs cat | wc -l`；含大量中文註解，行數僅供參考）
+  - 設計文件：`docs/` 根目錄 13 份、共約 4,700 行（`ls docs/*.md | wc -l`、`cat docs/*.md | wc -l`）
+  - CI：8 道關卡（audit、prisma generate／validate、typecheck、lint、單元測試、整合測試、build；`.github/workflows/ci.yml`）
+  - 使用量（訂單數、營業額、會員數）、是否已正式上線收單：**待確認**（repo 裡查不到；docs 提到 `moonhalf.zeabur.app` 與預定網域 `moonhalf.tw`，沒有去連線上站確認）
+- 亮點功能：
+  - 出爐日曆：首頁列出未來幾天各梯次（宅配／自取）、涵蓋哪些分類、還剩幾份。
+  - 商品 = 品項 × 出貨梯次；每個梯次有產能上限與截單時間，後台可以用「日期區間＋星期幾」一次批次建立梯次。
+  - 一張購物車可以放不同日期的商品，結帳自動拆成多個出貨批次、運費各算、只匯一次款；滿額免運、冷藏加價。
+  - 匯款頁：應付金額、24 小時付款倒數、一鍵複製帳號、上傳匯款截圖＋帳號末五碼。
+  - 後台待審匯款佇列：截圖、末五碼、金額比對一次看完，J／K／A／R 鍵盤操作核准或駁回。
+  - 訂單管理：篩選、搜尋、CSV 匯出、出貨批次逐批標記出貨／送達、訂單軌跡（事件紀錄）。
+  - 會員：註冊登入、重設密碼、地址簿、收藏、站內通知；公告列、許願池（顧客留言給店家）。
+  - 後台設定：匯款帳號、運費規則、自取資訊、SEO 預設值；設定變更有稽核紀錄（`SettingChange` model）。
+- 素材清單：（對應 `src/content/media/moonhalf.ts`）
+  - `storefront`（封面）— 前台首頁：出爐日曆＋預購商品
+  - `product` — 商品頁：品項、梯次、數量
+  - `payment-proof` — 匯款頁：金額、倒數、匯款帳號、上傳截圖表單
+  - `admin-payments` — 後台待審匯款佇列
+  - `admin-slots` — 後台商品的出貨梯次設定
+  - `mobile-storefront` — 手機版首頁（phone）
+  - `flow-checkout` — 錄影 11 秒：選品項與梯次 → 加入購物車 → 購物車 → 結帳
+  - 全部是本機 seed 的假資料（虛構顧客、example.com 信箱、「範例銀行 999」帳號、虛構地址）。**商品圖是擷取腳本畫的扁平插畫，不是真的商品照片**——真店的照片在 R2 上，沒有用也不該用。產品沒有深色主題（ADR-012「不做深色模式」），所以截圖是淺色。
+- 需要插圖：否。（主題插圖 brief 已寫在 media 檔的 `illustrationBrief`：出爐日曆 → 分批購物車 → 上傳匯款截圖 → 後台對帳 → 出貨，下方是訂單狀態機。）
+- 可公開程度：masked（先保守）。理由：「月半烘焙」看起來是真實店家的品牌（repo 有正式 logo、色票、預定網域 `moonhalf.tw`，`.playwright-mcp/` 的既有截圖裡是真的商品照片），店名能不能出現在作品集、能不能放線上站連結，需要使用者（與店家）同意——**待確認**。畫面本身已經全是 demo 資料，但 logo「月半」與店名會出現在截圖裡；如果連店名都不能露，要改成 anonymous 並重截（把 logo 與店名換掉）。使用者同意的話可以直接升 public 並補上網站連結。原始碼 repo 是否公開：**待確認**。
+- 建議 tier：featured。理由：一個人從設計文件到上線設定做完的完整電商（前台＋後台＋訂單／出貨雙狀態機＋防超賣＋人工對帳流程），文件與測試的完整度很高，截圖也好看，適合講「把一個小生意的實際流程做成系統」的故事。顧慮：(1) 主體開發集中在 5 天、且大量 AI 協作，文案怎麼講要使用者拿捏；(2) schema 目前沒有對應的 `BodyId`（星球），要升 featured 得先在板上加；不加就放 archive。

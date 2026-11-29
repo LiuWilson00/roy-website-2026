@@ -38,7 +38,7 @@ export const cadasuPro: Project = {
       {
         title: { zh: '（待 MW-5）做法 1', en: '(MW-5) Approach 1' },
         body: { zh: '兩三句說明。', en: 'Two or three sentences.' },
-        mediaId: 'placeholder',
+        mediaId: 'chat-drawing',
       },
       {
         title: { zh: '（待 MW-5）做法 2', en: '(MW-5) Approach 2' },

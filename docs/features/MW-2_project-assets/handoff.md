@@ -1,0 +1,33 @@
+# MW-2 交接
+
+## 2026-11-29 10:30 MW-2 任務鏈
+- 做了：28 個作品的事實表（`docs/redesign/projects/<slug>/facts.md`＋索引 `README.md`＋本機其餘專案調查 `_survey.md`）、素材清單（`src/content/media/<slug>.ts`＋`index.ts`）、16 個作品的截圖與錄影（`public/media/projects/`，79 個素材檔、共 11 MB，全部符合 DESIGN §8 規格）、擷取工具（`tools/capture/`）。素材總覽：https://hub-share.roy-a7c.workers.dev/s/H7KvuYd7pMK7Qse6IEXt3g/ 。commit 在 `feat/MW-2`，已 merge 回 `redesign`。
+- 怎麼跑／怎麼測：
+  - 驗證：`npm ci && npm run lint && npm run build && npm run content:check`（0 error；warn 都是 MW-5 還沒建對應的 project）＋`node tools/capture/audit.mjs`（素材尺寸／大小／命名／清單對應，要先 `cd tools/capture && npm install`，系統要有 ffmpeg 與 cwebp）。
+  - 重截某個專案：看 `tools/capture/projects/<slug>.mjs` 的檔頭（怎麼起服務、用了什麼 mock）。原始碼副本在座位根目錄 `worktrees/_sources/<repo>`（不進 repo）。
+  - 重產素材總覽：`node tools/capture/gallery.mjs <輸出資料夾>`，再 `hub_share` 帶 `update`。
+- 替使用者做的假設：
+  - featured 六顆的 slug 沿用 MW-1：`cadasu-pro`、`cadasu-saas`、`ghost`、`ceg-community`、`shangliu`、`hypelink`。名單要不要換留給使用者（見 README 最後一節第 1 題）。
+  - 上流物業＝`~/UpperClass`、全社區＝`~/CEG-Community`（都從 repo 內容確認了）。
+  - 博弈相關一律匿名、只用插圖、slug 用代稱（`game-platform-a`、`game-center`、`crypto-exchange`、`sports-data-platform`、`realtime-chat`、`admin-console`）。其中 reflex、chatroom、backstage 歸到博弈是推斷。
+  - `wanrui` 是客戶名，slug 改成 `customs-forms`。
+  - 未登入就看得到的公開頁（laushu、virsody、mangachat、authme）截圖標 `demoData: true`，意思是「沒有帳號或客戶資料」，不是 mock。
+  - 產品沒有深色主題的（CADASU 兩代、全社區、上流前台、hypelink、moonhalf、hanaline…）就截淺色。
+  - 海運專案沒有去連 Windows 機器（本機查無資料），先以插圖＋待使用者提供處理。
+- 後面的票要知道：
+  - **MW-5 先讀 `docs/redesign/projects/README.md`**：每個作品的角色比重與文案地雷都在表裡。最重要的三個：CADASU v2 使用者只參與 2026-02～09、核心 AI 管線不是他做的；Ghost／Agar 他是貢獻者；hypelink 第一代他只做了黑客松兩天的 mini app 與 TON 串接。**不要寫成主導或全包**。
+  - 營運數字（使用者數、客戶數、上線狀態）repo 裡都查不到，facts 一律標「待確認」→ `Metric.confirmed = false`。可查證的只有 commit 數、時間、頁面／模組／測試檔數，出處都寫在 facts 裡。
+  - facts 裡引用的 git 數字多半含 merge commit 或多個作者身分合計，引用時照 facts 的寫法帶上條件。
+  - `src/content/projects/cadasu-pro.ts`（MW-5 的檔）我改了一行：`mediaId: 'placeholder'` → `'chat-drawing'`，因為佔位素材換掉後 content:check 會紅。其餘沒動。
+  - `src/content/projects/game-platform-a.ts`（MW-1 的範例）對得上 `media/game-platform-a.ts`。
+  - **MW-6**：每份素材清單都有 `illustrationBrief`（就算截圖足夠也寫了）。12 個作品標 `needsIllustration: true`（沒有截圖或截圖太弱）。全社區只有手機畫面，case study 的橫圖要靠插圖。
+  - 兩支錄影不是單一畫面的操作：`ceg-community/07-flow-tour` 是四個手機畫面並排（`frame: 'none'`，不要再套手機框）；`ghost/02`、`07` 的深色底是擷取時墊的桌布（產品是透明視窗）。
+  - 多數錄影頭尾不是同一個畫面，不是無縫循環（hypelink 的 3D 環繞是）。
+  - 要加星球（moonhalf 升 featured 之類）得改 `schema.ts` 的 `BodyId` 與 `voyage.ts`，先在板上問。
+  - 地雷：後端 repo 的 commit 訊息、ghost-desktop 的分支與文件裡有真實客戶名；`Hanaline`、`diorama-house`、`pdf-auto-transform`、`wedding-sheet` 的 repo 裡有憑證檔。引用 git log 或複製檔案時留意。現站 `public/images/portfolio/wanrui.png` 與 `docs/new-project-image/wanrui.png` 是客戶公司名稱的字樣圖（MW-5／MW-8 處理舊圖時下架）。
+  - `tools/capture/` 有自己的 `package.json`（只裝 playwright），沒有動網站的 `package.json`。
+- 還沒做到的驗收條件：
+  - **海運專案**：沒有素材也沒有事實，`maritime/facts.md` 列了要使用者提供的欄位與 4 個問題。
+  - 沒收到的畫面：CADASU Pro 的品檢表／圖檔比對／AI 串流回覆；hypelink 現行平台（2025–2026，使用者做金流與 DB migration 的那一代）；全社區管理後台（不是使用者做的，本機也沒有）；上流物業後台帳務列表。
+  - 規格偏差：`key-man` 的 03、04 來源只有 1560×708，放大後略軟；`better2025` 兩張偏弱，已標需要插圖。
+  - 需要使用者確認的事項彙整在 `docs/redesign/projects/README.md` 最後一節（featured 名單、列名與授權、Ghost 能講多細、營運數字、虛構客戶名有沒有撞名）。
