@@ -25,6 +25,16 @@
   "accent": "#E8C98A"
  },
  {
+  "slug": "laushu",
+  "body": "planet-laushu",
+  "accent": "#FF8A7A"
+ },
+ {
+  "slug": "virsody",
+  "body": "planet-virsody",
+  "accent": "#B6F35A"
+ },
+ {
   "slug": "hypelink",
   "body": "planet-hypelink",
   "accent": "#FF4FD8"

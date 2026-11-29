@@ -14,7 +14,7 @@ const { chromium } = createRequire(join(ROOT, 'tools/capture/'))('playwright')
 const out = process.argv[2] ?? join(ROOT, 'docs/features/MW-4_3d-assets/smoke')
 const tier = process.argv[3] ?? 'high'
 const PORT = 5198
-const STOPS = ['launch', 'origin', 'trail', 'planet-cadasu-pro', 'planet-ghost', 'planet-ceg-community', 'planet-shangliu', 'planet-hypelink', 'belt', 'signal']
+const STOPS = ['launch', 'origin', 'trail', 'planet-cadasu-pro', 'planet-ghost', 'planet-ceg-community', 'planet-shangliu', 'planet-laushu', 'planet-virsody', 'planet-hypelink', 'belt', 'signal']
 mkdirSync(out, { recursive: true })
 
 const server = spawn('npx', ['vite', '--port', String(PORT), '--strictPort'], { cwd: ROOT, stdio: 'ignore' })

@@ -21,7 +21,7 @@ const field = (md, name) => {
   const m = md.match(new RegExp(`^- \\*{0,2}${name}\\*{0,2}[：:]\\s*(.*)$`, 'm'))
   return m ? m[1].replace(/\*\*/g, '').trim() : ''
 }
-const FEATURED_ORDER = ['cadasu-pro', 'cadasu-saas', 'ghost', 'ceg-community', 'shangliu', 'hypelink']
+const FEATURED_ORDER = ['cadasu-pro', 'cadasu-saas', 'ghost', 'ceg-community', 'shangliu', 'laushu', 'virsody', 'hypelink']
 
 const slugs = readdirSync(FACTS).filter((d) => !d.startsWith('_') && existsSync(join(FACTS, d, 'facts.md')))
 slugs.sort((a, b) => {

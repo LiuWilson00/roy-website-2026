@@ -55,6 +55,8 @@ export type BodyId =
   | 'planet-ghost'
   | 'planet-ceg-community'
   | 'planet-shangliu'
+  | 'planet-laushu'
+  | 'planet-virsody'
   | 'planet-hypelink'
   | 'asteroid-belt'
   | 'signal-station'

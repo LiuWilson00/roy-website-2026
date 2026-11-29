@@ -18,9 +18,9 @@ describe('content (MW-5)', () => {
     expect(errors).toEqual([])
   })
 
-  it('has six featured projects, each with a distinct body and a case study', () => {
-    expect(featuredProjects).toHaveLength(6)
-    expect(new Set(featuredProjects.map((p) => p.body)).size).toBe(6)
+  it('has eight featured projects, each with a distinct body and a case study', () => {
+    expect(featuredProjects).toHaveLength(8)
+    expect(new Set(featuredProjects.map((p) => p.body)).size).toBe(8)
     for (const p of featuredProjects) expect(p.story?.approach.length).toBeGreaterThanOrEqual(2)
   })
 

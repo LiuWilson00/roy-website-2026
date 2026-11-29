@@ -17,7 +17,7 @@ const { chromium } = require('playwright')
 const PORT = 5197
 const ALL = [
   'launchpad', 'homeworld', 'beacon', 'nebula', 'planet-cadasu-pro', 'planet-cadasu-saas', 'planet-ghost',
-  'planet-ceg-community', 'planet-shangliu', 'planet-hypelink', 'asteroid-belt', 'signal-station', 'iris',
+  'planet-ceg-community', 'planet-shangliu', 'planet-laushu', 'planet-virsody', 'planet-hypelink', 'asteroid-belt', 'signal-station', 'iris',
 ]
 const ids = process.argv.slice(2).length ? process.argv.slice(2) : ALL
 const outDir = join(ROOT, 'public/models/posters')

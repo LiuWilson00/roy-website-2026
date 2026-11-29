@@ -204,6 +204,8 @@ public/
 | Ghost Desktop／agar（`ghost`） | `planet-ghost` | **霧行星**：半透明霧殼，內部有忽明忽暗的光，邊緣有飄散的霧絲 | `#C9B8FF` | 大 |
 | 全社區（`ceg-community`） | `planet-ceg-community` | **聚落行星**：夜面佈滿一簇簇暖色燈火，像社區的窗 | `#FFB547` | 大 |
 | 上流物業（`shangliu`） | `planet-shangliu` | **環帶行星**：大理石紋氣態行星，細緻的金色行星環 | `#E8C98A` | 中 |
+| Laushu 勞贖（`laushu`，MW-12 加） | `planet-laushu` | **帳本行星**：球面是帳本的欄列與對帳掃描線，上面飄著雲（雲端事務所），外圈繞著一帶單據 | `#FF8A7A` | 大 |
+| Virsody（`virsody`，MW-12 加） | `planet-virsody` | **展間行星**：實景掃描的點雲球，一道掃描環上下掃過，外面浮著一圈畫框 | `#B6F35A` | 中 |
 | hypelink（`hypelink`） | `planet-hypelink` | **節點行星**：二十面體線框，光點沿著邊線流動，節點會脈動 | `#FF4FD8` | 中 |
 
 - Featured 的最終名單與 slug 由 MW-2（事實）＋MW-5（內容）定。要增減星球：改 `schema.ts` 的 `BodyId` 與 `voyage.ts` 需先在板上問；作品區的捲動長度由 `worksScrollVh(featured 數)` 自動算。
