@@ -8,6 +8,7 @@
     "build": "tsc -b && vite build",
     "lint": "eslint .",
     "preview": "vite preview",
+    "content:check": "tsx scripts/check-content.ts",
     "resume": "tsx scripts/generate-resume.ts --all",
     "resume:zh": "tsx scripts/generate-resume.ts",
     "resume:en": "tsx scripts/generate-resume.ts --en",
