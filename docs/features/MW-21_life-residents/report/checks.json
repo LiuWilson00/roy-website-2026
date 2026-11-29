@@ -1,0 +1,366 @@
+{
+ "desktop": {
+  "checks": [
+   {
+    "name": "launch：居民沒有壓在面板上",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "name": "launch：看得到居民",
+    "ok": true,
+    "note": "tender, pad-tug"
+   },
+   {
+    "name": "origin：居民沒有壓在面板上",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "name": "origin：看得到居民",
+    "ok": true,
+    "note": "plankton, hauler, jelly"
+   },
+   {
+    "name": "trail：居民沒有壓在面板上",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "name": "trail：看得到居民",
+    "ok": true,
+    "note": "plankton, hauler, scout"
+   },
+   {
+    "name": "constellation：居民沒有壓在面板上",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "name": "constellation：看得到居民",
+    "ok": true,
+    "note": "ark, jelly, whale, pip"
+   },
+   {
+    "name": "planet-cadasu-pro：居民沒有壓在面板上",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "name": "planet-cadasu-pro：看得到居民",
+    "ok": true,
+    "note": "hauler, scout, pip, survey-drone, sync-shuttle, lantern-ferry"
+   },
+   {
+    "name": "planet-cadasu-pro：點得到 survey-drone",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "name": "planet-cadasu-pro：台詞（en）",
+    "ok": true,
+    "note": "// SURVEY DRONETolerance ±0.02. Pass.Tolerance ±0.02. Pass."
+   },
+   {
+    "name": "planet-cadasu-saas：居民沒有壓在面板上",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "name": "planet-cadasu-saas：看得到居民",
+    "ok": true,
+    "note": "hauler, pip, survey-drone, sync-shuttle"
+   },
+   {
+    "name": "planet-cadasu-saas：點得到 sync-shuttle",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "name": "planet-cadasu-saas：台詞（en）",
+    "ok": true,
+    "note": "// SYNC SHUTTLESynced. Zero conflicts.Synced. Zero conflicts"
+   },
+   {
+    "name": "planet-ghost：居民沒有壓在面板上",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "name": "planet-ghost：看得到居民",
+    "ok": true,
+    "note": "wisp, hauler, scout, pip, ring-butler"
+   },
+   {
+    "name": "planet-ghost：點得到 wisp",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "name": "planet-ghost：台詞（en）",
+    "ok": true,
+    "note": "// WISPAlways here. Just transparent.Always here. Just trans"
+   },
+   {
+    "name": "planet-ceg-community：居民沒有壓在面板上",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "name": "planet-ceg-community：看得到居民",
+    "ok": true,
+    "note": "hauler, pip, lantern-ferry, ledger-freighter"
+   },
+   {
+    "name": "planet-ceg-community：點得到 lantern-ferry",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "name": "planet-ceg-community：台詞（en）",
+    "ok": true,
+    "note": "// LANTERN FERRYParcel arrived. Please sign.Parcel arrived. "
+   },
+   {
+    "name": "planet-shangliu：居民沒有壓在面板上",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "name": "planet-shangliu：看得到居民",
+    "ok": true,
+    "note": "hauler, scout, pip, ring-butler, exhibit-buoy"
+   },
+   {
+    "name": "planet-shangliu：點得到 ring-butler",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "name": "planet-shangliu：台詞（en）",
+    "ok": true,
+    "note": "// RING BUTLERYour booking is confirmed.Your booking is conf"
+   },
+   {
+    "name": "planet-laushu：居民沒有壓在面板上",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "name": "planet-laushu：看得到居民",
+    "ok": true,
+    "note": "link-courier, hauler, scout, pip, ledger-freighter"
+   },
+   {
+    "name": "planet-laushu：點得到 ledger-freighter",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "name": "planet-laushu：台詞（en）",
+    "ok": true,
+    "note": "// LEDGER FREIGHTERBooks balanced. Cleared to sail.Books bal"
+   },
+   {
+    "name": "planet-virsody：居民沒有壓在面板上",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "name": "planet-virsody：看得到居民",
+    "ok": true,
+    "note": "hauler, pip, exhibit-buoy, rock-miner"
+   },
+   {
+    "name": "planet-virsody：點得到 exhibit-buoy",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "name": "planet-virsody：台詞（en）",
+    "ok": true,
+    "note": "// EXHIBIT BUOYDo not touch the exhibits. Except me.Do not t"
+   },
+   {
+    "name": "planet-hypelink：居民沒有壓在面板上",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "name": "planet-hypelink：看得到居民",
+    "ok": true,
+    "note": "plankton, link-courier, hauler, scout, tender, jelly, pip, rock-miner"
+   },
+   {
+    "name": "planet-hypelink：點得到 link-courier",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "name": "belt：居民沒有壓在面板上",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "name": "belt：看得到居民",
+    "ok": true,
+    "note": "plankton, hauler, tender, scout, jelly, pip, rock-miner"
+   },
+   {
+    "name": "signal：居民沒有壓在面板上",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "name": "signal：看得到居民",
+    "ok": true,
+    "note": "plankton, hauler, tender, dock-hand"
+   },
+   {
+    "name": "8 顆星球都有台詞泡泡",
+    "ok": false,
+    "note": "7/8"
+   },
+   {
+    "name": "console 沒有錯",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "name": "打招呼鈕在有可點居民時出現",
+    "ok": true,
+    "note": "Wave to the Ledger Freighter"
+   },
+   {
+    "name": "G 鍵會招呼到居民",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "name": "打招呼鈕會招呼到居民",
+    "ok": true,
+    "note": ""
+   },
+   {
+    "name": "第一次離開 origin：有船來打招呼",
+    "ok": true,
+    "note": "[{\"type\":\"encounter:start\",\"encounter\":\"flash\",\"kind\":\"scout\"}]"
+   }
+  ],
+  "seenAt": {
+   "launch": [
+    "tender",
+    "pad-tug"
+   ],
+   "origin": [
+    "plankton",
+    "hauler",
+    "jelly"
+   ],
+   "trail": [
+    "plankton",
+    "hauler",
+    "scout"
+   ],
+   "constellation": [
+    "ark",
+    "jelly",
+    "whale",
+    "pip"
+   ],
+   "planet-cadasu-pro": [
+    "hauler",
+    "scout",
+    "pip",
+    "survey-drone",
+    "sync-shuttle",
+    "lantern-ferry"
+   ],
+   "planet-cadasu-saas": [
+    "hauler",
+    "pip",
+    "survey-drone",
+    "sync-shuttle"
+   ],
+   "planet-ghost": [
+    "wisp",
+    "hauler",
+    "scout",
+    "pip",
+    "ring-butler"
+   ],
+   "planet-ceg-community": [
+    "hauler",
+    "pip",
+    "lantern-ferry",
+    "ledger-freighter"
+   ],
+   "planet-shangliu": [
+    "hauler",
+    "scout",
+    "pip",
+    "ring-butler",
+    "exhibit-buoy"
+   ],
+   "planet-laushu": [
+    "link-courier",
+    "hauler",
+    "scout",
+    "pip",
+    "ledger-freighter"
+   ],
+   "planet-virsody": [
+    "hauler",
+    "pip",
+    "exhibit-buoy",
+    "rock-miner"
+   ],
+   "planet-hypelink": [
+    "plankton",
+    "link-courier",
+    "hauler",
+    "scout",
+    "tender",
+    "jelly",
+    "pip",
+    "rock-miner"
+   ],
+   "belt": [
+    "plankton",
+    "hauler",
+    "tender",
+    "scout",
+    "jelly",
+    "pip",
+    "rock-miner"
+   ],
+   "signal": [
+    "plankton",
+    "hauler",
+    "tender",
+    "dock-hand"
+   ]
+  },
+  "seenKinds": [
+   "tender",
+   "pad-tug",
+   "plankton",
+   "jelly",
+   "hauler",
+   "scout",
+   "pip",
+   "whale",
+   "ark",
+   "survey-drone",
+   "sync-shuttle",
+   "lantern-ferry",
+   "wisp",
+   "ring-butler",
+   "ledger-freighter",
+   "exhibit-buoy",
+   "link-courier",
+   "rock-miner",
+   "dock-hand"
+  ]
+ }
+}

@@ -16,6 +16,22 @@ import { BASE_FOV, DPR_MAX, VOID_COLOR, type GlTier } from './shared'
 import { Nebulae, Starfield, WarpStreaks } from './Starfield'
 
 const Effects = lazy(() => import('./Effects'))
+// 宇宙居民（MW-21，LIFE.md §6.1）：自己一個 lazy chunk；MW-22／MW-23 的 3D 由它再往下掛
+const LifeScene = lazy(() => import('../../life/scene'))
+
+/** 開機序列跑完（不搶 LCP 那 1.6 秒）才去載居民 */
+function Life({ tier }: { tier: GlTier }) {
+  const [go, setGo] = useState(false)
+  useEffect(() => {
+    const id = window.setTimeout(() => setGo(true), 1800)
+    return () => window.clearTimeout(id)
+  }, [])
+  return go ? (
+    <Suspense fallback={null}>
+      <LifeScene tier={tier} />
+    </Suspense>
+  ) : null
+}
 
 /** 執行中連續掉到 45fps 以下就降一級（只降不升；?tier= 鎖住時不動） */
 function FpsGuard() {
@@ -99,6 +115,7 @@ export default function Scene({ sectors }: { sectors: readonly SectorModule[] })
       <Nebulae tier={tier} />
       <Bodies tier={tier} />
       <Guide tier={tier} />
+      <Life tier={tier} />
       <SectorScenes sectors={sectors} />
       {tier === 'high' && (
         <Suspense fallback={null}>
