@@ -121,7 +121,8 @@ class Encounter implements System {
       if (!this.firstDone) {
         // 第一次保證：離開 origin 往 trail 的那一段，一定有一艘船來打招呼
         const onTheWay = !ctx.hasStation && v.velocity >= 0 && ((this.prevStationSector === 'origin' && ctx.sectorId === 'origin') || ctx.sectorId === 'trail')
-        if (onTheWay && !blocked && !stage.piece && allowed.length > 0) {
+        // 這一次是保證的（LIFE §2.4）：不等大型相遇——母星那場的殖民船在很遠的背景，不搶這個近景
+        if (onTheWay && !blocked && allowed.length > 0) {
           this.firstDone = true
           this.start('flash', ctx)
         }
