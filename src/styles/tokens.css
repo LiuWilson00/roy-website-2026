@@ -1,0 +1,119 @@
+/*
+ * 設計 token（DESIGN.md §6）。擁有者：MW-3。區域程式碼不准寫死色碼與字體，一律用這裡的變數
+ * 或對應的 Tailwind class（bg-void、text-dim、font-hud、text-display …）。
+ */
+
+@theme {
+  /* 色彩 */
+  --color-void: #04050a;
+  --color-deep: #0a0f1e;
+  --color-panel: rgba(10, 15, 30, 0.55);
+  --color-line: rgba(140, 200, 255, 0.18);
+  --color-line-strong: rgba(140, 200, 255, 0.45);
+  --color-text: #e8eef7;
+  --color-dim: #9aa6bc;
+  --color-faint: #5e6a80;
+  --color-cyan: #3de8ff;
+  --color-magenta: #ff4fd8;
+  --color-amber: #ffb547;
+  --color-signal: #5cffb0;
+  --color-accent: var(--c-accent);
+
+  /* 字體 */
+  --font-display: 'Space Grotesk Variable', 'Noto Sans TC', system-ui, sans-serif;
+  --font-sans: 'Inter Variable', 'Noto Sans TC', system-ui, sans-serif;
+  --font-hud: 'JetBrains Mono Variable', 'Noto Sans TC', ui-monospace, monospace;
+
+  /* 字級 */
+  --text-hero: clamp(3.5rem, 11vw, 10rem);
+  --text-hero--line-height: 0.92;
+  --text-display: clamp(2.25rem, 5.5vw, 4.5rem);
+  --text-display--line-height: 1.05;
+  --text-title: clamp(1.5rem, 2.6vw, 2.25rem);
+  --text-title--line-height: 1.2;
+  --text-lead: clamp(1.125rem, 1.5vw, 1.375rem);
+  --text-lead--line-height: 1.55;
+  --text-body: 1rem;
+  --text-body--line-height: 1.7;
+  --text-small: 0.875rem;
+  --text-small--line-height: 1.5;
+  --text-hud: 0.75rem;
+  --text-hud--line-height: 1.4;
+
+  /* 斷點 */
+  --breakpoint-sm: 640px;
+  --breakpoint-md: 900px;
+  --breakpoint-lg: 1200px;
+  --breakpoint-xl: 1600px;
+}
+
+:root {
+  --c-void: #04050a;
+  --c-deep: #0a0f1e;
+  --c-panel: rgba(10, 15, 30, 0.55);
+  --c-panel-solid: rgba(10, 15, 30, 0.85);
+  --c-line: rgba(140, 200, 255, 0.18);
+  --c-line-strong: rgba(140, 200, 255, 0.45);
+  --c-text: #e8eef7;
+  --c-text-dim: #9aa6bc;
+  --c-text-faint: #5e6a80;
+  --c-cyan: #3de8ff;
+  --c-magenta: #ff4fd8;
+  --c-amber: #ffb547;
+  --c-signal: #5cffb0;
+  /* 區域強調色：引擎在進入每一區／每顆星球時改這個值 */
+  --c-accent: #3de8ff;
+
+  --t-hero: clamp(3.5rem, 11vw, 10rem);
+  --t-display: clamp(2.25rem, 5.5vw, 4.5rem);
+  --t-title: clamp(1.5rem, 2.6vw, 2.25rem);
+  --t-lead: clamp(1.125rem, 1.5vw, 1.375rem);
+  --t-body: 1rem;
+  --t-small: 0.875rem;
+  --t-hud: 0.75rem;
+
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 48px;
+  --s-8: 64px;
+  --s-9: 96px;
+  --s-10: 128px;
+
+  --gutter: clamp(24px, 6vw, 96px);
+  --panel-max: 560px;
+  --case-max: 720px;
+
+  --cut: 14px;
+  --cut-sm: 8px;
+  --cut-xs: 6px;
+
+  --blur: 16px;
+
+  --glow-1: 0 0 12px color-mix(in srgb, var(--c-accent) 35%, transparent);
+  --glow-2: 0 0 32px color-mix(in srgb, var(--c-accent) 45%, transparent);
+  --glow-3: radial-gradient(closest-side, color-mix(in srgb, var(--c-accent) 30%, transparent), transparent);
+
+  --z-canvas: 0;
+  --z-content: 10;
+  --z-hud: 20;
+  --z-top: 30;
+  --z-case: 40;
+  --z-cursor: 50;
+}
+
+/* tier 由引擎寫在 <html data-tier>（DESIGN.md §6.4、§9.1） */
+html[data-tier='mid'] {
+  --blur: 8px;
+}
+html[data-tier='low'],
+html[data-tier='static'] {
+  --blur: 0px;
+  --c-panel: var(--c-panel-solid);
+}
+html[lang^='zh'] {
+  --t-body: 1.0625rem;
+}

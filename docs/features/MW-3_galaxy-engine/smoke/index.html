@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MW-3 星系引擎骨架：冒煙測試</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; background: #04050a; color: #e8eef7; font: 16px/1.75 -apple-system, 'Noto Sans TC', system-ui, sans-serif; }
+  main { max-width: 1040px; margin: 0 auto; padding: 48px 24px 96px; }
+  h1 { font-size: 1.9rem; line-height: 1.25; margin: 0 0 8px; }
+  h2 { font-size: 1.2rem; margin: 48px 0 12px; color: #3de8ff; }
+  p, li { color: #c3cddd; }
+  .lead { font-size: 1.1rem; color: #e8eef7; }
+  code { font: 0.9em ui-monospace, monospace; background: #0a0f1e; padding: 1px 6px; border: 1px solid rgba(140,200,255,.18); }
+  table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid rgba(140,200,255,.18); vertical-align: top; }
+  th { color: #9aa6bc; font-weight: 500; }
+  .ok { color: #5cffb0; white-space: nowrap; }
+  .gap { color: #ffb547; white-space: nowrap; }
+  figure { margin: 20px 0 32px; }
+  figure img { width: 100%; height: auto; display: block; border: 1px solid rgba(140,200,255,.18); }
+  figure.phone img { width: 300px; }
+  figcaption { font-size: 0.9rem; color: #9aa6bc; margin-top: 8px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>MW-3 星系引擎骨架：冒煙測試</h1>
+  <p class="lead">骨架能跑：捲動帶著相機沿星系路徑飛過 7 個區域、曲速進作品星系、每顆星球一站，手機與「減少動態」都有對應的降級。區域內容與天體造型都是佔位，由 MW-4／MW-6／MW-7 換上。</p>
+  <p>測試方式：<code>npm run build</code> 後用 <code>vite preview</code>，無頭 Chromium（Apple M1，1440×900 與 390×844）實際操作。2026-11-29。</p>
+
+  <h2>結果</h2>
+  <table>
+    <tr><th>項目</th><th>結果</th><th>怎麼驗的</th></tr>
+    <tr><td>lint／build／單元測試／content:check</td><td class="ok">通過</td><td>ESLint 0 錯；<code>tsc -b</code>＋Vite build；vitest 25/25；content:check 0 error（6 個 warn 都是佔位內容）</td></tr>
+    <tr><td>捲動驅動相機、區域切換</td><td class="ok">通過</td><td>逐站跳到 origin／trail／constellation／兩顆星球／belt／signal，區域、站、強調色、網址 hash 都跟著變</td></tr>
+    <tr><td>曲速（作品區開頭）</td><td class="ok">通過</td><td>捲到 690vh：warp 強度 1.00、IRIS 進 boost、星線與 FOV 拉開（下圖）</td></tr>
+    <tr><td>軟吸附</td><td class="ok">通過</td><td>停在離母星站 10vh 的位置，1.8 秒後回到站上（110 → 100）</td></tr>
+    <tr><td>鍵盤</td><td class="ok">通過</td><td><code>↓</code> 到下一站、<code>5</code> 跳作品區、<code>Enter</code> 開 case study、<code>Esc</code>／上一頁關閉</td></tr>
+    <tr><td>深連結</td><td class="ok">通過</td><td><code>#trail</code> 直接到該區；<code>#works/ghost</code> 直接停在那顆星球並開 case study，主捲動鎖住</td></tr>
+    <tr><td>語言切換</td><td class="ok">通過</td><td>切到中文後 <code>&lt;html lang&gt;</code> 是 <code>zh-Hant</code>，標題、星圖、按鈕都換</td></tr>
+    <tr><td>手機版面（390 寬）</td><td class="ok">通過</td><td>捲動長度 0.7 倍、面板滿寬靠下、星球在上半部、IRIS 在右上、沒有水平捲動</td></tr>
+    <tr><td>reduced-motion（static）</td><td class="ok">通過</td><td>沒有 canvas、只載主 chunk（沒載 three）、沒開 Lenis、7 區內容全部直接顯示</td></tr>
+    <tr><td>tier 切換</td><td class="ok">通過</td><td>low：15 draw calls、沒載後製；mid：19；high：48 並載後製；執行中 static ↔ high 互切不用重載</td></tr>
+    <tr><td>console</td><td class="ok">無錯誤</td><td>只有一則 R3F 內部的 <code>THREE.Clock</code> 棄用警告</td></tr>
+    <tr><td>正式 IRIS 模型（glb）的載入與 clip</td><td class="gap">未驗</td><td>MW-4 還沒產模型；載入路徑寫好了，檔案不存在時用 placeholder（已驗）</td></tr>
+    <tr><td>實體手機、低階 GPU、自動降級</td><td class="gap">未驗</td><td>只在桌機的無頭瀏覽器用 <code>?tier=</code> 與視窗寬度模擬；掉幀自動降級的邏輯沒有實機觸發過</td></tr>
+  </table>
+
+  <h2>畫面</h2>
+  <figure><img src="01-launch-high.jpg" alt="啟航區：左側 Hero 面板，右下角 IRIS 探測器，下方發射平台，遠方母星"><figcaption>00 啟航（high）。內容是佔位字。右下是 IRIS 的 placeholder，下面是發射平台。</figcaption></figure>
+  <figure><img src="02-origin-high.jpg" alt="母星區：面板在左，線框母星在右，右下角是 debug 面板"><figcaption>01 母星，開著 <code>?debug=1</code>：每區進度、航程位置、tier、fps、draw calls。</figcaption></figure>
+  <figure><img src="02b-trail-high.jpg" alt="航跡區：左側經歷清單，畫面下方掠過一個航標"><figcaption>02 航跡（中文）。相機沿 7 個航標飛，經歷資料來自 resume.json。</figcaption></figure>
+  <figure><img src="03-warp-high-debug.jpg" alt="曲速：星線從中心向外拉開"><figcaption>曲速：constellation → works，全站唯一一次。</figcaption></figure>
+  <figure><img src="04-works-ghost-high.jpg" alt="作品星系：星球在左，HUD 卡片在右"><figcaption>04 作品星系，第三顆星球。星球在左所以卡片在右；強調色跟著星球換。</figcaption></figure>
+  <figure><img src="05b-signal-high.jpg" alt="訊號站：面板在左，太空站在右，IRIS 變綠"><figcaption>06 訊號站：IRIS 進 dock 狀態（鏡頭變綠）。</figcaption></figure>
+  <figure class="phone"><img src="05-mobile-mid-hypelink.jpg" alt="手機版：星球在上半部，面板在下半部"><figcaption>手機寬度（mid）。這張是調整前截的，之後把直式的相機再拉遠了一點，星球不會被頂列切到。</figcaption></figure>
+  <figure><img src="06-static-reduced-motion.jpg" alt="static 版：CSS 星空背景與內容面板，沒有 3D"><figcaption>「減少動態」／沒有 WebGL：CSS 星空＋內容，不載 3D。</figcaption></figure>
+
+  <h2>大小（gzip）</h2>
+  <table>
+    <tr><th>檔</th><th>實際</th><th>預算</th></tr>
+    <tr><td>首屏 JS</td><td>154 KB</td><td>160 KB</td></tr>
+    <tr><td>3D chunk（延後載）</td><td>258 KB</td><td>280 KB</td></tr>
+    <tr><td>後製（只有 high）</td><td>41 KB</td><td>40 KB</td></tr>
+    <tr><td>首屏 CSS</td><td>12 KB</td><td>20 KB</td></tr>
+  </table>
+  <p>首屏 JS 只剩約 6 KB 的空間，後製超出 1 KB；區域票加大的東西要用 lazy 載入。</p>
+</main>
+</body>
+</html>
