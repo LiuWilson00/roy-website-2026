@@ -9,7 +9,7 @@ import { confirmedMetrics } from '../../content/catalog'
 import { archiveProjects, featuredProjects, getMedia, getProject } from '../../content/full'
 import { gsap, motion, useGSAP, useReducedMotion } from '../../engine'
 import { useLanguage, useLocalize } from '../../i18n'
-import { Glyph, glyphKindOf, themeIllustrations } from '../../illustrations'
+import { BeltIllustration, glyphKindOf, themeIllustrations } from '../../illustrations'
 import { ArchDiagram } from '../../illustrations/ArchDiagram'
 import { archSpecs } from '../../illustrations/archSpecs'
 import { HudFrame, MagneticButton, TiltCard } from '../../ui'
@@ -210,11 +210,11 @@ export default function CaseStudy({ slug }: { slug: string }) {
           <Theme accent={accent} lang={language} label={`${title} ${s.themeAlt}`} />
         </Illustration>
       ) : (
-        media.items.length === 0 && (
+        (project.tier === 'archive' || media.items.length === 0) && (
           <div className="case-figure case-figure--glyph js-reveal">
             <HudFrame />
             <Suspense fallback={<div className="case-figure__placeholder" />}>
-              <Glyph kind={glyphKindOf(project)} accent={accent} lang={language} label={`${title} ${s.illustration}`} />
+              <BeltIllustration slug={project.slug} fallback={glyphKindOf(project)} accent={accent} lang={language} label={`${title} ${s.illustration}`} />
             </Suspense>
           </div>
         )

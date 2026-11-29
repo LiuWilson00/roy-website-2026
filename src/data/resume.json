@@ -258,7 +258,7 @@
       "descriptionEn": "Cloud workspace for accounting firms, clients and workers; led the Vue → React monorepo migration and design-system rebuild, and built 12 backend modules",
       "tags": ["React", "NestJS", "shadcn/ui"],
       "type": "web",
-      "thumbnail": "/images/portfolio/laushu.avif",
+      "thumbnail": "/media/projects/laushu/11-companies.webp",
       "link": "https://laushu.app/"
     },
     {
@@ -269,7 +269,7 @@
       "descriptionEn": "In-browser 3D exhibition platform; rebuilt the home and pricing pages, plan data model and spreadsheet-driven translations, and prototyped Matterport showrooms",
       "tags": ["Nuxt", "NestJS", "Matterport SDK"],
       "type": "web",
-      "thumbnail": "/images/portfolio/virsody.svg",
+      "thumbnail": "/media/projects/virsody/21-site-solutions.webp",
       "link": "https://virsody.io/"
     },
     {
@@ -280,7 +280,7 @@
       "descriptionEn": "AI-powered text-to-comic social visual diary platform for education",
       "tags": ["Vue 3"],
       "type": "web",
-      "thumbnail": "/images/portfolio/mangachat.png",
+      "thumbnail": "/media/projects/mangachat/01-landing.webp",
       "link": "https://game.mangachat.co/GZFPPgZ4IN0FPZI0ZoU76"
     },
     {
@@ -291,7 +291,7 @@
       "descriptionEn": "Platform for creating real-world adventure puzzle experiences",
       "tags": ["Next.js", "NestJS"],
       "type": "web",
-      "thumbnail": "/images/portfolio/hanaline.svg",
+      "thumbnail": "/media/projects/hanaline/13-node-graph.webp",
       "link": "https://hanaline.net/creator/login"
     },
     {
@@ -302,7 +302,7 @@
       "descriptionEn": "Online album listening party website for rapper Gummy B",
       "tags": ["React"],
       "type": "web",
-      "thumbnail": "/images/portfolio/better2025.jpg",
+      "thumbnail": "/media/projects/better2025/01-login.webp",
       "link": "https://better2025.nightonlyltd.com/"
     },
     {
@@ -313,7 +313,6 @@
       "descriptionEn": "Tourism & horticultural culture promotion website for Tianwei Township",
       "tags": ["Next.js", "NestJS"],
       "type": "web",
-      "thumbnail": "/images/portfolio/tianwei_white.svg",
       "link": "https://tian-wei.tw/"
     },
     {
@@ -324,7 +323,7 @@
       "descriptionEn": "KYC identity verification solution with face recognition & document verification",
       "tags": ["Angular", "RxJS", "WASM"],
       "type": "web",
-      "thumbnail": "/images/portfolio/authme_logo.svg",
+      "thumbnail": "/media/projects/authme/01-landing.webp",
       "link": "https://authme.com/"
     },
     {
@@ -334,8 +333,7 @@
       "description": "包含多種自製遊戲的線上遊戲平台",
       "descriptionEn": "Online gaming platform featuring multiple custom-built games",
       "tags": ["Next.js", "React", "RxJS", "P5.js", "Three.js"],
-      "type": "web",
-      "thumbnail": "/images/portfolio/ytg-game.jpg"
+      "type": "web"
     },
     {
       "id": "wanrui",
@@ -353,8 +351,7 @@
       "description": "德國電腦週邊品牌的多語系官網與產品管理後台（2023–2024）",
       "descriptionEn": "Multilingual brand site and product CMS for a German PC-accessories brand (2023–2024)",
       "tags": ["Laravel", "Vue", "React", "DevOps"],
-      "type": "web",
-      "thumbnail": "/images/portfolio/icybox.png"
+      "type": "web"
     },
     {
       "id": "reflex",
@@ -363,8 +360,7 @@
       "description": "運動數據分析與分享平台",
       "descriptionEn": "Sports data analytics & sharing platform",
       "tags": ["React Native", "React", "Node.js"],
-      "type": "mobile+web",
-      "thumbnail": "/images/portfolio/reflex.png"
+      "type": "mobile+web"
     },
     {
       "id": "chatroom",
@@ -373,8 +369,7 @@
       "description": "跨平台即時通訊軟體",
       "descriptionEn": "Cross-platform real-time messaging application",
       "tags": ["WebSocket", "React", "React Native"],
-      "type": "mobile+web",
-      "thumbnail": "/images/portfolio/chatroom.png"
+      "type": "mobile+web"
     },
     {
       "id": "backstage",
@@ -383,8 +378,7 @@
       "description": "泛用型跨平台系統管理後台",
       "descriptionEn": "Universal cross-platform admin management system",
       "tags": ["Vue", "Node.js", "MySQL"],
-      "type": "web",
-      "thumbnail": "/images/portfolio/backstage.png"
+      "type": "web"
     },
     {
       "id": "hr",
@@ -393,8 +387,7 @@
       "description": "差勤、薪資計算、總務系統",
       "descriptionEn": "Attendance, payroll & general affairs management system",
       "tags": ["ASP.NET", "MS SQL", "C#"],
-      "type": "web",
-      "thumbnail": "/images/portfolio/hr.png"
+      "type": "web"
     },
     {
       "id": "crypto",
@@ -403,8 +396,7 @@
       "description": "一般交易與合約交易平台",
       "descriptionEn": "Spot & futures cryptocurrency trading platform",
       "tags": ["React", "Node.js", "WebSocket"],
-      "type": "mobile+web",
-      "thumbnail": "/images/portfolio/crypto.png"
+      "type": "mobile+web"
     },
     {
       "id": "games",
@@ -413,8 +405,7 @@
       "description": "多款即時互動遊戲綜合站台",
       "descriptionEn": "Multi-game platform with real-time interactive games",
       "tags": ["React", "Canvas", "WebSocket"],
-      "type": "mobile",
-      "thumbnail": "/images/portfolio/games.png"
+      "type": "mobile"
     }
   ],
   "coreValues": [

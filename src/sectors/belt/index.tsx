@@ -2,14 +2,14 @@
  * 05 belt｜小行星帶（Archive）。MW-6。
  * 每個舊專案一顆石頭（DOM／SVG，畫在 3D 小行星帶上面，沒有 3D 也看得到）：大小依年份，
  * hover／focus／點擊 → 左側面板顯示摘要；分類篩選讓其他石頭變暗；可切到清單檢視（手機與 static 預設清單）。
- * 博弈類用同一種暗色調、不特別標示、不放連結與截圖（只有抽象線框）。
+ * 博弈類用同一種暗色調、不特別標示、不放連結與截圖（只有專屬的抽象插圖，不出現品牌）。
  */
 import { Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import { getSector, site, type Project } from '../../content'
 import { archiveProjects, getCover } from '../../content/catalog'
 import { gsap, guide, motion, sectorTitleId, useEnterTimeline, useSectorProgress, useTier, type SectorModule } from '../../engine'
 import { useLanguage, useLocalize } from '../../i18n'
-import { Glyph, glyphKindOf } from '../../illustrations'
+import { BeltIllustration, glyphKindOf } from '../../illustrations'
 import { GlassPanel } from '../../ui'
 import { BELT_FILTERS, beltLayout, matchesFilter, sortByRecency, yearOf, type BeltFilter } from './layout'
 import { strings } from './strings'
@@ -37,7 +37,7 @@ const periodText = (p: Project, now: string) => {
   return start === end ? start : `${start} — ${end}`
 }
 
-/** 摘要用的小圖：可公開的截圖當封面；匿名或沒有素材的畫抽象線框 */
+/** 摘要用的小圖：可公開的截圖當封面；匿名或沒有素材的畫該專案的專屬插圖（MW-15） */
 function Thumb({ project }: { project: Project }) {
   const { language } = useLanguage()
   const l = useLocalize()
@@ -52,7 +52,7 @@ function Thumb({ project }: { project: Project }) {
   return (
     <div className="belt-thumb belt-thumb--glyph">
       <Suspense fallback={null}>
-        <Glyph key={project.slug} kind={glyphKindOf(project)} accent={def.accent} lang={language} label={`${l(project.title)} ${strings[language].illustration}`} />
+        <BeltIllustration key={project.slug} slug={project.slug} fallback={glyphKindOf(project)} accent={def.accent} lang={language} label={`${l(project.title)} ${strings[language].illustration}`} />
       </Suspense>
     </div>
   )
@@ -234,6 +234,7 @@ function Dom() {
                   ['--depth' as string]: rock.depth,
                   ['--delay' as string]: `${rock.delay}s`,
                 }}
+                data-slug={rock.slug}
                 aria-pressed={pinned === rock.slug}
                 aria-label={`${l(p.title)}（${yearOf(p)}）`}
                 tabIndex={dim ? -1 : 0}

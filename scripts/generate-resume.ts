@@ -44,7 +44,7 @@ interface ResumePortfolio {
   descriptionEn: string
   tags: string[]
   type: string
-  thumbnail: string
+  thumbnail?: string
   link?: string
 }
 

@@ -98,9 +98,9 @@
 | 沒在實體手機、Safari、Firefox 上看過；幀率沒量 | 不確定 iOS Safari 的 blur、網址列伸縮、低階機降級是否正常 | MW-11（要你拿手機操作） |
 | ~~手機的經歷區：航標被面板蓋住~~ | MW-13 已改：底部抽屜＋俯視往前飛的航跡，航標旁有年份標籤（`screens/trail-*-{before,after}.png`） | 完成 |
 | ~~手機刻度尺的年份按鈕 30×44px~~ | MW-13 已改：按鈕本身 ≥ 44×44（寬度不到 360px 的手機刻度尺改橫向捲） | 完成 |
-| IRIS 沒有尾跡、掃描光錐、看游標；HUD 框線沒有連到星球的引線；13 個舊專案共用七種抽象線框 | 設計聖經裡的加分項 | 沒排 |
+| IRIS 沒有尾跡、掃描光錐、看游標；HUD 框線沒有連到星球的引線；13 個舊專案共用七種抽象線框（MW-15 已改成每個舊專案一張專屬插圖，`src/illustrations/belt/`） | 設計聖經裡的加分項 | 沒排 |
 | 後製 chunk 超預算 1.3 KB | 只有桌機高階才載 | — |
-| `public/images/portfolio/` 其餘舊縮圖還在（新站沒用到，`resume.json` 的 portfolio 還指著） | 多部署 3 MB 沒用到的圖 | 確認履歷不需要後可刪 |
+| ~~`public/images/portfolio/` 其餘舊縮圖還在~~ | — | MW-15 已刪（2.5 MB）；`resume.json` 的 thumbnail 改指 `public/media/projects/`，沒有公開素材的拿掉欄位 |
 
 ## 7. 上線步驟
 
