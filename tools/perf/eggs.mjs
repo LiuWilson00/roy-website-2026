@@ -5,6 +5,8 @@
  * 一半以上用真的操作（鍵盤 konami、console iris.hello()、機庫裡打名字、訊號站之後按 ↓、跳完 14 站、?life-hour 深夜、
  * 手機連點字標），其餘用 window.__life.bus.emit 餵 MW-21／MW-22 會發的事件。
  * 輸出：docs/redesign/screens/life-eggs-*.jpg、docs/features/MW-23_eggs/report/checks.json；有 fail 就 exit 1。
+ * MW-24 加了回饋細節的檢查（id 帶 FX-）：暈眩的三顆星、立正、星球本體抖動、愛心、伸展、四張圖卡、星圖節點、
+ * VOYAGE COMPLETE 讀數、點遠方恆星開深空信箱。
  * 需要 tools/capture 的 playwright（cd tools/capture && npm install）。用 :5201。
  */
 import { spawn } from 'node:child_process'
@@ -91,6 +93,28 @@ const goTo = async (page, key, wait = 1500) => {
   await page.evaluate((k) => window.__voyage.goTo(k, { immediate: true }), key)
   await page.waitForTimeout(wait)
 }
+/** 天體上一個「點得到」的點（不在面板、按鈕、鎖定環上）；沒有就回 null */
+const UI = 'a, button, input, textarea, select, .glass, [data-panel], .glass-panel, .case-overlay, [role="dialog"]'
+const freePoint = (page, body) =>
+  page.evaluate(
+    ({ body, UI }) => {
+      const a = window.__anchors.get(body)
+      if (!a?.visible) return null
+      const pts = []
+      for (let dx = -0.8; dx <= 0.8; dx += 0.2)
+        for (let dy = -0.8; dy <= 0.8; dy += 0.2) {
+          const x = a.x + dx * a.r
+          const y = a.y + dy * a.r
+          if (Math.hypot(dx, dy) > 0.85 || x < 4 || y < 4 || x > innerWidth - 4 || y > innerHeight - 4) continue
+          const el = document.elementFromPoint(x, y)
+          // 第一下不要剛好點在居民身上（那會算打招呼）
+          const onActor = window.__lifeActors().some((r) => r.pokeable && r.vis > 0.3 && Math.hypot(x - r.x, y - r.y) < Math.max(22, r.r) + 12)
+          if (el && !el.closest(UI) && !onActor) pts.push([Math.round(x), Math.round(y)])
+        }
+      return pts.length ? pts[Math.floor(pts.length / 2)] : null
+    },
+    { body, UI },
+  )
 async function expectEgg(tag, page, egg, how) {
   const ok = await page.waitForFunction((id) => window.__life.store.hasEgg(id), egg, { timeout: 6000 }).then(
     () => true,
@@ -160,22 +184,44 @@ if (want.has('desktop')) {
   await page.waitForTimeout(900)
   await page.locator('.hangar__name').fill('roy')
   await expectEgg(tag, page, 'captain-name', '機庫命名 roy ')
+  check(`${tag}-FX-salute`, 'captain-name：IRIS 立正（guide.state.hangar.saluteAt 剛被設）', await page.evaluate(() => performance.now() / 1000 - window.__guide.state.hangar.saluteAt < 3))
   check(`${tag}-NORMAL-name`, '命名照樣存檔（appearance.name＝roy）', (await page.evaluate(() => window.__life.store.get().appearance.name)) === 'roy')
 
   // 4. dizzy：一次拖曳 3 圈（約 1600px，超過視窗寬，用事件）
   await emit(page, [{ type: 'hangar:spin', turns: 1 }, { type: 'hangar:spin', turns: 2 }, { type: 'hangar:spin', turns: 3 }])
   await expectEgg(tag, page, 'dizzy', 'hangar:spin turns 1→3 ')
+  await page.waitForSelector('.egg-iris--dizzy', { state: 'attached', timeout: 1800 }).catch(() => undefined)
+  await page.waitForTimeout(250)
+  const stars = await page.evaluate(() => {
+    const el = document.querySelector('.egg-iris--dizzy')
+    return { n: el?.querySelectorAll('i').length ?? 0, text: el?.textContent ?? '', opacity: el ? getComputedStyle(el).opacity : null, pe: el ? getComputedStyle(el).pointerEvents : null }
+  })
+  check(`${tag}-FX-dizzy`, 'dizzy：IRIS 頭上三顆繞圈的小星星（跟著 IRIS、不擋點擊）', stars.n === 3 && stars.text === '✦✦✦' && stars.opacity === '1' && stars.pe === 'none', JSON.stringify(stars))
+  await shot(page, 'desktop-8-dizzy-stars')
+  await page.waitForTimeout(2200)
+  check(`${tag}-FX-dizzy-gone`, 'dizzy：星星 2 秒後收掉', (await page.locator('.egg-iris').count()) === 0)
   await page.locator('.hangar__name').fill('')
   await page.keyboard.press('Escape')
   await page.waitForTimeout(800)
 
-  // 5. planet-knock：到一顆作品星球、連敲 7 下（body:knock）
-  await goTo(page, 'ghost', 3000)
+  // 5. planet-knock：真的用滑鼠連點母星 7 下（MW-24：目前這一站的作品星球被「開案例」的鎖定環蓋住，敲得到的是母星）
+  await goTo(page, 'origin', 3200)
+  const home = await freePoint(page, 'homeworld')
+  if (home)
+    for (let c = 1; c <= 7; c++) {
+      await page.mouse.click(home[0], home[1])
+      await page.waitForTimeout(150)
+    }
+  await expectEgg(tag, page, 'planet-knock', `滑鼠連點母星 7 下（${home ? home.join(',') : '找不到可點的位置'}）`)
+  check(`${tag}-NORMAL-knock`, '敲母星不會跳站、不會開任何覆蓋層', await page.evaluate(() => window.__voyage.state.station?.key === 'origin' && !window.__voyage.state.locked))
+  // 作品星球：目前這一站那顆照常「點一下開案例」（彩蛋不改變正常操作）；回饋用事件餵
+  await goTo(page, 'planet-ghost', 3000)
   for (let c = 1; c <= 7; c++) {
     await emit(page, [{ type: 'body:knock', body: 'planet-ghost', count: c }])
     await page.waitForTimeout(c === 7 ? 250 : 120)
   }
-  await expectEgg(tag, page, 'planet-knock', 'body:knock ×7 ')
+  await page.waitForTimeout(700)
+  check(`${tag}-FX-knock`, 'planet-knock：星球本體跟著抖（第 3、5、7 下）', (await page.evaluate(() => window.__eggFx.shakes)) >= 1, `shakes ${await page.evaluate(() => window.__eggFx.shakes)}`)
   await shot(page, 'desktop-2-knock')
 
   // 6–8, 14：其餘 MW-21／22 的事件
@@ -185,15 +231,35 @@ if (want.has('desktop')) {
   await expectEgg(tag, page, 'wave-back', 'flash 被回應 ')
   await emit(page, [1, 2, 3].map((stations) => ({ type: 'pip:follow', stations })))
   await expectEgg(tag, page, 'pip-friend', 'pip:follow ×3 ')
+  await page.waitForSelector('.egg-iris--hearts', { state: 'attached', timeout: 1800 }).catch(() => undefined)
+  check(`${tag}-FX-hearts`, 'pip-friend：IRIS 頭上冒三顆愛心', (await page.evaluate(() => document.querySelector('.egg-iris--hearts')?.textContent)) === '♥♥♥')
+  await shot(page, 'desktop-9-pip-hearts')
   check(`${tag}-pip-equip`, '小跟班：皮普自動裝上掛件', (await page.evaluate(() => window.__life.store.get().appearance.parts.charm)) === 'pip')
   await emit(page, [{ type: 'iris:sleep' }, { type: 'iris:wake', sleptMs: 41000 }])
   await expectEgg(tag, page, 'lullaby', 'iris:wake sleptMs 41000 ')
+  check(`${tag}-FX-stretch`, 'lullaby：IRIS 醒來伸展（stretchAt 剛被設）', await page.evaluate(() => performance.now() / 1000 - window.__guide.state.hangar.stretchAt < 3))
 
   // 遇過誰：resident:poke → met
   await emit(page, ['whale', 'jelly', 'plankton', 'pip'].map((kind) => ({ type: 'resident:poke', kind, count: 1 })))
   await expectEgg(tag, page, 'all-creatures', '四種生物都點過 ')
+  // 通知要排隊（前面還有幾張，每張 4 秒）
+  const cards = await page.waitForSelector('.egg-toast[data-egg="all-creatures"] .egg-toast__cards', { timeout: 30000 }).then(
+    () => page.evaluate(() => [...document.querySelectorAll('.egg-toast__cards img')].map((i) => i.getAttribute('src'))),
+    () => [],
+  )
+  check(`${tag}-FX-cards`, 'all-creatures：通知裡四張生物圖卡翻開', cards.length === 4 && cards.every((s) => /cards\/(whale|jelly|plankton|pip)\.webp$/.test(s)), JSON.stringify(cards))
+  await page.waitForTimeout(1100)
+  await shot(page, 'desktop-10-creature-cards')
   await emit(page, LOCALS.map((kind) => ({ type: 'resident:poke', kind, count: 1 })))
   await expectEgg(tag, page, 'all-locals', '八種在地居民都點過 ')
+  const map = await page.evaluate(() => ({
+    cls: document.documentElement.classList.contains('egg-starmap'),
+    subs: document.querySelectorAll('.starmap__node--sub').length,
+    anim: getComputedStyle(document.querySelector('.starmap__node--sub .starmap__pip')).animationName,
+  }))
+  check(`${tag}-FX-starmap`, 'all-locals：星圖八顆作品星球的節點依序亮', map.cls && map.subs === 8 && map.anim === 'egg-node', JSON.stringify(map))
+  await page.waitForTimeout(900)
+  await shot(page, 'desktop-11-starmap-nodes')
   const met = await page.evaluate(() => Object.keys(window.__life.store.get().progress.met).length)
   check(`${tag}-MET`, 'resident:poke 有記進 progress.met（12 種）', met === 12, `met ${met}`)
 
@@ -201,6 +267,8 @@ if (want.has('desktop')) {
   const keys = await page.evaluate(() => window.__voyage.state.layout.stations.map((s) => s.key))
   for (const k of keys) await goTo(page, k, 700)
   await expectEgg(tag, page, 'full-voyage', `依序跳過 ${keys.length} 站、停在訊號站 `)
+  const readout = await page.evaluate(() => getComputedStyle(document.querySelector('.readout__voyage'), '::after').content)
+  check(`${tag}-FX-readout`, 'full-voyage：左下角航段讀數換成 VOYAGE COMPLETE', readout.includes('VOYAGE COMPLETE'), readout)
   await page.waitForTimeout(600)
   await shot(page, 'desktop-3-voyage')
 
@@ -270,6 +338,28 @@ if (want.has('desktop')) {
     await n.page.waitForTimeout(600)
     await shot(n.page, 'desktop-6-aurora')
     await n.page.waitForTimeout(4200)
+    // 遠方恆星：飛進訊號站那一段（到站前 30vh，面板還沒進場）出現、不在面板上；點它開深空信箱
+    await n.page.evaluate(() => {
+      const v = window.__voyage.state
+      window.scrollTo(0, (v.layout.stations.at(-1).atVh - 30) * v.vhPx)
+    })
+    await n.page.waitForTimeout(2200)
+    const star = await n.page.evaluate(() => {
+      const el = document.querySelector('.egg-star')
+      const r = el?.getBoundingClientRect()
+      const panels = [...document.querySelectorAll('main .glass')].filter((g) => !g.closest('[data-absent]')).map((g) => g.getBoundingClientRect())
+      return { shown: !!el && !el.hidden, w: r?.width, h: r?.height, x: r?.left, y: r?.top, onPanel: panels.some((p) => r && r.right > p.left && r.left < p.right && r.bottom > p.top && r.top < p.bottom) }
+    })
+    check('N-FX-star', 'hidden-lane：飛進訊號站時遠方恆星可以點（44×44、不壓面板）', star.shown && star.w >= 44 && star.h >= 44 && !star.onPanel, JSON.stringify(star))
+    await shot(n.page, 'desktop-12-far-star-meteors')
+    if (star.shown) await n.page.locator('.egg-star').click()
+    const opened = await n.page.waitForSelector('.deep-field[role="dialog"]', { timeout: 4000 }).then(
+      () => true,
+      () => false,
+    )
+    check('N-FX-star-open', 'hidden-lane：點遠方恆星 → 開深空信箱', opened)
+    await n.page.keyboard.press('Escape')
+    await n.page.waitForTimeout(500)
     await n.page.keyboard.press('l')
     await n.page.waitForSelector('.logbook', { timeout: 6000 }).catch(() => undefined)
     await n.page.waitForTimeout(800)
@@ -315,6 +405,20 @@ if (want.has('mobile')) {
   await shot(page, 'mobile-2-logbook')
   await page.keyboard.press('Escape')
   await page.waitForTimeout(600)
+  // planet-knock 觸控版：飛向星球的途中（卡片還沒出現）連點 7 下
+  await goTo(page, 'planet-ghost', 1500)
+  await page.evaluate(() => {
+    const v = window.__voyage.state
+    window.scrollTo(0, (v.layout.stations.find((s) => s.key === 'planet-ghost').atVh - 22) * v.vhPx)
+  })
+  await page.waitForTimeout(3000)
+  const tapAt = await freePoint(page, 'planet-ghost')
+  if (tapAt)
+    for (let c = 1; c <= 7; c++) {
+      await page.touchscreen.tap(tapAt[0], tapAt[1])
+      await page.waitForTimeout(150)
+    }
+  await expectEgg(tag, page, 'planet-knock', `飛近途中連點星球 7 下（${tapAt ? tapAt.join(',') : '找不到可點的位置'}）`)
   // hidden-lane 觸控版：訊號站到底後再往上滑 3 次
   await goTo(page, 'signal', 2500)
   await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight))

@@ -120,6 +120,11 @@ export default function LifeScene({ tier }: { tier: LiveTier }) {
   const mem = useMemo(
     () => ({
       t: 0,
+      /** ?debug=1：這個 useFrame 每幀花多久（ms，指數平均；LIFE §6.4 的 CPU 預算，MW-24 量） */
+      debug: false,
+      cpu: 0,
+      /** ?debug=1 的 __lifeOff(true)：整個居民層先藏起來（量「居民多出幾個 draw call」用） */
+      off: false,
       arrivedAt: -1e6,
       hadStation: false,
       v: new Vector3(),
@@ -166,11 +171,17 @@ export default function LifeScene({ tier }: { tier: LiveTier }) {
     // 大型相遇（MW-25）：__lifeSetpiece('trail') 直接演那一場；__lifeSetpieceState() 看現在演到哪
     const setpiece = (id: PieceId) => (id in PIECES ? ((stage.request = id), true) : false)
     const setpieceState = () => ({ piece: stage.piece, visible: stage.visible, played: Object.keys(stage.played) })
-    Object.assign(window, { __lifeActors: actors, __lifeSetpiece: setpiece, __lifeSetpieceState: setpieceState })
-  }, [registry])
+    mem.debug = true
+    Object.assign(window, { __lifeActors: actors, __lifeSetpiece: setpiece, __lifeSetpieceState: setpieceState, __lifeCpu: () => mem.cpu, __lifeOff: (on: boolean) => (mem.off = on) })
+  }, [registry, mem])
 
   useFrame((state, delta) => {
     if (!interaction) return
+    if (mem.off) {
+      for (const sys of registry) for (const o of sys.objects) o.visible = false
+      return
+    }
+    const t0 = mem.debug ? performance.now() : 0
     const v = voyage.state
     const ctx = mem.ctx
     // 用累積的 delta（分頁不可見時不前進，回來不會看到船瞬移）
@@ -227,6 +238,13 @@ export default function LifeScene({ tier }: { tier: LiveTier }) {
         let clear = a.layer === 'far' ? 1 : keepOut(mem.v.x, mem.v.y, ctx.side, ctx.portrait, ctx.hasStation, v.locked)
         // 保險：有些站的卡片比規格的 58% 高，照 DOM 量到的面板上緣
         if (ctx.portrait && ctx.hasStation && a.layer !== 'far') clear = Math.min(clear, aboveDrawer(mem.v.y, bridge.state.panelTop))
+        // 小行星帶被選中的那顆石頭周圍（半徑＋自己的大小）淡出
+        const av = bridge.state.avoid
+        if (av.r && a.layer !== 'far') {
+          const sx = (mem.v.x * 0.5 + 0.5) * ctx.width
+          const sy = (-mem.v.y * 0.5 + 0.5) * ctx.height
+          clear = Math.min(clear, Math.min(1, Math.max(0, (Math.hypot(sx - av.x, sy - av.y) - av.r - a.sr * 0.6) / 24)))
+        }
         const target = a.want * clear * ctx.fade
         // 淡出 0.3 秒、淡入 0.8 秒
         a.vis += (target - a.vis) * (1 - Math.exp(-dt * (target < a.vis ? 10 : 3.6)))
@@ -241,6 +259,7 @@ export default function LifeScene({ tier }: { tier: LiveTier }) {
     interaction.update(ctx)
     for (const sys of registry) sys.commit(ctx)
     bridge.tick(!!guide.state.line)
+    if (mem.debug) mem.cpu += (performance.now() - t0 - mem.cpu) * 0.05
   })
 
   const pack = { registry, tier, touch }

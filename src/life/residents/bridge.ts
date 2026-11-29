@@ -58,6 +58,8 @@ const state = {
   bubble: null as Bubble | null,
   /** 直式：DOM 量到的面板上緣（由上往下的比例，0…1）；沒有面板是 1。Dom.tsx 定時量 */
   panelTop: 1,
+  /** 小行星帶被選中的那顆石頭（px；r＝半徑，0＝沒有）：中景／近景的居民在它周圍淡出（MW-24）。Dom.tsx 定時量 */
+  avoid: { x: 0, y: 0, r: 0 },
 }
 
 const listeners = new Set<Listener>()

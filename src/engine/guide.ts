@@ -67,6 +67,9 @@ const hangar = {
   /** 搖頭（選到鎖住的選項）／閃一下（換裝）的時間點（performance.now() 秒） */
   shakeAt: -10,
   pulseAt: -10,
+  /** 立正（面向訪客、挺直 1.4 秒）／伸展（睡醒，1.2 秒）的時間點（MW-24 彩蛋回饋）；機庫沒開也有效 */
+  saluteAt: -10,
+  stretchAt: -10,
   /** 游標在 IRIS 按鈕上 */
   hover: false,
 }

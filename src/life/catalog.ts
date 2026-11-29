@@ -463,10 +463,12 @@ export const EGGS: readonly EggDef[] = [
     id: 'planet-knock',
     name: { zh: '有人在家嗎', en: 'Anybody Home?' },
     hint: { zh: '星球也會被敲門敲到受不了。', en: 'Even a planet gets tired of knocking.' },
-    found: { zh: '連敲同一顆作品星球 7 下。', en: 'Knocked on the same planet 7 times.' },
+    found: { zh: '連敲同一顆星球 7 下。', en: 'Knocked on the same planet 7 times.' },
     line: { zh: '它說：有，別敲了。', en: 'It says: yes, stop knocking.' },
     unlocks: ['paint:blueprint'],
     worksInStatic: false,
+    // 到站後星球在卡片後面：手機要在飛近的途中敲（MW-24）
+    touch: { zh: '飛向星球的途中（卡片還沒出現）連點它 7 下。', en: 'On the way to a planet, before its card appears, tap it 7 times.' },
   },
   {
     id: 'whale-song',

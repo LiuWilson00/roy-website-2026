@@ -8,6 +8,9 @@
   z-index: var(--z-top);
   width: min(320px, calc(100vw - 2 * var(--s-4)));
   pointer-events: none;
+  /* 跟 IRIS／它的對話泡泡重疊時往上讓（Dom.tsx 量） */
+  transform: translateY(calc(-1 * var(--egg-lift, 0px)));
+  transition: transform var(--dur-fast) var(--ease-move);
 }
 
 .egg-toast {
@@ -111,6 +114,9 @@
     right: auto;
     top: calc(env(safe-area-inset-top, 0px) + 64px);
     bottom: auto;
+    /* 直式時 IRIS 在右上角：留 88px 給它（機庫按鈕）與計數 */
+    width: min(320px, calc(100vw - 2 * var(--s-4) - 88px));
+    transform: none;
   }
   .egg-counter,
   .egg-dodge .egg-counter {
@@ -395,5 +401,237 @@
   }
   .logbook__bar i {
     transition: none;
+  }
+}
+
+/* ───────────── MW-24：彩蛋回饋的細節（都 ≤ 2.4 秒、pointer-events: none、不擋面板） ───────────── */
+
+/* IRIS 頭上：dizzy 三顆繞圈的小星星／pip-friend 往上飄的愛心（位置由 Dom.tsx 跟著 3D 的 IRIS） */
+.egg-iris {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: var(--z-hud);
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  transition: opacity var(--dur-micro) linear;
+}
+
+.egg-iris i {
+  position: absolute;
+  left: -0.5em;
+  top: -0.5em;
+  width: 1em;
+  font-style: normal;
+  font-size: var(--t-hud);
+  line-height: 1;
+  text-align: center;
+}
+
+.egg-iris--dizzy i {
+  color: var(--c-amber);
+  text-shadow: 0 0 8px var(--c-amber);
+  /* 三顆錯開 1/3 圈，繞一個扁的橢圓 */
+  animation:
+    egg-orbit-x var(--dur-base) linear calc(var(--i) * var(--dur-base) / -3) infinite,
+    egg-orbit-y var(--dur-base) linear calc(var(--i) * var(--dur-base) / -3) infinite,
+    egg-fade calc(var(--dur-base) * 2.5) linear both;
+}
+
+@keyframes egg-orbit-x {
+  0%,
+  100% {
+    margin-left: -22px;
+  }
+  50% {
+    margin-left: 22px;
+  }
+}
+
+/* y 比 x 慢 1/4 圈 → 橢圓 */
+@keyframes egg-orbit-y {
+  0%,
+  100% {
+    margin-top: 0;
+  }
+  25% {
+    margin-top: -7px;
+  }
+  75% {
+    margin-top: 7px;
+  }
+}
+
+@keyframes egg-fade {
+  0% {
+    opacity: 0;
+  }
+  10%,
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.egg-iris--hearts i {
+  color: var(--c-magenta);
+  text-shadow: 0 0 8px var(--c-magenta);
+  margin-left: calc((var(--i) - 1) * 14px);
+  opacity: 0;
+  animation: egg-heart var(--dur-slow) var(--ease-enter) calc(var(--i) * 0.28s) both;
+}
+
+@keyframes egg-heart {
+  0% {
+    opacity: 0;
+    transform: translateY(6px) scale(0.5);
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-34px) scale(1.15);
+  }
+}
+
+/* all-creatures：通知裡四張生物圖卡依序翻開 */
+.egg-toast__cards {
+  display: flex;
+  gap: var(--s-2);
+  margin: var(--s-2) 0;
+  perspective: 400px;
+}
+
+.egg-toast__cards img {
+  width: 56px;
+  height: 56px;
+  object-fit: cover;
+  background: var(--c-deep);
+  box-shadow: inset 0 0 0 1px var(--c-line);
+  backface-visibility: hidden;
+  animation: egg-flip var(--dur-fast) var(--ease-enter) calc(0.25s + var(--i) * 0.18s) both;
+}
+
+@keyframes egg-flip {
+  from {
+    opacity: 0;
+    transform: rotateY(-90deg);
+  }
+}
+
+/* all-locals：星圖上八顆作品星球的節點依序亮起（作品區沒展開時節點是收著的，亮的是看得到的那些） */
+.egg-starmap .starmap__node--sub .starmap__pip,
+.egg-starmap .starmap [data-node='works'] .starmap__pip {
+  animation: egg-node var(--dur-base) var(--ease-enter) both;
+}
+.egg-starmap .starmap__sub li:nth-child(1) .starmap__pip { animation-delay: 0.2s; }
+.egg-starmap .starmap__sub li:nth-child(2) .starmap__pip { animation-delay: 0.4s; }
+.egg-starmap .starmap__sub li:nth-child(3) .starmap__pip { animation-delay: 0.6s; }
+.egg-starmap .starmap__sub li:nth-child(4) .starmap__pip { animation-delay: 0.8s; }
+.egg-starmap .starmap__sub li:nth-child(5) .starmap__pip { animation-delay: 1s; }
+.egg-starmap .starmap__sub li:nth-child(6) .starmap__pip { animation-delay: 1.2s; }
+.egg-starmap .starmap__sub li:nth-child(7) .starmap__pip { animation-delay: 1.4s; }
+.egg-starmap .starmap__sub li:nth-child(8) .starmap__pip { animation-delay: 1.6s; }
+/* 亮的時候作品區的子節點先展開，才看得到八顆 */
+.egg-starmap .starmap__sub {
+  max-height: 240px;
+}
+
+@keyframes egg-node {
+  0% {
+    background: var(--c-void);
+    box-shadow: none;
+  }
+  40% {
+    background: var(--c-cyan);
+    box-shadow: 0 0 10px 2px var(--c-cyan);
+  }
+  100% {
+    background: var(--c-void);
+    box-shadow: none;
+  }
+}
+
+/* full-voyage：左下角航段讀數的最後一行換成 VOYAGE COMPLETE（Hud 的 DOM 不動，只蓋字） */
+.egg-voyage .readout__voyage {
+  font-size: 0;
+}
+.egg-voyage .readout__voyage::after {
+  content: 'VOYAGE COMPLETE · 100%';
+  font-size: var(--t-hud);
+  color: var(--c-signal);
+}
+
+/* hidden-lane：遠方恆星的命中體（44px），只有停在最後一站時才在；微微閃的一顆星 */
+.egg-star {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: var(--z-content);
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  font-size: var(--t-hud);
+  color: var(--c-text);
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.egg-star[hidden] {
+  display: none;
+}
+.egg-star span {
+  text-shadow: 0 0 10px var(--c-amber);
+  animation: egg-twinkle calc(var(--dur-base) * 3) var(--ease-move) infinite;
+}
+.egg-star:hover span {
+  color: var(--c-amber);
+  animation-duration: var(--dur-base);
+}
+.is-hangar .egg-star,
+.is-locked .egg-star {
+  display: none;
+}
+
+@keyframes egg-twinkle {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.8);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.15);
+  }
+}
+
+/* 手機開著機庫時，通知縮成一行（名稱＋解鎖），不蓋住上方預覽中的 IRIS */
+@media (max-width: 899px) {
+  .is-hangar .egg-toast-host {
+    width: min(320px, calc(100vw - 2 * var(--s-4)));
+  }
+  .is-hangar .egg-toast {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px var(--s-3);
+    align-items: baseline;
+    padding: var(--s-2) var(--s-3);
+  }
+  .is-hangar .egg-toast__label,
+  .is-hangar .egg-toast__cards {
+    display: none;
+  }
+}
+
+/* 窄螢幕的收集冊：彩蛋一欄（兩欄時說明文字會折成很多行） */
+@media (max-width: 479px) {
+  .logbook__eggs {
+    grid-template-columns: 1fr;
   }
 }

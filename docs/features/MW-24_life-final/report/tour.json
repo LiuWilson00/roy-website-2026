@@ -1,0 +1,158 @@
+{
+ "at": "2026-11-29T19:07:29.104Z",
+ "seconds": 97.8,
+ "marks": [
+  {
+   "at": 6.1,
+   "label": "母星：殖民船升起"
+  },
+  {
+   "at": 13,
+   "label": "航跡：貨船船隊"
+  },
+  {
+   "at": 20.4,
+   "label": "星雲：星鯨橫越"
+  },
+  {
+   "at": 29.9,
+   "label": "機庫：改造 IRIS"
+  },
+  {
+   "at": 47.4,
+   "label": "彩蛋：↑↑↓↓←→←→BA"
+  },
+  {
+   "at": 52.7,
+   "label": "作品星球：跟在地居民打招呼（G）"
+  },
+  {
+   "at": 62.400000000000006,
+   "label": "小行星帶：水母群"
+  },
+  {
+   "at": 73.9,
+   "label": "訊號站：點遠方恆星 → 深空信箱"
+  },
+  {
+   "at": 87.6,
+   "label": "收集冊（L）"
+  }
+ ],
+ "counts": {
+  "encounter:start": 1,
+  "encounter:end": 1,
+  "pip:follow": 1,
+  "hangar:open": 2,
+  "iris:change": 6,
+  "hangar:close": 1,
+  "egg:found": 3,
+  "resident:poke": 1,
+  "logbook:open": 1
+ },
+ "eggs": [
+  "konami",
+  "full-voyage",
+  "hidden-lane"
+ ],
+ "appearance": {
+  "name": "IRIS",
+  "paint": "sunrise",
+  "glow": "magenta",
+  "trail": "cyan",
+  "parts": {
+   "thruster": "ion-twin",
+   "antenna": "dish",
+   "wing": "delta",
+   "charm": "none"
+  }
+ },
+ "errors": [],
+ "log": [
+  {
+   "t": 16045,
+   "type": "encounter:start",
+   "what": "scout"
+  },
+  {
+   "t": 20744,
+   "type": "encounter:end",
+   "what": "scout"
+  },
+  {
+   "t": 24268,
+   "type": "pip:follow",
+   "what": ""
+  },
+  {
+   "t": 31922,
+   "type": "hangar:open",
+   "what": ""
+  },
+  {
+   "t": 34667,
+   "type": "iris:change",
+   "what": ""
+  },
+  {
+   "t": 36298,
+   "type": "iris:change",
+   "what": ""
+  },
+  {
+   "t": 38966,
+   "type": "iris:change",
+   "what": ""
+  },
+  {
+   "t": 40404,
+   "type": "iris:change",
+   "what": ""
+  },
+  {
+   "t": 41848,
+   "type": "iris:change",
+   "what": ""
+  },
+  {
+   "t": 44331,
+   "type": "iris:change",
+   "what": ""
+  },
+  {
+   "t": 47859,
+   "type": "hangar:close",
+   "what": ""
+  },
+  {
+   "t": 50394,
+   "type": "egg:found",
+   "what": "konami"
+  },
+  {
+   "t": 61221,
+   "type": "resident:poke",
+   "what": "lantern-ferry"
+  },
+  {
+   "t": 77146,
+   "type": "egg:found",
+   "what": "full-voyage"
+  },
+  {
+   "t": 83814,
+   "type": "egg:found",
+   "what": "hidden-lane"
+  },
+  {
+   "t": 92117,
+   "type": "hangar:open",
+   "what": ""
+  },
+  {
+   "t": 92416,
+   "type": "logbook:open",
+   "what": ""
+  }
+ ]
+}

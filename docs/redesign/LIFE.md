@@ -5,6 +5,7 @@
 > 分鏡／概念圖：https://hub-share.roy-a7c.workers.dev/s/IufRQ0U7OBeoaOv2X4Cp0A/（原始檔 `docs/redesign/life/index.html`）
 > **程式來源**：清單（居民、零件、塗裝、彩蛋、台詞）在 `src/life/catalog.ts`，型別在 `src/life/types.ts`。這份文件跟程式不一致時**以程式為準**，並在板上說一聲。
 > 寫「必須」的是硬規則；寫「建議」的，實作的票可以調，調了寫進自己的交接。
+> **MW-24 收尾時更新（2026-11-30）**：§2.2.1 大型相遇（MW-25 加的）、§3.1 pack 上限與實際大小、§3.2 三角面、§5.1 回饋的實作備註、§6.1 chunk 實測、§6.4 預算實測。標「實測」的數字出自 `docs/redesign/REPORT.md` §8。
 
 ---
 
@@ -76,6 +77,26 @@
 | hypelink（節點行星） | `link-courier` 節點信使 | 沿二十面體的邊在節點間跳（`hop`，每 0.6–1.4 秒一跳），被游標吸引 | 立刻連跳三個節點，路徑亮一下 | 6／3／1（points） |
 
 居民的動作都很小、很慢（除了被點到的那 `dur.base` 0.8 秒），顏色吃該星球的強調色（`bodyAccent`）。
+
+#### 2.2.1 大型相遇（MW-25 加的；`src/life/scene/stage.ts`＋`residents/setpieces.ts`）
+
+每個區域一場「會讓人抬頭看一下」的經過，演員是原本就有的居民：
+
+| 區域 | 內容 | 長度 | 演員 |
+|---|---|---|---|
+| launch | 偵察機三機編隊低空掠過發射平台 | 7 秒 | 偵察機 ×3 |
+| origin | 殖民船從母星邊緣升起 | 22 秒 | 殖民船（far 層） |
+| trail | 貨船船隊從頭頂編隊超過 | 16 秒 | 貨船 ×5＋護航偵察機 ×2 |
+| constellation | 星鯨從畫面前方緩慢橫越 | 18 秒 | 原本那隻星鯨 |
+| works | 偵察機五機 V 字編隊從星球之間穿過 | 6 秒 | 偵察機 ×5 |
+| belt | 水母群從下方升起、包圍 IRIS | 14 秒 | 光水母 ×12 |
+| signal | 進港的船隊排隊靠站 | 18 秒 | 貨船 ×5＋偵察機 ×1 |
+
+規則（`STAGE_RULES`，焦點預算照 §2.5）：進到那一區 1.6 秒後、到站 3 秒後才開始；一次只有一場，跟近景事件（打招呼、超車）互相讓；同一區 120 秒內不重演、兩場之間至少隔 8 秒；曲速、跳站、case study／機庫開著不開始，進行中的直接收掉。演員待在世界座標（開始時記下相機位置），訪客繼續捲就自然飛離；中景的演員照樣過禁區。`low` 沒有大型相遇（不載 glb）；手機直式整場往畫面上半部收。不發 `encounter:*` 事件，演員可以點（發原本的 `resident:poke`）。`?debug=1` 時 `window.__lifeSetpiece('<區域 id>')` 直接演那一場。
+
+遠景的貨船排成船隊（每隊 4 艘梯形縱隊＋兩側護航機，`lanes.ts` 的 `CONVOY`）；中景多了內航道的貨船與跟著相機的水母（12 隻、7 個出沒點）。同時在場的上限 `TOTAL_CAP`：遠景 22／11／5、中景 16／9／3（high／mid／low）。
+
+**小行星帶的兩個保險（MW-24）**：被選中的那顆石頭（DOM）周圍，中景／近景的居民會淡出（`bridge.state.avoid`，`residents/Dom.tsx` 每 300ms 量）；訊號站的綠色光束在小行星帶看過去時只是遠方一道淡光（亮度減半、離鏡頭 30–70 單位淡掉），不會掃成一大片壓到面板。
 
 ### 2.3 外星生物
 
@@ -169,16 +190,18 @@
 
 | 檔 | 內容 | 上限 | 什麼時候載 |
 |---|---|---|---|
-| `public/models/life/ships.glb` | `Hauler`、`Scout`、`Tender`、`Ark` ＋各自的 `_LOD1`；另外放 `PadTug`（發射平台的拖車，開場就要用） | 110 KB | 3D 場景好了之後、瀏覽器閒下來 |
-| `public/models/life/creatures.glb` | `Whale`、`Jelly`、`Pip` ＋ `Whale_LOD1`、`Jelly_LOD1` | 150 KB | 進 trail（`s ≥ 250`）或直接跳到後面的區域時 |
-| `public/models/life/locals.glb` | `SurveyDrone`、`SyncShuttle`、`LanternFerry`、`RingButler`、`LedgerFreighter`、`ExhibitBuoy`、`RockMiner`、`DockHand` | 130 KB | 曲速開始時（或直接跳到 works 之後的區域時） |
-| `public/models/life/iris-parts.glb` | 12 個可換零件（§3.3） | 110 KB | 機庫第一次打開，或存檔的外觀用了非標準零件（那就跟 IRIS 一起載） |
-| `public/models/life/cards/<kind>.webp` ×19 | 收集冊圖：256×256、透明底、三分之二側面、該居民的代表色 | 每張 ≤ 10 KB | 收集冊打開；`low` tier 當 billboard |
-| **合計** | | **≤ 690 KB** → `public/models/` 約 1.99 MB／上限 2.5 MB | |
+| `public/models/life/ships.glb` | `Hauler`、`Scout`、`Tender`、`Ark` ＋各自的 `_LOD1`；另外放 `PadTug`（發射平台的拖車，開場就要用） | 190 KB（MW-25 前 110；實際 168） | 3D 場景好了之後、瀏覽器閒下來 |
+| `public/models/life/creatures.glb` | `Whale`、`Jelly`、`Pip` ＋ `Whale_LOD1`、`Jelly_LOD1` | 200 KB（MW-25 前 150；實際 178） | 離開 launch 之後（origin 就有水母，比原訂的 trail 早） |
+| `public/models/life/locals.glb` | `SurveyDrone`、`SyncShuttle`、`LanternFerry`、`RingButler`、`LedgerFreighter`、`ExhibitBuoy`、`RockMiner`、`DockHand` | 110 KB（MW-25 前 130；實際 90） | 進到星雲（constellation）之後（或直接跳到後面的區域時） |
+| `public/models/life/iris-parts.glb` | 12 個可換零件（§3.3） | 110 KB（實際 66） | 機庫第一次打開，或存檔的外觀用了非標準零件（那就跟 IRIS 一起載） |
+| `public/models/life/cards/<kind>.webp` ×19 | 收集冊圖：256×256、透明底、三分之二側面、該居民的代表色 | 每張 ≤ 10 KB（19 張合計約 100） | 收集冊打開；`low` tier 當 billboard |
+| **合計** | | **≤ 690 KB**（實際 602）→ `public/models/` 實際 1.87 MB／上限 2.5 MB | |
 
 `wisp`、`link-courier`、`plankton` 是程式畫的（points／sprite），沒有模型，只有收集冊圖。`tools/blender/check.mjs` 要加上 `life/` 的規則（上限、節點、clip、Meshopt、19 張圖齊不齊）。DESIGN §9.4「到作品區之前只載 IRIS＋前兩區的天體 ≤ 600 KB」：加上 ships＋creatures 之後約 430 KB，仍在預算內。
 
 ### 3.2 居民模型
+
+> MW-25 精修後三角面上限調高（約 1.6–2.7 倍），**以 `catalog.ts` 的 `maxTris` 為準**：Hauler 3600、Scout 2400、Tender 3000、Ark 6400、Whale 7000、Jelly 1600、Pip 1400、SurveyDrone 1400、SyncShuttle 1200、LanternFerry 1400、RingButler 1200、LedgerFreighter 1600、ExhibitBuoy 1000、PadTug 900、RockMiner 1400、DockHand 1200（實際面數在 `src/assets3d/life/manifest.ts`）。下表的數字是 MW-19 原訂的，留著對照；造型要點 MW-25 補了細節（面板箍、舷窗、航行燈、水母的荷葉邊與觸鬚、星鯨的側線與星點…），材質只有 `Life`／`LifeGlass` 兩個、顏色在頂點色（MW-20 的交接）。
 
 | 節點 | 尺寸（單位） | 三角面上限（LOD1） | clip | 造型要點 |
 |---|---|---|---|---|
@@ -319,6 +342,16 @@ IRIS 現有的結構（`tools/blender/iris.py`）：`Rig` → `Body`、`LensMoun
 
 全部 14 個都找到：額外解鎖掛件「船長冠」（`ALL_EGGS_REWARD`），收集冊封面蓋一個 `ALL FOUND` 的章。
 
+**回饋的實作備註（MW-23 做主體、MW-24 補完細節）**：
+- `dizzy` 的三顆小星星、`pip-friend` 的愛心是 DOM（`.egg-iris`，跟著 3D 的 IRIS 的螢幕位置），不在 3D 裡。皮普不會真的坐到背上：改成 IRIS 頭上冒三顆愛心，掛件「搭便車的皮普」自動裝上。
+- `planet-knock`：**母星也算**（`isKnockTarget`）。原因：目前這一站的作品星球整顆被「開案例」的鎖定環蓋住（點第一下就開案例，敲不到第二下），手機到站後星球在卡片後面；實際敲得到的是母星（桌機到站後）、遠處的鄰近星球、與飛近途中的星球（手機走這條）。星球本體在第 3、5、7 下抖一下（`scene/eggs` 照錨點位置找到引擎的天體 group，抖完放回原位）；從第 3 下起那顆星球附近的在地居民轉過來（用被點到的反應，不算打招呼）。
+- `all-creatures`：通知小卡裡四張圖卡依序翻開；`all-locals`：`html.egg-starmap` 2.4 秒，星圖的作品子節點展開、八顆依序亮（手機的星圖是收起來的，看不到）。
+- `night-sky`：極光之外有四顆輪流劃過畫面上緣的流星（一個 `LineSegments`）。
+- `hidden-lane` 的「點遠方恆星」：只有在**飛進訊號站的那一段**點得到（到站後面板會蓋住那顆星，桌機與手機都一樣）；命中體 44px，`aria-hidden`（鍵盤使用者走「到底後再按 3 次 ↓」）。
+- `full-voyage`：左下角讀數的最後一行用 CSS 蓋成 `VOYAGE COMPLETE · 100%` 6 秒（`html.egg-voyage`，不動 `Hud.tsx`）；手機沒有那一行座標，但航程那行還在。
+- `captain-name`：IRIS 轉向訪客、挺直 1.4 秒（`guide.state.hangar.saluteAt`）；`lullaby`：睡著時螢游群往 IRIS 聚、皮普靠過來，醒來伸展 1.2 秒（`stretchAt`，機身拉長再彈回；沒有做翼板張開）。
+- `low` tier 沒有 `GuideFx`／零件，但立正、伸展、星星、愛心照樣有；`static` 沒有 3D，這些都不出現（通知與 IRIS 的台詞還在）。
+
 規則（**必須**）：
 - 彩蛋不可以改變正常操作的結果：方向鍵照樣跳站、點星球照樣可以開案例、命名照樣存檔。觸發判定是「旁聽」。
 - 回饋動畫 ≤ 2 秒、不鎖捲動、不擋面板（`hidden-lane` 的覆蓋層例外：它是訪客主動要的，可 `Esc` 關）。
@@ -395,7 +428,9 @@ tools/blender/life/  產生腳本                                               
 | `life/eggs/Logbook`（打開才載） | ≤ 8 KB | MW-23 |
 | CSS | 各自的 chunk，合計 ≤ 6 KB | 各自 |
 
-`catalog.ts` 約 4 KB gz（文案多），會被三個 Dom chunk 共用成一個共享 chunk——可以，但**不可以**被入口 import（`LifeRoot.tsx` 只 import `types`，那是型別，build 後消失）。
+**實測（MW-24，2026-11-30，`npm run build` 的 gz）**：入口 138.47 KB（鏈開始前 137.8，+0.66）｜共用的 catalog＋bus＋store 9.73｜`residents/Dom` 1.74（含共用 11.5，超過 9 的上限，是文案量）｜`life/scene` 21.80（上限 22，**再加東西要先拆**）｜`hangar/Dom` 3.09（上限 2，多的是外觀解析與睡／醒事件）｜`hangar/Panel` 5.97＋`IrisLook` 2.28｜`eggs/Dom` 5.24｜`Logbook` 1.56、`DeepField` 1.05｜`scene/eggs` 2.4｜CSS 2.63＋2.05＋0.61＝5.3。
+
+`catalog.ts` 原估 4 KB gz，**共用 chunk 實測 9.73 KB gz**（catalog＋bus＋store；19 種居民＋14 個彩蛋＋零件／塗裝的中英文案。MW-21 交接寫的 11.7 是把作品摘要的 `catalog` chunk 看成這一個；MW-24 接受這個數字：它不在首屏、閒置後才載），會被三個 Dom chunk 共用成一個共享 chunk——可以，但**不可以**被入口 import（`LifeRoot.tsx` 只 import `types`，那是型別，build 後消失）。
 
 ### 6.2 事件 bus（`src/life/bus.ts`）
 
@@ -444,6 +479,18 @@ const off = life.on('egg:found', (e) => …)   // 回傳取消函式
 | 每幀 CPU（居民更新） | ≤ 1.0 ms | ≤ 0.8 ms | ≤ 0.3 ms |
 | 幀率（DESIGN §9.4 不變） | 60 | ≥ 50 | ≥ 30 |
 | 全站合計仍須 | draw calls ≤ 150、三角面 ≤ 350k | 減半 | — |
+
+**實測（MW-24，`node tools/perf/life-final.mjs`：14 站各停 3.5 秒，把居民層藏起來再讀一次取差值；結果 `docs/features/MW-24_life-final/report/budget.json`）**：
+
+| 項目 | `high` | `mid` | `low` | |
+|---|---|---|---|---|
+| draw calls 增加（各站最大） | **+29**（星座站；其餘站 +6…+15） | **+23**（星座站；航跡 +15，其餘 +3…+8） | **+7**（訊號站；其餘 0…+5） | ✗ 超出 |
+| 三角面增加（各站最大） | **+63.5k**（星座站） | +15.7k | 0 | high ✗ |
+| 每幀 CPU（居民那一個 useFrame，中位數／最大） | 0.31／0.37 ms | 0.18／0.57 ms | 0.08／0.11 ms | ✓ |
+| 幀率（整趟平均，CPU 1×／降速） | 60／59.4 | 59.9／55.2 | 60／48.7 | ✓ |
+| 全站合計（到站時最大；整趟捲動時最大） | 108／119 calls、216k／239k | 101／112 calls、88k／101k | 62／68 calls、38k／44k | high ✓；mid 的 calls 在這條鏈之前就是 91（預算 75） |
+
+超出的原因與處理：星鯨是 17 個分段網格（剛體分段＋6 片斑點各自一個 draw call）、皮普 5 個；`low` 的圖卡每張一個 sprite。要壓回預算得合併模型的靜態分段（重產 `creatures.glb`）與把圖卡改成一個 instanced quad，**MW-24 沒有做**（幀率與 high 的總量都在預算內），開了 MW-26。MW-25 把面數調高後 high 在星座站多 63.5k 三角面（原訂 45k）。
 
 做法（**必須**）：
 - 同一種居民一個 `InstancedMesh`（遠景 LOD 另一個）；群體一個 `Points`；所有居民的位置在**一個** `useFrame` 裡更新，不配置新物件（預先配置的 `Vector3`／`Matrix4`）。

@@ -71,6 +71,9 @@ describe('event → egg', () => {
     expect(eggOfEvent({ type: 'body:knock', body: 'planet-ghost', count: 6 })).toBe(null)
     expect(eggOfEvent({ type: 'body:knock', body: 'planet-ghost', count: 7 })).toBe('planet-knock')
     expect(eggOfEvent({ type: 'body:knock', body: 'nebula', count: 9 })).toBe(null)
+    // MW-24：母星也算（目前這一站的作品星球被鎖定環蓋住，實際敲得到的是母星）
+    expect(eggOfEvent({ type: 'body:knock', body: 'homeworld', count: 7 })).toBe('planet-knock')
+    expect(eggOfEvent({ type: 'body:knock', body: 'signal-station', count: 7 })).toBe(null)
     expect(eggOfEvent({ type: 'resident:hold', kind: 'whale', ms: 3000 })).toBe('whale-song')
     expect(eggOfEvent({ type: 'resident:hold', kind: 'jelly', ms: 9000 })).toBe(null)
     expect(eggOfEvent({ type: 'encounter:end', encounter: 'flash', kind: 'scout', answered: true })).toBe('wave-back')

@@ -222,7 +222,12 @@ export function Guide({ tier }: { tier: GlTier }) {
     g.position.y += Math.sin(now * ((Math.PI * 2) / 3)) * bob
     mem.scale = damp(mem.scale, hangar.open ? hangar.size * 2 * halfH : portrait ? 0.3 : 0.44, 0.22, dt)
     const base = mem.scale
-    g.scale.set(base, base, base * (1 + v.warp * 1.4))
+    // 伸展（睡醒）：身體往前後拉長再彈回來；立正：瞬間挺高一點
+    const stretchT = (now - hangar.stretchAt) / 1.2
+    const stretch = stretchT >= 0 && stretchT < 1 ? Math.sin(stretchT * Math.PI) : 0
+    const saluteT = (now - hangar.saluteAt) / 1.4
+    const salute = saluteT >= 0 && saluteT < 1 ? Math.min(1, saluteT * 8, (1 - saluteT) * 5) : 0
+    g.scale.set(base * (1 - stretch * 0.1), base * (1 - stretch * 0.1 + salute * 0.08), base * (1 + v.warp * 1.4 + stretch * 0.32))
 
     // 朝向：捲動中朝前進方向並前傾；停下來看重點（guide.focus 指定的 > 這一站的天體 > 訪客）
     const focus = guide.state.focus
@@ -273,11 +278,11 @@ export function Guide({ tier }: { tier: GlTier }) {
         .copy(camera.quaternion)
         .multiply(mem.pitch.setFromAxisAngle(mem.xAxis, 0.16))
         .multiply(mem.turn.setFromAxisAngle(mem.yAxis, HANGAR_YAW + hangar.shown + shake))
-    } else if (hangar.hover && mode !== 'cruise' && mode !== 'boost') {
-      // 游標在 IRIS 按鈕上：看向訪客
+    } else if ((hangar.hover || salute > 0) && mode !== 'cruise' && mode !== 'boost') {
+      // 游標在 IRIS 按鈕上、或立正：看向訪客
       mem.q.setFromRotationMatrix(mem.m.lookAt(g.position, camera.position, mem.up))
     }
-    g.quaternion.slerp(mem.q, 1 - Math.exp(-dt * (hangar.open ? 12 : 4)))
+    g.quaternion.slerp(mem.q, 1 - Math.exp(-dt * (hangar.open || salute > 0 ? 12 : 4)))
 
     // 零件：虹膜環轉速＝情緒；推進器亮度跟速度；靠港變綠
     const inner = model.current

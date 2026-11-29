@@ -97,7 +97,8 @@ for (const browserName of BROWSERS) {
     })
     page.on('pageerror', (e) => errors.push(`pageerror: ${String(e).slice(0, 300)}`))
     await page.addInitScript((lang) => localStorage.setItem('preferred-language', lang), set.lang)
-    await page.goto(`${base}?debug=1&tier=${set.tier}`)
+    // life-hour=12：半夜跑的時候不要讓真的深夜彩蛋跳出來
+    await page.goto(`${base}?debug=1&tier=${set.tier}&life-hour=12`)
     let ready = true
     try {
       await page.waitForFunction(() => !!window.__voyage, null, { timeout: 30000 })
@@ -221,6 +222,68 @@ for (const browserName of BROWSERS) {
         pass = locked.dialog && locked.cls && locked.voyageLocked && locked.overlayTop > 100 && /hidden|clip/.test(locked.htmlOverflow) && Math.abs(locked.y - y0) < 2 && !closed.dialog && !closed.cls && Math.abs(closed.y - y0) < 2
       }
       check(id('CASE'), `${tag}：case study 開得起來，背景鎖住不動、覆蓋層能捲，Esc 關掉後解鎖且留在原本的星球`, pass, JSON.stringify(note))
+    }
+
+    // MW-24：宇宙居民、IRIS 機庫、彩蛋在這個瀏覽器也要能用
+    {
+      const life = await page.waitForFunction(() => !!window.__life && !!window.__lifeActors && !!window.__hangar, null, { timeout: 20000 }).then(
+        () => true,
+        () => false,
+      )
+      const seen = {}
+      if (life) {
+        for (const stop of ['origin', 'constellation', 'belt']) {
+          await page.evaluate((s) => window.__voyage.goTo(s, { immediate: true }), stop)
+          await page.waitForTimeout(4500)
+          seen[stop] = await page.evaluate(() => window.__lifeActors().filter((a) => a.vis > 0.5 && a.onScreen).length)
+        }
+        await page.screenshot({ path: join(out, `${tag}-life-belt.jpg`), type: 'jpeg', quality: 72 })
+      }
+      check(id('LIFE-RESIDENTS'), `${tag}：母星、星雲、小行星帶都看得到居民`, life && Object.values(seen).filter((n) => n > 0).length === 3, JSON.stringify(seen))
+
+      let hangar = { opened: false }
+      if (life) {
+        await page.evaluate(() => window.__hangar.open('paint'))
+        const opened = await page.waitForSelector('.hangar[role="dialog"]', { timeout: 8000 }).then(
+          () => true,
+          () => false,
+        )
+        await page.waitForTimeout(1200)
+        if (opened) {
+          // 換一個塗裝，確認存檔
+          await page.evaluate(() => document.querySelector('.hangar [role="radio"][aria-checked="false"]:not([aria-disabled="true"])')?.click())
+          await page.waitForTimeout(600)
+          await page.screenshot({ path: join(out, `${tag}-life-hangar.jpg`), type: 'jpeg', quality: 72 })
+        }
+        hangar = await page.evaluate((opened) => ({ opened, cls: document.documentElement.classList.contains('is-hangar'), saved: !!localStorage.getItem('life-v1') }), opened)
+        await page.keyboard.press('Escape')
+        await page.waitForTimeout(900)
+        hangar.closed = await page.evaluate(() => !document.querySelector('.hangar[role="dialog"]') && !document.documentElement.classList.contains('is-locked'))
+      }
+      check(id('LIFE-HANGAR'), `${tag}：機庫開得起來、換塗裝會存檔、Esc 關掉後解鎖`, hangar.opened && hangar.cls && hangar.saved && hangar.closed, JSON.stringify(hangar))
+
+      let egg = { found: false }
+      if (life) {
+        if (set.mobile) {
+          for (let i = 0; i < 7; i++) {
+            await page.locator('.topbar__brand').click()
+            await page.waitForTimeout(90)
+          }
+        } else {
+          for (const k of ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a']) {
+            await page.keyboard.press(k)
+            await page.waitForTimeout(90)
+          }
+        }
+        const found = await page.waitForFunction(() => window.__life.store.hasEgg('konami'), null, { timeout: 6000 }).then(
+          () => true,
+          () => false,
+        )
+        await page.waitForTimeout(500)
+        egg = await page.evaluate((found) => ({ found, toast: !!document.querySelector('.egg-toast'), counter: document.querySelector('.egg-counter')?.textContent ?? '' }), found)
+        await page.screenshot({ path: join(out, `${tag}-life-egg.jpg`), type: 'jpeg', quality: 72 })
+      }
+      check(id('LIFE-EGG'), `${tag}：彩蛋觸發得了（${set.mobile ? '連點字標 7 下' : '鍵盤 konami'}）、有通知與計數`, egg.found && egg.toast && /[1-9]\d?\/14/.test(egg.counter), JSON.stringify(egg))
     }
 
     check(id('ERR'), `${tag}：整趟 console 沒有錯`, errors.length === 0, errors.slice(0, 5).join(' ; '))

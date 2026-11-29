@@ -1,5 +1,5 @@
 {
- "at": "2026-11-29T13:29:14.051Z",
+ "at": "2026-11-29T19:37:53.045Z",
  "meta": {
   "webkit": {
    "version": "27.2",
@@ -30,7 +30,7 @@
     "canvas": true
    },
    "desktopWarnings": [
-    "[JavaScript Warning: \"WebGL context was lost.\" {file: \"http://localhost:5196/assets/index-3j4buDzE.js\" line: 102}]",
+    "[JavaScript Warning: \"WebGL context was lost.\" {file: \"http://localhost:5196/assets/index-fszADkyi.js\" line: 102}]",
     "THREE.WebGLProgram: Program Info Log: WARNING: Output of vertex shader 'webgl_936572704738a3d7' not read by fragment shader"
    ],
    "mobile": {
@@ -41,7 +41,7 @@
     "canvas": true
    },
    "mobileWarnings": [
-    "[JavaScript Warning: \"WebGL context was lost.\" {file: \"http://localhost:5196/assets/index-3j4buDzE.js\" line: 102}]",
+    "[JavaScript Warning: \"WebGL context was lost.\" {file: \"http://localhost:5196/assets/index-fszADkyi.js\" line: 102}]",
     "THREE.WebGLProgram: Program Info Log: WARNING: Output of vertex shader 'webgl_936572704738a3d7' not read by fragment shader"
    ]
   }
@@ -82,6 +82,24 @@
    "title": "webkit-desktop：case study 開得起來，背景鎖住不動、覆蓋層能捲，Esc 關掉後解鎖且留在原本的星球",
    "status": "pass",
    "note": "{\"y0\":8694,\"locked\":{\"y\":8694,\"overlayTop\":1200,\"cls\":true,\"voyageLocked\":true,\"htmlOverflow\":\"clip\",\"dialog\":true,\"hash\":\"#works/ghost\"},\"closed\":{\"dialog\":false,\"cls\":false,\"hash\":\"#works\",\"y\":8694}}"
+  },
+  {
+   "id": "WEBKIT-DESKTOP-LIFE-RESIDENTS",
+   "title": "webkit-desktop：母星、星雲、小行星帶都看得到居民",
+   "status": "pass",
+   "note": "{\"origin\":12,\"constellation\":8,\"belt\":20}"
+  },
+  {
+   "id": "WEBKIT-DESKTOP-LIFE-HANGAR",
+   "title": "webkit-desktop：機庫開得起來、換塗裝會存檔、Esc 關掉後解鎖",
+   "status": "pass",
+   "note": "{\"opened\":true,\"cls\":true,\"saved\":true,\"closed\":true}"
+  },
+  {
+   "id": "WEBKIT-DESKTOP-LIFE-EGG",
+   "title": "webkit-desktop：彩蛋觸發得了（鍵盤 konami）、有通知與計數",
+   "status": "pass",
+   "note": "{\"found\":true,\"toast\":true,\"counter\":\"◈ 2/14\"}"
   },
   {
    "id": "WEBKIT-DESKTOP-ERR",
@@ -126,6 +144,24 @@
    "note": "{\"y0\":5031,\"locked\":{\"y\":5031,\"overlayTop\":900,\"cls\":true,\"voyageLocked\":true,\"htmlOverflow\":\"clip\",\"dialog\":true,\"hash\":\"#works/ghost\"},\"closed\":{\"dialog\":false,\"cls\":false,\"hash\":\"#works\",\"y\":5031}}"
   },
   {
+   "id": "WEBKIT-MOBILE-LIFE-RESIDENTS",
+   "title": "webkit-mobile：母星、星雲、小行星帶都看得到居民",
+   "status": "pass",
+   "note": "{\"origin\":8,\"constellation\":5,\"belt\":3}"
+  },
+  {
+   "id": "WEBKIT-MOBILE-LIFE-HANGAR",
+   "title": "webkit-mobile：機庫開得起來、換塗裝會存檔、Esc 關掉後解鎖",
+   "status": "pass",
+   "note": "{\"opened\":true,\"cls\":true,\"saved\":true,\"closed\":true}"
+  },
+  {
+   "id": "WEBKIT-MOBILE-LIFE-EGG",
+   "title": "webkit-mobile：彩蛋觸發得了（連點字標 7 下）、有通知與計數",
+   "status": "pass",
+   "note": "{\"found\":true,\"toast\":true,\"counter\":\"◈ 3/14\"}"
+  },
+  {
    "id": "WEBKIT-MOBILE-ERR",
    "title": "webkit-mobile：整趟 console 沒有錯",
    "status": "pass",
@@ -168,6 +204,24 @@
    "note": "{\"y0\":8694,\"locked\":{\"y\":8694,\"overlayTop\":1200,\"cls\":true,\"voyageLocked\":true,\"htmlOverflow\":\"clip\",\"dialog\":true,\"hash\":\"#works/ghost\"},\"closed\":{\"dialog\":false,\"cls\":false,\"hash\":\"#works\",\"y\":8694}}"
   },
   {
+   "id": "FIREFOX-DESKTOP-LIFE-RESIDENTS",
+   "title": "firefox-desktop：母星、星雲、小行星帶都看得到居民",
+   "status": "pass",
+   "note": "{\"origin\":15,\"constellation\":9,\"belt\":21}"
+  },
+  {
+   "id": "FIREFOX-DESKTOP-LIFE-HANGAR",
+   "title": "firefox-desktop：機庫開得起來、換塗裝會存檔、Esc 關掉後解鎖",
+   "status": "pass",
+   "note": "{\"opened\":true,\"cls\":true,\"saved\":true,\"closed\":true}"
+  },
+  {
+   "id": "FIREFOX-DESKTOP-LIFE-EGG",
+   "title": "firefox-desktop：彩蛋觸發得了（鍵盤 konami）、有通知與計數",
+   "status": "pass",
+   "note": "{\"found\":true,\"toast\":true,\"counter\":\"◈ 2/14\"}"
+  },
+  {
    "id": "FIREFOX-DESKTOP-ERR",
    "title": "firefox-desktop：整趟 console 沒有錯",
    "status": "pass",
@@ -207,7 +261,25 @@
    "id": "FIREFOX-MOBILE-CASE",
    "title": "firefox-mobile：case study 開得起來，背景鎖住不動、覆蓋層能捲，Esc 關掉後解鎖且留在原本的星球",
    "status": "pass",
-   "note": "{\"y0\":6394,\"locked\":{\"y\":6394,\"overlayTop\":2700,\"cls\":true,\"voyageLocked\":true,\"htmlOverflow\":\"clip\",\"dialog\":true,\"hash\":\"#works/ghost\"},\"closed\":{\"dialog\":false,\"cls\":false,\"hash\":\"#works\",\"y\":6394}}"
+   "note": "{\"y0\":6394,\"locked\":{\"y\":6394,\"overlayTop\":3600,\"cls\":true,\"voyageLocked\":true,\"htmlOverflow\":\"clip\",\"dialog\":true,\"hash\":\"#works/ghost\"},\"closed\":{\"dialog\":false,\"cls\":false,\"hash\":\"#works\",\"y\":6394}}"
+  },
+  {
+   "id": "FIREFOX-MOBILE-LIFE-RESIDENTS",
+   "title": "firefox-mobile：母星、星雲、小行星帶都看得到居民",
+   "status": "pass",
+   "note": "{\"origin\":7,\"constellation\":4,\"belt\":3}"
+  },
+  {
+   "id": "FIREFOX-MOBILE-LIFE-HANGAR",
+   "title": "firefox-mobile：機庫開得起來、換塗裝會存檔、Esc 關掉後解鎖",
+   "status": "pass",
+   "note": "{\"opened\":true,\"cls\":true,\"saved\":true,\"closed\":true}"
+  },
+  {
+   "id": "FIREFOX-MOBILE-LIFE-EGG",
+   "title": "firefox-mobile：彩蛋觸發得了（連點字標 7 下）、有通知與計數",
+   "status": "pass",
+   "note": "{\"found\":true,\"toast\":true,\"counter\":\"◈ 2/14\"}"
   },
   {
    "id": "FIREFOX-MOBILE-ERR",

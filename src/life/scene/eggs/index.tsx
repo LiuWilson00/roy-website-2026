@@ -2,8 +2,9 @@
  * 彩蛋的 3D 回饋（MW-23，LIFE.md §5.1）：被 src/life/scene/index.tsx 用 glob 掛上（static 不會載到）。
  * 平常全部 visible=false（不佔 draw call）；只有回饋那 1.5–2 秒、或深夜極光開著時才畫。
  * - konami：曲速星線以彩虹色閃 1.5 秒（不動相機、不動 FOV）——自己一組跟著相機的線段
- * - night-sky：星雲與訊號站上空兩條極光帶（青→紫，additive）
- * - planet-knock：被敲的星球外圈的八角框，第 3、5 下輕彈、第 7 下大彈
+ * - night-sky：星雲與訊號站上空兩條極光帶（青→紫，additive）＋四顆輪流劃過畫面上緣的流星（MW-24）
+ * - planet-knock：被敲的星球外圈的八角框，第 3、5 下輕彈、第 7 下大彈；星球本體跟著抖一下（MW-24）
+ * - hidden-lane：把遠方恆星的螢幕位置寫給 DOM（點它也能開深空信箱，MW-24）
  * - full-voyage：訊號站連發三道脈衝環
  * 狀態從 src/life/eggs/fx.ts 讀（DOM 寫），全部在一個 useFrame，不配置新物件。
  */
@@ -23,14 +24,34 @@ import {
   PlaneGeometry,
   RingGeometry,
   Vector3,
+  type Object3D,
 } from 'three'
-import { BODY_ANCHORS } from '../../../engine'
+import { BODY_ANCHORS, FAR_STAR, voyage } from '../../../engine'
 import { eggFx, nowSec } from '../../eggs/fx'
 import type { LiveTier } from '../plan'
 
 const RAINBOW_S = 1.5
 const KNOCK_S = 1.6
 const VOYAGE_S = 2
+const METEORS = 4
+/** 每顆流星幾秒一輪、劃過去花幾秒 */
+const METEOR_EVERY = 7
+const METEOR_S = 0.9
+const SHAKE_S = 0.45
+
+/** 流星：一個 LineSegments 四條線（頭亮尾暗），跟著相機，只在畫面上緣 */
+function makeMeteors() {
+  const pos = new Float32Array(METEORS * 6)
+  const col = new Float32Array(METEORS * 6)
+  for (let i = 0; i < METEORS; i++) col.set([1, 1, 1, 0, 0, 0], i * 6)
+  const geo = new BufferGeometry()
+  geo.setAttribute('position', new BufferAttribute(pos, 3))
+  geo.setAttribute('color', new BufferAttribute(col, 3))
+  const lines = new LineSegments(geo, new LineBasicMaterial({ vertexColors: true, transparent: true, opacity: 1, blending: AdditiveBlending, depthWrite: false }))
+  lines.frustumCulled = false
+  lines.visible = false
+  return lines
+}
 
 /** 彩虹星線：相機前方一圈往後拉的線段 */
 function makeRainbow(count: number) {
@@ -103,16 +124,20 @@ export default function EggScene({ tier }: { tier: LiveTier }) {
     const auroras = [makeAurora(BODY_ANCHORS.nebula.pos, 220, 0), makeAurora(BODY_ANCHORS['signal-station'].pos, 200, 1.7)]
     const knock = makeRing(8, '#3de8ff')
     const pulses = [0, 1, 2].map(() => makeRing(48, '#5cffb0'))
+    const meteors = makeMeteors()
     const group = new Group()
     group.add(...auroras, knock, ...pulses)
-    return { rainbow, auroras, knock, pulses, group, tmp: new Vector3() }
+    return { rainbow, auroras, knock, pulses, meteors, group, tmp: new Vector3(), shaken: null as { obj: Object3D; x: number; y: number } | null, shakenBody: '' }
   }, [tier])
+  const scene = useThree((s) => s.scene)
   useEffect(
     () => () => {
-      for (const o of [fx.rainbow, ...fx.auroras, fx.knock, ...fx.pulses]) {
+      for (const o of [fx.rainbow, ...fx.auroras, fx.knock, ...fx.pulses, fx.meteors]) {
         o.geometry.dispose()
         ;(o.material as MeshBasicMaterial).dispose()
       }
+      if (fx.shaken) fx.shaken.obj.position.setX(fx.shaken.x).setY(fx.shaken.y)
+      eggFx.star.on = false
     },
     [fx],
   )
@@ -145,6 +170,64 @@ export default function EggScene({ tier }: { tier: LiveTier }) {
       }
       p.needsUpdate = true
       ;(a.material as MeshBasicMaterial).opacity = 0.5 + Math.sin(time * 0.7 + phase) * 0.12
+    }
+
+    // 流星：每顆 METEOR_EVERY 秒一輪，錯開；從畫面上緣斜斜劃過（相機 local、深度 40）
+    fx.meteors.visible = eggFx.aurora
+    if (eggFx.aurora) {
+      const cam = camera as unknown as { fov: number; aspect: number }
+      const hh = Math.tan((cam.fov * Math.PI) / 360) * 40
+      const hw = hh * cam.aspect
+      const p = fx.meteors.geometry.attributes.position as BufferAttribute
+      for (let i = 0; i < METEORS; i++) {
+        const cycle = time / METEOR_EVERY + i / METEORS
+        const u = ((cycle % 1) * METEOR_EVERY) / METEOR_S
+        const lap = Math.floor(cycle) * 7.13 + i * 3.7
+        // 起點在上緣附近（每一輪換位置），往左下走
+        const x0 = hw * (-0.5 + 1.3 * (Math.abs(Math.sin(lap * 12.9898) * 43758.5453) % 1))
+        const y0 = hh * (0.95 - 0.25 * (i / METEORS))
+        const on = u < 1
+        const hx = x0 - hw * 0.5 * u
+        const hy = y0 - hh * 0.3 * u
+        const tail = on ? (0.3 + 0.7 * Math.sin(u * Math.PI)) * 0.2 : 0
+        p.setXYZ(i * 2, hx, hy, -40)
+        p.setXYZ(i * 2 + 1, hx + hw * tail, hy + hh * tail * 0.6, -40)
+      }
+      p.needsUpdate = true
+      fx.meteors.position.copy(camera.position)
+      fx.meteors.quaternion.copy(camera.quaternion)
+    }
+
+    // 遠方恆星的螢幕位置（只有在訊號站才寫；DOM 那邊每 200ms 讀一次）
+    const star = eggFx.star
+    if (voyage.state.sectorId === 'signal') {
+      fx.tmp.set(FAR_STAR[0], FAR_STAR[1], FAR_STAR[2]).project(camera)
+      star.x = (fx.tmp.x * 0.5 + 0.5) * state.size.width
+      star.y = (-fx.tmp.y * 0.5 + 0.5) * state.size.height
+      star.on = fx.tmp.z < 1 && Math.abs(fx.tmp.x) < 0.95 && Math.abs(fx.tmp.y) < 0.9
+    } else star.on = false
+
+    // 敲星球：本體抖一下（第 3、5 下輕、第 7 下大）。引擎的天體是一個放在錨點、scale＝半徑的 group：照位置找到它，抖完放回原位
+    const st = (t - eggFx.knockAt) / SHAKE_S
+    const shaking = !!eggFx.knockBody && st >= 0 && st < 1
+    if (fx.shaken && (!shaking || fx.shakenBody !== eggFx.knockBody)) {
+      fx.shaken.obj.position.setX(fx.shaken.x).setY(fx.shaken.y)
+      fx.shaken = null
+    }
+    if (shaking && eggFx.knockBody) {
+      const anchor = BODY_ANCHORS[eggFx.knockBody]
+      if (!fx.shaken) {
+        const [x, y, z] = anchor.pos
+        scene.traverse((o) => {
+          if (!fx.shaken && (o as Group).isGroup && o.position.x === x && o.position.y === y && o.position.z === z && o.scale.x === anchor.radius) fx.shaken = { obj: o, x, y }
+        })
+        fx.shakenBody = eggFx.knockBody
+        if (fx.shaken) eggFx.shakes++
+      }
+      if (fx.shaken) {
+        const amp = anchor.radius * (eggFx.knockCount >= 7 ? 0.05 : 0.02) * (1 - st)
+        fx.shaken.obj.position.setX(fx.shaken.x + Math.sin(st * 38) * amp).setY(fx.shaken.y + Math.cos(st * 31) * amp * 0.6)
+      }
     }
 
     // 敲星球的八角框
@@ -180,6 +263,7 @@ export default function EggScene({ tier }: { tier: LiveTier }) {
     <>
       <primitive object={fx.group} />
       <primitive object={fx.rainbow} />
+      <primitive object={fx.meteors} />
     </>
   )
 }
