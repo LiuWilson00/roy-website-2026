@@ -1,5 +1,19 @@
-/** 這一區自己的 UI 字（不放 src/i18n）。MW-7 接手後自由增減。 */
+/** 這一區自己的 UI 字（不放 src/i18n）。 */
 export const strings = {
-  zh: { note: '佔位：經歷時間軸（7 個航標）' },
-  en: { note: 'Placeholder: experience timeline (7 beacons)' },
+  zh: {
+    log: '航行日誌',
+    longTerm: '長期合作',
+    present: '現在',
+    ruler: '經歷時間軸',
+    scope: '負責的事',
+    stack: '技術',
+  },
+  en: {
+    log: 'Flight log',
+    longTerm: 'Long-term partner',
+    present: 'Now',
+    ruler: 'Experience timeline',
+    scope: 'What I did',
+    stack: 'Stack',
+  },
 }

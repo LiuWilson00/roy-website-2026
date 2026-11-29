@@ -6,7 +6,7 @@
  * 個別天體要特寫角度就給 pose。
  */
 import type { BodyId } from '../content/schema'
-import { featuredProjects } from '../content'
+import { experience, featuredProjects } from '../content'
 import type { Layout } from './layout'
 import { catmullRom, clamp, lerp, smoothstep, v3, type Vec3 } from './math'
 
@@ -25,7 +25,7 @@ export interface BodyAnchor {
 export const BODY_ANCHORS: Record<BodyId, BodyAnchor> = {
   launchpad: { pos: [0, -2.4, 0], radius: 3.2, side: 1 },
   homeworld: { pos: [8, 0, -40], radius: 6, side: 1 },
-  // 'beacon' 有 7 顆（BEACONS）；這裡是第一顆的位置，給 useBodyAnchor('beacon') 用
+  // 'beacon' 每段經歷一顆（BEACONS）；這裡是第一顆的位置，給 useBodyAnchor('beacon') 用
   beacon: { pos: [-2, -1, -75], radius: 0.6, side: -1 },
   nebula: { pos: [0, 3, -190], radius: 16, side: 1 },
   'planet-cadasu-pro': { pos: [7, 0, -340], radius: 4.2, side: 1, accent: '#3DE8FF' },
@@ -45,13 +45,17 @@ export const BODY_ANCHORS: Record<BodyId, BodyAnchor> = {
   'signal-station': { pos: [2.6, 0, -690], radius: 2.2, side: 1 },
 }
 
-/** 航跡上的 7 個航標（新的在前） */
-export const BEACON_COUNT = 7
-export const BEACONS: readonly Vec3[] = Array.from({ length: BEACON_COUNT }, (_, i): Vec3 => [
-  Math.sin(i * 0.9) * 5 - 2,
-  i * 0.6 - 1,
-  -75 - i * 11,
-])
+/**
+ * 航跡上的航標：每段經歷一顆（新的在前）。數量跟著 experience 走（MW-7 改：原本寫死 7，經歷已是 8 筆）；
+ * 航跡的總長（z −75 … −141）不變，只是間距跟著縮，相機路徑與星雲的相對位置不受影響。
+ */
+export const BEACON_COUNT = Math.max(2, experience.length)
+const BEACON_SPAN_Z = 66
+const BEACON_SPAN_Y = 3.6
+export const BEACONS: readonly Vec3[] = Array.from({ length: BEACON_COUNT }, (_, i): Vec3 => {
+  const t = i / (BEACON_COUNT - 1)
+  return [Math.sin(i * 0.9) * 5 - 2, t * BEACON_SPAN_Y - 1, -75 - t * BEACON_SPAN_Z]
+})
 
 /** 訊號站背後的遠方恆星（也是主光源的方向） */
 export const FAR_STAR: Vec3 = [-22, 14, -900]
@@ -135,7 +139,8 @@ export function buildCameraKeys(layout: Layout, portrait = false): CameraKey[] {
   if (trail) {
     BEACONS.forEach((b, i) => {
       const t = i / (BEACONS.length - 1)
-      const side = i % 2 === 0 ? -1 : 1
+      // 相機固定在航標的同一側：航標才會一直落在 BODY_ANCHORS.beacon.side 那一側、不被另一側的面板擋住（MW-7 改；原本左右交替）
+      const side = -BODY_ANCHORS.beacon.side
       push({
         at: lerp(trail.pinStartVh, trail.pinEndVh, t),
         cam: [b[0] + x(side * 2.4), b[1] + 0.9, b[2] + 8.5],
