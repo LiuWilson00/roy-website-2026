@@ -357,7 +357,7 @@ MW-3 寫成 `src/styles/tokens.css`（CSS 變數＋Tailwind v4 `@theme`），GSA
 | `--c-line-strong` | `rgba(140, 200, 255, 0.45)` | hover／focus 的框線 |
 | `--c-text` | `#E8EEF7` | 主要文字（冷白） |
 | `--c-text-dim` | `#9AA6BC` | 次要文字（在 `--c-void` 上對比 ≥ 7:1） |
-| `--c-text-faint` | `#5E6A80` | 裝飾性的讀數、刻度（不放必要資訊） |
+| `--c-text-faint` | `#7886A0` | 裝飾性的讀數、刻度（不放必要資訊）。MW-8 從 `#5E6A80` 調亮：原值在底色上對比只有 3.7:1 |
 | `--c-cyan` | `#3DE8FF` | **主強調**：連結、焦點、IRIS、主要按鈕 |
 | `--c-magenta` | `#FF4FD8` | 副強調：少量點綴、hover 的第二色、漸層另一端 |
 | `--c-amber` | `#FFB547` | 數字、尺寸標註、警示 |
