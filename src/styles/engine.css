@@ -1,0 +1,670 @@
+/* 引擎的版面：背景、3D canvas、區域舞台、HUD。擁有者：MW-3。 */
+
+/* ── 背景：CSS 星空（3D 還沒好、static tier 都看這層；底色跟 3D 一致，接上時不閃） ── */
+.voyage-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-canvas);
+  pointer-events: none;
+  background:
+    radial-gradient(1px 1px at 12% 18%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 78% 8%, #cfe4ff 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 34% 72%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 61% 44%, #ffe9c9 50%, transparent 51%),
+    radial-gradient(1px 1px at 91% 63%, #fff 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 6% 88%, #9fd8ff 50%, transparent 51%),
+    radial-gradient(1px 1px at 47% 12%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 23% 47%, #cfe4ff 50%, transparent 51%),
+    radial-gradient(60% 50% at 70% 30%, color-mix(in srgb, var(--c-accent) 9%, transparent), transparent),
+    var(--c-void);
+  background-size:
+    340px 340px,
+    410px 410px,
+    520px 520px,
+    290px 290px,
+    460px 460px,
+    610px 610px,
+    370px 370px,
+    250px 250px,
+    100% 100%,
+    100% 100%;
+  opacity: 0.9;
+}
+
+.voyage-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-canvas);
+  pointer-events: none;
+}
+
+.voyage-canvas > div {
+  opacity: 0;
+  transition: opacity 0.8s;
+}
+
+.voyage-canvas > div.is-ready {
+  opacity: 1;
+}
+
+/* ── 區域：<section> 的高度＝捲動長度，裡面一個 sticky 的 100svh 舞台 ── */
+.voyage-main {
+  position: relative;
+  z-index: var(--z-content);
+  outline: none;
+}
+
+.sector {
+  position: relative;
+  height: calc(var(--sector-vh) * 1svh);
+}
+
+.sector-stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+}
+
+/* static tier：正常的直向頁面，高度由內容決定 */
+html.is-flat .sector {
+  height: auto;
+  min-height: 100svh;
+}
+
+html.is-flat .sector-stage {
+  position: relative;
+  height: auto;
+  min-height: 100svh;
+  overflow: visible;
+}
+
+/* static tier 的天體海報圖：放在面板的另一側 */
+.sector-poster,
+.body-poster {
+  width: min(44vw, 520px);
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.sector-poster {
+  position: absolute;
+  top: 50%;
+  right: var(--gutter);
+  transform: translateY(-50%);
+}
+
+@media (max-width: 899px) {
+  .sector-poster {
+    top: var(--s-9);
+    right: 50%;
+    transform: translateX(50%);
+    width: min(70vw, 320px);
+  }
+}
+
+/* 內容面板靠一側，另一側留給 3D */
+.sector-layout {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  padding: var(--s-9) var(--gutter) var(--s-9);
+  pointer-events: none;
+}
+
+.sector-layout > * {
+  pointer-events: auto;
+  width: 100%;
+  max-width: var(--panel-max);
+}
+
+.sector-layout--right {
+  justify-content: flex-end;
+}
+
+html.is-flat .sector-layout {
+  position: relative;
+  min-height: 100svh;
+}
+
+@media (max-width: 899px) {
+  /* 手機：面板滿寬靠下，3D 的重點在上半部 */
+  .sector-layout {
+    align-items: flex-end;
+    justify-content: stretch;
+    padding: var(--s-8) var(--s-4) var(--s-8);
+  }
+  .sector-layout > * {
+    max-width: none;
+  }
+}
+
+.sector-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-4);
+}
+
+.placeholder-list {
+  display: grid;
+  gap: var(--s-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--t-small);
+}
+
+.works-stack {
+  position: absolute;
+  inset: 0;
+}
+
+.works-stack--flat {
+  position: relative;
+  padding-top: var(--s-9);
+}
+
+.works-stack--flat > h2 {
+  padding: 0 var(--gutter);
+}
+
+html.is-flat .works-card {
+  min-height: 70svh;
+}
+
+/* ── 玻璃面板＋HUD 框 ── */
+.glass {
+  position: relative;
+  padding: var(--s-6);
+  isolation: isolate;
+}
+
+.glass--sm {
+  padding: var(--s-4);
+  --cut: var(--cut-sm);
+}
+
+.glass__bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--c-panel);
+  backdrop-filter: blur(var(--blur)) saturate(120%);
+  clip-path: polygon(var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%, 0 var(--cut));
+}
+
+html:is([data-tier='low'], [data-tier='static']) .glass__bg {
+  backdrop-filter: none;
+}
+
+/* 游標位置的邊框光暈 */
+.glass__bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 0%), color-mix(in srgb, var(--c-accent) 14%, transparent), transparent 70%);
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+
+.glass:hover .glass__bg::after {
+  opacity: 1;
+}
+
+.glass__label {
+  margin-bottom: var(--s-4);
+  font-family: var(--font-hud);
+  font-size: var(--t-hud);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--c-accent);
+}
+
+.glass__body {
+  display: grid;
+  gap: var(--s-4);
+}
+
+.glass__body > * {
+  margin: 0;
+}
+
+.hud-frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.hud-frame path {
+  fill: none;
+  stroke: var(--c-line);
+  stroke-width: 1;
+}
+
+.hud-frame .hud-frame__tick {
+  stroke: var(--c-accent);
+}
+
+.hud-frame__code {
+  font-family: var(--font-hud);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  fill: var(--c-text-faint);
+}
+
+/* ── 頂列 ── */
+.topbar {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: var(--z-top);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-4);
+  padding: var(--s-5) var(--gutter);
+  transition: padding 0.4s;
+  pointer-events: none;
+}
+
+.topbar > * {
+  pointer-events: auto;
+}
+
+.topbar.is-compact {
+  padding-block: var(--s-3);
+}
+
+.topbar__brand {
+  font-weight: 700;
+  font-size: 1.125rem;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+}
+
+.topbar__dot {
+  color: var(--c-cyan);
+}
+
+.topbar__actions {
+  display: flex;
+  gap: var(--s-2);
+}
+
+.topbar__map {
+  display: none;
+}
+
+@media (max-width: 899px) {
+  .topbar {
+    padding: var(--s-3) var(--s-4);
+  }
+  .topbar__map {
+    display: inline-flex;
+  }
+  .topbar__motion {
+    display: none;
+  }
+}
+
+/* ── 星圖 ── */
+.starmap {
+  position: fixed;
+  top: 50%;
+  right: calc(var(--gutter) * 0.35);
+  z-index: var(--z-hud);
+  transform: translateY(-50%);
+  font-family: var(--font-hud);
+  font-size: var(--t-hud);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.starmap__close {
+  display: none;
+}
+
+.starmap__line {
+  position: absolute;
+  top: 12px;
+  bottom: 12px;
+  right: 11px;
+  width: 1px;
+  background: var(--c-line);
+}
+
+.starmap__dot {
+  position: absolute;
+  top: -4px;
+  right: 7px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--c-cyan);
+  box-shadow: var(--glow-1);
+  pointer-events: none;
+}
+
+.starmap__list,
+.starmap__sub {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.starmap__list {
+  gap: var(--s-1);
+}
+
+.starmap__sub {
+  grid-template-rows: 0fr;
+  overflow: hidden;
+  max-height: 0;
+  transition: max-height 0.4s;
+}
+
+.starmap li.is-current > .starmap__sub {
+  max-height: 240px;
+}
+
+.starmap__node {
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: center;
+  gap: var(--s-3);
+  width: 100%;
+  min-height: 24px;
+  padding: 0;
+  color: var(--c-text-faint);
+  background: none;
+  border: 0;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  cursor: pointer;
+}
+
+.starmap__pip {
+  flex: none;
+  width: 9px;
+  height: 9px;
+  margin-right: 7px;
+  border: 1px solid var(--c-line-strong);
+  border-radius: 50%;
+  background: var(--c-void);
+}
+
+.starmap__node--sub .starmap__pip {
+  width: 5px;
+  height: 5px;
+  margin-right: 9px;
+}
+
+.starmap__label {
+  opacity: 0;
+  transform: translateX(8px);
+  transition:
+    opacity 0.18s,
+    transform 0.18s;
+  white-space: nowrap;
+}
+
+.starmap__code {
+  color: var(--c-text-faint);
+}
+
+.starmap:hover .starmap__label,
+.starmap:focus-within .starmap__label,
+.starmap li.is-current > .starmap__node .starmap__label,
+.starmap__node.is-current .starmap__label {
+  opacity: 1;
+  transform: none;
+}
+
+.starmap__node:hover,
+.starmap__node:focus-visible,
+.starmap li.is-current > .starmap__node,
+.starmap__node.is-current {
+  color: var(--c-text);
+}
+
+.starmap li.is-current > .starmap__node .starmap__pip,
+.starmap__node.is-current .starmap__pip {
+  border-color: var(--c-accent);
+}
+
+@media (max-width: 899px) {
+  .starmap {
+    inset: 0;
+    transform: none;
+    z-index: calc(var(--z-top) + 1);
+    display: none;
+    padding: var(--s-8) var(--s-5) var(--s-5);
+    background: color-mix(in srgb, var(--c-void) 96%, transparent);
+    overflow-y: auto;
+    font-size: var(--t-small);
+  }
+  .starmap.is-open {
+    display: block;
+  }
+  .starmap__close {
+    display: inline-flex;
+    position: absolute;
+    top: var(--s-3);
+    right: var(--s-4);
+  }
+  .starmap__line,
+  .starmap__dot {
+    display: none;
+  }
+  .starmap__node {
+    flex-direction: row;
+    min-height: 44px;
+  }
+  .starmap__label {
+    opacity: 1;
+    transform: none;
+  }
+  .starmap__sub {
+    max-height: none;
+    padding-left: var(--s-5);
+  }
+}
+
+/* ── 航段讀數 ── */
+.readout {
+  position: fixed;
+  left: var(--gutter);
+  bottom: var(--s-5);
+  z-index: var(--z-hud);
+  display: grid;
+  gap: 2px;
+  font-size: var(--t-hud);
+  color: var(--c-text-faint);
+  pointer-events: none;
+  white-space: pre;
+}
+
+.readout__sector {
+  color: var(--c-text-dim);
+}
+
+@media (max-width: 899px) {
+  .readout {
+    left: var(--s-4);
+    bottom: var(--s-3);
+  }
+  .readout__coords {
+    display: none;
+  }
+}
+
+/* ── IRIS 的對話泡泡 ── */
+.guide-bubble {
+  position: fixed;
+  right: var(--gutter);
+  bottom: var(--s-9);
+  z-index: var(--z-hud);
+  max-width: 280px;
+  padding: var(--s-2) var(--s-3);
+  font-size: var(--t-hud);
+  color: var(--c-text);
+  background: var(--c-panel-solid);
+  box-shadow: inset 0 0 0 1px var(--c-line);
+  clip-path: polygon(var(--cut-xs) 0, 100% 0, 100% calc(100% - var(--cut-xs)), calc(100% - var(--cut-xs)) 100%, 0 100%, 0 var(--cut-xs));
+  opacity: 0;
+  transition: opacity 0.18s;
+  pointer-events: none;
+}
+
+.guide-bubble.is-anchored {
+  top: 0;
+  left: 0;
+  right: auto;
+  bottom: auto;
+}
+
+.guide-bubble.is-on {
+  opacity: 1;
+}
+
+.guide-bubble__name {
+  color: var(--c-cyan);
+}
+
+/* ── Case study 覆蓋層 ── */
+.case-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-case);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: var(--s-8) var(--gutter) var(--s-9);
+  background: color-mix(in srgb, var(--c-void) 90%, transparent);
+  backdrop-filter: blur(var(--blur));
+  outline: none;
+}
+
+.case-overlay__close {
+  position: sticky;
+  top: 0;
+  float: right;
+  z-index: 1;
+}
+
+.case-overlay__body {
+  max-width: var(--case-max);
+  margin: 0 auto;
+}
+
+.case-placeholder {
+  display: grid;
+  gap: var(--s-5);
+  min-height: 160svh;
+  align-content: start;
+}
+
+/* ── Debug 面板（?debug=1） ── */
+.debug {
+  position: fixed;
+  right: 72px;
+  bottom: var(--s-3);
+  z-index: calc(var(--z-cursor) + 2);
+  width: 340px;
+  max-width: calc(100vw - 24px);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: none;
+  color: var(--c-text);
+  background: rgba(0, 0, 0, 0.82);
+  box-shadow: inset 0 0 0 1px var(--c-line-strong);
+}
+
+.debug.is-closed {
+  width: auto;
+}
+
+.debug button {
+  padding: 2px 6px;
+  font: inherit;
+  color: var(--c-cyan);
+  background: none;
+  border: 1px solid var(--c-line);
+  cursor: pointer;
+}
+
+.debug button[aria-pressed='true'] {
+  color: var(--c-void);
+  background: var(--c-cyan);
+}
+
+.debug__toggle {
+  width: 100%;
+  text-align: left;
+}
+
+.debug__body {
+  display: grid;
+  gap: 8px;
+  padding: 8px;
+}
+
+.debug__body[hidden] {
+  display: none;
+}
+
+.debug__info {
+  margin: 0;
+  font: inherit;
+  white-space: pre;
+  overflow: hidden;
+  color: var(--c-text-dim);
+}
+
+.debug__sectors {
+  display: grid;
+  gap: 3px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.debug__sectors li {
+  display: grid;
+  grid-template-columns: 128px 1fr 32px;
+  align-items: center;
+  gap: 6px;
+  opacity: 0.6;
+}
+
+.debug__sectors li.is-current {
+  opacity: 1;
+}
+
+.debug__sectors button {
+  text-align: left;
+}
+
+.debug__track {
+  height: 6px;
+  background: var(--c-line);
+}
+
+.debug__bar {
+  display: block;
+  height: 100%;
+  transform-origin: left;
+  transform: scaleX(0);
+}
+
+.debug__tiers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}

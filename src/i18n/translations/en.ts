@@ -1,31 +1,48 @@
-/**
- * English translations
- */
-
+/** 全站 UI 字（導覽、按鈕、HUD）。區域自己的字放 src/sectors/<id>/strings.ts，內容用 Localized。 */
 export type Language = 'en' | 'zh'
 
 export interface Translations {
   lang: Language
-  // Stage 0
-  softwareEngineer: string
-  hoverToEngage: string
-  // Stage 0.5
-  coreValuesTitle: string
-  // Stage 1
-  skillDashboardTitle: string
-  // Common
+  skipToContent: string
+  home: string
+  resume: string
+  starMap: string
+  openStarMap: string
+  closeStarMap: string
+  switchLanguage: string
+  reduceMotion: string
+  reduceMotionOn: string
+  reduceMotionOff: string
   scrollToExplore: string
+  viewCase: string
+  close: string
+  prevProject: string
+  nextProject: string
+  voyage: string
+  sector: string
+  placeholder: string
+  guideName: string
 }
 
 export const en: Translations = {
   lang: 'en',
-  // Stage 0
-  softwareEngineer: 'Software Engineer',
-  hoverToEngage: 'Hover to Engage',
-  // Stage 0.5
-  coreValuesTitle: 'Core Values',
-  // Stage 1
-  skillDashboardTitle: 'Skill Proficiency Dashboard',
-  // Common
-  scrollToExplore: 'Scroll to Explore',
+  skipToContent: 'Skip to content',
+  home: 'Back to launch',
+  resume: 'Résumé',
+  starMap: 'Star map',
+  openStarMap: 'Open star map',
+  closeStarMap: 'Close star map',
+  switchLanguage: 'Switch language',
+  reduceMotion: 'Reduce motion',
+  reduceMotionOn: 'Motion reduced',
+  reduceMotionOff: 'Full motion',
+  scrollToExplore: 'Scroll to explore',
+  viewCase: 'View case study',
+  close: 'Close',
+  prevProject: 'Previous',
+  nextProject: 'Next',
+  voyage: 'Voyage',
+  sector: 'Sector',
+  placeholder: 'Placeholder',
+  guideName: 'IRIS',
 }

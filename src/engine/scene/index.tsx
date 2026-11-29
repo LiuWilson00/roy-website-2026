@@ -1,0 +1,111 @@
+/**
+ * 3D 層的入口（lazy chunk：three／R3F 只在這個資料夾底下 import）。
+ * fixed 的 <canvas> 在最底層、aria-hidden；static tier 整層不存在。
+ */
+import { lazy, Suspense, useEffect, useState } from 'react'
+import { Canvas, useFrame } from '@react-three/fiber'
+import { SECTORS } from '../../content'
+import { SectorContext } from '../hooks'
+import { tierStore, useTier } from '../tier'
+import type { SectorModule } from '../VoyageRoot'
+import { voyage } from '../voyage'
+import { Bodies } from './Bodies'
+import { CameraRig } from './CameraRig'
+import { Guide } from './Guide'
+import { BASE_FOV, DPR_MAX, VOID_COLOR, type GlTier } from './shared'
+import { Nebulae, Starfield, WarpStreaks } from './Starfield'
+
+const Effects = lazy(() => import('./Effects'))
+
+/** 執行中連續掉到 45fps 以下就降一級（只降不升；?tier= 鎖住時不動） */
+function FpsGuard() {
+  const [m] = useState(() => ({ acc: 0, frames: 0, low: 0, warmup: 2 }))
+  useFrame((_, dt) => {
+    if (tierStore.locked || voyage.state.locked) return
+    m.acc += Math.min(dt, 0.25)
+    m.frames++
+    if (m.acc < 2) return
+    const fps = m.frames / m.acc
+    m.acc = 0
+    m.frames = 0
+    if (m.warmup > 0) {
+      m.warmup--
+      return
+    }
+    m.low = fps < 45 ? m.low + 1 : 0
+    if (m.low >= 3) {
+      m.low = 0
+      m.warmup = 2
+      tierStore.degrade()
+    }
+  })
+  return null
+}
+
+/** 各區自己的 3D 佈景：只掛目前這一區與前後各一區 */
+function SectorScenes({ sectors }: { sectors: readonly SectorModule[] }) {
+  const [index, setIndex] = useState(voyage.state.sectorIndex)
+  useEffect(() => voyage.onSector((s) => setIndex(s.sectorIndex)), [])
+  return (
+    <>
+      {sectors.map((mod) => {
+        const i = SECTORS.findIndex((d) => d.id === mod.id)
+        if (!mod.Scene || Math.abs(i - index) > 1) return null
+        return (
+          <SectorContext.Provider key={mod.id} value={mod.id}>
+            <Suspense fallback={null}>
+              <mod.Scene />
+            </Suspense>
+          </SectorContext.Provider>
+        )
+      })}
+    </>
+  )
+}
+
+export default function Scene({ sectors }: { sectors: readonly SectorModule[] }) {
+  const tier = useTier() as GlTier
+  const [hidden, setHidden] = useState(document.hidden)
+  const [locked, setLocked] = useState(voyage.state.locked)
+  const [ready, setReady] = useState(false)
+
+  useEffect(() => {
+    const onVisibility = () => setHidden(document.hidden)
+    document.addEventListener('visibilitychange', onVisibility)
+    const offLock = voyage.onLock((s) => setLocked(s.locked))
+    return () => {
+      document.removeEventListener('visibilitychange', onVisibility)
+      offLock()
+    }
+  }, [])
+
+  return (
+    <Canvas
+      className={ready ? 'is-ready' : undefined}
+      dpr={[1, DPR_MAX[tier]]}
+      gl={{ antialias: tier !== 'low', alpha: false, powerPreference: 'high-performance' }}
+      camera={{ fov: BASE_FOV, near: 0.1, far: 2600, position: [0, 0.5, 8.5] }}
+      // 分頁不可見：停；case study 開著：只在需要時畫
+      frameloop={hidden ? 'never' : locked ? 'demand' : 'always'}
+      // canvas 在內容底下：事件從 #root 收，區域的 Scene 還是可以有 onClick／onPointerOver
+      eventSource={document.getElementById('root') ?? undefined}
+      eventPrefix="client"
+      onCreated={() => setReady(true)}
+    >
+      <color attach="background" args={[VOID_COLOR]} />
+      <CameraRig tier={tier} />
+      <Starfield tier={tier} />
+      <WarpStreaks tier={tier} />
+      <Nebulae tier={tier} />
+      <Bodies tier={tier} />
+      <Guide tier={tier} />
+      <SectorScenes sectors={sectors} />
+      {tier === 'high' && (
+        <Suspense fallback={null}>
+          <Effects />
+        </Suspense>
+      )}
+      <FpsGuard />
+    </Canvas>
+  )
+}
