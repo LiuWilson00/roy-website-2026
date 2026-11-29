@@ -29,6 +29,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 from common import (FPS, Clips, box, cyl, empty, hex_linear, ico, material, obj_from_bmesh,  # noqa: E402,F401
                     out_dir, reset_scene, sphere, superellipsoid, torus, trs)
 
+SHARP = math.radians(42)
 HALF_PI = math.pi / 2
 TAU = math.tau
 AXIS_Y = Matrix.Rotation(-HALF_PI, 4, "X")  # 沿 Z 的形狀 → 沿 +Y
@@ -118,6 +119,74 @@ def plate(bm, pts, thickness, axis="z"):
     return top + bot
 
 
+def band(bm, y, rx, rz, width=0.02, lift=0.006, n=12, power=2.0, zo=0.0, xo=0.0):
+    """包在放樣機身外面的一圈窄帶（面板接縫、加強箍）。沿 +Y 的機身用；配 mark()/paint() 上深色或發光色。"""
+    h = width / 2
+    return loft(bm, [(y - h, rx, rz, zo, xo), (y - h, rx + lift, rz + lift, zo, xo), (y + h, rx + lift, rz + lift, zo, xo), (y + h, rx, rz, zo, xo)],
+                n, power, caps=(False, False))
+
+
+def hull_boxes(bm, y, rx, rz, angles, size, zo=0.0, inset=0.0):
+    """貼在放樣機身表面的小方塊（舷窗、航行燈、艙蓋）：angles＝繞 Y 軸的角度（0＝+X，π/2＝+Z）。size＝(切線寬, 沿 Y 長, 厚)。"""
+    out = []
+    for a in angles:
+        x, z = math.cos(a) * (rx - inset), math.sin(a) * (rz - inset) + zo
+        out += box(bm, size, trs((x, y, z), (0, -a + HALF_PI, 0)))
+    return out
+
+
+def nozzle(bm, r, length, at, n=12, flare=1.25, ribs=2):
+    """噴口外殼：沿 +Y、開口朝 −Y 的鐘形（at＝開口中心）＋幾道加強箍。內側的火焰另外用發光的圓台。"""
+    x, y, z = at
+    out = loft(bm, [(y + length, r * 0.55, r * 0.55, z, x), (y + length * 0.6, r * 0.8, r * 0.8, z, x), (y, r * flare, r * flare, z, x),
+                    (y, r * flare * 0.86, r * flare * 0.86, z, x), (y + length * 0.55, r * 0.5, r * 0.5, z, x)], n, caps=(True, True))
+    for i in range(ribs):
+        t = (i + 1) / (ribs + 1)
+        rr = r * (0.8 + (flare - 0.8) * (1 - t) ** 0.8) if t < 0.6 else r * (0.55 + 0.25 * (1 - t) / 0.4)
+        out += band(bm, y + length * t, rr, rr, width=length * 0.07, lift=r * 0.07, n=n, zo=z, xo=x)
+    return out
+
+
+def dish(bm, r, at, tilt=(0, 0, 0), n=10):
+    """小碟型天線：開口朝 +Z（再用 tilt 轉），at＝碟底。回傳 (碟面的頂點, 饋源頭的位置矩陣)。"""
+    m = trs(at, tilt)
+    out = cyl(bm, r * 0.18, r, r * 0.34, n, m @ trs((0, 0, r * 0.17)), caps=False)
+    out += cyl(bm, r * 0.2, r * 0.97, r * 0.3, n, m @ trs((0, 0, r * 0.19)), caps=False)
+    out += cyl(bm, r * 0.035, r * 0.035, r * 0.6, 4, m @ trs((0, 0, r * 0.36)))
+    return out, m @ trs((0, 0, r * 0.68))
+
+
+def strut(bm, a, b, r=0.01, n=4):
+    """兩點之間的一根細桿。"""
+    a, b = Vector(a), Vector(b)
+    d = b - a
+    q = Vector((0, 0, 1)).rotation_difference(d.normalized()).to_matrix().to_4x4()
+    return cyl(bm, r, r, d.length, n, Matrix.Translation((a + b) / 2) @ q)
+
+
+def ribbon(bm, pts, width, taper=0.25, twist=0.0, thick=0.12):
+    """沿一串點的帶子（觸鬚、尾鰭的飄帶）：菱形截面的扁管（封閉的殼）。width 沿帶子從 1 收到 taper；寬的方向＝世界 X 轉 twist·t。"""
+    n = len(pts)
+    rings = []
+    for i, p in enumerate(pts):
+        t = i / (n - 1)
+        w = width * (1 - (1 - taper) * t) / 2
+        a = twist * t
+        side = Vector((math.cos(a), math.sin(a), 0))
+        nxt, prv = Vector(pts[min(i + 1, n - 1)]), Vector(pts[max(i - 1, 0)])
+        up = (nxt - prv).cross(side)
+        up = up.normalized() if up.length > 1e-6 else Vector((0, 1, 0))
+        p = Vector(p)
+        rings.append([bm.verts.new(p + side * w), bm.verts.new(p + up * w * thick), bm.verts.new(p - side * w), bm.verts.new(p - up * w * thick)])
+    for r0, r1 in zip(rings, rings[1:]):
+        for k in range(4):
+            j = (k + 1) % 4
+            bm.faces.new((r0[k], r0[j], r1[j], r1[k]))
+    bm.faces.new(rings[0])
+    bm.faces.new(list(reversed(rings[-1])))
+    return [v for r in rings for v in r]
+
+
 def xform(bm, verts, matrix):
     bmesh.ops.transform(bm, matrix=matrix, verts=verts)
     return verts
@@ -203,6 +272,11 @@ class Model:
         layer = bm.loops.layers.float_color.get("Col") or bm.loops.layers.float_color.new("Col")
         done = bm.faces.layers.int.get("painted")
         rgba = (*hex_linear(color), 0.0 if glow else 1.0)
+        if smooth:
+            # MW-25：自動分硬邊——夾角大的邊拆開（方塊的稜線是利的），其餘平滑著色（圓的地方是圓的）
+            sharp = [e for e in bm.edges if len(e.link_faces) == 2 and e.calc_face_angle(0.0) > SHARP]
+            if sharp:
+                bmesh.ops.split_edges(bm, edges=sharp)
         for f in bm.faces:
             f.smooth = smooth
             if done is None or not f[done]:

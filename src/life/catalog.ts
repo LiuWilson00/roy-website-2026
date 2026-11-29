@@ -34,12 +34,12 @@ export const RESIDENTS: readonly ResidentDef[] = [
     behavior: 'lane',
     cursor: 'none',
     pokeable: true,
-    count: { high: 8, mid: 4, low: 2 },
+    count: { high: 14, mid: 7, low: 2 },
     lines: [
       { zh: '借過，載重中。', en: 'Coming through. Heavy load.' },
       { zh: '下一站：訊號站。', en: 'Next stop: Signal Station.' },
     ],
-    model: { pack: 'ships', node: 'Hauler', clips: ['Hauler.cruise', 'Hauler.flash'], maxTris: 1800 },
+    model: { pack: 'ships', node: 'Hauler', clips: ['Hauler.cruise', 'Hauler.flash'], maxTris: 3600 },
     card: card('hauler'),
   },
   {
@@ -52,12 +52,12 @@ export const RESIDENTS: readonly ResidentDef[] = [
     behavior: 'lane',
     cursor: 'curious',
     pokeable: true,
-    count: { high: 5, mid: 3, low: 1 },
+    count: { high: 8, mid: 4, low: 1 },
     lines: [
       { zh: '跟得上嗎？', en: 'Keep up?' },
       { zh: '前方航道淨空。', en: 'Lane ahead is clear.' },
     ],
-    model: { pack: 'ships', node: 'Scout', clips: ['Scout.cruise', 'Scout.flash', 'Scout.roll'], maxTris: 1200 },
+    model: { pack: 'ships', node: 'Scout', clips: ['Scout.cruise', 'Scout.flash', 'Scout.roll'], maxTris: 2400 },
     card: card('scout'),
   },
   {
@@ -75,7 +75,7 @@ export const RESIDENTS: readonly ResidentDef[] = [
       { zh: '要加滿嗎？', en: 'Fill her up?' },
       { zh: '補給完成，一路順風。', en: 'Topped up. Safe travels.' },
     ],
-    model: { pack: 'ships', node: 'Tender', clips: ['Tender.cruise', 'Tender.flash'], maxTris: 1400 },
+    model: { pack: 'ships', node: 'Tender', clips: ['Tender.cruise', 'Tender.flash'], maxTris: 3000 },
     card: card('tender'),
   },
   {
@@ -89,7 +89,7 @@ export const RESIDENTS: readonly ResidentDef[] = [
     cursor: 'none',
     pokeable: false,
     count: { high: 1, mid: 1, low: 1 },
-    model: { pack: 'ships', node: 'Ark', clips: ['Ark.cruise'], maxTris: 2400 },
+    model: { pack: 'ships', node: 'Ark', clips: ['Ark.cruise'], maxTris: 6400 },
     card: card('ark'),
   },
 
@@ -105,7 +105,7 @@ export const RESIDENTS: readonly ResidentDef[] = [
     cursor: 'curious',
     pokeable: true,
     count: { high: 1, mid: 1, low: 1 },
-    model: { pack: 'creatures', node: 'Whale', clips: ['Whale.swim', 'Whale.sing', 'Whale.turn'], maxTris: 4200 },
+    model: { pack: 'creatures', node: 'Whale', clips: ['Whale.swim', 'Whale.sing', 'Whale.turn'], maxTris: 7000 },
     card: card('whale'),
   },
   {
@@ -118,8 +118,8 @@ export const RESIDENTS: readonly ResidentDef[] = [
     behavior: 'drift',
     cursor: 'flee',
     pokeable: true,
-    count: { high: 7, mid: 4, low: 2 },
-    model: { pack: 'creatures', node: 'Jelly', clips: ['Jelly.pulse', 'Jelly.startle'], maxTris: 900 },
+    count: { high: 12, mid: 6, low: 2 },
+    model: { pack: 'creatures', node: 'Jelly', clips: ['Jelly.pulse', 'Jelly.startle'], maxTris: 1600 },
     card: card('jelly'),
   },
   {
@@ -149,7 +149,7 @@ export const RESIDENTS: readonly ResidentDef[] = [
     pokeable: true,
     count: { high: 1, mid: 1, low: 1 },
     lines: [{ zh: '（嗶？）', en: '(beep?)' }],
-    model: { pack: 'creatures', node: 'Pip', clips: ['Pip.hover', 'Pip.peek', 'Pip.dash'], maxTris: 700 },
+    model: { pack: 'creatures', node: 'Pip', clips: ['Pip.hover', 'Pip.peek', 'Pip.dash'], maxTris: 1400 },
     card: card('pip'),
   },
 
@@ -170,7 +170,7 @@ export const RESIDENTS: readonly ResidentDef[] = [
       { zh: '公差 ±0.02，合格。', en: 'Tolerance ±0.02. Pass.' },
       { zh: '這張圖我找得到。', en: 'I can find that drawing.' },
     ],
-    model: { pack: 'locals', node: 'SurveyDrone', clips: ['SurveyDrone.scan'], maxTris: 600 },
+    model: { pack: 'locals', node: 'SurveyDrone', clips: ['SurveyDrone.scan'], maxTris: 1400 },
     card: card('survey-drone'),
   },
   {
@@ -189,7 +189,7 @@ export const RESIDENTS: readonly ResidentDef[] = [
       { zh: '同步完成，零衝突。', en: 'Synced. Zero conflicts.' },
       { zh: '雲端那邊收到了。', en: 'The cloud has it.' },
     ],
-    model: { pack: 'locals', node: 'SyncShuttle', clips: [], maxTris: 500 },
+    model: { pack: 'locals', node: 'SyncShuttle', clips: [], maxTris: 1200 },
     card: card('sync-shuttle'),
   },
   {
@@ -227,7 +227,7 @@ export const RESIDENTS: readonly ResidentDef[] = [
       { zh: '包裹到了，請簽收。', en: 'Parcel arrived. Please sign.' },
       { zh: '今晚社區有公告喔。', en: 'There is a notice tonight.' },
     ],
-    model: { pack: 'locals', node: 'LanternFerry', clips: [], maxTris: 500 },
+    model: { pack: 'locals', node: 'LanternFerry', clips: [], maxTris: 1400 },
     card: card('lantern-ferry'),
   },
   {
@@ -246,7 +246,7 @@ export const RESIDENTS: readonly ResidentDef[] = [
       { zh: '已為您預約完成。', en: 'Your booking is confirmed.' },
       { zh: '這一圈，一塵不染。', en: 'This ring is spotless.' },
     ],
-    model: { pack: 'locals', node: 'RingButler', clips: [], maxTris: 500 },
+    model: { pack: 'locals', node: 'RingButler', clips: [], maxTris: 1200 },
     card: card('ring-butler'),
   },
   {
@@ -265,7 +265,7 @@ export const RESIDENTS: readonly ResidentDef[] = [
       { zh: '借貸平衡，可以出航。', en: 'Books balanced. Cleared to sail.' },
       { zh: '這張單，我對過了。', en: 'That slip is reconciled.' },
     ],
-    model: { pack: 'locals', node: 'LedgerFreighter', clips: [], maxTris: 900 },
+    model: { pack: 'locals', node: 'LedgerFreighter', clips: [], maxTris: 1600 },
     card: card('ledger-freighter'),
   },
   {
@@ -284,7 +284,7 @@ export const RESIDENTS: readonly ResidentDef[] = [
       { zh: '下一個展間，請往這走。', en: 'Next room, this way.' },
       { zh: '請勿觸摸展品。我除外。', en: 'Do not touch the exhibits. Except me.' },
     ],
-    model: { pack: 'locals', node: 'ExhibitBuoy', clips: ['ExhibitBuoy.turn'], maxTris: 400 },
+    model: { pack: 'locals', node: 'ExhibitBuoy', clips: ['ExhibitBuoy.turn'], maxTris: 1000 },
     card: card('exhibit-buoy'),
   },
   {
@@ -322,7 +322,7 @@ export const RESIDENTS: readonly ResidentDef[] = [
     count: { high: 2, mid: 1, low: 0 },
     lines: [{ zh: '發射許可，確認。', en: 'Launch clearance confirmed.' }],
     // 開場就要用，所以放在最先載的 ships pack（LIFE.md §3.1）
-    model: { pack: 'ships', node: 'PadTug', clips: [], maxTris: 400 },
+    model: { pack: 'ships', node: 'PadTug', clips: [], maxTris: 900 },
     card: card('pad-tug'),
   },
   {
@@ -338,7 +338,7 @@ export const RESIDENTS: readonly ResidentDef[] = [
     pokeable: true,
     count: { high: 4, mid: 2, low: 1 },
     lines: [{ zh: '這顆石頭裡有舊程式碼。', en: 'There is legacy code in this rock.' }],
-    model: { pack: 'locals', node: 'RockMiner', clips: ['RockMiner.drill'], maxTris: 500 },
+    model: { pack: 'locals', node: 'RockMiner', clips: ['RockMiner.drill'], maxTris: 1400 },
     card: card('rock-miner'),
   },
   {
@@ -354,7 +354,7 @@ export const RESIDENTS: readonly ResidentDef[] = [
     pokeable: true,
     count: { high: 2, mid: 1, low: 1 },
     lines: [{ zh: '泊位三號，歡迎靠港。', en: 'Berth three. Welcome aboard.' }],
-    model: { pack: 'locals', node: 'DockHand', clips: ['DockHand.wave'], maxTris: 500 },
+    model: { pack: 'locals', node: 'DockHand', clips: ['DockHand.wave'], maxTris: 1200 },
     card: card('dock-hand'),
   },
 ] as const

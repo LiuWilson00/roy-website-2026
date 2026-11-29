@@ -102,3 +102,11 @@ export function pokeBump(u: number): number {
 
 /** 0…1 的 ease-out（被點到時轉一圈用） */
 export const easeOut = (u: number): number => 1 - Math.pow(1 - Math.min(1, Math.max(0, u)), 3)
+
+/**
+ * MW-25 招牌細節的節拍：每 period 秒有 on 秒是「開」的。回傳開的那段的進度 0…1，其餘時間回 −1（每個 seed 的相位不同）。
+ */
+export function duty(t: number, seed: number, period: number, on: number): number {
+  const local = (t + hash(seed, 9) * period) % period
+  return local < on ? local / on : -1
+}
