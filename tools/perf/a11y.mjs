@@ -5,6 +5,7 @@
  * - 不在場的區域／作品卡片留在無障礙樹裡（看 ARIA snapshot 有沒有每一區大標與每張作品卡標題）
  * - 不在場的內容點不到（elementFromPoint 不會落在它身上）
  * - 用 Tab 走到某張作品卡的按鈕 → 航程跳到那顆星球；Tab 進別的區域 → 跳到那一區
+ * - IRIS 機庫（MW-22）：鍵盤開關、modal dialog、焦點困住、radiogroup、鎖住的選項
  * 輸出：docs/redesign/report/a11y.json；有 fail 就 exit 1。需要先 `cd tools/capture && npm install`。
  */
 import { spawn } from 'node:child_process'
@@ -127,6 +128,74 @@ for (const [label, viewport] of [
   await page.waitForTimeout(3000)
   const atNext = await stationKey(page)
   check(`${tag}-TAB-3`, `${label}：再按 Tab 到下一張卡（${next}）→ 跟著跳過去`, toNext > 0 && atNext === next, JSON.stringify({ presses: toNext, station: atNext }))
+
+  // 6. IRIS 機庫（MW-22）：鍵盤開得了、是有名字的 modal dialog、焦點困在裡面、radiogroup 可用方向鍵、鎖住的選項有提示、Esc 關了焦點回按鈕
+  await page.evaluate(() => {
+    window.__voyage.goTo('origin', { immediate: true })
+    document.querySelector('.debug:not(.is-closed) .debug__toggle')?.click()
+  })
+  await page.waitForFunction(() => !!document.querySelector('.hangar-btn'), null, { timeout: 15000 }).catch(() => undefined)
+  await page.waitForTimeout(2500)
+  const btn = await page.evaluate(() => {
+    const el = document.querySelector('.hangar-btn')
+    if (!el) return null
+    const r = el.getBoundingClientRect()
+    el.focus()
+    return { label: el.getAttribute('aria-label'), w: r.width, h: r.height, focused: document.activeElement === el, inView: r.right > 0 && r.bottom > 0 && r.left < innerWidth && r.top < innerHeight }
+  })
+  check(`${tag}-HANGAR-1`, `${label}：IRIS 按鈕有 aria-label、可聚焦、命中區 ≥ 44×44、在畫面內`, !!btn && !!btn.label && btn.focused && btn.w >= 44 && btn.h >= 44 && btn.inView, JSON.stringify(btn))
+  await page.keyboard.press('Enter')
+  await page.waitForSelector('.hangar[role="dialog"]', { timeout: 8000 }).catch(() => undefined)
+  await page.waitForTimeout(1200)
+  const dlg = await page.evaluate(() => {
+    const d = document.querySelector('.hangar[role="dialog"]')
+    if (!d) return null
+    const name = document.getElementById(d.getAttribute('aria-labelledby') ?? '')?.textContent?.trim()
+    const input = d.querySelector('input')
+    return {
+      modal: d.getAttribute('aria-modal'),
+      name,
+      focusIn: d.contains(document.activeElement),
+      focusRole: document.activeElement?.getAttribute('role'),
+      inputLabelled: !!input && !!d.querySelector(`label[for="${input.id}"]`),
+      groups: [...d.querySelectorAll('[role="radiogroup"]')].map((g) => g.getAttribute('aria-label')),
+      unnamed: [...d.querySelectorAll('button, [role="radio"], [role="tab"], [role="slider"]')].filter((b) => !(b.getAttribute('aria-label') || b.textContent?.trim())).length,
+      locked: document.documentElement.classList.contains('is-locked'),
+    }
+  })
+  check(`${tag}-HANGAR-2`, `${label}：Enter 打開機庫＝有名字的 aria-modal dialog，焦點進第一個分頁，主捲動鎖住，控制項都有名稱`, !!dlg && dlg.modal === 'true' && !!dlg.name && dlg.focusIn && dlg.focusRole === 'tab' && dlg.inputLabelled && dlg.groups.length >= 1 && dlg.groups.every(Boolean) && dlg.unnamed === 0 && dlg.locked, JSON.stringify(dlg))
+  let escaped = 0
+  for (let i = 0; i < 40; i++) {
+    await page.keyboard.press('Tab')
+    if (!(await page.evaluate(() => !!document.activeElement?.closest('.hangar')))) escaped++
+  }
+  check(`${tag}-HANGAR-3`, `${label}：按 40 次 Tab 焦點都留在對話框裡`, escaped === 0, `escaped ${escaped}`)
+  const radio = await page.evaluate(async () => {
+    const g = document.querySelector('.hangar [role="radiogroup"]')
+    const before = g.querySelector('[aria-checked="true"]')
+    before.focus()
+    before.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }))
+    await new Promise((r) => setTimeout(r, 300))
+    const after = g.querySelector('[aria-checked="true"]')
+    const lockedEl = g.querySelector('[aria-disabled="true"]')
+    lockedEl?.focus()
+    await new Promise((r) => setTimeout(r, 200))
+    const hint = lockedEl ? document.getElementById(lockedEl.getAttribute('aria-describedby') ?? '')?.textContent?.trim() : null
+    lockedEl?.click()
+    await new Promise((r) => setTimeout(r, 200))
+    return { before: before.dataset.option, after: after.dataset.option, focusMoved: document.activeElement === lockedEl, tabbable: g.querySelectorAll('[tabindex="0"]').length, locked: lockedEl?.dataset.option ?? null, hint, stillChecked: g.querySelector('[aria-checked="true"]').dataset.option }
+  })
+  check(`${tag}-HANGAR-4`, `${label}：radiogroup 方向鍵換選項（一組只有一個 tab 停駐點）；鎖住的選項可聚焦、有解鎖提示、點了不會選上`, radio.before !== radio.after && radio.tabbable === 1 && !!radio.locked && radio.focusMoved && !!radio.hint && radio.stillChecked === radio.after, JSON.stringify(radio))
+  await page.evaluate(() => window.__life?.store.resetAppearance())
+  await page.keyboard.press('Escape')
+  await page.waitForTimeout(800)
+  const closed = await page.evaluate(() => ({ gone: !document.querySelector('.hangar[role="dialog"]'), focusBack: document.activeElement?.classList.contains('hangar-btn') ?? false, unlocked: !document.documentElement.classList.contains('is-locked') }))
+  check(`${tag}-HANGAR-5`, `${label}：Esc 關閉機庫、焦點回到 IRIS 按鈕、主捲動解鎖`, closed.gone && closed.focusBack && closed.unlocked, JSON.stringify(closed))
+  // 快捷鍵 H
+  await page.keyboard.press('h')
+  const byKey = await page.waitForSelector('.hangar[role="dialog"]', { timeout: 5000 }).then(() => true, () => false)
+  await page.keyboard.press('Escape')
+  check(`${tag}-HANGAR-6`, `${label}：快捷鍵 H 打開機庫`, byKey)
 
   check(`${tag}-ERR`, `${label}：console 沒有錯`, errors.length === 0, errors.join(' ; '))
   await ctx.close()
