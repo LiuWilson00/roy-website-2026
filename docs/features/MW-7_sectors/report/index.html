@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MW-7 其他星系區域：驗收截圖</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; padding: 32px clamp(16px, 5vw, 64px) 64px; background: #04050a; color: #e8eef7; font: 16px/1.7 system-ui, "Noto Sans TC", sans-serif; }
+  h1 { font-size: 1.75rem; margin: 0 0 8px; }
+  h2 { font-size: 1.25rem; margin: 48px 0 4px; padding-top: 16px; border-top: 1px solid rgba(140,200,255,.18); }
+  p, li { color: #9aa6bc; max-width: 46em; }
+  strong { color: #e8eef7; }
+  code { font: 0.875em ui-monospace, monospace; color: #3de8ff; }
+  .row { display: grid; grid-template-columns: minmax(0, 3.7fr) minmax(0, 1fr); gap: 16px; align-items: start; margin-top: 16px; }
+  .row.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  figure { margin: 0; }
+  img { display: block; width: 100%; height: auto; border: 1px solid rgba(140,200,255,.18); }
+  figcaption { font-size: 0.8125rem; color: #5e6a80; margin-top: 6px; }
+  table { border-collapse: collapse; margin-top: 12px; font-size: 0.9375rem; }
+  td, th { text-align: left; padding: 6px 16px 6px 0; border-bottom: 1px solid rgba(140,200,255,.12); vertical-align: top; }
+  th { color: #9aa6bc; font-weight: 500; }
+  @media (max-width: 720px) { .row, .row.two { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<h1>MW-7 其他星系區域：驗收截圖</h1>
+<p>啟航 Hero、母星（關於我／核心價值）、航跡（經歷）、星座（技能）、訊號站（聯絡）五區都已實作並併回 <code>redesign</code>。桌機圖是 1440×900、high tier、英文；手機圖是 390×844、mid tier、中文。全部用 Playwright 從本機 dev server 截的。</p>
+
+<table>
+  <tr><th>驗證</th><th>結果</th></tr>
+  <tr><td><code>npm run lint</code></td><td>通過</td></tr>
+  <tr><td><code>npm run build</code></td><td>通過</td></tr>
+  <tr><td><code>npm test</code></td><td>49 / 49 通過</td></tr>
+  <tr><td><code>npm run content:check</code></td><td>0 error（7 個 warn 都是 MW-5 留下的待確認數字）</td></tr>
+  <tr><td>瀏覽器實測</td><td>五區進場、分頁／衛星／刻度尺／星座切換、換語言、Email 複製都能用；console 沒有錯誤</td></tr>
+</table>
+
+<h2>00 啟航（Hero）</h2>
+<p>開機序列：HUD 角框描出 → 名字逐字 → 標語與按鈕；3D 載好後粒子聚成一圈虹膜環，縮進 IRIS 的鏡頭。首屏就有姓名、職稱、標語、「開始航行」、下載履歷、直接聯絡。</p>
+<div class="row two">
+  <figure><img src="launch-boot-desktop.jpg" alt="開機中：粒子聚成虹膜環"><figcaption>開機約 2 秒：粒子聚成虹膜環</figcaption></figure>
+  <figure><img src="launch-desktop.jpg" alt="啟航區桌機"><figcaption>開機結束</figcaption></figure>
+</div>
+<div class="row"><span></span><figure><img src="launch-mobile.jpg" alt="啟航區手機"><figcaption>手機</figcaption></figure></div>
+
+<h2>01 母星（關於我＋核心價值）</h2>
+<p>捲動把面板切成三頁：關於我 → 怎麼工作 → 核心價值。五顆衛星各代表一個核心價值，輪到的那顆轉到正面、放大、套上刻度環；也可以點分頁、點符號按鈕或直接點衛星。手機的核心價值是左右滑的輪播。</p>
+<div class="row">
+  <figure><img src="origin-desktop.jpg" alt="母星區桌機：核心價值"><figcaption>核心價值（第 3 顆衛星）</figcaption></figure>
+  <figure><img src="origin-mobile.jpg" alt="母星區手機"><figcaption>手機：輪播</figcaption></figure>
+</div>
+<div class="row two">
+  <figure><img src="origin-about-desktop.jpg" alt="母星區桌機：關於我"><figcaption>第一頁：關於我＋快速事實</figcaption></figure>
+  <figure><img src="origin-static-desktop.jpg" alt="母星區減少動態"><figcaption>減少動態：全部攤開、沒有 3D</figcaption></figure>
+</div>
+
+<h2>02 航跡（經歷時間軸）</h2>
+<p>「航行日誌」面板跟著相機經過的航標切換，8 段經歷各一顆航標（長期合作排第一、多兩圈環）。左邊的年份刻度尺標示目前位置，也可以直接點。減少動態時改成垂直時間軸清單。</p>
+<div class="row">
+  <figure><img src="trail-desktop.jpg" alt="航跡區桌機"><figcaption>第 4 個航標</figcaption></figure>
+  <figure><img src="trail-mobile.jpg" alt="航跡區手機"><figcaption>手機：刻度尺橫放</figcaption></figure>
+</div>
+<div class="row"><span></span><figure><img src="trail-static-mobile.jpg" alt="航跡區手機減少動態"><figcaption>手機＋減少動態：垂直清單</figcaption></figure></div>
+
+<h2>03 星座（技能）</h2>
+<p>Frontend／Backend／DevOps 三個星座，每顆星一項技術，連線進場時描出來。捲動依序點亮三個星座；滑過技術名稱，對應的星會變亮，反過來也一樣。手機只畫目前那個星座，縮在卡片上方。</p>
+<div class="row">
+  <figure><img src="constellation-desktop.jpg" alt="星座區桌機"><figcaption>Frontend 星座</figcaption></figure>
+  <figure><img src="constellation-mobile.jpg" alt="星座區手機"><figcaption>手機</figcaption></figure>
+</div>
+
+<h2>06 訊號站（聯絡）</h2>
+<p>一句邀請、Email 一鍵複製、GitHub／LinkedIn／Cake、履歷 PDF 中英兩份、回到起點，頁尾資訊在最下面。複製成功時天線發出幾圈脈衝，IRIS 說一句。</p>
+<div class="row">
+  <figure><img src="signal-desktop.jpg" alt="訊號站桌機"><figcaption>靠港</figcaption></figure>
+  <figure><img src="signal-mobile.jpg" alt="訊號站手機"><figcaption>手機</figcaption></figure>
+</div>
+<div class="row two">
+  <figure><img src="signal-copied-desktop.jpg" alt="Email 複製成功"><figcaption>按下複製：按鈕變「COPIED」、天線發脈衝</figcaption></figure>
+</div>
+
+<h2>還沒做到／要知道的</h2>
+<ul>
+  <li><strong>手機的航跡區不是垂直清單</strong>：舞台固定一個螢幕高，放不下 8 段經歷，所以跟桌機一樣隨捲動切換；垂直清單只在「減少動態」出現。</li>
+  <li><strong>手機航跡區的航標被面板擋住</strong>：直式時航標在畫面正中央，面板蓋在上面，只看得到航跡線。</li>
+  <li><strong>星座圖是平面的 SVG</strong>，疊在 3D 星雲前面，沒有做成 3D 星點。</li>
+  <li><strong>首屏 JS 現在 208KB gz</strong>（預算 160KB），這張票之前就已經超過，留給 MW-8。</li>
+  <li>只在本機桌機瀏覽器用視窗寬度模擬手機，沒有在實體手機上測。</li>
+</ul>
+</body>
+</html>

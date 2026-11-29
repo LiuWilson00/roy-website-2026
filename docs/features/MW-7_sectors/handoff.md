@@ -1,0 +1,32 @@
+# MW-7 其他星系區域 — 交接
+
+## 2026-11-29 11:30 MW-7 任務鏈
+- 做了：launch／origin／trail／constellation／signal 五區的 Dom、四個區域的 3D 佈景（launch、origin、trail、signal 各一個 `Scene.tsx`）、進出場動畫、手機與 static（reduced-motion）版面、驗收截圖。分支 `feat/MW-7`（`feat(MW-7): …` 一筆＋merge），已併回 `redesign`。
+- 怎麼跑／怎麼測：
+  - `npm ci && npm run lint && npm run build && npm test && npm run content:check`（全綠；content:check 的 7 個 warn 是 MW-5 的待確認數字）
+  - `npm run dev` → `/?debug=1`；`?tier=static` 看 reduced-motion 版；手機版把視窗縮到 < 900px 寬（或 `?tier=mid`＋390×844）
+  - 截圖：`docs/redesign/screens/<區域>-{desktop,mobile}.png`（桌機 1440×900 high 英文、手機 390×844 mid 中文），另有 `origin-static-desktop.png`、`trail-static-mobile.png`。報告頁原始檔 `docs/features/MW-7_sectors/report/index.html`
+- 替使用者做的假設：
+  - 區域大標在面板裡用比 `--t-display` 小一號的字（`--mw7-title`，clamp 2–3rem），560px 的面板才放得下一行
+  - origin：釘住的捲動切成「關於我 → 怎麼工作 → 5 個核心價值」共 7 格（手機 3 格，核心價值改左右滑的輪播）；面板大標固定是「母星：關於我」，三頁用分頁標示
+  - trail：面板放在右邊（照 `BODY_ANCHORS.beacon.side`，不是設計聖經寫的左邊）；長期合作那顆用「多兩圈環」表示雙環
+  - trail 手機版**不是**垂直時間軸清單：sticky 舞台只有一個螢幕高、放不下 8 筆，所以跟桌機一樣隨捲動／點刻度尺切換；垂直清單只在 static tier 出現
+  - constellation：星座圖是 DOM 的 SVG（DrawSVG 描線），沒有做 3D 星點、沒有 `Scene`；背景用引擎的星雲。手機釘住的捲動只有 12vh，三個星座用點的切換，不跟捲動
+  - signal：h2 用 `site.contact.headline`（「一起把下一個產品做出來。」），區域的 lead 當副標；Email 複製成功的脈衝是自己在 Scene 疊的環，沒有改 MW-4 的訊號站元件
+  - launch：多放一個「直接聯絡」連到 `#signal`；右下角的座標字樣（TPE 25.03°N 121.56°E）是裝飾
+  - 截圖桌機用英文（預設語言）、手機用中文，兩種語言各看一輪
+- 後面的票要知道：
+  - **動了引擎一個檔 `src/engine/galaxy.ts`**（已在板上發 info）：`BEACON_COUNT` 改成 `experience.length`（8），航跡總長不變；trail 的相機固定在航標同一側（原本左右交替，航標有一半會被面板擋住）
+  - 共用小工具在 `src/sectors/trail/kit.ts`：`useIsMobile`、`pinProgress(id)`、`usePinStep(id, steps, 'floor'|'round')`（把釘住的捲動切格，變了才 re-render）、`useManualOverride`（捲動選的＋手動點的）、`createStore`（Dom ↔ Scene 的小 store）。MW-8 想收斂可以搬去 `src/engine` 或 `src/ui`
+  - Dom ↔ Scene：`origin/store.ts`（`activeValue`、`moonRequest`）、`trail/store.ts`（`activeBeacon`）、`signal/store.ts`（`pulseCount`）
+  - CSS：每區一個 `<id>.css`，由該區的 `index.tsx` import。CSS 轉場用的時長變數 `--mw7-dur-fast`／`--mw7-dur-base`／`--mw7-ease-move`／`--mw7-title` 定義在 `launch/launch.css` 的 `:root`（對應 `motion.dur.fast`／`base`／`ease.move`）；`tokens.css` 沒有時長變數，MW-8 可以搬進去
+  - 內容分頁（origin 三頁、trail 8 筆、constellation 三組）都在 DOM 裡疊在同一格，沒輪到的是 `visibility: hidden`；static tier 用 `html.is-flat` 全部攤開
+  - 星座的節點座標在 `constellation/config.ts`（key＝技術名稱字串，要跟 `resume.json` 的 `skills[].technologies` 一樣）；沒列到的技術會自動排在外圈
+  - launch 的粒子環心是照 `engine/scene/Guide.tsx` 的 IRIS 位置算式抄的（相機前 5 單位、右下）；Guide 的位置改了這裡要跟著改（`launch/Scene.tsx` 的 `GUIDE_DEPTH` 與 `c[0]`／`c[1]`）
+  - 首屏主 chunk 現在 207.6KB gz（預算 160；進來時約 199）。五區的 Dom 都在主 chunk，Scene 都是 lazy（各 1–2KB gz）
+- 還沒做到的驗收條件：
+  - 實體手機沒測，只用視窗寬度＋`?tier=mid` 模擬；low tier 只確認程式路徑，沒有逐區截圖
+  - 手機 trail：直式時航標在畫面中央、被面板蓋住，只看得到航跡線
+  - IRIS「每到一個航標閃一下鏡頭」「對衛星掃描的光錐」沒做（引擎沒有對外的介面，只做到 `guide.focus` 轉頭看）；「HUD 框線從 IRIS 掃到的那一角開始描」也沒做
+  - launch「IRIS 亮燈、轉頭看訪客」靠引擎既有行為，沒有另外編排；「平台下沉、推進器點火」只做了平台上一圈往外擴的光環
+  - hover 互動（磁吸、星座 hover）只在桌機用滑鼠事件驗過；鍵盤 Tab 順序沒有逐一走過

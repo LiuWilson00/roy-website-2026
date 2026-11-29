@@ -1,0 +1,254 @@
+/*
+ * 00 launch｜啟航。顏色、字體、間距只用 tokens.css 的變數。
+ * 時長對應 src/engine/motion.ts：--ui-dur-micro（micro）；--mw7-dur-fast＝dur.fast。
+ */
+:root {
+  --mw7-dur-fast: 0.4s;
+  --mw7-dur-base: 0.8s;
+  /* 面板裡的區域大標：比 --t-display 小一號，560px 的面板放得下一行 */
+  --mw7-title: clamp(2rem, 3.4vw, 3rem);
+  --mw7-ease-move: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.launch {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  padding: var(--s-9) var(--gutter);
+}
+
+.launch__copy {
+  display: grid;
+  gap: var(--s-4);
+  max-width: min(52vw, 760px);
+}
+
+.launch__copy > * {
+  margin: 0;
+}
+
+.launch__role {
+  color: var(--c-accent);
+  font-size: var(--t-small);
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+
+.launch__name {
+  font-size: var(--t-hero);
+  line-height: 0.92;
+  letter-spacing: -0.02em;
+  color: var(--c-text);
+  text-shadow: 0 0 48px color-mix(in srgb, var(--c-void) 80%, transparent);
+}
+
+.launch__headline {
+  position: relative;
+  padding-left: var(--s-4);
+  font-size: var(--t-title);
+  font-weight: 500;
+  line-height: 1.25;
+  color: var(--c-text);
+  text-shadow: 0 0 24px var(--c-void);
+}
+
+/* 青 → 品紅的重點線（§6.1 允許的兩種漸層之一） */
+.launch__headline::before {
+  content: '';
+  position: absolute;
+  inset: 0.2em auto 0.2em 0;
+  width: 3px;
+  background: linear-gradient(var(--c-cyan), var(--c-magenta));
+}
+
+.launch__sub {
+  max-width: 34em;
+  font-size: var(--t-lead);
+  line-height: 1.6;
+  text-shadow: 0 0 16px var(--c-void);
+}
+
+html[lang^='zh'] .launch__sub {
+  max-width: 30em;
+}
+
+.launch__actions {
+  align-items: center;
+  margin-top: var(--s-3);
+}
+
+.launch__contact {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  min-height: 44px;
+  padding: 0 var(--s-2);
+  color: var(--c-text-dim);
+  font-size: var(--t-hud);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: color var(--ui-dur-micro) var(--ui-ease-enter);
+}
+
+.launch__contact:hover,
+.launch__contact:focus-visible {
+  color: var(--c-cyan);
+}
+
+/* ── HUD 角框 ── */
+.launch__frame {
+  position: absolute;
+  inset: var(--s-8) calc(var(--gutter) * 0.5) var(--s-7);
+  pointer-events: none;
+}
+
+.launch__corner {
+  position: absolute;
+  width: 56px;
+  height: 56px;
+  overflow: visible;
+}
+
+.launch__corner path {
+  fill: none;
+  stroke: var(--c-line-strong);
+  stroke-width: 1;
+}
+
+.launch__corner .launch__corner-tick {
+  stroke: var(--c-accent);
+}
+
+.launch__corner--tl {
+  top: 0;
+  left: 0;
+}
+.launch__corner--tr {
+  top: 0;
+  right: 0;
+  transform: scaleX(-1);
+}
+.launch__corner--bl {
+  bottom: 0;
+  left: 0;
+  transform: scaleY(-1);
+}
+.launch__corner--br {
+  right: 0;
+  bottom: 0;
+  transform: scale(-1);
+}
+
+.launch__coord {
+  position: absolute;
+  color: var(--c-text-faint);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.launch__coord--tl {
+  top: var(--s-2);
+  left: var(--s-7);
+}
+
+.launch__coord--br {
+  right: var(--s-7);
+  bottom: var(--s-2);
+}
+
+/* ── 捲動提示 ── */
+.launch__hint {
+  position: absolute;
+  bottom: var(--s-6);
+  left: 50%;
+  display: grid;
+  justify-items: center;
+  gap: var(--s-2);
+  min-width: 44px;
+  color: var(--c-text-dim);
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  text-decoration: none;
+  translate: -50% 0;
+}
+
+.launch__hint-line {
+  position: relative;
+  width: 1px;
+  height: 44px;
+  overflow: hidden;
+  background: var(--c-line);
+}
+
+.launch__hint-line::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--c-accent);
+  animation: launch-hint 1.8s var(--mw7-ease-move) infinite;
+}
+
+@keyframes launch-hint {
+  0% {
+    transform: translateY(-100%);
+  }
+  60%,
+  100% {
+    transform: translateY(100%);
+  }
+}
+
+html.is-flat .launch {
+  position: relative;
+  min-height: 100svh;
+}
+
+html.is-flat .launch__hint-line::after {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .launch__hint-line::after {
+    animation: none;
+  }
+}
+
+@media (max-width: 899px) {
+  .launch {
+    align-items: flex-end;
+    padding: var(--s-9) var(--s-5) calc(var(--s-9) + var(--s-5));
+  }
+  /* 文字疊在發射平台上：墊一層往上淡出的底色 */
+  .launch::before {
+    content: '';
+    position: absolute;
+    inset: 38% 0 0;
+    background: linear-gradient(transparent, color-mix(in srgb, var(--c-void) 82%, transparent) 32%);
+    pointer-events: none;
+  }
+  .launch__copy {
+    position: relative;
+  }
+  .launch__copy {
+    max-width: none;
+    gap: var(--s-3);
+  }
+  .launch__frame {
+    inset: var(--s-8) var(--s-3) var(--s-5);
+  }
+  .launch__coord--br {
+    display: none;
+  }
+  .launch__sub {
+    font-size: var(--t-body);
+  }
+  .launch__hint {
+    bottom: var(--s-4);
+  }
+  .launch__hint-line {
+    height: 28px;
+  }
+}
