@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { parseHash } from './hashRoute'
+import { isCaseClose, parseHash } from './hashRoute'
 import { decideTier } from './tier'
 
 const desktop = { webgl2: true, touch: false, deviceMemory: 16, cores: 10 }
@@ -39,5 +39,19 @@ describe('parseHash', () => {
     expect(parseHash('#origin/x')).toEqual({ sector: 'origin', slug: null })
     expect(parseHash('')).toEqual({ sector: null, slug: null })
     expect(parseHash('#nope')).toEqual({ sector: null, slug: null })
+  })
+})
+
+describe('isCaseClose', () => {
+  it('關掉 case study 的 hash 變化不算深連結（留在原地）', () => {
+    expect(isCaseClose('http://x/#works/ghost', 'http://x/#works')).toBe(true)
+    expect(isCaseClose('http://x/?debug=1#works/ghost', 'http://x/?debug=1')).toBe(true)
+    expect(isCaseClose('http://x/#works/ghost', 'http://x/#constellation')).toBe(true)
+  })
+  it('換區、開案例、換案例照舊', () => {
+    expect(isCaseClose('http://x/#works', 'http://x/#origin')).toBe(false)
+    expect(isCaseClose('http://x/#works', 'http://x/#works/ghost')).toBe(false)
+    expect(isCaseClose('http://x/#works/ghost', 'http://x/#works/laushu')).toBe(false)
+    expect(isCaseClose('http://x/', 'http://x/#signal')).toBe(false)
   })
 })

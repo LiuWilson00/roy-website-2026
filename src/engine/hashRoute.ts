@@ -21,8 +21,19 @@ export function parseHash(hash: string): HashTarget {
   return { sector, slug }
 }
 
+/**
+ * 這次 hash 變化是不是「關掉 case study」（`#works/<slug>` → 沒有 slug 的網址）。
+ * 關案例（Esc、關閉鈕、上一頁）要留在原本那顆星球，不可以當成深連結跳到那一區的開頭。
+ */
+export function isCaseClose(oldUrl: string, newUrl: string): boolean {
+  const hashOf = (url: string) => (url.includes('#') ? url.slice(url.indexOf('#')) : '')
+  return parseHash(hashOf(oldUrl)).slug !== null && parseHash(hashOf(newUrl)).slug === null
+}
+
 let caseSlug: string | null = null
 let pushed = false
+/** 開案例那一刻的捲動位置：關掉（上一頁）時瀏覽器可能自己捲去 `#works` 的錨點，要捲回來 */
+let openedAtY: number | null = null
 const listeners = new Set<() => void>()
 const setCase = (slug: string | null) => {
   if (slug === caseSlug) return
@@ -49,6 +60,14 @@ export const hashRoute = {
       // 已經開著一個案例（上一個／下一個）：換掉目前這筆，不疊歷史——關閉或上一頁一次就回到航程
       history.replaceState(history.state, '', url)
     } else {
+      // 關案例是 history.back()：Chromium 回到 `#works` 這筆時會把畫面捲到 <section id="works"> 的開頭（MW-16）。
+      // 這筆紀錄改成不讓瀏覽器還原捲動，並記住位置當保險
+      try {
+        history.scrollRestoration = 'manual'
+      } catch {
+        /* 舊瀏覽器 */
+      }
+      openedAtY = window.scrollY
       history.pushState({ case: slug }, '', url)
       pushed = true
     }
@@ -83,7 +102,15 @@ export function mountHashRoute(): () => void {
     pushed = false
     setCase(parseHash(window.location.hash).slug)
   }
-  const onHashChange = () => apply(false)
+  const onHashChange = (e: HashChangeEvent) => {
+    if (isCaseClose(e.oldURL, e.newURL)) {
+      setCase(null)
+      if (openedAtY !== null && Math.abs(window.scrollY - openedAtY) > 1) window.scrollTo(0, openedAtY)
+      openedAtY = null
+      return
+    }
+    apply(false)
+  }
   const onClick = (e: MouseEvent) => {
     if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
     const a = (e.target as Element | null)?.closest?.('a[href^="#"]')
