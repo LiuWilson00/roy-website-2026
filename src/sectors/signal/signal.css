@@ -1,10 +1,5 @@
 /* 06 signal｜訊號站。時長變數定義在 launch.css（對應 engine/motion.ts）。 */
 
-.signal__title {
-  font-size: var(--mw7-title);
-  line-height: 1.05;
-}
-
 .signal__note {
   font-size: var(--t-small);
 }
@@ -25,7 +20,7 @@
   border: 1px solid var(--c-line-strong);
   background: color-mix(in srgb, var(--c-deep) 60%, transparent);
   clip-path: var(--ui-cut-sm);
-  transition: border-color var(--mw7-dur-fast) var(--ui-ease-enter);
+  transition: border-color var(--dur-fast) var(--ease-enter);
 }
 
 .signal__email[data-state='copied'] {
@@ -73,7 +68,7 @@
   text-transform: uppercase;
   clip-path: var(--ui-cut-xs);
   cursor: pointer;
-  transition: background-color var(--ui-dur-micro) var(--ui-ease-enter);
+  transition: background-color var(--dur-micro) var(--ease-enter);
 }
 
 .signal__copy:hover {
@@ -108,8 +103,8 @@
   color: var(--c-text);
   text-decoration: none;
   transition:
-    border-color var(--ui-dur-micro) var(--ui-ease-enter),
-    color var(--ui-dur-micro) var(--ui-ease-enter);
+    border-color var(--dur-micro) var(--ease-enter),
+    color var(--dur-micro) var(--ease-enter);
 }
 
 .signal__link > .font-hud {
@@ -171,9 +166,6 @@
   .signal__panel .glass__body {
     gap: var(--s-3);
   }
-  .signal__title {
-    font-size: var(--t-title);
-  }
   .signal__lead {
     font-size: var(--t-body);
   }
@@ -181,6 +173,9 @@
     display: none;
   }
   .signal__email-address {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
     font-size: var(--t-body);
   }
   .signal__link {

@@ -90,4 +90,15 @@ describe('查詢', () => {
     expect(warpAt(layout, works.warpEndVh! + 1)).toBe(0)
     expect(warpAt(layout, (works.startVh + works.warpEndVh!) / 2)).toBeCloseTo(1)
   })
+
+  it('keeps every works planet station inside the pinned stage (desktop and mobile)', () => {
+    for (const scale of [1, 0.7]) {
+      const l = buildLayout(planHeights(scale))
+      const w = l.sectors.find((s) => s.id === 'works')!
+      for (const st of w.stations) {
+        expect(st.atVh, `${st.key} @${scale}`).toBeGreaterThanOrEqual(w.pinStartVh)
+        expect(st.toVh, `${st.key} @${scale}`).toBeLessThanOrEqual(w.pinEndVh)
+      }
+    }
+  })
 })

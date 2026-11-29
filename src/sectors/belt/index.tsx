@@ -148,7 +148,7 @@ function Dom() {
     <div ref={scope} className={`belt${listView ? ' belt--list' : ''}${flat ? ' belt--flat' : ''}`}>
       <div className="belt-side">
         <GlassPanel label={`// SECTOR ${def.code} · ${def.name.en.toUpperCase()}`} code={`${def.code}-A`} className="belt-panel">
-          <h2 key={language} id={sectorTitleId('belt')} className="js-title text-title font-display">
+          <h2 key={language} id={sectorTitleId('belt')} className="js-title sector-title font-display">
             {l(site.sectors.belt.title)}
           </h2>
           <p className="js-body text-dim belt-lead">{l(site.sectors.belt.lead)}</p>

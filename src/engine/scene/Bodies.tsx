@@ -6,6 +6,7 @@ import { Component, Suspense, useEffect, useMemo, useRef, useState, type Compone
 import { useFrame, useThree } from '@react-three/fiber'
 import { Matrix4, Quaternion, TextureLoader, Vector3, type Group, type InstancedMesh, type PerspectiveCamera, type Texture } from 'three'
 import type { BodyId } from '../../content/schema'
+import { POSTER_FRAME } from '../../assets3d'
 import { SECTORS, bodyPoster, type BodyProps } from '../../content'
 import { anchorStore } from '../anchors'
 import { BEACONS, BODY_ANCHORS, bodyAccent } from '../galaxy'
@@ -204,7 +205,8 @@ function PosterBody({ bodyId, fallback }: { bodyId: BodyId; fallback: ReactNode 
   }, [bodyId])
   if (!texture) return fallback
   return (
-    <sprite scale={2.2}>
+    // 海報的取景半徑每顆不同（有環的比較大）：照 POSTER_FRAME 放大，才會跟 3D 版一樣大
+    <sprite scale={2 * (POSTER_FRAME[bodyId] ?? 1.1)}>
       <spriteMaterial map={texture} transparent depthWrite={false} />
     </sprite>
   )
@@ -235,6 +237,9 @@ function BodySlot({ bodyId, pos, radius, accent, tier, Asset, focused, anchor, v
   const size = useThree((s) => s.size)
   const world = useMemo(() => new Vector3(pos[0], pos[1], pos[2]), [pos])
   const tmp = useMemo(() => new Vector3(), [])
+  // 進到看得見的距離才掛元件（掛了就留著）：一開場只編譯前兩區的 shader、只抓前兩區的模型，
+  // 作品星球、小行星帶、訊號站等飛近了才載（DESIGN.md §9.4；手機的主執行緒阻塞主要在這裡）
+  const [mounted, setMounted] = useState(false)
 
   useFrame(() => {
     const g = group.current
@@ -243,6 +248,7 @@ function BodySlot({ bodyId, pos, radius, accent, tier, Asset, focused, anchor, v
     // low：只留目前這一站附近的天體
     const visible = dist < (tier === 'low' ? 110 : CULL) + radius
     g.visible = visible
+    if (visible && !mounted) setMounted(true)
     const near = radius * 4.6
     proximity.current = visible ? 1 - smoothstep(clamp((dist - near) / 90)) : 0
     if (!anchor) return
@@ -257,7 +263,7 @@ function BodySlot({ bodyId, pos, radius, accent, tier, Asset, focused, anchor, v
   const fallback = <Placeholder bodyId={bodyId} accent={accent} tier={tier} variant={variant} />
   return (
     <group ref={group} position={pos} scale={radius}>
-      {tier === 'low' ? (
+      {!mounted ? null : tier === 'low' ? (
         <PosterBody bodyId={bodyId} fallback={fallback} />
       ) : Asset ? (
         <AssetBoundary fallback={fallback}>

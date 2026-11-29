@@ -5,5 +5,8 @@
   "description": "作品素材的截圖／錄影／壓縮工具（MW-2）。獨立於網站的 package.json，自己 npm install。",
   "dependencies": {
     "playwright": "^1.56.0"
+  },
+  "devDependencies": {
+    "lighthouse": "^12.8.2"
   }
 }

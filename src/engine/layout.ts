@@ -96,7 +96,9 @@ export function buildLayout(heights: readonly number[] = planHeights()): Layout 
 
     if (def.id === 'works' && def.bodies.length > 0) {
       const planned = WORKS_WARP_VH + def.bodies.length * WORKS_PLANET_VH
-      const span = endVh - startVh
+      // 星球段落排在「舞台還釘著」的範圍內（到 pinEndVh 為止）：排到 endVh 的話最後一顆的停留點
+      // 會落在舞台已經開始捲走的地方，手機（捲動長度 ×0.7）整張卡會被推出畫面上緣
+      const span = pinEndVh - startVh
       const warpLen = (span * WORKS_WARP_VH) / planned
       const planetLen = (span * WORKS_PLANET_VH) / planned
       sector.warpEndVh = startVh + warpLen

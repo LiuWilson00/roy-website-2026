@@ -57,6 +57,9 @@ export function I18nProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     document.documentElement.lang = LANGUAGES[language].htmlLang
+    // title／description 跟著語言走（index.html 放的是英文版，爬蟲與分享卡片看那份）
+    document.title = translations[language].metaTitle
+    document.querySelector('meta[name="description"]')?.setAttribute('content', translations[language].metaDescription)
   }, [language])
 
   const value = useMemo<I18nContextType>(
