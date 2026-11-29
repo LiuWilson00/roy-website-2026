@@ -1,0 +1,342 @@
+/**
+ * 彩蛋的 DOM 層（MW-23，LIFE.md §5）：LifeRoot 閒置後掛上（不在首屏）。
+ *
+ * - 偵測器：鍵盤（konami、訊號站之後的 ↓）、字標連點、bus 事件（居民／機庫／IRIS）、航程（全程、深夜）。
+ *   全部「旁聽」：不 preventDefault、不攔方向鍵，正常操作的結果不變。
+ * - 找到時：lifeStore.findEgg → `egg:found` → 回饋（IRIS 台詞、閃一下、各彩蛋自己的動畫）＋通知小卡（排隊）。
+ * - 入口：找到過才出現的計數 `◈ n/14`、快捷鍵 L、console `iris.logbook()`；收集冊本體在機庫的分頁（Logbook.tsx，打開才載）。
+ * - 3D 的回饋（彩虹星線、極光、八角框、訊號站脈衝）在 src/life/scene/eggs，透過 ./fx 的共用狀態溝通。
+ */
+import { lazy, Suspense, useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react'
+import { FAR_STAR, guide, voyage } from '../../engine'
+import { useLocalize } from '../../i18n'
+import { EGGS, getEgg, life, lifeStore } from '..'
+import type { EggId, LifeDomProps, UnlockId } from '../types'
+import { installConsole } from './console'
+import { burstCounter, createQueue, eggOfEvent, hasAllCreatures, hasAllLocals, hourOverride, isNight, konamiDetector, tapCounter, voyageTracker } from './detectors'
+import { eggFx, nowSec } from './fx'
+import { unlockName } from './names'
+import { E } from './strings'
+import './eggs.css'
+
+const DeepField = lazy(() => import('./DeepField'))
+
+const TOAST_MS = 4000
+const NIGHT_DWELL_MS = 10_000
+
+const typing = (el: EventTarget | null): boolean =>
+  el instanceof HTMLElement && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName))
+const modified = (e: KeyboardEvent) => e.ctrlKey || e.metaKey || e.altKey
+
+const openLogbook = (focus?: EggId) => {
+  if (focus) eggFx.focusEgg = focus
+  window.__hangar?.open('logbook')
+}
+
+/** 航程到底了嗎（訊號站之後）：3D 版看最後一站／捲到底；static 看頁面底 */
+function atVoyageEnd(): boolean {
+  const { state } = voyage
+  if (state.flat) return window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4
+  const stations = state.layout.stations
+  return state.station?.index === stations.length - 1 || state.raw >= state.layout.maxVh - 1
+}
+
+interface Toast {
+  key: number
+  egg: EggId
+  unlocks: readonly UnlockId[]
+}
+
+export default function EggsDom({ tier }: LifeDomProps) {
+  const l = useLocalize()
+  const state = useSyncExternalStore(lifeStore.subscribe, lifeStore.get)
+  const found = EGGS.filter((e) => state.progress.eggs[e.id]).length
+  const [toast, setToast] = useState<Toast | null>(null)
+  const [deep, setDeep] = useState(false)
+  const flat = tier === 'static'
+  const tierRef = useRef(tier)
+  tierRef.current = tier
+  const tracker = useRef(voyageTracker()).current
+
+  /* ── 通知佇列 ── */
+  const queue = useRef(createQueue<Toast>()).current
+  const seq = useRef(0)
+  useEffect(() => {
+    if (!toast) return
+    const id = window.setTimeout(() => setToast(queue.shift() ?? null), TOAST_MS)
+    return () => window.clearTimeout(id)
+  }, [toast, queue])
+
+  const find = useCallback((egg: EggId) => {
+    // static 觸發不了的不算（理論上也不會有事件進來）
+    if (tierRef.current === 'static' && !getEgg(egg).worksInStatic) return
+    lifeStore.findEgg(egg)
+  }, [])
+
+  /* ── 找到之後：回饋＋通知 ── */
+  useEffect(
+    () =>
+      life.on('egg:found', ({ egg, unlocks }) => {
+        const def = getEgg(egg)
+        const t = { key: ++seq.current, egg, unlocks }
+        if (queue.push(t)) setToast(t)
+        guide.say(def.line, { duration: 3500 })
+        guide.state.hangar.pulseAt = nowSec()
+        feedback(egg)
+      }),
+    [queue],
+  )
+
+  /* ── bus 事件 → 彩蛋；遇過誰（MW-21 只發事件，記錄是這裡的事） ── */
+  useEffect(() => {
+    const checkSets = () => {
+      const met = lifeStore.get().progress.met
+      if (hasAllCreatures(met)) find('all-creatures')
+      if (hasAllLocals(met)) find('all-locals')
+    }
+    checkSets()
+    const offs = [
+      life.on('resident:poke', (e) => {
+        if (lifeStore.meet(e.kind)) checkSets()
+      }),
+      life.on('body:knock', (e) => {
+        if (!e.body.startsWith('planet-')) return
+        eggFx.knockBody = e.body
+        eggFx.knockCount = e.count
+        if (e.count === 3 || e.count === 5 || e.count === 7) eggFx.knockAt = nowSec()
+      }),
+      life.onAny((e) => {
+        const egg = eggOfEvent(e)
+        if (egg) find(egg)
+      }),
+    ]
+    return () => offs.forEach((off) => off())
+  }, [find])
+
+  /* ── 鍵盤：konami、L、訊號站之後的 ↓ ── */
+  const deepOpen = useRef(false)
+  deepOpen.current = deep
+  const openDeep = useCallback(() => {
+    if (deepOpen.current) return
+    find('hidden-lane')
+    // IRIS 往遠方那顆恆星看，再開信箱
+    guide.focus(FAR_STAR)
+    window.setTimeout(() => setDeep(true), flat ? 0 : 600)
+  }, [find, flat])
+
+  useEffect(() => {
+    const konami = konamiDetector()
+    const lane = burstCounter(3, 4000)
+    const onKey = (e: KeyboardEvent) => {
+      if (typing(e.target) || modified(e)) return
+      if (konami(e.key)) find('konami')
+      if (e.repeat) return
+      if (e.key.toLowerCase() === 'l' && !deepOpen.current) openLogbook()
+      if ((e.key === 'ArrowDown' || e.key === 'PageDown' || e.key === 'End' || (e.key === ' ' && !e.shiftKey)) && !voyage.state.locked) {
+        if (atVoyageEnd()) {
+          if (lane.hit(performance.now())) openDeep()
+        } else lane.reset()
+      }
+    }
+    // 滾輪：一次手勢只算一格（觸控板會連發）
+    let lastWheel = 0
+    const onWheel = (e: WheelEvent) => {
+      const now = performance.now()
+      const fresh = now - lastWheel > 220
+      lastWheel = now
+      if (!fresh || e.deltaY <= 0 || voyage.state.locked) return
+      if (atVoyageEnd()) {
+        if (lane.hit(now)) openDeep()
+      } else lane.reset()
+    }
+    // 觸控：到底後再往上滑（手指往上＝往下捲）
+    let touchY = 0
+    const onTouchStart = (e: TouchEvent) => {
+      touchY = e.touches[0]?.clientY ?? 0
+    }
+    const onTouchEnd = (e: TouchEvent) => {
+      const dy = (e.changedTouches[0]?.clientY ?? touchY) - touchY
+      if (dy > -40 || voyage.state.locked) return
+      if (atVoyageEnd()) {
+        if (lane.hit(performance.now())) openDeep()
+      } else lane.reset()
+    }
+    // 觸控版 konami：2 秒內連點 ROY.DEV 字標 7 下（第 1 下照常回起點）
+    const brand = tapCounter(7, 2000)
+    const onClick = (e: MouseEvent) => {
+      if (e.target instanceof Element && e.target.closest('.topbar__brand') && brand(performance.now())) find('konami')
+    }
+    window.addEventListener('keydown', onKey)
+    window.addEventListener('wheel', onWheel, { passive: true })
+    window.addEventListener('touchstart', onTouchStart, { passive: true })
+    window.addEventListener('touchend', onTouchEnd, { passive: true })
+    document.addEventListener('click', onClick, true)
+    return () => {
+      window.removeEventListener('keydown', onKey)
+      window.removeEventListener('wheel', onWheel)
+      window.removeEventListener('touchstart', onTouchStart)
+      window.removeEventListener('touchend', onTouchEnd)
+      document.removeEventListener('click', onClick, true)
+    }
+  }, [find, openDeep])
+
+  /* ── 全程航行：同一次造訪 14 站都到過、停在最後一站 ── */
+  useEffect(() => {
+    const visit = () => {
+      const st = voyage.state.station
+      if (st && tracker.visit(st.index, voyage.state.layout.stations.length)) find('full-voyage')
+    }
+    visit()
+    return voyage.onStation(visit)
+  }, [find, tracker])
+
+  /* ── 深夜特別天空：00:00–04:59，停留滿 10 秒（分頁看不到的時間不算） ── */
+  useEffect(() => {
+    const hour = hourOverride(location.search) ?? new Date().getHours()
+    if (!isNight(hour)) return
+    eggFx.aurora = true
+    document.documentElement.classList.add('is-aurora')
+    let left = NIGHT_DWELL_MS
+    let last = performance.now()
+    const id = window.setInterval(() => {
+      const now = performance.now()
+      if (document.visibilityState === 'visible') left -= now - last
+      last = now
+      if (left <= 0) {
+        window.clearInterval(id)
+        find('night-sky')
+      }
+    }, 500)
+    return () => {
+      window.clearInterval(id)
+      eggFx.aurora = false
+      document.documentElement.classList.remove('is-aurora')
+    }
+  }, [find])
+
+  /* ── console ── */
+  useEffect(
+    () =>
+      installConsole({
+        hello: () => find('console'),
+        hangar: () => window.__hangar?.open(),
+        logbook: () => openLogbook(),
+      }),
+    [find],
+  )
+
+  /* ── 不壓面板：桌機左下角那塊被可見的面板蓋到時，通知與計數換到右側（每 400ms 量一次；手機在 CSS 裡固定放上方） ── */
+  const visible = found > 0 || toast !== null
+  useEffect(() => {
+    if (!visible) return
+    const root = document.documentElement
+    const measure = () => {
+      let hit = false
+      if (window.innerWidth >= 900) {
+        const zone = { left: 0, right: Math.min(window.innerWidth, 420), top: window.innerHeight - 240, bottom: window.innerHeight }
+        for (const el of document.querySelectorAll<HTMLElement>('main .glass')) {
+          if (el.closest('[data-absent]')) continue
+          const r = el.getBoundingClientRect()
+          if (r.width < 40 || r.height < 40) continue
+          if (r.left < zone.right && r.right > zone.left && r.top < zone.bottom && r.bottom > zone.top) {
+            hit = true
+            break
+          }
+        }
+      }
+      if (root.classList.contains('egg-dodge') !== hit) root.classList.toggle('egg-dodge', hit)
+    }
+    measure()
+    const id = window.setInterval(measure, 400)
+    return () => {
+      window.clearInterval(id)
+      root.classList.remove('egg-dodge')
+    }
+  }, [visible])
+
+  const closeDeep = useCallback(() => {
+    setDeep(false)
+    guide.focus(null)
+  }, [])
+
+  const t = toast ? getEgg(toast.egg) : null
+  return (
+    <>
+      <div className="egg-toast-host" role="status" aria-live="polite">
+        {toast && t && (
+          <button
+            key={toast.key}
+            type="button"
+            className={`egg-toast font-hud${flat ? ' is-flat' : ''}`}
+            data-egg={toast.egg}
+            aria-label={l(E.toastOpen(l(t.name)))}
+            onClick={() => {
+              openLogbook(toast.egg)
+              setToast(queue.shift() ?? null)
+            }}
+          >
+            <span className="egg-toast__label">{toast.egg === 'full-voyage' ? l(E.voyageComplete) : l(E.toastLabel)}</span>
+            <span className="egg-toast__name">{l(t.name)}</span>
+            <span className="egg-toast__unlock">
+              {toast.unlocks.length ? `${l(E.unlock)}${toast.unlocks.map((u) => l(unlockName(u))).join('、')}` : l(E.achievement)}
+            </span>
+          </button>
+        )}
+      </div>
+      {found > 0 && (
+        <button
+          type="button"
+          className="egg-counter font-hud"
+          aria-label={l(E.counter(found, EGGS.length))}
+          aria-keyshortcuts="L"
+          onClick={() => openLogbook()}
+        >
+          <span aria-hidden="true">
+            ◈ {found}/{EGGS.length}
+          </span>
+        </button>
+      )}
+      {deep && (
+        <Suspense fallback={null}>
+          <DeepField stations={tracker.count()} onClose={closeDeep} />
+        </Suspense>
+      )}
+    </>
+  )
+}
+
+/** 各彩蛋自己的回饋（≤ 2 秒、不鎖捲動、不擋面板） */
+function feedback(egg: EggId) {
+  const root = document.documentElement
+  const flash = (cls: string, ms: number) => {
+    root.classList.add(cls)
+    window.setTimeout(() => root.classList.remove(cls), ms)
+  }
+  switch (egg) {
+    case 'konami':
+      eggFx.rainbowAt = nowSec()
+      flash('egg-rainbow', 1500)
+      break
+    case 'dizzy':
+      guide.state.hangar.shakeAt = nowSec()
+      break
+    case 'console': {
+      // IRIS 的鏡頭變綠閃一下，再換回原本的外觀
+      const before = guide.state.look
+      guide.setLook({ ...before, glow: '#5cffb0' })
+      window.setTimeout(() => {
+        if (guide.state.look.glow === '#5cffb0' && guide.state.look !== before) guide.setLook(before)
+      }, 1000)
+      break
+    }
+    case 'pip-friend':
+      // 皮普搭便車：自動裝上
+      lifeStore.setAppearance({ parts: { charm: 'pip' } })
+      break
+    case 'full-voyage':
+      eggFx.voyageAt = nowSec()
+      break
+    default:
+      break
+  }
+}
