@@ -46,6 +46,8 @@ node tools/perf/shots.mjs        # 每一站截圖：桌機／iPhone／Android�
 node tools/perf/checks.mjs       # i18n、鍵盤、reduced-motion、27 個案例、SEO 靜態檔
 node tools/perf/lighthouse.mjs   # Lighthouse 手機＋桌機（可帶網址量線上版）
 node tools/perf/tour.mjs         # 從頭滑到尾的展示影片（mp4）
+node tools/perf/xbrowser.mjs     # WebKit／Firefox 巡迴（先 cd tools/capture && npx playwright install webkit firefox）
+node tools/perf/fps.mjs          # high／mid／low 三個 tier 的幀率（Chromium＋CPU 降速）
 ```
 
 ## 技術

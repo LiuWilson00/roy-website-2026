@@ -1,0 +1,219 @@
+{
+ "at": "2026-11-29T13:29:14.051Z",
+ "meta": {
+  "webkit": {
+   "version": "27.2",
+   "desktop": {
+    "tier": "high",
+    "webgl2": true,
+    "renderer": "Apple GPU",
+    "touch": false,
+    "canvas": true
+   },
+   "desktopWarnings": [],
+   "mobile": {
+    "tier": "mid",
+    "webgl2": true,
+    "renderer": "Apple GPU",
+    "touch": true,
+    "canvas": true
+   },
+   "mobileWarnings": []
+  },
+  "firefox": {
+   "version": "159.0",
+   "desktop": {
+    "tier": "high",
+    "webgl2": true,
+    "renderer": "Apple M1, or similar",
+    "touch": false,
+    "canvas": true
+   },
+   "desktopWarnings": [
+    "[JavaScript Warning: \"WebGL context was lost.\" {file: \"http://localhost:5196/assets/index-3j4buDzE.js\" line: 102}]",
+    "THREE.WebGLProgram: Program Info Log: WARNING: Output of vertex shader 'webgl_936572704738a3d7' not read by fragment shader"
+   ],
+   "mobile": {
+    "tier": "mid",
+    "webgl2": true,
+    "renderer": "Apple M1, or similar",
+    "touch": true,
+    "canvas": true
+   },
+   "mobileWarnings": [
+    "[JavaScript Warning: \"WebGL context was lost.\" {file: \"http://localhost:5196/assets/index-3j4buDzE.js\" line: 102}]",
+    "THREE.WebGLProgram: Program Info Log: WARNING: Output of vertex shader 'webgl_936572704738a3d7' not read by fragment shader"
+   ]
+  }
+ },
+ "results": [
+  {
+   "id": "WEBKIT-DESKTOP-GL",
+   "title": "webkit-desktop：有 WebGL2、3D 畫布有掛上（自動判成 high）",
+   "status": "pass",
+   "note": "{\"tier\":\"high\",\"webgl2\":true,\"renderer\":\"Apple GPU\",\"touch\":false,\"canvas\":true}"
+  },
+  {
+   "id": "WEBKIT-DESKTOP-LOAD",
+   "title": "webkit-desktop：頁面載得起來（引擎就緒）",
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "WEBKIT-DESKTOP-SCROLL",
+   "title": "webkit-desktop：滾輪會推進航程",
+   "status": "pass",
+   "note": "{\"before\":0,\"after\":{\"p\":0.0749063670411985,\"y\":1200}}"
+  },
+  {
+   "id": "WEBKIT-DESKTOP-ENTER",
+   "title": "webkit-desktop：14 站第一次到站，標題進場動畫都跑完（大標有 SplitText 拆字）",
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "WEBKIT-DESKTOP-OVERFLOW",
+   "title": "webkit-desktop：沒有橫向捲動",
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "WEBKIT-DESKTOP-CASE",
+   "title": "webkit-desktop：case study 開得起來，背景鎖住不動、覆蓋層能捲，Esc 關掉後解鎖且留在原本的星球",
+   "status": "pass",
+   "note": "{\"y0\":8694,\"locked\":{\"y\":8694,\"overlayTop\":1200,\"cls\":true,\"voyageLocked\":true,\"htmlOverflow\":\"clip\",\"dialog\":true,\"hash\":\"#works/ghost\"},\"closed\":{\"dialog\":false,\"cls\":false,\"hash\":\"#works\",\"y\":8694}}"
+  },
+  {
+   "id": "WEBKIT-DESKTOP-ERR",
+   "title": "webkit-desktop：整趟 console 沒有錯",
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "WEBKIT-MOBILE-GL",
+   "title": "webkit-mobile：有 WebGL2、3D 畫布有掛上（自動判成 mid）",
+   "status": "pass",
+   "note": "{\"tier\":\"mid\",\"webgl2\":true,\"renderer\":\"Apple GPU\",\"touch\":true,\"canvas\":true}"
+  },
+  {
+   "id": "WEBKIT-MOBILE-LOAD",
+   "title": "webkit-mobile：頁面載得起來（引擎就緒）",
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "WEBKIT-MOBILE-SCROLL",
+   "title": "webkit-mobile：捲動會推進航程",
+   "status": "pass",
+   "note": "{\"before\":0,\"after\":{\"p\":0.05993904503894344,\"y\":531}}"
+  },
+  {
+   "id": "WEBKIT-MOBILE-ENTER",
+   "title": "webkit-mobile：14 站第一次到站，標題進場動畫都跑完（大標有 SplitText 拆字）",
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "WEBKIT-MOBILE-OVERFLOW",
+   "title": "webkit-mobile：沒有橫向捲動",
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "WEBKIT-MOBILE-CASE",
+   "title": "webkit-mobile：case study 開得起來，背景鎖住不動、覆蓋層能捲，Esc 關掉後解鎖且留在原本的星球",
+   "status": "pass",
+   "note": "{\"y0\":5031,\"locked\":{\"y\":5031,\"overlayTop\":900,\"cls\":true,\"voyageLocked\":true,\"htmlOverflow\":\"clip\",\"dialog\":true,\"hash\":\"#works/ghost\"},\"closed\":{\"dialog\":false,\"cls\":false,\"hash\":\"#works\",\"y\":5031}}"
+  },
+  {
+   "id": "WEBKIT-MOBILE-ERR",
+   "title": "webkit-mobile：整趟 console 沒有錯",
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "FIREFOX-DESKTOP-GL",
+   "title": "firefox-desktop：有 WebGL2、3D 畫布有掛上（自動判成 high）",
+   "status": "pass",
+   "note": "{\"tier\":\"high\",\"webgl2\":true,\"renderer\":\"Apple M1, or similar\",\"touch\":false,\"canvas\":true}"
+  },
+  {
+   "id": "FIREFOX-DESKTOP-LOAD",
+   "title": "firefox-desktop：頁面載得起來（引擎就緒）",
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "FIREFOX-DESKTOP-SCROLL",
+   "title": "firefox-desktop：滾輪會推進航程",
+   "status": "pass",
+   "note": "{\"before\":0,\"after\":{\"p\":0.0749063670411985,\"y\":1200}}"
+  },
+  {
+   "id": "FIREFOX-DESKTOP-ENTER",
+   "title": "firefox-desktop：14 站第一次到站，標題進場動畫都跑完（大標有 SplitText 拆字）",
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "FIREFOX-DESKTOP-OVERFLOW",
+   "title": "firefox-desktop：沒有橫向捲動",
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "FIREFOX-DESKTOP-CASE",
+   "title": "firefox-desktop：case study 開得起來，背景鎖住不動、覆蓋層能捲，Esc 關掉後解鎖且留在原本的星球",
+   "status": "pass",
+   "note": "{\"y0\":8694,\"locked\":{\"y\":8694,\"overlayTop\":1200,\"cls\":true,\"voyageLocked\":true,\"htmlOverflow\":\"clip\",\"dialog\":true,\"hash\":\"#works/ghost\"},\"closed\":{\"dialog\":false,\"cls\":false,\"hash\":\"#works\",\"y\":8694}}"
+  },
+  {
+   "id": "FIREFOX-DESKTOP-ERR",
+   "title": "firefox-desktop：整趟 console 沒有錯",
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "FIREFOX-MOBILE-GL",
+   "title": "firefox-mobile：有 WebGL2、3D 畫布有掛上（自動判成 mid）",
+   "status": "pass",
+   "note": "{\"tier\":\"mid\",\"webgl2\":true,\"renderer\":\"Apple M1, or similar\",\"touch\":true,\"canvas\":true}"
+  },
+  {
+   "id": "FIREFOX-MOBILE-LOAD",
+   "title": "firefox-mobile：頁面載得起來（引擎就緒）",
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "FIREFOX-MOBILE-SCROLL",
+   "title": "firefox-mobile：捲動會推進航程",
+   "status": "pass",
+   "note": "{\"before\":0,\"after\":{\"p\":0.05996980302043089,\"y\":675.2000122070312}}"
+  },
+  {
+   "id": "FIREFOX-MOBILE-ENTER",
+   "title": "firefox-mobile：14 站第一次到站，標題進場動畫都跑完（大標有 SplitText 拆字）",
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "FIREFOX-MOBILE-OVERFLOW",
+   "title": "firefox-mobile：沒有橫向捲動",
+   "status": "pass",
+   "note": ""
+  },
+  {
+   "id": "FIREFOX-MOBILE-CASE",
+   "title": "firefox-mobile：case study 開得起來，背景鎖住不動、覆蓋層能捲，Esc 關掉後解鎖且留在原本的星球",
+   "status": "pass",
+   "note": "{\"y0\":6394,\"locked\":{\"y\":6394,\"overlayTop\":2700,\"cls\":true,\"voyageLocked\":true,\"htmlOverflow\":\"clip\",\"dialog\":true,\"hash\":\"#works/ghost\"},\"closed\":{\"dialog\":false,\"cls\":false,\"hash\":\"#works\",\"y\":6394}}"
+  },
+  {
+   "id": "FIREFOX-MOBILE-ERR",
+   "title": "firefox-mobile：整趟 console 沒有錯",
+   "status": "pass",
+   "note": ""
+  }
+ ]
+}
