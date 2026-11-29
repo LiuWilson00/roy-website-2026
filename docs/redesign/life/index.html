@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ROY.DEV「讓宇宙活起來」— 生態與彩蛋分鏡</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --void:#04050A; --deep:#0A0F1E; --panel:rgba(10,15,30,.72);
+  --line:rgba(140,200,255,.18); --line2:rgba(140,200,255,.45);
+  --text:#E8EEF7; --dim:#9AA6BC; --faint:#7886A0;
+  --cyan:#3DE8FF; --magenta:#FF4FD8; --amber:#FFB547; --signal:#5CFFB0; --violet:#9B7BFF;
+  --display:'Space Grotesk','Noto Sans TC',system-ui,sans-serif;
+  --body:'Inter','Noto Sans TC',system-ui,sans-serif;
+  --mono:'JetBrains Mono','Noto Sans TC',ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html{background:var(--void);color:var(--text);font-family:var(--body);line-height:1.7;-webkit-font-smoothing:antialiased}
+body{margin:0;background:
+  radial-gradient(1200px 600px at 80% -10%,rgba(61,232,255,.10),transparent 60%),
+  radial-gradient(900px 600px at 0% 30%,rgba(155,123,255,.08),transparent 60%),
+  var(--void)}
+main{max-width:1240px;margin:0 auto;padding:clamp(24px,5vw,72px) clamp(20px,5vw,64px) 96px}
+h1,h2,h3{font-family:var(--display);font-weight:700;letter-spacing:.01em;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.4rem,6.4vw,5rem);line-height:1}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--cyan),var(--magenta));-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-size:clamp(1.6rem,3.2vw,2.4rem);line-height:1.1;margin-bottom:8px}
+h3{font-size:1.1rem;line-height:1.3}
+p{margin:0 0 12px;color:var(--dim);max-width:68ch}
+b{color:var(--text);font-weight:500}
+.hud{font-family:var(--mono);font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--cyan)}
+.hud.dim{color:var(--faint)}
+section{margin-top:clamp(56px,8vw,112px)}
+.lead{font-size:clamp(1.05rem,1.5vw,1.3rem);color:var(--text);max-width:60ch;margin-top:20px}
+.quote{margin-top:24px;padding:16px 20px;border-left:2px solid var(--cyan);background:var(--panel);color:var(--text);max-width:70ch}
+.grid{display:grid;gap:16px;margin-top:28px}
+.g3{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.g2{grid-template-columns:repeat(auto-fit,minmax(340px,1fr))}
+.card{position:relative;background:var(--panel);border:1px solid var(--line);padding:18px 20px;clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px)}
+.card h3{margin:6px 0 6px}
+.card p{font-size:.92rem;margin:0}
+.fig{border:1px solid var(--line);background:#03040A}
+.fig svg{display:block;width:100%;height:auto}
+.fig figcaption,.fig .cap{padding:12px 16px 14px;border-top:1px solid var(--line);font-size:.9rem;color:var(--dim)}
+.fig .cap h3{margin:4px 0 4px}
+figure{margin:0}
+.board{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);border:1px solid var(--line);background:var(--deep);margin-top:20px}
+.board svg{display:block;width:100%;height:auto;background:#03040A}
+.board .note{padding:20px 22px;border-left:1px solid var(--line);min-width:0}
+.board .note h3{font-size:1.35rem;margin:6px 0 10px}
+.board dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:.9rem}
+.board dt{font-family:var(--mono);font-size:.7rem;letter-spacing:.1em;color:var(--faint);padding-top:4px;white-space:nowrap}
+.board dd{margin:0;color:var(--dim)}
+@media (max-width:860px){.board{grid-template-columns:1fr}.board .note{border-left:0;border-top:1px solid var(--line)}}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--dim)}
+th{font-family:var(--mono);font-size:.7rem;letter-spacing:.1em;color:var(--faint);font-weight:400;text-transform:uppercase}
+td:first-child{color:var(--text)}
+td code,p code,dd code{font-family:var(--mono);font-size:.82em;color:var(--cyan)}
+.scroll-x{overflow-x:auto;margin-top:20px}
+.lock{color:var(--amber)}
+.ok{color:var(--signal)}
+svg text{font-family:var(--mono);letter-spacing:.08em}
+.t{fill:var(--dim);font-size:11px}
+.tc{fill:var(--cyan);font-size:11px}
+.ta{fill:var(--amber);font-size:11px}
+.tf{fill:var(--faint);font-size:10px}
+footer{margin-top:96px;padding-top:20px;border-top:1px solid var(--line);font-family:var(--mono);font-size:.72rem;color:var(--faint);letter-spacing:.08em}
+</style>
+</head>
+<body>
+<!-- 共用圖形 -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <g id="iris" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M-34 6 l-22 10 l4 -18 z" fill="#24459A" stroke="#7AA8FF" stroke-width="1"/>
+      <rect x="-30" y="-20" width="58" height="40" rx="18" fill="#E6EBF2" stroke="#9AA5B8" stroke-width="1.5"/>
+      <rect x="-40" y="2" width="16" height="12" rx="4" fill="#2A3346" stroke="currentColor" stroke-width="1.2"/>
+      <path d="M-8 -20 v-18" stroke="#DFE5EE" stroke-width="1.5"/><circle cx="-8" cy="-40" r="2.4" fill="currentColor" stroke="none"/>
+      <circle cx="18" cy="0" r="15" fill="#05080F" stroke="currentColor" stroke-width="3"/>
+      <circle cx="18" cy="0" r="6" fill="currentColor" stroke="none" opacity=".85"/>
+      <path d="M-22 -8 h22" stroke="currentColor" stroke-width="2"/>
+    </g>
+    <g id="hauler" fill="none" stroke="#9AA6BC" stroke-width="1.2" stroke-linejoin="round">
+      <path d="M0 -6 h14 l8 6 l-8 6 h-14 z" fill="#1B2540"/>
+      <rect x="-16" y="-6" width="13" height="12" fill="#232B3D"/><rect x="-31" y="-6" width="13" height="12" fill="#2E2B3D"/><rect x="-46" y="-6" width="13" height="12" fill="#232B3D"/><rect x="-61" y="-6" width="13" height="12" fill="#2B3A3D"/>
+      <circle cx="-64" cy="0" r="2.5" fill="#3DE8FF" stroke="none"/><circle cx="20" cy="0" r="1.6" fill="#FFB547" stroke="none"/>
+    </g>
+    <g id="scout" fill="#1B2540" stroke="#9AA6BC" stroke-width="1.2" stroke-linejoin="round">
+      <path d="M16 0 l-22 -9 l5 9 l-5 9 z"/><circle cx="6" cy="0" r="2.4" fill="#3DE8FF" stroke="none"/><circle cx="-8" cy="-4" r="1.6" fill="#3DE8FF" stroke="none"/><circle cx="-8" cy="4" r="1.6" fill="#3DE8FF" stroke="none"/>
+    </g>
+    <g id="tender" fill="#1B2540" stroke="#9AA6BC" stroke-width="1.2">
+      <circle r="11"/><path d="M11 0 h14" /><circle cx="26" cy="0" r="2" fill="#FFB547" stroke="none"/><path d="M-11 -5 h-5 M-11 5 h-5" stroke="#3DE8FF"/>
+    </g>
+    <g id="ark" fill="#101829" stroke="#7886A0" stroke-width="1">
+      <rect x="-70" y="-7" width="140" height="14" rx="7"/><ellipse cx="-10" cy="0" rx="9" ry="26" fill="none"/>
+      <g fill="#FFC978" stroke="none"><rect x="-58" y="-2" width="4" height="2"/><rect x="-48" y="-2" width="4" height="2"/><rect x="-38" y="1" width="4" height="2"/><rect x="8" y="-2" width="4" height="2"/><rect x="18" y="1" width="4" height="2"/><rect x="28" y="-2" width="4" height="2"/><rect x="38" y="-2" width="4" height="2"/><rect x="48" y="1" width="4" height="2"/></g>
+    </g>
+    <g id="whale" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M-120 0 c20 -34 90 -44 150 -24 c30 10 50 22 78 20 l22 -18 l-6 24 l10 22 l-26 -12 c-40 14 -100 26 -160 14 c-34 -6 -58 -14 -68 -26 z" fill="rgba(155,123,255,.12)" stroke="#9B7BFF" stroke-width="1.5"/>
+      <path d="M-40 18 c-10 22 -34 34 -56 34 c14 -10 22 -22 26 -36" fill="rgba(155,123,255,.10)" stroke="#9B7BFF" stroke-width="1.2"/>
+      <circle cx="-92" cy="-6" r="3" fill="#E8EEF7" stroke="none"/>
+      <g fill="#9B7BFF" stroke="none"><circle cx="-70" cy="14" r="2.4"/><circle cx="-50" cy="17" r="2.4"/><circle cx="-28" cy="19" r="2.4"/><circle cx="-6" cy="19" r="2.2"/><circle cx="16" cy="17" r="2"/><circle cx="38" cy="14" r="1.8"/><circle cx="58" cy="10" r="1.6"/></g>
+    </g>
+    <g id="jelly" fill="none" stroke-linecap="round">
+      <path d="M-14 0 a14 13 0 0 1 28 0 z" fill="rgba(255,79,216,.14)" stroke="#FF4FD8" stroke-width="1.4"/>
+      <path d="M-9 1 q-3 10 1 20 M-3 1 q3 12 -1 24 M3 1 q-3 12 1 22 M9 1 q4 10 -1 18" stroke="#FF4FD8" stroke-width="1" opacity=".7"/>
+    </g>
+    <g id="pip">
+      <circle r="9" fill="#12233A" stroke="#3DE8FF" stroke-width="1.4"/><circle cx="3" cy="-1" r="4.2" fill="#E8EEF7"/><circle cx="4" cy="-1" r="2" fill="#04050A"/>
+      <path d="M-3 -8 l-3 -8 M2 -9 l1 -8" stroke="#3DE8FF" stroke-width="1.2" stroke-linecap="round"/><circle cx="-12" cy="3" r="2" fill="#3DE8FF"/>
+    </g>
+    <g id="lockring" fill="none" stroke="#3DE8FF" stroke-width="1.2"><path d="M-16 -10 v-6 h6 M16 -10 v-6 h-6 M-16 10 v6 h6 M16 10 v6 h-6"/></g>
+    <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0 v8" stroke="rgba(255,181,71,.35)" stroke-width="2"/></pattern>
+    <radialGradient id="gCyan"><stop offset="0" stop-color="#3DE8FF" stop-opacity=".5"/><stop offset="1" stop-color="#3DE8FF" stop-opacity="0"/></radialGradient>
+    <radialGradient id="gWarm"><stop offset="0" stop-color="#FFC978" stop-opacity=".55"/><stop offset="1" stop-color="#FFC978" stop-opacity="0"/></radialGradient>
+    <radialGradient id="gViolet"><stop offset="0" stop-color="#9B7BFF" stop-opacity=".45"/><stop offset="1" stop-color="#9B7BFF" stop-opacity="0"/></radialGradient>
+    <g id="panel"><path d="M14 0 h206 v246 l-14 14 h-206 v-246 z" fill="rgba(10,15,30,.78)" stroke="rgba(140,200,255,.35)"/>
+      <rect x="20" y="22" width="90" height="5" fill="#3DE8FF" opacity=".8"/><rect x="20" y="44" width="150" height="16" fill="#E8EEF7" opacity=".9"/>
+      <g fill="#9AA6BC" opacity=".55"><rect x="20" y="78" width="180" height="5"/><rect x="20" y="92" width="170" height="5"/><rect x="20" y="106" width="176" height="5"/><rect x="20" y="120" width="120" height="5"/><rect x="20" y="150" width="54" height="16"/><rect x="82" y="150" width="54" height="16"/><rect x="144" y="150" width="54" height="16"/></g>
+      <path d="M20 214 h84 v26 h-84 z" fill="none" stroke="#3DE8FF"/></g>
+  </defs>
+</svg>
+
+<main>
+<header>
+  <div class="hud">// MW-19 · LIFE &amp; EASTER EGGS · 分鏡／概念圖</div>
+  <h1 style="margin-top:14px">讓宇宙<em>活起來</em></h1>
+  <p class="lead">這條航線本來就有人在走：貨船在遠處排隊、星鯨住在星雲裡、每顆作品星球旁邊都有人在忙。IRIS 是你的船，可以進機庫改成你的樣子；多看一眼、多點一下的人會找到東西。</p>
+  <p class="quote">「這個宇宙感覺有點太死寂，只有我一艘太空船，也許可以多一些其他太空船／外星生物。再來是多一些小彩蛋，像是點擊太空船的效果（改造太空船？）」——使用者</p>
+  <div class="grid g4">
+    <div class="card"><div class="hud">01</div><h3>內容還是第一</h3><p>居民不擋面板文字、不搶到站那 2.5 秒。什麼都不點，只會覺得「背景有在動」。</p></div>
+    <div class="card"><div class="hud">02</div><h3>安靜的活</h3><p>背景一直有東西在動，但同時只有一個會吸引注意的事件。</p></div>
+    <div class="card"><div class="hud">03</div><h3>發現，不是通知</h3><p>彩蛋不主動提示、不跳教學。找到第一個之後，收集冊的入口才出現。</p></div>
+    <div class="card"><div class="hud">04</div><h3>同一套語言</h3><p>沿用深空航行的 token、切角 HUD、動態節奏；居民跟 IRIS 是同一家工廠出來的。</p></div>
+  </div>
+  <p style="margin-top:20px;font-size:.9rem">草圖是方向，不是成品的精確版面。規格與清單以 <code>docs/redesign/LIFE.md</code> 與 <code>src/life/catalog.ts</code> 為準。</p>
+</header>
+
+<section>
+  <div class="hud">// 01 · 景深</div>
+  <h2>三層景深，一塊禁區</h2>
+  <p>遠景是航道感（不可點、亮度壓低），中景是看得清楚的居民（只在天體那一側），近景是一次一個的「事件」。面板那一側是禁區：居民飄進去就淡出。</p>
+  <figure class="fig" style="margin-top:24px">
+    <svg viewBox="0 0 1200 520" role="img" aria-label="一個到站畫面：左邊是內容面板與禁區，右邊是星球與三層居民">
+      <rect width="1200" height="520" fill="#03040A"/>
+      <g class="stars" data-n="150" data-w="1200" data-h="520"></g>
+      <!-- 遠景 -->
+      <g opacity=".45"><use href="#hauler" transform="translate(760 70) scale(.55)"/><use href="#hauler" transform="translate(900 92) scale(.55)"/><use href="#hauler" transform="translate(1040 114) scale(.55)"/><use href="#ark" transform="translate(360 60) scale(.8)"/></g>
+      <path d="M640 52 L1180 138" stroke="rgba(140,200,255,.18)" stroke-dasharray="4 8"/>
+      <text class="tf" x="700" y="40">FAR · 北航道 A · 貨船同向排隊</text>
+      <!-- 星球 -->
+      <circle cx="880" cy="290" r="220" fill="url(#gCyan)" opacity=".35"/>
+      <circle cx="880" cy="290" r="130" fill="#061024" stroke="#3DE8FF" stroke-width="1.5"/>
+      <g fill="none" stroke="#3DE8FF" opacity=".5"><ellipse cx="880" cy="290" rx="130" ry="44"/><ellipse cx="880" cy="290" rx="52" ry="130"/><ellipse cx="880" cy="290" rx="205" ry="34" stroke-dasharray="2 7"/></g>
+      <!-- 中景：測繪無人機 -->
+      <g transform="translate(1058 214)"><circle r="7" fill="#12233A" stroke="#3DE8FF"/><path d="M-12 -6 h24 M-12 6 h24" stroke="#3DE8FF"/><path d="M-4 6 L-70 54" stroke="#FFB547" stroke-dasharray="3 3"/><use href="#lockring"/></g>
+      <text class="ta" x="950" y="262">⌀ 4.20</text>
+      <g transform="translate(704 372)"><circle r="6" fill="#12233A" stroke="#3DE8FF"/><path d="M-10 -5 h20 M-10 5 h20" stroke="#3DE8FF"/></g>
+      <text class="tc" x="1010" y="138">MID · 測繪無人機（可點）</text>
+      <!-- 台詞泡泡 -->
+      <g transform="translate(1010 150)"><path d="M8 0 h178 v34 l-8 8 h-178 v-34 z" fill="rgba(10,15,30,.85)" stroke="rgba(140,200,255,.45)"/><text class="tf" x="14" y="16">// SURVEY DRONE</text><text x="14" y="32" style="fill:#E8EEF7;font-size:12px">公差 ±0.02，合格。</text></g>
+      <!-- 近景：IRIS + pip + scout -->
+      <g transform="translate(1000 430)" color="#3DE8FF"><use href="#iris"/></g>
+      <use href="#pip" transform="translate(934 452)"/>
+      <use href="#scout" transform="translate(1110 468) scale(1.5)"/>
+      <text class="tc" x="930" y="498">NEAR · IRIS／皮普跟飛／偵察機打招呼</text>
+      <!-- 面板與禁區 -->
+      <rect x="0" y="0" width="576" height="520" fill="url(#hatch)" opacity=".5"/>
+      <path d="M576 0 v520" stroke="#FFB547" stroke-dasharray="6 6"/>
+      <text class="ta" x="388" y="24">禁區 0–48%：中／近景淡出</text>
+      <use href="#panel" transform="translate(96 120) scale(1.5)"/>
+      <text class="tf" x="96" y="108">內容面板（DOM）——居民永遠不壓在上面</text>
+    </svg>
+    <figcaption><b>到站畫面的構圖</b>：面板在左，星球與所有看得清楚的居民在右。直式手機的禁區是螢幕下方 58%。換場途中沒有禁區，近景事件只在那時候（或到站閒置 6 秒後）發生。</figcaption>
+  </figure>
+</section>
+
+<section>
+  <div class="hud">// 02 · 航線</div>
+  <h2>每個區域住著誰</h2>
+  <div class="scroll-x" style="margin-top:24px"><figure class="fig" style="min-width:980px">
+    <svg viewBox="0 0 1400 330" role="img" aria-label="七個區域的航線，標出各區的居民">
+      <rect width="1400" height="330" fill="#03040A"/><g class="stars" data-n="120" data-w="1400" data-h="330"></g>
+      <path d="M40 190 C 200 150, 300 230, 430 190 S 660 150, 780 190 S 1040 230, 1180 190 S 1320 170, 1370 190" fill="none" stroke="rgba(140,200,255,.45)" stroke-width="1.5"/>
+      <path d="M40 92 L1370 70" stroke="rgba(140,200,255,.18)" stroke-dasharray="4 8"/><text class="tf" x="44" y="84">北航道 A →</text>
+      <path d="M40 292 L1370 300" stroke="rgba(140,200,255,.18)" stroke-dasharray="4 8"/><text class="tf" x="44" y="286">← 南航道 B</text>
+      <g opacity=".5"><use href="#hauler" transform="translate(330 86) scale(.4)"/><use href="#hauler" transform="translate(420 84) scale(.4)"/><use href="#hauler" transform="translate(510 83) scale(.4)"/><use href="#hauler" transform="translate(1000 76) scale(.4)"/><use href="#ark" transform="translate(190 60) scale(.45)"/><use href="#scout" transform="translate(700 296) scale(-.8 .8)"/><use href="#hauler" transform="translate(1180 298) scale(-.4 .4)"/></g>
+      <!-- launch -->
+      <g transform="translate(70 190)"><path d="M-22 14 h44 l8 10 h-60 z" fill="#101829" stroke="#3DE8FF"/><rect x="-14" y="18" width="9" height="5" fill="#FFB547"/><text class="tc" x="-30" y="52">00 LAUNCH</text><text class="t" x="-30" y="68">地勤拖車</text></g>
+      <!-- origin -->
+      <g transform="translate(240 176)"><circle r="46" fill="url(#gWarm)"/><circle r="26" fill="#3A2A1E" stroke="#FFC978"/><use href="#jelly" transform="translate(-44 -30) scale(.7)"/><use href="#jelly" transform="translate(40 -46) scale(.55)"/><text class="tc" x="-34" y="66">01 ORIGIN</text><text class="t" x="-34" y="82">光水母・殖民船</text></g>
+      <!-- trail -->
+      <g transform="translate(440 190)"><g fill="#7AA8FF"><circle cx="-40" cy="6" r="3"/><circle cx="-10" cy="-2" r="3"/><circle cx="22" cy="-6" r="3"/></g><g fill="#3DE8FF" opacity=".8"><circle cx="-24" cy="-30" r="1.4"/><circle cx="-16" cy="-36" r="1.2"/><circle cx="-8" cy="-28" r="1.5"/><circle cx="-18" cy="-24" r="1"/><circle cx="-4" cy="-38" r="1.2"/><circle cx="2" cy="-30" r="1"/></g><use href="#scout" transform="translate(40 -26)"/><text class="tc" x="-44" y="52">02 TRAIL</text><text class="t" x="-44" y="68">螢游群・第一次打招呼</text></g>
+      <!-- constellation -->
+      <g transform="translate(640 172)"><circle r="60" fill="url(#gViolet)"/><use href="#whale" transform="scale(.42)"/><text class="tc" x="-50" y="70">03 CONSTELLATION</text><text class="t" x="-50" y="86">星鯨・光水母</text></g>
+      <!-- works -->
+      <g transform="translate(800 190)">
+        <g><circle cx="0" cy="0" r="13" fill="#061024" stroke="#3DE8FF"/><circle cx="42" cy="-14" r="10" fill="#1A1630" stroke="#C9B8FF"/><circle cx="84" cy="8" r="10" fill="#2A1E10" stroke="#FFB547"/><circle cx="126" cy="-10" r="9" fill="#2A2416" stroke="#E8C98A"/><circle cx="168" cy="10" r="10" fill="#2A1614" stroke="#FF8A7A"/><circle cx="210" cy="-8" r="9" fill="#18240E" stroke="#B6F35A"/><circle cx="250" cy="8" r="8" fill="#2A0E24" stroke="#FF4FD8"/></g>
+        <g fill="#E8EEF7"><circle cx="18" cy="-12" r="1.6"/><circle cx="56" cy="-26" r="1.6"/><circle cx="98" cy="-4" r="1.6"/><circle cx="140" cy="-20" r="1.6"/><circle cx="184" cy="0" r="1.6"/><circle cx="222" cy="-20" r="1.6"/><circle cx="262" cy="-2" r="1.6"/></g>
+        <text class="tc" x="-14" y="52">04 WORKS</text><text class="t" x="-14" y="68">每顆星球一種在地居民（8 種）・超車／編隊</text></g>
+      <!-- belt -->
+      <g transform="translate(1150 190)"><g fill="#3A3428" stroke="#B8A78A"><path d="M-30 -6 l10 -8 l12 4 l2 12 l-12 8 l-12 -4 z"/><path d="M6 6 l8 -6 l10 4 l-2 10 l-12 2 z"/><path d="M-4 -26 l8 -4 l6 6 l-6 6 z"/></g><path d="M-14 -4 l4 -10" stroke="#FFB547" stroke-width="2"/><text class="tc" x="-36" y="52">05 BELT</text><text class="t" x="-36" y="68">採礦機・螢游群</text></g>
+      <!-- signal -->
+      <g transform="translate(1330 186)"><rect x="-12" y="-8" width="24" height="18" fill="#101829" stroke="#5CFFB0"/><path d="M0 -8 v-14 M-10 -26 a12 8 0 0 0 20 0" fill="none" stroke="#5CFFB0"/><use href="#tender" transform="translate(-40 14) scale(.7)"/><text class="tc" x="-52" y="52">06 SIGNAL</text><text class="t" x="-52" y="68">泊位引導員・排隊進港</text></g>
+      <rect x="716" y="120" width="56" height="130" fill="rgba(4,5,10,.7)"/><text class="tf" x="722" y="136">WARP</text><text class="tf" x="722" y="152">居民淡出</text>
+    </svg>
+    <figcaption>遠景的兩條航道貫穿全程（曲速那 80vh 除外：船跟不上曲速，全部淡出）。<b>第一次離開母星往航跡時，一定有一艘船過來對 IRIS 閃燈</b>——前 30 秒就讓人知道這裡不只一艘船。</figcaption>
+  </figure></div>
+</section>
+
+<section>
+  <div class="hud">// 03 · 外星生物</div>
+  <h2>四種生物，四種脾氣</h2>
+  <div class="grid g4">
+    <figure class="fig"><svg viewBox="0 0 300 200"><rect width="300" height="200" fill="#03040A"/><circle cx="150" cy="100" r="120" fill="url(#gViolet)"/><use href="#whale" transform="translate(160 96) scale(.82)"/></svg><div class="cap"><div class="hud">WHALE · 好奇</div><h3>星鯨</h3>住在星雲裡，身長是 IRIS 的十倍。游過星座時星會亮一下。游標靜靜停在牠身上 3 秒，牠會唱歌。</div></figure>
+    <figure class="fig"><svg viewBox="0 0 300 200"><rect width="300" height="200" fill="#03040A"/><use href="#jelly" transform="translate(96 78) scale(2)"/><use href="#jelly" transform="translate(190 110) scale(1.4)"/><use href="#jelly" transform="translate(238 60) scale(.9)"/><path d="M150 150 l10 14 l-16 -2 z" fill="#E8EEF7"/><path d="M160 138 q14 -10 22 -22" fill="none" stroke="#FF4FD8" stroke-dasharray="2 4"/></svg><div class="cap"><div class="hud">JELLY · 膽小</div><h3>光水母</h3>一張一縮往上漂。游標靠太近會嚇到縮起來、往反方向彈開。</div></figure>
+    <figure class="fig"><svg viewBox="0 0 300 200"><rect width="300" height="200" fill="#03040A"/><g class="swarm" data-cx="168" data-cy="96"></g><path d="M168 96 l10 14 l-16 -2 z" fill="#E8EEF7"/></svg><div class="cap"><div class="hud">PLANKTON · 黏人</div><h3>螢游群</h3>幾百顆發光的小點，會追著游標跑；點一下整群炸開成球殼再聚回來。</div></figure>
+    <figure class="fig"><svg viewBox="0 0 300 200"><rect width="300" height="200" fill="#03040A"/><g transform="translate(176 96) scale(1.25)" color="#3DE8FF"><use href="#iris"/></g><use href="#pip" transform="translate(84 124) scale(1.5)"/><path d="M104 120 q16 -8 30 -6" fill="none" stroke="#3DE8FF" stroke-dasharray="2 4"/></svg><div class="cap"><div class="hud">PIP · 好奇又怕生</div><h3>皮普</h3>偷偷跟在 IRIS 後面的小傢伙。點牠會嚇跑；讓牠連跟 3 站，牠就搭便車不走了。</div></figure>
+  </div>
+</section>
+
+<section>
+  <div class="hud">// 04 · 在地居民</div>
+  <h2>每顆作品星球旁邊都有人在忙</h2>
+  <p>居民做的事呼應那個產品；點了有一個小動作和一句台詞（中英）。</p>
+  <div class="scroll-x"><table>
+    <tr><th>星球</th><th>居民</th><th>平常在做什麼</th><th>被點到</th><th>台詞（其一）</th></tr>
+    <tr><td>CADASU Pro 藍圖行星</td><td>測繪無人機</td><td>繞行星飛，射出琥珀色量測線、跳出尺寸數字</td><td>停下對你掃一下</td><td>「公差 ±0.02，合格。」</td></tr>
+    <tr><td>CADASU SaaS 雲層伴星</td><td>同步梭</td><td>在雙星之間來回，拖一條虛線資料流</td><td>加速衝一趟</td><td>「同步完成，零衝突。」</td></tr>
+    <tr><td>Ghost 霧行星</td><td>幽靈光點</td><td>忽明忽暗；游標靠近就躲，走開又回來</td><td>炸成一圈小光點再聚起來</td><td>「我一直都在，只是透明。」</td></tr>
+    <tr><td>全社區 聚落行星</td><td>燈籠接駁艇</td><td>掛著暖燈繞夜面，經過燈火簇停一下</td><td>燈閃兩下</td><td>「包裹到了，請簽收。」</td></tr>
+    <tr><td>上流物業 環帶行星</td><td>環帶管家</td><td>貼著金色行星環滑行，把環擦亮</td><td>轉一圈鞠躬</td><td>「已為您預約完成。」</td></tr>
+    <tr><td>Laushu 帳本行星</td><td>帳本運輸艦</td><td>慢速繞行，後面拖一長串單據</td><td>單據帶抖一下、最後一張翻面</td><td>「借貸平衡，可以出航。」</td></tr>
+    <tr><td>Virsody 展間行星</td><td>展覽浮標</td><td>停在畫框圈外，鏡頭跟著游標轉</td><td>轉過來投出一塊發光畫框</td><td>「請勿觸摸展品。我除外。」</td></tr>
+    <tr><td>hypelink 節點行星</td><td>節點信使</td><td>沿線框的邊在節點之間跳</td><td>連跳三個節點、路徑亮起</td><td>「點我，我就跳。」</td></tr>
+    <tr><td>發射平台／小行星帶／訊號站</td><td>地勤拖車／採礦機／泊位引導員</td><td>忙進忙出／趴在石頭上鑽／揮發光棒</td><td>各一個小動作</td><td>「這顆石頭裡有舊程式碼。」</td></tr>
+  </table></div>
+</section>
+
+<section>
+  <div class="hud">// 05 · 近景事件</div>
+  <h2>其他太空船會跟 IRIS 打招呼</h2>
+  <div class="board">
+    <svg viewBox="0 0 780 300" role="img" aria-label="閃燈打招呼的三格分鏡">
+      <rect width="780" height="300" fill="#03040A"/><g class="stars" data-n="70" data-w="780" data-h="300"></g>
+      <path d="M260 0 v300 M520 0 v300" stroke="rgba(140,200,255,.18)"/>
+      <g transform="translate(150 150)" color="#3DE8FF"><use href="#iris"/></g><use href="#scout" transform="translate(40 216) scale(1.6)"/><path d="M62 214 q30 -10 50 -30" fill="none" stroke="#3DE8FF" stroke-dasharray="2 5"/>
+      <text class="tf" x="14" y="24">1 · 從後方靠過來</text>
+      <g transform="translate(400 150)" color="#3DE8FF"><use href="#iris" transform="rotate(14)"/></g><use href="#scout" transform="translate(396 232) scale(1.6)"/><g stroke="#FFB547" stroke-width="2"><path d="M426 232 l16 0 M422 222 l12 -8 M422 242 l12 8"/></g>
+      <text class="tf" x="274" y="24">2 · 並飛、閃兩下燈，IRIS 轉頭</text><text class="ta" x="274" y="286">2 秒內點它／按 G → 回禮</text>
+      <g transform="translate(650 150)" color="#3DE8FF"><use href="#iris"/></g><use href="#scout" transform="translate(744 96) scale(1.2) rotate(-24)"/><path d="M660 220 Q 700 190 736 106" fill="none" stroke="#3DE8FF" stroke-dasharray="2 5"/>
+      <text class="tf" x="534" y="24">3 · 加速離開</text>
+    </svg>
+    <div class="note"><div class="hud">ENCOUNTER</div><h3>閃燈／超車／編隊</h3>
+      <dl><dt>閃燈</dt><dd>偵察機或貨船靠過來並飛 1.5 秒、閃兩下燈。訪客回應就是彩蛋「禮尚往來」。</dd>
+      <dt>超車</dt><dd>偵察機從後方掠過、做一個桶滾。</dd>
+      <dt>編隊</dt><dd>兩艘偵察機一左一右陪飛到下一站前散開。</dd>
+      <dt>時機</dt><dd>只在換場或到站閒置 6 秒後；間隔 ≥ 25 秒；每區最多一次；永遠在面板的另一側。</dd></dl></div>
+  </div>
+</section>
+
+<section>
+  <div class="hud">// 06 · 機庫</div>
+  <h2>點 IRIS，進機庫</h2>
+  <p>不開第二個畫面：主場景變暗、IRIS 飛到左側站上轉盤，右邊是改造面板。選了就生效、就存檔，回到航程中整趟都是你改的樣子。</p>
+  <div class="grid g2" style="grid-template-columns:minmax(0,2.1fr) minmax(0,1fr);align-items:start">
+    <figure class="fig">
+      <svg viewBox="0 0 900 520" role="img" aria-label="機庫桌機版：左邊是轉盤上的 IRIS，右邊是改造面板">
+        <rect width="900" height="520" fill="#020308"/><g class="stars" data-n="60" data-w="900" data-h="520" opacity=".5"></g>
+        <ellipse cx="270" cy="372" rx="170" ry="34" fill="none" stroke="#3DE8FF" opacity=".7"/><ellipse cx="270" cy="372" rx="128" ry="25" fill="none" stroke="#3DE8FF" opacity=".3" stroke-dasharray="2 8"/>
+        <text class="tc" x="232" y="424">YAW 034°</text><text class="tf" x="196" y="444">拖曳旋轉・← → 每次 30°</text>
+        <g transform="translate(270 250) scale(3.4)" color="#FF4FD8">
+          <path d="M-34 6 l-26 14 l2 -24 z" fill="#3DE8FF" stroke="#3DE8FF" stroke-width=".6"/>
+          <rect x="-30" y="-20" width="58" height="40" rx="18" fill="#1B2540" stroke="#3A4868" stroke-width="1.2"/>
+          <g fill="#2A3346" stroke="#FF4FD8" stroke-width=".8"><rect x="-42" y="-2" width="16" height="7" rx="3"/><rect x="-42" y="8" width="16" height="7" rx="3"/></g>
+          <path d="M-8 -20 v-8" stroke="#DFE5EE" stroke-width="1.2"/><path d="M-16 -28 a8 5 0 0 0 16 0 z" fill="#1B2540" stroke="#FF4FD8" stroke-width=".8"/>
+          <circle cx="18" cy="0" r="15" fill="#05080F" stroke="#FF4FD8" stroke-width="3"/><circle cx="18" cy="0" r="6" fill="#FF4FD8" opacity=".85"/>
+          <path d="M-22 -8 h22" stroke="#FF4FD8" stroke-width="1.6"/>
+        </g>
+        <g fill="none" stroke="#FFB547"><path d="M128 286 h-60 v-40"/><path d="M244 148 v-52 h60"/></g><text class="ta" x="40" y="238">推進器：雙離子</text><text class="ta" x="310" y="100">天線：碟型</text>
+        <!-- 面板 -->
+        <path d="M534 40 h326 v426 l-14 14 h-326 v-426 z" fill="rgba(10,15,30,.86)" stroke="rgba(140,200,255,.45)"/>
+        <text class="tc" x="540" y="72">// HANGAR · IRIS-01</text>
+        <text x="540" y="112" style="fill:#E8EEF7;font-size:26px;font-family:'Space Grotesk',sans-serif;letter-spacing:.02em">NOVA_</text><path d="M540 122 h300" stroke="rgba(140,200,255,.45)"/>
+        <g><rect x="540" y="140" width="70" height="26" fill="#3DE8FF"/><text x="553" y="157" style="fill:#04050A;font-size:11px">塗裝</text><text class="t" x="632" y="157">零件</text><text class="t" x="700" y="157">光色</text><text class="t" x="768" y="157">收集冊</text></g>
+        <g transform="translate(540 186)">
+          <g><rect width="68" height="52" fill="#E6EBF2"/><rect y="38" width="34" height="14" fill="#9AA5B8"/><rect x="34" y="38" width="34" height="14" fill="#24459A"/><text class="tf" y="68">出廠白</text></g>
+          <g transform="translate(78 0)"><rect width="68" height="52" fill="#1B2540" stroke="#3DE8FF" stroke-width="2"/><rect y="38" width="34" height="14" fill="#3A4868"/><rect x="34" y="38" width="34" height="14" fill="#3DE8FF"/><text class="tc" y="68">午夜藍 ✓</text></g>
+          <g transform="translate(156 0)"><rect width="68" height="52" fill="#F2E3CF"/><rect y="38" width="34" height="14" fill="#C98A4B"/><rect x="34" y="38" width="34" height="14" fill="#FFB547"/><text class="tf" y="68">晨曦橘</text></g>
+          <g transform="translate(234 0)"><rect width="68" height="52" fill="#E9DDF7"/><rect y="38" width="34" height="14" fill="#8E79C9"/><rect x="34" y="38" width="34" height="14" fill="#FF4FD8"/><text class="tf" y="68">蘭紫</text></g>
+          <g transform="translate(0 88)" opacity=".42"><rect width="68" height="52" fill="#0A1B33"/><text class="tf" y="68">藍圖線框</text></g>
+          <g transform="translate(78 88)" opacity=".42"><rect width="68" height="52" fill="#12332F"/><text class="tf" y="68">極光</text></g>
+          <g transform="translate(156 88)" opacity=".42"><rect width="68" height="52" fill="#0B140E"/><text class="tf" y="68">終端機綠</text></g>
+          <g transform="translate(234 88)" opacity=".42"><rect width="68" height="52" fill="#E8C98A"/><text class="tf" y="68">遠航金</text></g>
+          <g fill="#FFB547"><text x="52" y="102" style="font-size:11px">🔒</text><text x="130" y="102" style="font-size:11px">🔒</text><text x="208" y="102" style="font-size:11px">🔒</text><text x="286" y="102" style="font-size:11px">🔒</text></g>
+        </g>
+        <path d="M540 372 h300 v40 h-300 z" fill="rgba(255,181,71,.07)" stroke="rgba(255,181,71,.4)"/><text class="ta" x="552" y="390">🔒 藍圖線框</text><text class="t" x="552" y="405">星球也會被敲門敲到受不了。</text>
+        <text class="t" x="540" y="448">還原預設</text><path d="M770 430 h70 v28 h-70 z" fill="none" stroke="#3DE8FF"/><text class="tc" x="790" y="448">完成</text>
+      </svg>
+      <figcaption><b>桌機</b>：鎖住的選項看得到、選不了，提示就是對應彩蛋的模糊提示。換零件時舊的縮掉、新的彈上來。</figcaption>
+    </figure>
+    <figure class="fig">
+      <svg viewBox="0 0 300 520" role="img" aria-label="機庫手機版：上方 IRIS，下方抽屜">
+        <rect width="300" height="520" fill="#020308"/>
+        <ellipse cx="150" cy="150" rx="92" ry="18" fill="none" stroke="#3DE8FF" opacity=".6"/>
+        <g transform="translate(150 96) scale(1.7)" color="#5CFFB0"><use href="#iris"/></g>
+        <path d="M0 200 h300 v320 h-300 z" fill="rgba(10,15,30,.9)" stroke="rgba(140,200,255,.45)"/><rect x="126" y="208" width="48" height="4" fill="#7886A0"/>
+        <text class="tc" x="18" y="238">// HANGAR</text><text x="18" y="268" style="fill:#E8EEF7;font-size:20px;font-family:'Space Grotesk',sans-serif">IRIS</text>
+        <rect x="18" y="284" width="56" height="24" fill="#3DE8FF"/><text x="30" y="300" style="fill:#04050A;font-size:10px">零件</text><text class="t" x="92" y="300">塗裝</text><text class="t" x="150" y="300">光色</text><text class="t" x="208" y="300">收集冊</text>
+        <g transform="translate(18 326)"><text class="tf" y="0">推進器</text><g transform="translate(0 10)"><rect width="60" height="40" fill="none" stroke="#3DE8FF" stroke-width="2"/><rect x="68" width="60" height="40" fill="none" stroke="rgba(140,200,255,.3)"/><rect x="136" width="60" height="40" fill="none" stroke="rgba(140,200,255,.3)" opacity=".5"/><rect x="204" width="60" height="40" fill="none" stroke="rgba(140,200,255,.3)" opacity=".5"/></g>
+          <text class="tf" y="74">天線</text><g transform="translate(0 84)"><rect width="60" height="40" fill="none" stroke="rgba(140,200,255,.3)"/><rect x="68" width="60" height="40" fill="none" stroke="#3DE8FF" stroke-width="2"/><rect x="136" width="60" height="40" fill="none" stroke="rgba(140,200,255,.3)" opacity=".5"/><rect x="204" width="60" height="40" fill="none" stroke="rgba(140,200,255,.3)" opacity=".5"/></g>
+          <text class="tf" y="148">翼板</text><g transform="translate(0 158)"><rect width="60" height="26" fill="none" stroke="#3DE8FF" stroke-width="2"/><rect x="68" width="60" height="26" fill="none" stroke="rgba(140,200,255,.3)"/></g></g>
+      </svg>
+      <figcaption><b>手機</b>：IRIS 在上、抽屜在下。沒有 3D 的裝置（減少動態）改看一張藍圖線稿的 IRIS。</figcaption>
+    </figure>
+  </div>
+  <div class="scroll-x"><table>
+    <tr><th>可以改</th><th>選項</th><th>一開始就有</th><th>要找彩蛋解鎖</th></tr>
+    <tr><td>塗裝</td><td>8 組配色</td><td>出廠白、午夜藍、晨曦橘、蘭紫</td><td class="lock">藍圖線框、極光、終端機綠、遠航金</td></tr>
+    <tr><td>推進器</td><td>4 種</td><td>標準、雙離子</td><td class="lock">衝壓引擎、曲速線圈</td></tr>
+    <tr><td>天線</td><td>4 種</td><td>標準、碟型</td><td class="lock">雙鞭天線、光環</td></tr>
+    <tr><td>翼板</td><td>4 種</td><td>標準、三角翼</td><td class="lock">太陽能板、鯨鰭</td></tr>
+    <tr><td>掛件</td><td>4 種</td><td>不裝</td><td class="lock">小旗、搭便車的皮普、船長冠（全部找齊）</td></tr>
+    <tr><td>發光色／尾跡</td><td>6 色（尾跡多一個彩虹）</td><td>青、品紅、琥珀、訊號綠、星雲紫、冰藍</td><td class="lock">彩虹尾跡</td></tr>
+    <tr><td>名字</td><td>1–12 個字</td><td colspan="2">顯示在 IRIS 的對話泡泡與機庫標題；存在這台裝置的瀏覽器裡</td></tr>
+  </table></div>
+</section>
+
+<section>
+  <div class="hud">// 07 · 彩蛋</div>
+  <h2>14 個彩蛋</h2>
+  <p>給使用者看的完整版（<b>有雷</b>：這裡直接寫觸發方式；網站上的收集冊只給模糊提示）。</p>
+  <div class="scroll-x"><table>
+    <tr><th>#</th><th>名稱</th><th>怎麼觸發</th><th>會發生什麼</th><th>解鎖</th><th>手機</th></tr>
+    <tr><td>1</td><td>作弊碼</td><td>↑↑↓↓←→←→ B A</td><td>星線閃一輪彩虹</td><td class="lock">彩虹尾跡</td><td>連點 ROY.DEV 字標 7 下</td></tr>
+    <tr><td>2</td><td>頭好暈</td><td>機庫裡一口氣把 IRIS 轉 3 圈</td><td>虹膜環亂轉、頭上冒星星</td><td class="lock">掛件：小旗</td><td>同</td></tr>
+    <tr><td>3</td><td>有人在家嗎</td><td>連敲同一顆作品星球 7 下</td><td>星球彈一下，在地居民全部轉過來看你</td><td class="lock">塗裝：藍圖線框</td><td>同</td></tr>
+    <tr><td>4</td><td>鯨歌</td><td>游標停在星鯨身上 3 秒</td><td>星鯨唱歌，三個星座的連線跟著脈動</td><td class="lock">天線：光環</td><td>長按 3 秒</td></tr>
+    <tr><td>5</td><td>生物學家</td><td>四種外星生物都點過</td><td>圖鑑四張依序翻開</td><td class="lock">翼板：鯨鰭</td><td>同</td></tr>
+    <tr><td>6</td><td>在地通</td><td>八顆星球的在地居民都點過</td><td>星圖上八顆星球依序亮起</td><td class="lock">推進器：衝壓引擎</td><td>同</td></tr>
+    <tr><td>7</td><td>禮尚往來</td><td>船對你閃燈時，2 秒內點它或按 G</td><td>對方回「兩短一長」、陪飛 3 秒</td><td class="lock">天線：雙鞭天線</td><td>點船或「打招呼」鈕</td></tr>
+    <tr><td>8</td><td>小跟班</td><td>讓皮普連跟 3 站不被嚇跑</td><td>皮普坐到 IRIS 背上</td><td class="lock">掛件：搭便車的皮普</td><td>同</td></tr>
+    <tr><td>9</td><td>夜貓航班</td><td>當地時間 00:00–04:59 來訪</td><td>天空多了極光、流星變多</td><td class="lock">塗裝：極光</td><td>同</td></tr>
+    <tr><td>10</td><td>同行</td><td>開 console，輸入 <code>iris.hello()</code></td><td>console 回一隻 ASCII 的 IRIS</td><td class="lock">塗裝：終端機綠</td><td>把 IRIS 命名為 SUDO</td></tr>
+    <tr><td>11</td><td>未登記航線</td><td>到了訊號站再繼續往下滾 3 格</td><td>打開隱藏的「深空信箱」</td><td class="lock">推進器：曲速線圈</td><td>到底後再往上滑 3 次</td></tr>
+    <tr><td>12</td><td>全程航行</td><td>同一趟把 14 站都看過並靠港</td><td>讀數 VOYAGE COMPLETE、天線三連發</td><td class="lock">塗裝：遠航金</td><td>同</td></tr>
+    <tr><td>13</td><td>船長的名字</td><td>把 IRIS 命名為 ROY</td><td>IRIS 立正</td><td>—</td><td>同</td></tr>
+    <tr><td>14</td><td>充電中</td><td>放著不動讓 IRIS 睡滿 40 秒，再叫醒它</td><td>生物聚到它旁邊；醒來伸展</td><td class="lock">翼板：太陽能板</td><td>同</td></tr>
+    <tr><td>★</td><td>全部找齊</td><td>14 個都找到</td><td>收集冊蓋上 ALL FOUND</td><td class="lock">掛件：船長冠</td><td>—</td></tr>
+  </table></div>
+
+  <div class="grid g2" style="margin-top:28px;align-items:start">
+    <figure class="fig">
+      <svg viewBox="0 0 560 330" role="img" aria-label="找到彩蛋的通知與收集冊入口">
+        <rect width="560" height="330" fill="#03040A"/><g class="stars" data-n="50" data-w="560" data-h="330"></g>
+        <g transform="translate(24 176)"><path d="M8 0 h262 v62 l-8 8 h-262 v-62 z" fill="rgba(10,15,30,.9)" stroke="#3DE8FF"/><text class="tc" x="16" y="22">// LOG +1</text><text x="16" y="42" style="fill:#E8EEF7;font-size:14px">鯨歌</text><text class="ta" x="16" y="60">解鎖：天線「光環」</text></g>
+        <text class="t" x="24" y="282">04 / WORKS · CADASU PRO</text><text class="tf" x="24" y="300">+007.0 −340.0 · 46%</text>
+        <g transform="translate(236 268)"><path d="M6 0 h66 v20 l-6 6 h-66 v-20 z" fill="none" stroke="rgba(140,200,255,.45)"/><text class="tc" x="12" y="17">◈ 3/14</text></g>
+        <path d="M320 276 h70" stroke="#FFB547"/><text class="ta" x="396" y="272">找到第一個之後</text><text class="ta" x="396" y="288">才出現的入口</text>
+        <g transform="translate(470 110)" color="#3DE8FF"><use href="#iris"/></g>
+      </svg>
+      <figcaption><b>通知</b>：左下角一張小卡，4 秒收掉。計數入口在找到第一個彩蛋之前不存在——沒在找的人不會被打擾。</figcaption>
+    </figure>
+    <figure class="fig">
+      <svg viewBox="0 0 560 330" role="img" aria-label="收集冊：彩蛋格子與居民圖鑑">
+        <rect width="560" height="330" fill="#060A16"/>
+        <text class="tc" x="20" y="30">// LOGBOOK · 航行日誌</text><text class="t" x="440" y="30">3 / 14 · 7 / 19</text>
+        <g transform="translate(20 46)">
+          <g><rect width="120" height="62" fill="rgba(61,232,255,.08)" stroke="#3DE8FF"/><text x="10" y="24" style="fill:#E8EEF7;font-size:12px">作弊碼</text><text class="tf" x="10" y="44">↑↑↓↓←→←→ B A</text></g>
+          <g transform="translate(130 0)"><rect width="120" height="62" fill="rgba(61,232,255,.08)" stroke="#3DE8FF"/><text x="10" y="24" style="fill:#E8EEF7;font-size:12px">鯨歌</text><text class="tf" x="10" y="44">解鎖：光環</text></g>
+          <g transform="translate(260 0)"><rect width="120" height="62" fill="none" stroke="rgba(140,200,255,.25)"/><text class="t" x="10" y="24">???</text><text class="tf" x="10" y="44">工程師習慣先按 F12</text></g>
+          <g transform="translate(390 0)"><rect width="120" height="62" fill="none" stroke="rgba(140,200,255,.25)"/><text class="t" x="10" y="24">???</text><text class="tf" x="10" y="44">訊號站不是盡頭</text></g>
+        </g>
+        <text class="tf" x="20" y="142">居民圖鑑</text>
+        <g transform="translate(20 152)">
+          <g><rect width="96" height="96" fill="#03040A" stroke="rgba(140,200,255,.35)"/><use href="#whale" transform="translate(50 46) scale(.3)"/><text class="t" x="8" y="88">星鯨</text></g>
+          <g transform="translate(104 0)"><rect width="96" height="96" fill="#03040A" stroke="rgba(140,200,255,.35)"/><use href="#jelly" transform="translate(48 38) scale(1.6)"/><text class="t" x="8" y="88">光水母</text></g>
+          <g transform="translate(208 0)"><rect width="96" height="96" fill="#03040A" stroke="rgba(140,200,255,.35)"/><use href="#scout" transform="translate(48 44) scale(1.8)"/><text class="t" x="8" y="88">偵察機</text></g>
+          <g transform="translate(312 0)"><rect width="96" height="96" fill="#03040A" stroke="rgba(140,200,255,.15)"/><circle cx="48" cy="42" r="16" fill="#0A0F1E"/><text class="tf" x="8" y="88">在星雲附近</text></g>
+          <g transform="translate(416 0)"><rect width="96" height="96" fill="#03040A" stroke="rgba(140,200,255,.15)"/><path d="M28 50 h40 l8 -8 l-8 -8 h-40 z" fill="#0A0F1E"/><text class="tf" x="8" y="88">在帳本行星旁</text></g>
+        </g>
+        <rect x="20" y="276" width="490" height="6" fill="rgba(140,200,255,.15)"/><rect x="20" y="276" width="140" height="6" fill="#3DE8FF"/><text class="tf" x="20" y="304">重新開始</text>
+      </svg>
+      <figcaption><b>收集冊</b>是機庫面板的一個分頁：沒找到的只給模糊提示與剪影。這裡也是用鍵盤與螢幕閱讀器的人認識居民的地方。</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section>
+  <div class="hud">// 08 · 降級與預算</div>
+  <h2>不拖慢首屏，不擋無障礙</h2>
+  <div class="scroll-x"><table>
+    <tr><th>裝置等級</th><th>居民</th><th>機庫</th><th>彩蛋</th></tr>
+    <tr><td>high（桌機獨顯／Apple Silicon）</td><td>全部：遠景 ≤14、中景 ≤10、近景事件</td><td>3D 轉盤</td><td>14 個</td></tr>
+    <tr><td>mid（一般筆電、所有手機平板）</td><td>數量減半、沒有編隊；手機再 ×0.6</td><td>3D 轉盤（手機是抽屜）</td><td>14 個</td></tr>
+    <tr><td>low（低階手機）</td><td>改成平面圖片 ≤7 張、不載模型；仍可點</td><td>3D 轉盤</td><td>14 個（動作簡化）</td></tr>
+    <tr><td>static（減少動態／無 WebGL）</td><td class="lock">關閉</td><td class="ok">保留（藍圖線稿預覽）</td><td class="ok">保留收集冊；6 個不需要 3D 的彩蛋照常</td></tr>
+  </table></div>
+  <div class="grid g3">
+    <div class="card"><div class="hud">首屏 JS</div><h3>138.0 KB／160 KB</h3><p>只多一個 0.2 KB 的「縫」。居民、機庫、彩蛋全部等瀏覽器閒下來或被點到才載。</p></div>
+    <div class="card"><div class="hud">3D 資產</div><h3>+ ≤ 690 KB</h3><p>四個壓縮 glb＋19 張圖鑑小圖；總量約 1.99 MB／上限 2.5 MB。不用貼圖。</p></div>
+    <div class="card"><div class="hud">每幀成本</div><h3>+ ≤ 18 draw calls</h3><p>同一種居民一次畫完（instancing）、遠的用簡化模型；幀率預算不變（60／50／30）。</p></div>
+    <div class="card"><div class="hud">鍵盤</div><h3>G・H・L</h3><p>打招呼、開機庫、開收集冊；各有一顆真的按鈕。滑鼠能做的鍵盤都能做。</p></div>
+    <div class="card"><div class="hud">螢幕閱讀器</div><h3>不念對白</h3><p>居民是裝飾；等價資訊在收集冊。只有「找到彩蛋」會被念出來。</p></div>
+    <div class="card"><div class="hud">存檔</div><h3>localStorage</h3><p>外觀與進度存在這台裝置的瀏覽器；壞資料自動回預設。沒有後端。</p></div>
+  </div>
+</section>
+
+<section>
+  <div class="hud">// 09 · 分工</div>
+  <h2>後面五張票怎麼接</h2>
+  <div class="scroll-x"><table>
+    <tr><th>票</th><th>做什麼</th><th>照這份的哪裡</th></tr>
+    <tr><td>MW-20 3D 資產</td><td>4 種船、3 種生物、8 種在地居民模型、12 個 IRIS 零件、19 張圖鑑圖</td><td>LIFE.md §3</td></tr>
+    <tr><td>MW-21 居民系統</td><td>航道、行為、禁區、近景事件、台詞、打招呼鈕</td><td>LIFE.md §2</td></tr>
+    <tr><td>MW-22 IRIS 機庫（跟 MW-21 並行）</td><td>IRIS 按鈕、機庫面板、轉盤、外觀套用到整趟航程</td><td>LIFE.md §4</td></tr>
+    <tr><td>MW-23 彩蛋與成就</td><td>14 個彩蛋的偵測與回饋、通知、收集冊、console 訊息</td><td>LIFE.md §5</td></tr>
+    <tr><td>MW-24 收尾驗收</td><td>一致性、效能與幀率、手機與降級、跨瀏覽器、給使用者的報告</td><td>LIFE.md §6、§8</td></tr>
+  </table></div>
+  <p style="margin-top:16px">已經寫進 repo 的共用介面（<code>src/life/</code>）：居民／零件／彩蛋清單、事件 bus、外觀與進度的存檔、DOM 掛載點——MW-21 與 MW-22 並行時不會互相等，也不會改到同一個檔。</p>
+</section>
+
+<footer>ROY.DEV 2026 · MW-19 生態與彩蛋設計 · 原始檔 docs/redesign/life/index.html</footer>
+</main>
+
+<script>
+// 星空與螢游群：固定種子，畫面每次一樣
+(function () {
+  var seed = 7
+  function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647 }
+  var NS = 'http://www.w3.org/2000/svg'
+  document.querySelectorAll('g.stars').forEach(function (g) {
+    var n = +g.dataset.n, w = +g.dataset.w, h = +g.dataset.h
+    for (var i = 0; i < n; i++) {
+      var c = document.createElementNS(NS, 'circle')
+      c.setAttribute('cx', (rnd() * w).toFixed(1)); c.setAttribute('cy', (rnd() * h).toFixed(1))
+      c.setAttribute('r', (0.4 + rnd() * 1.1).toFixed(2)); c.setAttribute('fill', '#E8EEF7'); c.setAttribute('opacity', (0.15 + rnd() * 0.55).toFixed(2))
+      g.appendChild(c)
+    }
+  })
+  document.querySelectorAll('g.swarm').forEach(function (g) {
+    var cx = +g.dataset.cx, cy = +g.dataset.cy
+    for (var i = 0; i < 150; i++) {
+      var a = rnd() * Math.PI * 2, d = 12 + Math.pow(rnd(), 0.6) * 78
+      var c = document.createElementNS(NS, 'circle')
+      c.setAttribute('cx', (cx + Math.cos(a) * d * 1.3).toFixed(1)); c.setAttribute('cy', (cy + Math.sin(a) * d * 0.8).toFixed(1))
+      c.setAttribute('r', (0.6 + rnd() * 1.5).toFixed(2)); c.setAttribute('fill', rnd() > 0.75 ? '#7AA8FF' : '#3DE8FF'); c.setAttribute('opacity', (0.3 + rnd() * 0.7).toFixed(2))
+      g.appendChild(c)
+    }
+  })
+})()
+</script>
+</body>
+</html>

@@ -34,7 +34,8 @@ export default tseslint.config(
     // three／R3F 只能出現在 lazy 的 3D chunk：引擎的 scene/、區域的 Scene 檔、MW-4 的 assets3d/。
     // 其他地方 import 會把 three 拉進首屏（預算 160KB gz，DESIGN.md §9.4）。
     files: ['src/**/*.{ts,tsx}'],
-    ignores: ['src/engine/scene/**', 'src/assets3d/**', 'src/sectors/*/Scene.tsx', 'src/sectors/*/scene/**'],
+    // src/life/scene/**（MW-19 加）：宇宙居民的 3D，從 engine/scene 以 lazy() 掛上
+    ignores: ['src/engine/scene/**', 'src/assets3d/**', 'src/sectors/*/Scene.tsx', 'src/sectors/*/scene/**', 'src/life/scene/**'],
     rules: {
       'no-restricted-imports': [
         'error',
@@ -42,7 +43,7 @@ export default tseslint.config(
           patterns: [
             {
               group: ['three', 'three/*', '@react-three/*', 'postprocessing'],
-              message: '3D 的 import 只能放在 src/engine/scene/、src/assets3d/、src/sectors/<id>/Scene.tsx 或 scene/（見 docs/redesign/ENGINE.md）。',
+              message: '3D 的 import 只能放在 src/engine/scene/、src/assets3d/、src/life/scene/、src/sectors/<id>/Scene.tsx 或 scene/（見 docs/redesign/ENGINE.md）。',
             },
           ],
         },
