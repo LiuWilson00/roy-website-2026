@@ -4,6 +4,7 @@
  */
 import { Color, Vector3, type Object3D } from 'three'
 import { lifeGeometry, lifeMaterial } from '../../../assets3d/life'
+import { isOnStage } from '../../../content/voyage'
 import { BODY_ANCHORS, bodyAccent } from '../../../engine/galaxy'
 import type { BodyId, LocalKind } from '../../types'
 import { duty, flicker, hash, hop, mix, orbit, pingPong, type Out3 } from '../behaviors'
@@ -34,7 +35,7 @@ interface LocalSpec {
 }
 
 /** 行為的參數（半徑的單位＝天體半徑的倍數） */
-export const LOCAL_SPECS: readonly LocalSpec[] = [
+const ALL_LOCAL_SPECS: readonly LocalSpec[] = [
   { kind: 'survey-drone', node: 'SurveyDrone', body: 'planet-cadasu-pro', mode: { type: 'orbit', r: [1.45, 1.75], tiltX: 0.5, tiltZ: 0.2, speed: 0.2 } },
   { kind: 'sync-shuttle', node: 'SyncShuttle', body: 'planet-cadasu-saas', mode: { type: 'shuttle', to: 'planet-cadasu-pro', period: 10 } },
   { kind: 'lantern-ferry', node: 'LanternFerry', body: 'planet-ceg-community', mode: { type: 'orbit', r: [1.3, 1.5], tiltX: 0.3, tiltZ: -0.15, speed: 0.14 } },
@@ -57,6 +58,8 @@ export const LOCAL_SPECS: readonly LocalSpec[] = [
   },
   { kind: 'dock-hand', node: 'DockHand', body: 'signal-station', mode: { type: 'moor', sway: 0.06, spots: [[-0.3, 1.15, 0.6], [-0.9, -0.6, 0.9]] } },
 ]
+/** 只建場上天體的（暫時隱藏的作品星球不排站，居民也不出來） */
+export const LOCAL_SPECS: readonly LocalSpec[] = ALL_LOCAL_SPECS.filter((s) => isOnStage(s.body))
 
 /**
  * MW-25 在地居民的招牌細節共用的光效層：發光線段（量測線、資料流、單據帶、亮帶、畫框）＋採礦機的火花。
@@ -389,10 +392,13 @@ class PointLocals implements System {
 
 /** 不需要模型的在地居民（任何時候都可以建） */
 export function createPointLocals(tier: LiveTier, touch: boolean, fallbackAccent: string): System[] {
-  return [
-    new PointLocals('wisp', 'planet-ghost', residentCount('wisp', tier, touch), bodyAccent('planet-ghost', fallbackAccent)),
-    new PointLocals('link-courier', 'planet-hypelink', residentCount('link-courier', tier, touch), bodyAccent('planet-hypelink', fallbackAccent)),
+  const points: readonly ['wisp' | 'link-courier', BodyId][] = [
+    ['wisp', 'planet-ghost'],
+    ['link-courier', 'planet-hypelink'],
   ]
+  return points
+    .filter(([, body]) => isOnStage(body))
+    .map(([kind, body]) => new PointLocals(kind, body, residentCount(kind, tier, touch), bodyAccent(body, fallbackAccent)))
 }
 
 /** locals.glb 載好之後建立有模型的在地居民 */

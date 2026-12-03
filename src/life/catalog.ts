@@ -17,12 +17,14 @@ import type {
   ResidentKind,
   UnlockId,
 } from './types'
+import { isOnStage } from '../content/voyage'
 
 const card = (kind: ResidentKind) => `/models/life/cards/${kind}.webp`
 
 /* ───────────────────────── 居民 ───────────────────────── */
 
-export const RESIDENTS: readonly ResidentDef[] = [
+/** 全部居民（含天體暫時沒排上場的；資產清單照這份） */
+export const ALL_RESIDENTS: readonly ResidentDef[] = [
   // ── 背景交通
   {
     kind: 'hauler',
@@ -359,16 +361,19 @@ export const RESIDENTS: readonly ResidentDef[] = [
   },
 ] as const
 
+/** 場上的居民：天體沒排上場（例如暫時隱藏的作品星球）的在地居民不算 */
+export const RESIDENTS: readonly ResidentDef[] = ALL_RESIDENTS.filter((r) => !r.body || isOnStage(r.body))
+
 export const getResident = (kind: ResidentKind): ResidentDef => {
-  const def = RESIDENTS.find((r) => r.kind === kind)
+  const def = ALL_RESIDENTS.find((r) => r.kind === kind)
   if (!def) throw new Error(`unknown resident: ${kind}`)
   return def
 }
 
 /** 「找齊外星生物」要的四種 */
 export const CREATURE_KINDS: readonly CreatureKind[] = ['whale', 'jelly', 'plankton', 'pip']
-/** 「找齊在地居民」要的八種（作品星球的；其他區域的三種是加分，不算在內） */
-export const PLANET_LOCAL_KINDS: readonly LocalKind[] = [
+/** 「找齊在地居民」要的種類（場上作品星球的；其他區域的三種是加分，不算在內） */
+export const PLANET_LOCAL_KINDS: readonly LocalKind[] = ([
   'survey-drone',
   'sync-shuttle',
   'wisp',
@@ -377,7 +382,7 @@ export const PLANET_LOCAL_KINDS: readonly LocalKind[] = [
   'ledger-freighter',
   'exhibit-buoy',
   'link-courier',
-]
+] as const).filter((k) => RESIDENTS.some((r) => r.kind === k))
 
 /* ───────────────────────── IRIS 零件與塗裝 ───────────────────────── */
 

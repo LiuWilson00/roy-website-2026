@@ -5,9 +5,13 @@
  * 海運專案（maritime）還沒有事實，先不建（素材清單在 media/，check 會出一則 warn）。
  */
 import type { Project } from '../schema'
-import { cadasuPro } from './cadasu-pro'
-import { cadasuSaas } from './cadasu-saas'
-import { ghost } from './ghost'
+// 暫時隱藏（2026-12-03）：CADASU Pro、CADASU 雲端版、Ghost Desktop（Agar）三個作品先不上站。
+// 檔案保留；要還原就把下面三行 import 和陣列裡三個名字的註解拿掉，並同步還原 media/index.ts 與
+// scripts/generate-resume.ts 的 highlightPortfolio，再跑 npm run content:summary。
+// 經歷（profile 的 experienceId 'cadasu'）不受影響。
+// import { cadasuPro } from './cadasu-pro'
+// import { cadasuSaas } from './cadasu-saas'
+// import { ghost } from './ghost'
 import { cegCommunity } from './ceg-community'
 import { shangliu } from './shangliu'
 import { hypelink } from './hypelink'
@@ -33,10 +37,11 @@ import { sportsDataPlatform } from './sports-data-platform'
 import { realtimeChat } from './realtime-chat'
 import { adminConsole } from './admin-console'
 
+/** 暫時隱藏、不上站的作品（檔案還在這個資料夾） */
+export const HIDDEN_PROJECT_SLUGS: readonly string[] = ['cadasu-pro', 'cadasu-saas', 'ghost']
+
 export const projects: Project[] = [
-  cadasuPro,
-  cadasuSaas,
-  ghost,
+  // cadasuPro, cadasuSaas, ghost —— 暫時隱藏，見上方註解
   cegCommunity,
   shangliu,
   hypelink,

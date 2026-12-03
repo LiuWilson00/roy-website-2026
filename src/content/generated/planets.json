@@ -1,20 +1,5 @@
 [
  {
-  "slug": "cadasu-pro",
-  "body": "planet-cadasu-pro",
-  "accent": "#3DE8FF"
- },
- {
-  "slug": "cadasu-saas",
-  "body": "planet-cadasu-saas",
-  "accent": "#5B8CFF"
- },
- {
-  "slug": "ghost",
-  "body": "planet-ghost",
-  "accent": "#C9B8FF"
- },
- {
   "slug": "ceg-community",
   "body": "planet-ceg-community",
   "accent": "#FFB547"

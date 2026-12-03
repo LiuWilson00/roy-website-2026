@@ -4,6 +4,7 @@
  * 而且指標在面板、按鈕、連結上時居民不反應（看事件的 target）。
  * 這裡只「發」事件（bus），不記進度。
  */
+import { isOnStage } from '../../content/voyage'
 import { anchorStore, BODY_ANCHORS, guide, voyage } from '../../engine'
 import { life } from '../bus'
 import { getResident } from '../catalog'
@@ -18,8 +19,10 @@ import type { Actor, Ctx, System } from './world'
 const UI = 'a, button:not(.works-lock), input, textarea, select, .glass, [data-panel], .glass-panel, .case-overlay, [role="dialog"]'
 /** 觸控的最小命中半徑（px）：44×44 */
 const MIN_HIT = 22
-/** 可以被敲的天體 */
-const KNOCKABLE = (Object.keys(BODY_ANCHORS) as BodyId[]).filter((id) => id.startsWith('planet-') || id === 'homeworld' || id === 'signal-station')
+/** 可以被敲的天體（只算場上的；暫時隱藏的作品星球不畫，也敲不到） */
+const KNOCKABLE = (Object.keys(BODY_ANCHORS) as BodyId[]).filter(
+  (id) => (id.startsWith('planet-') || id === 'homeworld' || id === 'signal-station') && isOnStage(id),
+)
 
 export interface Interaction {
   pointer: Ctx['pointer']

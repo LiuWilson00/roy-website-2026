@@ -4,9 +4,10 @@
  * 事實表：docs/redesign/projects/<slug>/facts.md；擷取腳本：tools/capture/projects/。
  */
 import type { ProjectMedia } from '../schema'
-import { cadasuProMedia } from './cadasu-pro'
-import { cadasuSaasMedia } from './cadasu-saas'
-import { ghostMedia } from './ghost'
+// 暫時隱藏（2026-12-03）：跟 projects/index.ts 一起拿掉 cadasu-pro、cadasu-saas、ghost 的素材清單（檔案與 public/media 保留）。
+// import { cadasuProMedia } from './cadasu-pro'
+// import { cadasuSaasMedia } from './cadasu-saas'
+// import { ghostMedia } from './ghost'
 import { cegCommunityMedia } from './ceg-community'
 import { shangliuMedia } from './shangliu'
 import { hypelinkMedia } from './hypelink'
@@ -34,9 +35,7 @@ import { virsodyMedia } from './virsody'
 import { customsFormsMedia } from './customs-forms'
 
 export const media: ProjectMedia[] = [
-  cadasuProMedia,
-  cadasuSaasMedia,
-  ghostMedia,
+  // cadasuProMedia, cadasuSaasMedia, ghostMedia —— 暫時隱藏
   cegCommunityMedia,
   shangliuMedia,
   hypelinkMedia,

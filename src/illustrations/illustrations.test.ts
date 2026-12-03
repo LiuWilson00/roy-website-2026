@@ -3,6 +3,7 @@ import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
 import { archiveProjects, featuredProjects } from '../content/full'
+import { HIDDEN_PROJECT_SLUGS } from '../content/projects'
 import resume from '../data/resume.json'
 import { edgePath, node, validateArch } from './arch'
 import { archSpecs } from './archSpecs'
@@ -23,7 +24,8 @@ describe('illustrations', () => {
 
   it('架構圖的 spec 都對得到專案', () => {
     for (const slug of Object.keys(archSpecs)) {
-      expect(featuredProjects.some((p) => p.slug === slug), slug).toBe(true)
+      // 暫時隱藏的作品（HIDDEN_PROJECT_SLUGS）保留架構圖，還原時直接用
+      expect(featuredProjects.some((p) => p.slug === slug) || HIDDEN_PROJECT_SLUGS.includes(slug), slug).toBe(true)
     }
   })
 

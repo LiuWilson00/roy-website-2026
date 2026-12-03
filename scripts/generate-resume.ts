@@ -82,7 +82,7 @@ const CONFIG = {
   // 精選經歷 ID（按順序）
   highlightExperience: ['cadasu', 'beardo', 'yuntong', 'aiboda'],
   // 精選作品 ID（按順序）
-  highlightPortfolio: ['cadasu-pro', 'ceg-community', 'shangliu', 'laushu', 'authme'],
+  highlightPortfolio: ['ceg-community', 'shangliu', 'laushu', 'authme'],
   // 個人資訊
   profile: {
     name: 'ROY.DEV',
