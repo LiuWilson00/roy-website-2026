@@ -16,8 +16,8 @@ export const hypelink: Project = {
   status: 'ready',
   title: { zh: 'HypeLink', en: 'HypeLink' },
   tagline: {
-    zh: '3D 社群名片；我負責 Telegram mini app 與加密貨幣付款',
-    en: 'A link-in-bio with a 3D space — I added the Telegram mini app and crypto checkout',
+    zh: '3D 社群名片，加上 Telegram mini app 與加密貨幣付款',
+    en: 'A link-in-bio with a 3D space, extended with a Telegram mini app and crypto checkout',
   },
   category: 'web',
   period: { start: '2024-06', end: '2026-06' },
@@ -50,13 +50,6 @@ export const hypelink: Project = {
   ],
   stack: ['Next.js', 'React', 'React Three Fiber', 'Zustand', 'TON Connect', 'Telegram Web App', 'NestJS', 'TypeORM', 'MySQL'],
   metrics: [
-    {
-      value: '2',
-      numeric: 2,
-      label: { zh: '天做出 mini app 與 TON 串接', en: 'Days to ship the mini app and TON integration' },
-      source: `${FACTS}「我的角色」2024-06-01、06-02`,
-      confirmed: true,
-    },
     {
       value: '',
       label: { zh: '使用者數／交易量', en: 'Users / transaction volume' },

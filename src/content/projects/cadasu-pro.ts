@@ -49,13 +49,6 @@ export const cadasuPro: Project = {
       confirmed: true,
     },
     {
-      value: '8',
-      numeric: 8,
-      label: { zh: '介面語系', en: 'UI languages' },
-      source: `${FACTS}「規模數字」src/renderer/src/locales`,
-      confirmed: true,
-    },
-    {
       value: '',
       label: { zh: '導入公司數／使用者數', en: 'Companies / active users' },
       source: `${FACTS}「規模數字」：待確認`,
@@ -102,10 +95,6 @@ export const cadasuPro: Project = {
       },
     ],
     outcome: [
-      {
-        zh: '從桌面 app、本機服務、雲端 API 到管理後台都由我參與開發',
-        en: 'I work across the desktop app, local service, cloud API and admin console',
-      },
       {
         zh: '端對端測試加上三千多支單元／整合測試檔，守住每次發版',
         en: 'End-to-end tests plus 3,100+ unit and integration test files guard every release',

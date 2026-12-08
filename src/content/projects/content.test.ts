@@ -36,6 +36,20 @@ describe('content (MW-5)', () => {
     }
   })
 
+  it('MW-28: featured stats carry no padded single-digit counts or ownership claims', () => {
+    const ownership = /我負責|我的程式碼|由我(提交|建立)|出自我|不是我|我做|My part|Not mine|I own|are mine|my code|I created|built by me/i
+    for (const p of featuredProjects) {
+      for (const m of lite.confirmedMetrics(p)) {
+        expect(`${m.label.zh} ${m.label.en}`, p.slug).not.toMatch(ownership)
+        expect(/^(天|個|種|代)/.test(m.label.zh) && (m.numeric ?? 0) < 10, `${p.slug}: ${m.value}${m.label.zh}`).toBe(false)
+        expect(m.label.zh, p.slug).not.toMatch(/語系/)
+      }
+      const shown = JSON.stringify([p.tagline, p.story?.problem, p.story?.architecture, p.story?.outcome, p.highlights])
+      expect(shown, p.slug).not.toMatch(ownership)
+    }
+    expect(JSON.stringify(site), 'site lead').not.toMatch(/我負責|my part/i)
+  })
+
   it('only marks a metric confirmed when it has a value and a source', () => {
     for (const p of projects)
       for (const m of p.metrics) {

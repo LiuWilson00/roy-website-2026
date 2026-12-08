@@ -19,8 +19,8 @@ export const virsody: Project = {
   status: 'ready',
   title: { zh: 'Virsody 線上策展平台', en: 'Virsody Virtual Exhibitions' },
   tagline: {
-    zh: '打開瀏覽器就能佈展的 3D 展間：我做官網改版、方案系統與實景展間原型',
-    en: 'In-browser 3D exhibitions: I rebuilt the site and plans and prototyped scanned showrooms',
+    zh: '打開瀏覽器就能佈展的 3D 展間：官網改版、方案系統與實景展間原型',
+    en: 'In-browser 3D exhibitions: site rebuild, plan system and a scanned-showroom prototype',
   },
   category: 'platform',
   period: { start: '2025-02', end: '2025-06' },
@@ -57,27 +57,6 @@ export const virsody: Project = {
   ],
   stack: ['Nuxt', 'Vue', 'NestJS', 'TypeORM', 'MySQL', 'Next.js', 'React', 'Matterport SDK', 'three.js', 'Zustand', 'Google Sheets API'],
   metrics: [
-    {
-      value: '5',
-      numeric: 5,
-      label: { zh: '個 repo 都有我的程式碼（前台、後端、策展後台、管理後台、實景展間）', en: 'Repos with my code (site, backend, curator panel, admin, showroom)' },
-      source: `${FACTS}「我的角色」各 repo 的 git rev-list --author`,
-      confirmed: true,
-    },
-    {
-      value: '4',
-      numeric: 4,
-      label: { zh: '種 Matterport 載入方式逐一實作比較', en: 'Matterport loading methods built and compared' },
-      source: `${FACTS}「架構重點」virsody_real_frontend src/app/matterport/*`,
-      confirmed: true,
-    },
-    {
-      value: '3',
-      numeric: 3,
-      label: { zh: '個語系由試算表同步（中／英／日）', en: 'Locales synced from a spreadsheet (zh / en / ja)' },
-      source: `${FACTS}「亮點功能」diorama-house plugins/i18n/i18n.js、scripts/sync-locales.js`,
-      confirmed: true,
-    },
     {
       value: '',
       label: { zh: '展間數／使用者數', en: 'Exhibitions / users' },
@@ -149,8 +128,8 @@ export const virsody: Project = {
       },
     ],
     architecture: {
-      zh: '左半邊是已上線的主產品：官網／展間前台（Nuxt；我做首頁、定價頁、翻譯流程）、策展後台、3D 展間引擎（Babylon.js，團隊開發，灰色）、後端 API（NestJS；我做方案顯示模組）、MySQL。翻譯試算表經同步腳本進到前台的語系檔。右半邊是實景展間原型（Next.js，未上線）：自家介面（工具列、抽屜、多語）包著同源的 Matterport viewer，中間是連線與狀態層（標記、站位、導覽），旁邊是 3D 模型層（場景元件／three.js 疊加）。',
-      en: 'Left half, the live product: marketing site and exhibition front end (Nuxt; I built the home page, pricing page and translation flow), curator panel, the 3D exhibition engine (Babylon.js, by the team, greyed), backend API (NestJS; I built the plan-display module), MySQL. The translation spreadsheet feeds the front end\'s locale files through a sync script. Right half, the showroom prototype (Next.js, not shipped): our own UI (toolbar, drawers, i18n) wraps a same-origin Matterport viewer, with a connection and state layer in between (tags, standing points, navigation) and a 3D model layer beside it (scene components / three.js overlay).',
+      zh: '左半邊是已上線的主產品：官網／展間前台（Nuxt：首頁、定價頁、翻譯流程）、策展後台、3D 展間引擎（Babylon.js）、後端 API（NestJS：方案顯示模組）、MySQL。翻譯試算表經同步腳本進到前台的語系檔。右半邊是實景展間原型（Next.js，未上線）：自家介面（工具列、抽屜、多語）包著同源的 Matterport viewer，中間是連線與狀態層（標記、站位、導覽），旁邊是 3D 模型層（場景元件／three.js 疊加）。',
+      en: 'Left half, the live product: marketing site and exhibition front end (Nuxt: home page, pricing page and translation flow), curator panel, the 3D exhibition engine (Babylon.js), backend API (NestJS: plan-display module), MySQL. The translation spreadsheet feeds the front end\'s locale files through a sync script. Right half, the showroom prototype (Next.js, not shipped): our own UI (toolbar, drawers, i18n) wraps a same-origin Matterport viewer, with a connection and state layer in between (tags, standing points, navigation) and a 3D model layer beside it (scene components / three.js overlay).',
     },
   },
   highlights: [

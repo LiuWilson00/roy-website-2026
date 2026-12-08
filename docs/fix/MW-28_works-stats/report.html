@@ -1,0 +1,49 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MW-28 作品頁數字與文案改前／改後</title>
+<style>
+body{font:15px/1.65 -apple-system,"Noto Sans TC",sans-serif;max-width:980px;margin:40px auto;padding:0 20px;color:#1d1d1f;background:#fafafa}
+h1{font-size:24px;margin-bottom:4px}h2{font-size:18px;margin-top:36px;border-bottom:1px solid #ddd;padding-bottom:6px}
+table{border-collapse:collapse;width:100%;font-size:14px;background:#fff}th,td{border:1px solid #e3e3e3;padding:7px 10px;vertical-align:top;text-align:left}
+th{background:#f2f2f2}del{color:#b3261e}ins{color:#1b6e2d;text-decoration:none}.muted{color:#777;font-size:13px}
+img{width:100%;border:1px solid #ddd;border-radius:6px;margin:8px 0 20px}code{background:#eee;padding:1px 4px;border-radius:3px}
+</style></head><body>
+<h1>MW-28 作品頁：拿掉硬湊的小數字與「我負責」說法</h1>
+<p class="muted">分支 feat/MW-28 · 本機截圖（中文）· 中英文一起改</p>
+
+<h2>數字統計區</h2>
+<table><tr><th>作品</th><th>改前</th><th>改後</th></tr>
+<tr><td>HypeLink</td><td><del>2 天做出 mini app 與 TON 串接</del></td><td>整區不顯示</td></tr>
+<tr><td>Virsody</td><td><del>5 個 repo 都有我的程式碼…</del><br><del>4 種 Matterport 載入方式逐一實作比較</del><br><del>3 個語系由試算表同步</del></td><td>整區不顯示</td></tr>
+<tr><td>CADASU Pro</td><td>6,491 我的 commit · 3,100+ 測試檔 · <del>8 介面語系</del></td><td>6,491 · 3,100+</td></tr>
+<tr><td>CADASU Cloud</td><td>19 AI 工具 · <del>5 介面語系</del></td><td>19 AI 助手可呼叫的工具</td></tr>
+<tr><td>Ghost</td><td><del>2 代產品</del> · 7 週到 1.0</td><td>7 週從第一行程式到 1.0 版</td></tr>
+<tr><td>CEG 社區</td><td>43 頁面 · 80 API 路由 · <del>94% 住戶端 Web 的程式由我提交</del></td><td>43 · 80</td></tr>
+<tr><td>Laushu</td><td>91 路由 · 4,285 測試 · <del>93% commit 出自我</del> · 12 <del>由我建立的</del>後端模組</td><td>91 · 4,285 · 12 <ins>從零建立的</ins>後端模組</td></tr>
+<tr><td>上流（Shangliu）</td><td>94 · 161 · 10 週（英文 “API routes in <del>my</del> backend”）</td><td>不變；英文改 “in the <ins>custom-built</ins> backend”</td></tr>
+</table>
+
+<h2>「我負責」類文案</h2>
+<table><tr><th>位置</th><th>改前</th><th>改後</th></tr>
+<tr><td>每頁區塊標題</td><td><del>我負責的範圍</del> / <del>What I owned</del></td><td><ins>工作範圍</ins> / <ins>Scope</ins></td></tr>
+<tr><td>架構圖圖例</td><td><del>我負責的部分</del>・<del>別人負責</del>（<del>My part / Not mine</del>）</td><td><ins>主要模組</ins>・<ins>其他團隊</ins>（Core / Other teams）</td></tr>
+<tr><td>作品區導言</td><td>問題是什麼、<del>我負責哪一塊、</del>怎麼做、結果如何。</td><td>問題是什麼、怎麼做、結果如何。</td></tr>
+<tr><td>HypeLink 副標</td><td>3D 社群名片；<del>我負責</del> Telegram mini app 與加密貨幣付款</td><td>3D 社群名片，<ins>加上</ins> Telegram mini app 與加密貨幣付款</td></tr>
+<tr><td>Virsody 副標</td><td>…3D 展間：<del>我做</del>官網改版、方案系統與實景展間原型</td><td>…3D 展間：官網改版、方案系統與實景展間原型</td></tr>
+<tr><td>CADASU Pro 成果</td><td><del>從桌面 app、本機服務、雲端 API 到管理後台都由我參與開發</del></td><td>刪除此條</td></tr>
+<tr><td>CEG 問題段</td><td><del>我負責</del>住戶每天打開的那一支 App；後端還在開發時，前端就要先把所有流程做出來。</td><td>住戶每天打開的那一支 App，得在後端還在開發時就先把所有流程做出來。</td></tr>
+<tr><td>架構說明（CADASU Cloud、Ghost、CEG、Laushu、Virsody）</td><td><del>我負責的部分：…</del>／<del>我負責擴充套件的…</del>／<del>（不是我做的）</del>／<del>我建立的模組</del>／<del>我做首頁…</del></td><td>改成中性描述（列出模組本身，不標誰做的）</td></tr>
+<tr><td>Laushu 重點</td><td>12 個模組<del>由我建立</del></td><td>12 個模組<ins>從零建立</ins></td></tr>
+</table>
+
+<h2>改後截圖</h2>
+<p>Virsody：數字列整區拿掉，標題下直接接插圖，沒有空格</p><img src="after-virsody-zh.png" alt="Virsody 改後">
+<p>CADASU Pro：剩兩個數字，兩欄排列</p><img src="after-cadasu-pro-zh.png" alt="CADASU Pro 改後">
+<p>CEG 架構圖：新圖例</p><img src="after-ceg-arch-zh.png" alt="CEG 架構圖改後">
+
+<h2>保留、請你確認的</h2>
+<ul>
+<li>CADASU Pro「6,491 我的 commit」：數字有份量，但標籤還有「我的」。拿掉「我的」會變成看起來像整個專案的 commit 數，不準確，所以先保留原樣。</li>
+<li>Ghost「7 週從第一行程式到 1.0」與上流「10 週完成現行版本」：這是交付速度，不是湊數，先保留。</li>
+<li>CADASU Cloud、HypeLink 文內還有「這段是團隊／夥伴做的」這種說明，是在講別人的貢獻、避免把別人的成果算成自己的，所以保留。</li>
+</ul>
+</body></html>
