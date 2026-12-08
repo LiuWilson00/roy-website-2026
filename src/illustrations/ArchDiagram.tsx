@@ -7,8 +7,8 @@ import { Blueprint, Step, chamfer, cloud, type IllustrationProps } from './kit'
 import { edgePath, type ArchEdge, type ArchNode, type ArchSpec } from './arch'
 
 const T = {
-  mine: { zh: '我負責的部分', en: 'My part' },
-  other: { zh: '別人負責', en: 'Not mine' },
+  mine: { zh: '主要模組', en: 'Core' },
+  other: { zh: '其他團隊', en: 'Other teams' },
   flow: { zh: '資料流', en: 'Data flow' },
 }
 

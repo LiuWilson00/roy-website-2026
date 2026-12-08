@@ -53,15 +53,6 @@
       "en": "Test files (desktop + local service + cloud)"
      },
      "confirmed": true
-    },
-    {
-     "value": "8",
-     "numeric": 8,
-     "label": {
-      "zh": "介面語系",
-      "en": "UI languages"
-     },
-     "confirmed": true
     }
    ],
    "highlights": [
@@ -117,15 +108,6 @@
       "en": "Tools the AI assistant can call"
      },
      "confirmed": true
-    },
-    {
-     "value": "5",
-     "numeric": 5,
-     "label": {
-      "zh": "介面語系",
-      "en": "UI languages"
-     },
-     "confirmed": true
     }
    ],
    "highlights": [
@@ -172,15 +154,6 @@
     "Docker"
    ],
    "metrics": [
-    {
-     "value": "2",
-     "numeric": 2,
-     "label": {
-      "zh": "代產品：桌面 app → 平台＋擴充套件",
-      "en": "product generations: desktop app → platform + add-ons"
-     },
-     "confirmed": true
-    },
     {
      "value": "7",
      "numeric": 7,
@@ -256,15 +229,6 @@
       "en": "API routes wired to the real backend"
      },
      "confirmed": true
-    },
-    {
-     "value": "94%",
-     "numeric": 94,
-     "label": {
-      "zh": "住戶端 Web 的程式由我提交（287／304 commit）",
-      "en": "Of the resident web app's commits are mine (287 / 304)"
-     },
-     "confirmed": true
     }
    ],
    "highlights": [
@@ -330,7 +294,7 @@
      "numeric": 161,
      "label": {
       "zh": "自建後端的 API 路由",
-      "en": "API routes in my backend"
+      "en": "API routes in the custom-built backend"
      },
      "confirmed": true
     },
@@ -365,8 +329,8 @@
     "en": "HypeLink"
    },
    "tagline": {
-    "zh": "3D 社群名片；我負責 Telegram mini app 與加密貨幣付款",
-    "en": "A link-in-bio with a 3D space — I added the Telegram mini app and crypto checkout"
+    "zh": "3D 社群名片，加上 Telegram mini app 與加密貨幣付款",
+    "en": "A link-in-bio with a 3D space, extended with a Telegram mini app and crypto checkout"
    },
    "category": "web",
    "period": {
@@ -390,17 +354,7 @@
     "TypeORM",
     "MySQL"
    ],
-   "metrics": [
-    {
-     "value": "2",
-     "numeric": 2,
-     "label": {
-      "zh": "天做出 mini app 與 TON 串接",
-      "en": "Days to ship the mini app and TON integration"
-     },
-     "confirmed": true
-    }
-   ],
+   "metrics": [],
    "highlights": [
     {
      "zh": "Telegram mini app＋TON Connect 付款",
@@ -556,20 +510,11 @@
      "confirmed": true
     },
     {
-     "value": "93%",
-     "numeric": 93,
-     "label": {
-      "zh": "monorepo 主線的 commit 出自我（544／583）",
-      "en": "Of monorepo mainline commits are mine (544 / 583)"
-     },
-     "confirmed": true
-    },
-    {
      "value": "12",
      "numeric": 12,
      "label": {
-      "zh": "由我建立的後端模組",
-      "en": "Backend modules I created"
+      "zh": "從零建立的後端模組",
+      "en": "Backend modules built from scratch"
      },
      "confirmed": true
     }
@@ -856,8 +801,8 @@
     "en": "Virsody Virtual Exhibitions"
    },
    "tagline": {
-    "zh": "打開瀏覽器就能佈展的 3D 展間：我做官網改版、方案系統與實景展間原型",
-    "en": "In-browser 3D exhibitions: I rebuilt the site and plans and prototyped scanned showrooms"
+    "zh": "打開瀏覽器就能佈展的 3D 展間：官網改版、方案系統與實景展間原型",
+    "en": "In-browser 3D exhibitions: site rebuild, plan system and a scanned-showroom prototype"
    },
    "category": "platform",
    "period": {
@@ -883,35 +828,7 @@
     "Zustand",
     "Google Sheets API"
    ],
-   "metrics": [
-    {
-     "value": "5",
-     "numeric": 5,
-     "label": {
-      "zh": "個 repo 都有我的程式碼（前台、後端、策展後台、管理後台、實景展間）",
-      "en": "Repos with my code (site, backend, curator panel, admin, showroom)"
-     },
-     "confirmed": true
-    },
-    {
-     "value": "4",
-     "numeric": 4,
-     "label": {
-      "zh": "種 Matterport 載入方式逐一實作比較",
-      "en": "Matterport loading methods built and compared"
-     },
-     "confirmed": true
-    },
-    {
-     "value": "3",
-     "numeric": 3,
-     "label": {
-      "zh": "個語系由試算表同步（中／英／日）",
-      "en": "Locales synced from a spreadsheet (zh / en / ja)"
-     },
-     "confirmed": true
-    }
-   ],
+   "metrics": [],
    "highlights": [
     {
      "zh": "新版官網首頁與定價頁（已上線）",

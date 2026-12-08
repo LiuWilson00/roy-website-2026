@@ -62,13 +62,6 @@ export const cegCommunity: Project = {
       confirmed: true,
     },
     {
-      value: '94%',
-      numeric: 94,
-      label: { zh: '住戶端 Web 的程式由我提交（287／304 commit）', en: 'Of the resident web app\'s commits are mine (287 / 304)' },
-      source: `${FACTS}「我的角色」git shortlog CEG-web`,
-      confirmed: true,
-    },
-    {
       value: '',
       label: { zh: '上線社區數／住戶數', en: 'Live communities / residents' },
       source: `${FACTS}「規模數字」：待確認`,
@@ -77,8 +70,8 @@ export const cegCommunity: Project = {
   ],
   story: {
     problem: {
-      zh: '傳統社區靠紙本與櫃台：包裹到了不知道、管理費繳了沒對帳、公設要到櫃台登記、公告貼在電梯沒人看。全社區要做到無紙化與即時通知，省下物業的人力。我負責住戶每天打開的那一支 App；後端還在開發時，前端就要先把所有流程做出來。',
-      en: 'Traditional complexes run on paper and the front desk: residents miss parcels, fee payments are reconciled by hand, facilities are booked in person, and notices taped in the lift go unread. CEG Community goes paperless with real-time notifications to save staff time. I own the app residents open every day — and it had to be built while the backend was still being written.',
+      zh: '傳統社區靠紙本與櫃台：包裹到了不知道、管理費繳了沒對帳、公設要到櫃台登記、公告貼在電梯沒人看。全社區要做到無紙化與即時通知，省下物業的人力。住戶每天打開的那一支 App，得在後端還在開發時就先把所有流程做出來。',
+      en: 'Traditional complexes run on paper and the front desk: residents miss parcels, fee payments are reconciled by hand, facilities are booked in person, and notices taped in the lift go unread. CEG Community goes paperless with real-time notifications to save staff time. The app residents open every day had to be built while the backend was still being written.',
     },
     approach: [
       {
@@ -129,8 +122,8 @@ export const cegCommunity: Project = {
       },
     ],
     architecture: {
-      zh: '手機：Expo 殼（推播、相機、生物辨識、安全儲存）包著 WebView；WebView 裡是 Next.js 住戶端，中間一條 bridge（OPEN_URL、狀態列、推播 token、safe-area）。住戶端 → API adapter 層 →（路由表：mock／真後端）→ 後端 REST；對講機另走 WebSocket signaling＋WebRTC。後端與管理後台畫成灰色（不是我做的）。',
-      en: 'Phone: an Expo shell (push, camera, biometrics, secure storage) wrapping a WebView running the Next.js resident app, joined by a bridge (OPEN_URL, status bar, push token, safe areas). Resident app → API adapter layer → (routing table: mock / real) → backend REST; intercom uses WebSocket signaling + WebRTC. Draw the backend and admin console in grey (not my work).',
+      zh: '手機：Expo 殼（推播、相機、生物辨識、安全儲存）包著 WebView；WebView 裡是 Next.js 住戶端，中間一條 bridge（OPEN_URL、狀態列、推播 token、safe-area）。住戶端 → API adapter 層 →（路由表：mock／真後端）→ 後端 REST；對講機另走 WebSocket signaling＋WebRTC。',
+      en: 'Phone: an Expo shell (push, camera, biometrics, secure storage) wrapping a WebView running the Next.js resident app, joined by a bridge (OPEN_URL, status bar, push token, safe areas). Resident app → API adapter layer → (routing table: mock / real) → backend REST; intercom uses WebSocket signaling + WebRTC.',
     },
   },
   highlights: [

@@ -38,13 +38,6 @@ export const ghost: Project = {
   stack: ['Electron', 'React', 'TypeScript', 'Rust', 'MCP', 'Docker'],
   metrics: [
     {
-      value: '2',
-      numeric: 2,
-      label: { zh: '代產品：桌面 app → 平台＋擴充套件', en: 'product generations: desktop app → platform + add-ons' },
-      source: `${FACTS}「哪些 repo」ghost-desktop 與 Agar`,
-      confirmed: true,
-    },
-    {
       value: '7',
       numeric: 7,
       label: { zh: '週從第一行程式到 1.0 版（團隊）', en: 'weeks from first commit to 1.0 (team)' },
@@ -112,8 +105,8 @@ export const ghost: Project = {
       },
     ],
     architecture: {
-      zh: '桌面介面 → AI 工作迴圈 → 擴充套件（各自在沙盒裡）；帳號與模型走雲端服務。我負責擴充套件的原生 runtime 與開發工具。',
-      en: 'Desktop interface → AI agent loop → add-ons (each sandboxed); accounts and models go through a cloud service. My parts: the native add-on runtime and developer tooling.',
+      zh: '桌面介面 → AI 工作迴圈 → 擴充套件（各自在沙盒裡）；帳號與模型走雲端服務；擴充套件有自己的原生 runtime 與開發工具鏈。',
+      en: 'Desktop interface → AI agent loop → add-ons (each sandboxed); accounts and models go through a cloud service; add-ons get their own native runtime and developer toolchain.',
     },
   },
   highlights: [

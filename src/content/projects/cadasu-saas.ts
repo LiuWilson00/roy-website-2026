@@ -44,13 +44,6 @@ export const cadasuSaas: Project = {
       confirmed: true,
     },
     {
-      value: '5',
-      numeric: 5,
-      label: { zh: '介面語系', en: 'UI languages' },
-      source: `${FACTS}「規模數字」public/locales`,
-      confirmed: true,
-    },
-    {
       value: '',
       label: { zh: '付費公司數／圖面張數', en: 'Paying companies / drawings processed' },
       source: `${FACTS}「規模數字」：待確認`,
@@ -111,8 +104,8 @@ export const cadasuSaas: Project = {
       },
     ],
     architecture: {
-      zh: '瀏覽器 → 雲端 API → 背景工作（轉檔、AI 辨識、相似圖）→ 資料庫。我負責的部分：權限層、Email 進件與訂單模組。',
-      en: 'Browser → cloud API → background jobs (conversion, AI recognition, similar parts) → database. My parts: the permission layer, email intake and the orders module.',
+      zh: '瀏覽器 → 雲端 API → 背景工作（轉檔、AI 辨識、相似圖）→ 資料庫；權限層、Email 進件與訂單模組貫穿 API 與前端。',
+      en: 'Browser → cloud API → background jobs (conversion, AI recognition, similar parts) → database; the permission layer, email intake and orders module run through the API and front end.',
     },
   },
   highlights: [
