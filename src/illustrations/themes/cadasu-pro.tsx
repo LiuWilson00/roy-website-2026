@@ -8,8 +8,8 @@ const T = {
   zh: {
     root: 'D:\\工程資料',
     dirs: ['圖面', '報價單', '標準書'],
-    sidecar: 'sidecar（本機索引）',
-    sidecarSub: 'OCR／分類／向量',
+    sidecar: '本機索引',
+    sidecarSub: '檔案不上傳',
     cloud: 'cloud-api',
     cloudSub: 'LLM 代理・金鑰只在雲端',
     local: '檔案留在本機',
@@ -23,8 +23,8 @@ const T = {
   en: {
     root: 'D:\\engineering',
     dirs: ['drawings', 'quotes', 'standards'],
-    sidecar: 'sidecar (local index)',
-    sidecarSub: 'OCR / classify / embed',
+    sidecar: 'Local index',
+    sidecarSub: 'files stay local',
     cloud: 'cloud-api',
     cloudSub: 'LLM proxy · keys stay in the cloud',
     local: 'files stay local',

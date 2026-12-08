@@ -20,15 +20,17 @@ export const experience: ExperienceEntry[] = resumeJson.experience.map((e) => ({
   company: { zh: e.company, en: e.companyEn },
   title: { zh: e.title, en: e.titleEn },
   period: toPeriod(e.period),
+  summary: { zh: e.summary, en: e.summaryEn },
   responsibilities: zip(e.responsibilities, e.responsibilitiesEn),
   stack: e.techStack,
 }))
 
 export const skills: SkillGroup[] = resumeJson.skills.map((s) => ({
   id: s.id,
-  name: { zh: s.name, en: s.name },
+  name: { zh: s.name, en: s.nameEn },
   years: s.years,
   technologies: s.technologies,
+  rows: s.rows.map((row, i) => zip(row, s.rowsEn[i] ?? row)),
   highlights: zip(s.highlights, s.highlightsEn),
 }))
 
@@ -39,6 +41,25 @@ export const coreValues: CoreValue[] = resumeJson.coreValues.map((v) => ({
   subtitle: { zh: v.subtitle, en: v.subtitleEn },
   body: { zh: v.description, en: v.descriptionEn },
 }))
+
+const p = resumeJson.profile
+
+/** 首頁／履歷 PDF 的抬頭：名字、職稱、一句話簡介、學歷 */
+export const profile = {
+  name: { zh: p.name, en: p.nameEn },
+  nickname: p.nickname,
+  title: { zh: p.title, en: p.titleEn },
+  focus: { zh: p.focus, en: p.focusEn },
+  location: { zh: p.location, en: p.locationEn },
+  years: p.years,
+  tagline: { zh: p.tagline, en: p.taglineEn },
+  summary: { zh: p.summary, en: p.summaryEn },
+  education: p.education.map((e) => ({
+    school: { zh: e.school, en: e.schoolEn },
+    degree: { zh: e.degree, en: e.degreeEn },
+    period: { start: ym(e.period[0]), end: ym(e.period[1]) } as Period,
+  })),
+}
 
 const c = resumeJson.contact
 

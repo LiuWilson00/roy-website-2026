@@ -1,5 +1,5 @@
 /**
- * MW-9：Hero 的靜態 HTML（build 時由 vite.config.ts 的 heroStaticHtml plugin 寫進 index.html）。
+ * MW-9：Hero 的靜態 HTML（build 時由 vite.config.ts 的 heroStaticHtml plugin 寫進 voyage.html）。
  *
  * 手機上 LCP（Hero 副標）原本要等 JS 跑完才畫；先把首屏的 DOM 直接放在 HTML 裡，
  * React 掛上時用一模一樣的結構換掉，launch 的進場只描 HUD 框線、不重播文字（index.tsx 的 handoff）。
@@ -29,7 +29,7 @@ const esc = (s: string): string =>
 
 /**
  * launch 區 Dom 的 HTML（＝ index.tsx 的 JSX）。
- * boot：index.html 用的版本——
+ * boot：voyage.html 用的版本——
  *   - HUD 角框先藏著（React 接手後才描出來，免得「先出現、消失、再描」）
  *   - 文字區塊先藏著，等首屏字體載完才顯示（heroBootScript）。不然靜態字用後備字體畫、
  *     React 換上的新節點用網頁字體畫，面積變大，瀏覽器會把 React 那份當成新的 LCP。

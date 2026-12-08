@@ -30,37 +30,25 @@ export const ghost: Project = {
     en: 'Team member (feature contributor): extension runtime and developer tooling',
   },
   responsibilities: [
-    {
-      zh: '擴充套件（add-on）的原生執行檔 runtime：從架構決策紀錄起草到實作、簽章與平台檢查',
-      en: 'Native-binary runtime for add-ons: from drafting the architecture decision record to implementation, signing and platform checks',
-    },
-    {
-      zh: '套件開發者工具鏈：開發版連結模式、檢查、每平台打包與發版腳本、Rust SDK',
-      en: 'Add-on developer toolchain: dev link mode, checks, per-platform packaging and release scripts, a Rust SDK',
-    },
-    {
-      zh: '本機雲端替身與一鍵開發環境：雲端 worker、帳號、模型閘道都能在本機跑',
-      en: 'Local cloud stand-ins and a one-command dev environment: cloud workers, accounts and the model gateway all run locally',
-    },
-    {
-      zh: '第一代上的展場互動 app 與一個製造業客戶的 PoC 整條 demo',
-      en: 'On the first generation: an expo interactive app and an end-to-end PoC demo for a manufacturing client',
-    },
+    { zh: '讓擴充套件也能是原生程式：從架構決策到可運作的 runtime', en: 'Native-program add-ons: from the architecture decision to a working runtime' },
+    { zh: '套件開發者工具鏈：開發、檢查、打包到發版', en: 'Add-on developer toolchain: develop, check, package and release' },
+    { zh: '一鍵本機開發環境：不碰正式雲端也能跑完整服務', en: 'One-command local dev environment that runs the full stack without touching production' },
+    { zh: '第一代上的展場互動 app 與製造業客戶的 PoC demo', en: 'On the first generation: an expo interactive app and a PoC demo for a manufacturing client' },
   ],
-  stack: ['Electron', 'React', 'TypeScript', 'Rust', 'MCP', 'Docker', 'AWS'],
+  stack: ['Electron', 'React', 'TypeScript', 'Rust', 'MCP', 'Docker'],
   metrics: [
     {
-      value: '13',
-      numeric: 13,
-      label: { zh: '合併進產品的 PR', en: 'PRs merged into the product' },
-      source: `${FACTS}「我的角色」git log --author=royliu1992 --merges`,
+      value: '2',
+      numeric: 2,
+      label: { zh: '代產品：桌面 app → 平台＋擴充套件', en: 'product generations: desktop app → platform + add-ons' },
+      source: `${FACTS}「哪些 repo」ghost-desktop 與 Agar`,
       confirmed: true,
     },
     {
-      value: '+8,144',
-      numeric: 8144,
-      label: { zh: '我在平台 repo 新增的程式行數', en: 'Lines I added to the platform repo' },
-      source: `${FACTS}「規模數字」git log --shortstat 加總`,
+      value: '7',
+      numeric: 7,
+      label: { zh: '週從第一行程式到 1.0 版（團隊）', en: 'weeks from first commit to 1.0 (team)' },
+      source: `${FACTS}「規模數字」2026-10-09～11-29，package.json 1.0.70`,
       confirmed: true,
     },
     {
@@ -87,32 +75,32 @@ export const ghost: Project = {
       {
         title: { zh: '讓擴充套件也能是原生執行檔', en: 'Native binaries as first-class add-ons' },
         body: {
-          zh: '原本套件只能跑 Node。我起草並推到定案一份架構決策紀錄，讓套件也能是原生執行檔，並做出 runtime 試作：版本底線、macOS 隔離屬性檢查、Windows 簽章政策都納入，套件一樣是簽章壓縮包、在作業系統沙盒裡跑。',
-          en: 'Add-ons could only run on Node. I drafted and drove to acceptance an architecture decision record for add-ons shipped as native binaries, then prototyped the runtime — with minimum versions, macOS quarantine checks and a Windows code-signing policy — still as signed packages running inside the OS sandbox.',
+          zh: '原本套件只能跑 Node。我起草並推到定案一份架構決策，讓套件也能是原生程式，並做出可運作的 runtime；套件一樣經過簽章、在系統沙盒裡執行。',
+          en: 'Add-ons could only run on Node. I drafted and drove to acceptance an architecture decision for native-program add-ons and built a working runtime — still signed and sandboxed by the OS.',
         },
         mediaId: 'toolbox',
       },
       {
         title: { zh: '給套件開發者的工具鏈', en: 'A toolchain for add-on developers' },
         body: {
-          zh: '開發版連結模式與一鍵啟動、檢查原生執行檔、每平台打一顆壓縮包、發版腳本支援 Cargo；Rust SDK 的型別從共用契約產生，契約過期 CI 就擋。',
-          en: 'Dev link mode with one-command startup, native-binary checks, one package per platform, release scripts that understand Cargo; the Rust SDK\'s types are generated from shared contracts and CI fails when they drift.',
+          zh: '一鍵啟動開發版、自動檢查、每個平台各打一包、發版腳本與 Rust SDK，讓套件從開發到發版一條龍。',
+          en: 'One-command dev mode, automatic checks, per-platform packages, release scripts and a Rust SDK take an add-on from development to release.',
         },
         mediaId: 'settings-permissions',
       },
       {
         title: { zh: '整套雲端都能在本機跑', en: 'The whole cloud, running locally' },
         body: {
-          zh: '雲端 worker 改跑本機 docker 容器、帳號接本機資料庫、模型閘道可選來源，新人一個指令就有完整開發環境，不用碰正式雲端。',
-          en: 'Cloud workers run as local Docker containers, accounts use a local database, and the model gateway can switch sources — one command gives a new developer the full stack without touching production.',
+          zh: '雲端服務都能在本機的容器裡跑，新人一個指令就有完整開發環境，不用碰正式雲端。',
+          en: 'The cloud services all run in local containers, so one command gives a new developer the full stack without touching production.',
         },
         mediaId: 'panel-chat',
       },
     ],
     outcome: [
       {
-        zh: '原生執行檔套件的架構決策定案，runtime 試作、簽章與打包流程到位',
-        en: 'The native-binary add-on decision was accepted, with a working runtime prototype plus signing and packaging in place',
+        zh: '原生程式套件的架構決策定案，runtime、簽章與打包流程到位',
+        en: 'The native add-on decision was accepted, with the runtime, signing and packaging in place',
       },
       {
         zh: '套件從開發、檢查、打包到發版有一條完整的工具鏈',
@@ -124,12 +112,12 @@ export const ghost: Project = {
       },
     ],
     architecture: {
-      zh: '四格：桌面介面（Electron，拿不到模型金鑰）→ Agent 工作迴圈（背景工作、操作確認）→ 套件管理器（多個簽章套件，各自在 OS 沙盒裡，經 MCP stdio 接上）→ 雲端閘道（帳號、模型轉接、計量）。我負責的部分標亮：套件管理器裡的原生 runtime 與打包流程、本機版的雲端閘道與 worker。',
-      en: 'Four boxes: desktop interface (Electron, never sees model keys) → agent loop (background jobs, action approvals) → add-on manager (several signed add-ons, each in an OS sandbox, connected over MCP stdio) → cloud gateway (accounts, model routing, metering). Highlight my parts: the native runtime and packaging inside the add-on manager, and the local stand-ins for the gateway and workers.',
+      zh: '桌面介面 → AI 工作迴圈 → 擴充套件（各自在沙盒裡）；帳號與模型走雲端服務。我負責擴充套件的原生 runtime 與開發工具。',
+      en: 'Desktop interface → AI agent loop → add-ons (each sandboxed); accounts and models go through a cloud service. My parts: the native add-on runtime and developer tooling.',
     },
   },
   highlights: [
-    { zh: '原生執行檔擴充套件 runtime', en: 'Native-binary add-on runtime' },
+    { zh: '原生程式擴充套件 runtime', en: 'Native add-on runtime' },
     { zh: '套件開發、打包、發版工具鏈', en: 'Add-on dev, packaging and release toolchain' },
     { zh: '一鍵本機雲端開發環境', en: 'One-command local cloud dev environment' },
   ],

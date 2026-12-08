@@ -1,5 +1,5 @@
 /**
- * MW-9：index.html 裡的 Hero 靜態 HTML 必須跟 React 渲染出來的一模一樣，
+ * MW-9：voyage.html 裡的 Hero 靜態 HTML 必須跟 React 渲染出來的一模一樣，
  * 不然 React 接手那一刻版面會跳（CLS）或字會換掉（LCP 重算）。
  */
 import { createElement } from 'react'

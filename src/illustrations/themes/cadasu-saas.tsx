@@ -7,7 +7,7 @@ import { Blueprint, Flow, IsoBox, Label, Step, chamfer, cloud, type Illustration
 const T = {
   zh: {
     stages: ['轉檔', '偵測標註', '向量化'],
-    stageSub: ['PDF／DWG → 影像', 'YOLO', 'CLIP＋pgvector'],
+    stageSub: ['PDF／DWG → 影像', 'AI 讀尺寸', '相似圖'],
     sheet: '品檢表',
     cols: ['編號', '公稱尺寸', '公差'],
     tenants: ['公司 A', '公司 B', '公司 C'],
@@ -16,7 +16,7 @@ const T = {
   },
   en: {
     stages: ['Convert', 'Detect', 'Embed'],
-    stageSub: ['PDF / DWG → image', 'YOLO', 'CLIP + pgvector'],
+    stageSub: ['PDF / DWG → image', 'AI reads dims', 'similar parts'],
     sheet: 'Inspection sheet',
     cols: ['No.', 'Nominal', 'Tol.'],
     tenants: ['Tenant A', 'Tenant B', 'Tenant C'],

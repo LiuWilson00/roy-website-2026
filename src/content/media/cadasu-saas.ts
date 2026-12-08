@@ -133,5 +133,5 @@ export const cadasuSaasMedia: ProjectMedia = {
   ],
   needsIllustration: false,
   illustrationBrief:
-    '主題插圖「雲端上的工程圖管線」：畫面左側一張 A3 工程圖（法蘭正視圖＋剖面、圖框在右下），從圖紙往右上方的雲朵輪廓拉出三條虛線資料流，分別經過三個等角方塊節點：①「轉檔 PDF／DWG→影像」②「YOLO 偵測尺寸標註」③「CLIP 向量＋pgvector」。圖上的尺寸文字依序亮起小框，框旁長出編號球標（①②③…），球標再沿引線匯入右側一張品檢表線稿（表頭：編號／位置／公稱尺寸／公差）。雲朵下方畫三個並排的小租戶方塊（公司 A／B／C，各自一小疊圖紙），用細線接到同一朵雲，表示多租戶。右下角一個對話泡泡線稿，裡面是一行查詢與一個三列小表格，代表 AI 助手。重點互動：資料流虛線循環流動；尺寸框與球標依 data-step 逐一亮起；滑過租戶方塊時只有該租戶的圖紙發亮。架構圖另畫：瀏覽器（React＋Konva）→ Django（REST／WebSocket／SSE）→ Redis／SQS 佇列 → 影像處理服務（轉檔、YOLO、CLIP）→ 回呼 Django → PostgreSQL＋pgvector、S3；Django 另接 LLM（OpenAI／Gemini）做標註解讀與對話 agent。',
+    '主題插圖：工程圖上傳到雲端 → 轉檔、AI 讀尺寸、找相似圖 → 匯入品檢表；右下角是 AI 助手對話。只畫概念，不畫內部元件。',
 }

@@ -1,130 +1,238 @@
 {
+  "profile": {
+    "name": "劉為",
+    "nameEn": "Wei Liu",
+    "nickname": "Roy",
+    "title": "資深軟體工程師",
+    "titleEn": "Senior Software Engineer",
+    "focus": "全端・AI agent・雲端架構",
+    "focusEn": "Full-Stack · AI Agents · Cloud Architecture",
+    "location": "台北",
+    "locationEn": "Taipei, Taiwan",
+    "years": "7",
+    "tagline": "7 年經驗的全端軟體工程師，近年專注 AI agent 系統與雲端架構。",
+    "taglineEn": "Full-stack software engineer with 7 years of experience, now focused on AI agent systems and cloud architecture.",
+    "summary": "7 年經驗的全端軟體工程師，近年專注 AI agent 系統與雲端架構。目前在巴涼科技負責製造業 AI 產品的系統架構、AWS 基礎設施與 AI 輔助開發流程；過去做過遊戲前端、KYC Web SDK、跨平台 App，並帶過 5～8 人前端團隊。擅長把模糊需求從 0 做到上線。",
+    "summaryEn": "Full-stack software engineer with 7 years of experience, now focused on AI agent systems and cloud architecture. At Baliang Technology I own the system architecture, AWS infrastructure and AI-assisted development workflow for a manufacturing AI product. Previously built game front ends, a KYC web SDK and cross-platform apps, and led a 5–8 person frontend team. I take fuzzy requirements from zero to production.",
+    "education": [
+      {
+        "school": "私立中國文化大學",
+        "schoolEn": "Chinese Culture University",
+        "degree": "應用數學系（肄業）",
+        "degreeEn": "Applied Mathematics (coursework, no degree)",
+        "period": [
+          "2014/09",
+          "2018/06"
+        ]
+      }
+    ]
+  },
   "experience": [
     {
-      "id": "beardo",
-      "company": "熊熊幹大事",
-      "companyEn": "bear_dobigthings",
-      "title": "深度技術夥伴",
-      "titleEn": "Deep Tech Partner",
-      "period": ["long-term"],
-      "responsibilities": [
-        "接案產品的前後端開發（住戶 App、租屋與代管平台、記帳事務所平台、活動網站）",
-        "技術顧問與規格制定",
-        "系統維運與部署"
-      ],
-      "responsibilitiesEn": [
-        "Full-stack development of client products (resident app, rental platform, accounting-firm platform, campaign sites)",
-        "Technical consulting and specification",
-        "System operations and deployment"
-      ],
-      "techStack": ["Next.js", "React", "NestJS", "Spring Boot", "Expo", "AWS", "Docker"]
-    },
-    {
       "id": "cadasu",
-      "company": "CADASU",
-      "companyEn": "CADASU",
-      "title": "全端工程師",
-      "titleEn": "Full Stack Engineer",
-      "period": ["2026/02", "now"],
+      "company": "巴涼科技股份有限公司",
+      "companyEn": "Baliang Technology",
+      "title": "主任軟體工程師",
+      "titleEn": "Lead Software Engineer",
+      "period": [
+        "2026/01",
+        "now"
+      ],
+      "summary": "製造業 AI 軟體公司，負責主力產品的系統架構、雲端基礎設施與 AI 開發流程。",
+      "summaryEn": "Manufacturing AI software company. I own the flagship product's system architecture, cloud infrastructure and AI development workflow.",
       "responsibilities": [
-        "CADASU Pro 桌面版全端開發（Electron、本機 Python sidecar、FastAPI 雲端 API）",
-        "CADASU 雲端版：角色權限系統、Email 進件與訂單模組",
-        "Ghost 桌面 AI 代理：擴充套件原生 runtime 與開發者工具鏈",
-        "key-man：以 MCP 串接 AI 助理的 ERP 自動打單工具（Rust、Tauri）"
+        "設計桌面端 + 雲端混合架構（Electron + Python sidecar／FastAPI），第三方 AI 統一由雲端 proxy 轉送，並建立可切換 Claude、OpenAI 的多模型 agent 層",
+        "以 Terraform 建置 AWS 環境（ECS Fargate、RDS、Lambda、SQS），GitHub Actions 發版累計 400 多次；負責 prod 資料庫效能調校與維運",
+        "以 Rust + Tauri 開發 Windows 自動化工具，透過 MCP 讓 AI agent 操作傳統 ERP，已在多家製造業客戶上線",
+        "串接客戶 ERP 資料庫（SQL Server），並遠端進客戶電腦除錯",
+        "設計 AI agent 參與的開發流程（spec → 審查 → 實作 → QA → PR），並開發內部工具讓多個 agent 平行開發"
       ],
       "responsibilitiesEn": [
-        "Full-stack development of the CADASU Pro desktop app (Electron, local Python sidecar, FastAPI cloud API)",
-        "CADASU Cloud: role-based permissions, email intake and orders module",
-        "Ghost desktop AI agent: native add-on runtime and developer toolchain",
-        "key-man: MCP-based ERP data-entry tool for AI assistants (Rust, Tauri)"
+        "Designed a hybrid desktop + cloud architecture (Electron + Python sidecar / FastAPI); all third-party AI calls go through a cloud proxy, behind a multi-model agent layer that switches between Claude and OpenAI",
+        "Built the AWS environment with Terraform (ECS Fargate, RDS, Lambda, SQS); 400+ releases shipped via GitHub Actions; own production database tuning and operations",
+        "Built a Windows automation tool in Rust + Tauri that lets AI agents operate legacy ERPs over MCP, live at several manufacturing customers",
+        "Integrated customer ERP databases (SQL Server) and debug on-site systems remotely",
+        "Designed an agent-in-the-loop development workflow (spec → review → implement → QA → PR) and built internal tooling for running multiple agents in parallel"
       ],
-      "techStack": ["TypeScript", "React", "Electron", "Python", "FastAPI", "Django", "Rust", "AWS"]
+      "techStack": [
+        "Python",
+        "TypeScript",
+        "Rust",
+        "FastAPI",
+        "Django",
+        "Electron",
+        "Tauri",
+        "PostgreSQL",
+        "AWS",
+        "Terraform",
+        "Docker",
+        "MCP"
+      ]
     },
     {
       "id": "yuntong",
-      "company": "云桐科技",
-      "companyEn": "yt-game",
+      "company": "云桐科技有限公司",
+      "companyEn": "YT Game",
       "title": "資深前端工程師",
       "titleEn": "Senior Frontend Engineer",
-      "period": ["2023/11", "2026/01"],
-      "responsibilities": ["多款遊戲前端開發", "前端效能優化", "通信穩定性優化"],
-      "responsibilitiesEn": [
-        "Frontend development for multiple games",
-        "Frontend performance optimization",
-        "Communication stability optimization"
+      "period": [
+        "2024/11",
+        "2026/01"
       ],
-      "techStack": ["React", "Next.js", "Three.js", "P5.js", "GSAP"]
+      "summary": "線上遊戲平台，負責多款自製遊戲的前端開發與效能。",
+      "summaryEn": "Online gaming platform. Front-end development and performance for its in-house games.",
+      "responsibilities": [
+        "開發多款即時互動網頁遊戲，以 Canvas／WebGL（P5.js、Three.js、GSAP）實作渲染與動畫",
+        "優化前端渲染與載入效能，提升低階裝置的遊戲流暢度",
+        "改善遊戲即時連線的穩定性（斷線重連、訊息同步）"
+      ],
+      "responsibilitiesEn": [
+        "Built several real-time browser games, rendering and animating with Canvas / WebGL (P5.js, Three.js, GSAP)",
+        "Optimized rendering and load performance so games run smoothly on low-end devices",
+        "Hardened real-time connections (reconnects, message sync)"
+      ],
+      "techStack": [
+        "React",
+        "Next.js",
+        "TypeScript",
+        "RxJS",
+        "P5.js",
+        "Three.js",
+        "GSAP"
+      ]
+    },
+    {
+      "id": "beardo",
+      "company": "熊熊幹大事股份有限公司",
+      "companyEn": "bear_dobigthings",
+      "title": "全端工程師（長期技術夥伴）",
+      "titleEn": "Full-Stack Engineer (long-term tech partner)",
+      "period": [
+        "2024/01",
+        "now"
+      ],
+      "summary": "軟體服務公司，負責客戶專案的全端開發、技術顧問與維運。",
+      "summaryEn": "Software services company. Full-stack development, technical consulting and operations for client projects.",
+      "responsibilities": [
+        "從 0 到上線開發多個客戶產品，包括記帳平台 Laushu、3D 線上策展平台 Virsody、實境解謎設計平台 Hanaline",
+        "負責系統架構規劃、部署與上線後維運（AWS、Docker）"
+      ],
+      "responsibilitiesEn": [
+        "Took several client products from zero to launch, including the accounting platform Laushu, the 3D exhibition platform Virsody and the puzzle-game builder Hanaline",
+        "Own system architecture, deployment and post-launch operations (AWS, Docker)"
+      ],
+      "techStack": [
+        "Next.js",
+        "NestJS",
+        "React",
+        "Vue",
+        "Node.js",
+        "AWS",
+        "Docker"
+      ]
     },
     {
       "id": "aiboda",
       "company": "愛伯達股份有限公司",
-      "companyEn": "icybox",
+      "companyEn": "Aiboda (Icybox)",
       "title": "資深全端工程師",
-      "titleEn": "Senior Full Stack Engineer",
-      "period": ["2023/11", "2024/11"],
+      "titleEn": "Senior Full-Stack Engineer",
+      "period": [
+        "2023/11",
+        "2024/11"
+      ],
+      "summary": "德國冷鏈物流品牌 Icybox，負責系統架構與建立開發團隊。",
+      "summaryEn": "Icybox, a German cold-chain logistics brand. System architecture and building the development team.",
       "responsibilities": [
-        "建置開發團隊規範與 GitFlow、DevOps 流程",
-        "系統架構設計（雲端、軟體、外部服務整合）",
-        "舊有資料分析與轉換",
-        "LLM 整合應用開發",
-        "漸進式系統重構"
+        "從零建立團隊開發規範、GitFlow 與 CI/CD 流程",
+        "規劃雲端與系統架構，整合各項外部服務；以漸進式重構汰換舊系統",
+        "分析並轉換舊系統資料，完成資料遷移",
+        "導入 LLM 應用至既有產品"
       ],
       "responsibilitiesEn": [
-        "Established team standards, GitFlow & DevOps workflows",
-        "System architecture design (cloud, software, external service integration)",
-        "Legacy data analysis & migration",
-        "LLM integration & application development",
-        "Progressive system refactoring"
+        "Set up team conventions, GitFlow and CI/CD from scratch",
+        "Planned the cloud and system architecture, integrated external services, and replaced the legacy system through incremental refactoring",
+        "Analyzed and converted legacy data and completed the migration",
+        "Brought LLM features into the existing product"
       ],
-      "techStack": ["Node.js", "AWS", "Vue", "Laravel", "Python"]
+      "techStack": [
+        "Node.js",
+        "Vue",
+        "Laravel",
+        "Python",
+        "AWS"
+      ]
     },
     {
       "id": "authme",
-      "company": "數位身分股份有限公司",
+      "company": "數位身分股份有限公司（Authme）",
       "companyEn": "Authme",
       "title": "前端工程師",
       "titleEn": "Frontend Engineer",
-      "period": ["2022/12", "2023/10"],
+      "period": [
+        "2022/12",
+        "2023/10"
+      ],
+      "summary": "KYC 身分驗證解決方案，負責 Web SDK 與後台。",
+      "summaryEn": "KYC identity verification. Web SDK and admin console.",
       "responsibilities": [
-        "維護與開發 Web SDK（React、TypeScript、RxJS）",
-        "Angular 後台專案開發",
-        "WebGL、Web Worker 效能優化",
-        "WASM 引擎維護（C++）",
-        "前端 CI/CD 建置（Docker、GitHub Actions、GCP）"
+        "維護與開發身分驗證 Web SDK（React、TypeScript、RxJS），讓 SDK 能接入現代前端框架，並導入多家銀行",
+        "以 WebGL、Web Worker 優化影像辨識與運算效能；把 C++ WASM 引擎的維護帶進前端團隊",
+        "建置前端 CI/CD（Docker、GitHub Actions、GCP），改善產品發版流程",
+        "開發 Angular 後台管理系統"
       ],
       "responsibilitiesEn": [
-        "Web SDK maintenance & development (React, TypeScript, RxJS)",
-        "Angular admin panel development",
-        "WebGL & Web Worker performance optimization",
-        "WASM engine maintenance (C++)",
-        "Frontend CI/CD setup (Docker, GitHub Actions, GCP)"
+        "Maintained and extended the identity-verification web SDK (React, TypeScript, RxJS) so it plugs into modern front-end frameworks; adopted by several banks",
+        "Sped up image recognition with WebGL and Web Workers, and brought the C++ WASM engine under the front-end team's maintenance",
+        "Built front-end CI/CD (Docker, GitHub Actions, GCP) to streamline releases",
+        "Built the Angular admin console"
       ],
-      "techStack": ["React", "TypeScript", "Angular", "WebGL", "Docker", "GCP"]
+      "techStack": [
+        "React",
+        "Angular",
+        "TypeScript",
+        "RxJS",
+        "WebGL",
+        "WASM",
+        "C++",
+        "GCP"
+      ]
     },
     {
       "id": "poyue",
       "company": "博悅網路科技有限公司",
       "companyEn": "Poyue",
-      "title": "資深前端工程師 / 前端主管",
+      "title": "資深前端工程師／前端主管",
       "titleEn": "Senior Frontend Engineer / Team Lead",
-      "period": ["2020/05", "2022/12"],
+      "period": [
+        "2020/05",
+        "2022/12"
+      ],
+      "summary": "帶領 5～8 人前端團隊，負責跨平台產品。",
+      "summaryEn": "Led a 5–8 person frontend team building cross-platform products.",
       "responsibilities": [
-        "前端團隊管理（5-8人）",
-        "跨平台解決方案建置（React Native、Swift、Kotlin）",
-        "即時互動遊戲開發",
-        "客服聊天軟體開發（WebSocket）",
-        "電競賽事轉播系統（WebRTC）",
-        "Web3 應用與智能合約開發"
+        "建立前端開發架構（Vue、React），並建置跨平台方案（React Native、Swift、Kotlin）",
+        "規劃並開發即時互動遊戲、WebSocket 客服聊天系統、WebRTC 電競轉播系統",
+        "以 Python 分析產品商業數據；開發 Web3 應用與智能合約（Solidity）",
+        "協助後端開發（Laravel）"
       ],
       "responsibilitiesEn": [
-        "Frontend team management (5-8 members)",
-        "Cross-platform solutions (React Native, Swift, Kotlin)",
-        "Real-time interactive game development",
-        "Customer service chat application (WebSocket)",
-        "Esports live streaming system (WebRTC)",
-        "Web3 applications & smart contract development"
+        "Set up the front-end architecture (Vue, React) and the cross-platform stack (React Native, Swift, Kotlin)",
+        "Planned and built real-time games, a WebSocket support chat and a WebRTC esports streaming system",
+        "Analyzed product and business data with Python; built Web3 apps and Solidity smart contracts",
+        "Supported back-end development (Laravel)"
       ],
-      "techStack": ["React", "Vue", "React Native", "Swift", "Kotlin", "Laravel", "Solidity"]
+      "techStack": [
+        "React",
+        "Vue",
+        "React Native",
+        "Swift",
+        "Kotlin",
+        "WebSocket",
+        "WebRTC",
+        "Python",
+        "Solidity"
+      ]
     },
     {
       "id": "ypcloud",
@@ -132,14 +240,30 @@
       "companyEn": "YPCloud",
       "title": "工程師",
       "titleEn": "Engineer",
-      "period": ["2020/02", "2020/05"],
-      "responsibilities": ["Node.js 雲端系統 UI 開發", "WebRTC 視訊系統建置", "人臉辨識系統開發（ML）"],
-      "responsibilitiesEn": [
-        "Node.js cloud system UI development",
-        "WebRTC video conferencing system",
-        "Face recognition system development (ML)"
+      "period": [
+        "2020/02",
+        "2020/05"
       ],
-      "techStack": ["Node.js", "Express", "Vue", "WebRTC", "P5.js"]
+      "summary": "雲端系統開發，負責前端與即時影像功能。",
+      "summaryEn": "Cloud systems. Front end and real-time video features.",
+      "responsibilities": [
+        "以 Node.js（Express、Vue）開發雲端系統 UI",
+        "建置 WebRTC 視訊系統與視訊人臉辨識功能",
+        "以 P5.js 建置簡易動畫設計系統"
+      ],
+      "responsibilitiesEn": [
+        "Built cloud system UIs with Node.js (Express, Vue)",
+        "Built a WebRTC video system with in-call face recognition",
+        "Built a simple animation design tool with P5.js"
+      ],
+      "techStack": [
+        "Node.js",
+        "Express",
+        "Vue",
+        "WebRTC",
+        "WebSocket",
+        "P5.js"
+      ]
     },
     {
       "id": "huanji",
@@ -147,75 +271,294 @@
       "companyEn": "HGiga",
       "title": "工程師",
       "titleEn": "Engineer",
-      "period": ["2018/09", "2019/11"],
+      "period": [
+        "2018/09",
+        "2019/11"
+      ],
+      "summary": "政府機關資訊系統，負責差勤、薪資系統的維護與開發。",
+      "summaryEn": "Government information systems. Maintained and developed attendance and payroll systems.",
       "responsibilities": [
-        "HR 系統維護與開發（ASP.NET MVC）",
-        "資料庫維護（MS SQL）",
-        "系統版本更新與部署（IIS、Windows Server）",
-        "客戶專案進度協調"
+        "維護與開發差勤、薪資計算系統（ASP.NET MVC、MS SQL）",
+        "負責系統測試、版本更新與部署（IIS、Windows Server），以及資料移轉與分析",
+        "與客戶協調專案進度"
       ],
       "responsibilitiesEn": [
-        "HR system maintenance & development (ASP.NET MVC)",
-        "Database administration (MS SQL)",
-        "System deployment & updates (IIS, Windows Server)",
-        "Client project coordination"
+        "Maintained and developed attendance and payroll systems (ASP.NET MVC, MS SQL)",
+        "Handled testing, releases and deployment (IIS, Windows Server), plus data migration and analysis",
+        "Coordinated project schedules with the client"
       ],
-      "techStack": ["C#", "ASP.NET", "MS SQL", "IIS"]
+      "techStack": [
+        "C#",
+        "ASP.NET MVC",
+        "MS SQL",
+        "IIS"
+      ]
     }
   ],
   "skills": [
     {
       "id": "frontend",
-      "name": "Frontend",
-      "years": "7+",
-      "technologies": ["React", "Vue", "TypeScript", "Next.js", "Nuxt.js", "React Native", "Electron", "Angular", "Tailwind CSS"],
+      "name": "前端／客戶端",
+      "nameEn": "Frontend / Client",
+      "years": "6+",
+      "rows": [
+        [
+          "TypeScript",
+          "JavaScript"
+        ],
+        [
+          "React",
+          "Next.js",
+          "Vue",
+          "Angular",
+          "React Native",
+          "Electron",
+          "Tauri"
+        ],
+        [
+          "WebGL",
+          "Three.js",
+          "RxJS",
+          "Tailwind CSS"
+        ]
+      ],
+      "rowsEn": [
+        [
+          "TypeScript",
+          "JavaScript"
+        ],
+        [
+          "React",
+          "Next.js",
+          "Vue",
+          "Angular",
+          "React Native",
+          "Electron",
+          "Tauri"
+        ],
+        [
+          "WebGL",
+          "Three.js",
+          "RxJS",
+          "Tailwind CSS"
+        ]
+      ],
+      "technologies": [
+        "TypeScript",
+        "React",
+        "Vue",
+        "Next.js",
+        "React Native",
+        "Electron",
+        "Tauri",
+        "Angular",
+        "Tailwind CSS",
+        "Three.js"
+      ],
       "highlights": [
-        "完成/維護超過 20 個產品級應用",
-        "精通 React、Vue、Angular 等主流框架",
-        "具備 WASM 整合與效能優化經驗",
-        "跨平台開發經驗（React Native、Swift、Kotlin）"
+        "Web SDK、遊戲、跨平台 App、桌面端產品都做過",
+        "帶過 5～8 人前端團隊，建立前端架構與規範"
       ],
       "highlightsEn": [
-        "Delivered & maintained 20+ production applications",
-        "Proficient in React, Vue, Angular frameworks",
-        "WASM integration & performance optimization",
-        "Cross-platform development (React Native, Swift, Kotlin)"
+        "Shipped web SDKs, games, cross-platform apps and desktop products",
+        "Led a 5–8 person frontend team; set up its architecture and conventions"
       ]
     },
     {
       "id": "backend",
-      "name": "Backend",
+      "name": "後端／資料庫",
+      "nameEn": "Backend / Database",
       "years": "5+",
-      "technologies": ["Node.js", "NestJS", "Express", "Python", "FastAPI", "Django", "Spring Boot", "Laravel", "PostgreSQL", "MySQL", "MongoDB"],
+      "rows": [
+        [
+          "Python",
+          "TypeScript",
+          "Rust",
+          "C#",
+          "PHP"
+        ],
+        [
+          "FastAPI",
+          "Django",
+          "Celery",
+          "NestJS",
+          "Express",
+          "Laravel",
+          "ASP.NET MVC"
+        ],
+        [
+          "PostgreSQL",
+          "MySQL",
+          "MS SQL",
+          "SQLite",
+          "MongoDB"
+        ]
+      ],
+      "technologies": [
+        "Python",
+        "FastAPI",
+        "Django",
+        "Rust",
+        "NestJS",
+        "Express",
+        "Laravel",
+        "PostgreSQL",
+        "MySQL",
+        "MS SQL",
+        "MongoDB"
+      ],
       "highlights": [
-        "參與超過 10 個後端服務開發",
-        "AI agent 與 MCP 工具整合（桌面 AI 代理、ERP 自動打單）",
-        "本地 LLM 整合與 AI 應用開發",
-        "微服務架構設計與系統重構",
-        "資料庫查詢效能調校與優化"
+        "從 0 到上線做過多個客戶產品的後端與資料模型",
+        "prod 資料庫效能調校、資料遷移與 ERP 資料庫串接"
       ],
       "highlightsEn": [
-        "Contributed to 10+ backend services",
-        "AI agents and MCP tool integration (desktop AI agent, ERP data entry)",
-        "Local LLM integration & AI application development",
-        "Microservices architecture design & refactoring",
-        "Database query performance tuning & optimization"
+        "Built back ends and data models for several products, from zero to production",
+        "Production database tuning, data migrations and ERP database integration"
+      ],
+      "rowsEn": [
+        [
+          "Python",
+          "TypeScript",
+          "Rust",
+          "C#",
+          "PHP"
+        ],
+        [
+          "FastAPI",
+          "Django",
+          "Celery",
+          "NestJS",
+          "Express",
+          "Laravel",
+          "ASP.NET MVC"
+        ],
+        [
+          "PostgreSQL",
+          "MySQL",
+          "MS SQL",
+          "SQLite",
+          "MongoDB"
+        ]
       ]
     },
     {
       "id": "devops",
-      "name": "DevOps",
-      "years": "2+",
-      "technologies": ["Docker", "AWS", "GCP", "Terraform", "GitHub Actions", "nginx", "Linux"],
+      "name": "雲端／DevOps",
+      "nameEn": "Cloud / DevOps",
+      "years": "3+",
+      "rows": [
+        [
+          "AWS（ECS Fargate、RDS、Lambda、SQS、S3）",
+          "GCP"
+        ],
+        [
+          "Terraform",
+          "Docker",
+          "Docker Compose"
+        ],
+        [
+          "GitHub Actions"
+        ],
+        [
+          "Linux",
+          "nginx"
+        ]
+      ],
+      "rowsEn": [
+        [
+          "AWS (ECS Fargate, RDS, Lambda, SQS, S3)",
+          "GCP"
+        ],
+        [
+          "Terraform",
+          "Docker",
+          "Docker Compose"
+        ],
+        [
+          "GitHub Actions"
+        ],
+        [
+          "Linux",
+          "nginx"
+        ]
+      ],
+      "technologies": [
+        "Docker",
+        "AWS",
+        "GCP",
+        "Terraform",
+        "GitHub Actions",
+        "nginx",
+        "Linux"
+      ],
       "highlights": [
-        "從零建置企業級服務部署流程",
-        "熟悉 AWS、GCP 等主流雲端服務",
-        "獨立建制多個專案的 CI/CD Pipeline"
+        "以 Terraform 建置 AWS 環境，GitHub Actions 發版 400 多次",
+        "從零建立團隊的 GitFlow 與 CI/CD 流程"
       ],
       "highlightsEn": [
-        "Built enterprise-grade deployment from scratch",
-        "Proficient in AWS, GCP cloud services",
-        "Independently set up CI/CD pipelines for multiple projects"
+        "Built AWS environments with Terraform; 400+ releases via GitHub Actions",
+        "Set up team GitFlow and CI/CD from scratch"
+      ]
+    },
+    {
+      "id": "ai",
+      "name": "AI 應用開發",
+      "nameEn": "AI Engineering",
+      "years": "2+",
+      "rows": [
+        [
+          "Claude Agent SDK",
+          "MCP",
+          "多模型 agent 架構"
+        ],
+        [
+          "Anthropic、OpenAI、Gemini、Mistral API",
+          "OCR 與文件解析"
+        ],
+        [
+          "Claude Code、Codex 流程設計與團隊導入"
+        ],
+        [
+          "Python",
+          "機器學習基礎（PyTorch、TensorFlow）"
+        ]
+      ],
+      "rowsEn": [
+        [
+          "Claude Agent SDK",
+          "MCP",
+          "Multi-model agent architecture"
+        ],
+        [
+          "Anthropic, OpenAI, Gemini, Mistral APIs",
+          "OCR & document parsing"
+        ],
+        [
+          "Claude Code / Codex workflow design and team adoption"
+        ],
+        [
+          "Python",
+          "ML fundamentals (PyTorch, TensorFlow)"
+        ]
+      ],
+      "technologies": [
+        "Claude Agent SDK",
+        "MCP",
+        "Anthropic API",
+        "OpenAI API",
+        "Gemini API",
+        "Claude Code",
+        "Codex",
+        "OCR",
+        "PyTorch"
+      ],
+      "highlights": [
+        "多模型 agent 層、MCP 讓 AI agent 操作傳統 ERP",
+        "把 AI agent 系統化導入開發流程（spec → 審查 → 實作 → QA → PR）"
+      ],
+      "highlightsEn": [
+        "Multi-model agent layer; MCP tools that let agents operate legacy ERPs",
+        "Made AI agents a systematic part of the dev workflow (spec → review → implement → QA → PR)"
       ]
     }
   ],
@@ -226,7 +569,11 @@
       "nameEn": "CADASU Pro",
       "description": "製造業的本機檔案 AI 助理：本機索引、語意找圖、報價與品檢表",
       "descriptionEn": "Local-first AI assistant for manufacturers: local index, semantic drawing search, quotes and inspection sheets",
-      "tags": ["Electron", "Python", "FastAPI"],
+      "tags": [
+        "Electron",
+        "Python",
+        "FastAPI"
+      ],
       "type": "desktop",
       "thumbnail": "/media/projects/cadasu-pro/01-chat-drawing.webp"
     },
@@ -236,7 +583,11 @@
       "nameEn": "CEG Community Resident App",
       "description": "社區公告、包裹、繳費、預約與雲端對講的住戶 App（Web＋Expo 殼）",
       "descriptionEn": "Resident app for announcements, parcels, fees, bookings and a cloud intercom (web + Expo shell)",
-      "tags": ["Next.js", "Expo", "WebRTC"],
+      "tags": [
+        "Next.js",
+        "Expo",
+        "WebRTC"
+      ],
       "type": "mobile",
       "thumbnail": "/media/projects/ceg-community/01-home.webp"
     },
@@ -246,7 +597,11 @@
       "nameEn": "UpperClass Rental Platform",
       "description": "找房、下訂、電子簽約、帳務與報修的租屋平台；前端＋自建 Spring Boot 後端",
       "descriptionEn": "Rental platform for booking, e-contracts, billing and repairs; frontend plus a self-built Spring Boot backend",
-      "tags": ["Next.js", "Spring Boot", "PostgreSQL"],
+      "tags": [
+        "Next.js",
+        "Spring Boot",
+        "PostgreSQL"
+      ],
       "type": "web",
       "thumbnail": "/media/projects/shangliu/01-home.webp"
     },
@@ -256,7 +611,11 @@
       "nameEn": "Laushu",
       "description": "事務所、公司客戶、工作者共用的雲端作業平台；主導 Vue → React monorepo 遷移與設計系統重建，並建立 12 個後端模組",
       "descriptionEn": "Cloud workspace for accounting firms, clients and workers; led the Vue → React monorepo migration and design-system rebuild, and built 12 backend modules",
-      "tags": ["React", "NestJS", "shadcn/ui"],
+      "tags": [
+        "React",
+        "NestJS",
+        "shadcn/ui"
+      ],
       "type": "web",
       "thumbnail": "/media/projects/laushu/11-companies.webp",
       "link": "https://laushu.app/"
@@ -267,7 +626,11 @@
       "nameEn": "Virsody",
       "description": "瀏覽器裡的 3D 展間平台；負責官網首頁與定價改版、方案資料模型、試算表翻譯流程，以及 Matterport 實景展間原型",
       "descriptionEn": "In-browser 3D exhibition platform; rebuilt the home and pricing pages, plan data model and spreadsheet-driven translations, and prototyped Matterport showrooms",
-      "tags": ["Nuxt", "NestJS", "Matterport SDK"],
+      "tags": [
+        "Nuxt",
+        "NestJS",
+        "Matterport SDK"
+      ],
       "type": "web",
       "thumbnail": "/media/projects/virsody/21-site-solutions.webp",
       "link": "https://virsody.io/"
@@ -278,7 +641,9 @@
       "nameEn": "MangaChat",
       "description": "AI 文字轉漫畫的社群式視覺日記教育平台",
       "descriptionEn": "AI-powered text-to-comic social visual diary platform for education",
-      "tags": ["Vue 3"],
+      "tags": [
+        "Vue 3"
+      ],
       "type": "web",
       "thumbnail": "/media/projects/mangachat/01-landing.webp",
       "link": "https://game.mangachat.co/GZFPPgZ4IN0FPZI0ZoU76"
@@ -289,7 +654,10 @@
       "nameEn": "Hanaline",
       "description": "讓用戶快速建立實境冒險解謎流程的設計平台",
       "descriptionEn": "Platform for creating real-world adventure puzzle experiences",
-      "tags": ["Next.js", "NestJS"],
+      "tags": [
+        "Next.js",
+        "NestJS"
+      ],
       "type": "web",
       "thumbnail": "/media/projects/hanaline/13-node-graph.webp",
       "link": "https://hanaline.net/creator/login"
@@ -300,7 +668,9 @@
       "nameEn": "Better 2025",
       "description": "饒舌歌手 Gummy B 專輯線上試聽活動網站",
       "descriptionEn": "Online album listening party website for rapper Gummy B",
-      "tags": ["React"],
+      "tags": [
+        "React"
+      ],
       "type": "web",
       "thumbnail": "/media/projects/better2025/01-login.webp",
       "link": "https://better2025.nightonlyltd.com/"
@@ -311,7 +681,10 @@
       "nameEn": "Tian-Wei",
       "description": "田尾鄉觀光與園藝文化推廣網站",
       "descriptionEn": "Tourism & horticultural culture promotion website for Tianwei Township",
-      "tags": ["Next.js", "NestJS"],
+      "tags": [
+        "Next.js",
+        "NestJS"
+      ],
       "type": "web",
       "link": "https://tian-wei.tw/"
     },
@@ -321,7 +694,11 @@
       "nameEn": "Authme SDK",
       "description": "KYC 身份驗證解決方案，支援人臉辨識與證件驗證",
       "descriptionEn": "KYC identity verification solution with face recognition & document verification",
-      "tags": ["Angular", "RxJS", "WASM"],
+      "tags": [
+        "Angular",
+        "RxJS",
+        "WASM"
+      ],
       "type": "web",
       "thumbnail": "/media/projects/authme/01-landing.webp",
       "link": "https://authme.com/"
@@ -332,7 +709,13 @@
       "nameEn": "YTG Game",
       "description": "包含多種自製遊戲的線上遊戲平台",
       "descriptionEn": "Online gaming platform featuring multiple custom-built games",
-      "tags": ["Next.js", "React", "RxJS", "P5.js", "Three.js"],
+      "tags": [
+        "Next.js",
+        "React",
+        "RxJS",
+        "P5.js",
+        "Three.js"
+      ],
       "type": "web"
     },
     {
@@ -341,7 +724,11 @@
       "nameEn": "Customs Form Generation System",
       "description": "進出口表單自動轉換系統，透過 NLP 模型將自然語言轉換至指定類別，自動產製不同格式的海關表單",
       "descriptionEn": "Automated import/export form conversion system using NLP models to transform natural language into specified categories and generate various customs form formats",
-      "tags": ["Electron", "NLP", "TypeScript"],
+      "tags": [
+        "Electron",
+        "NLP",
+        "TypeScript"
+      ],
       "type": "desktop"
     },
     {
@@ -350,7 +737,12 @@
       "nameEn": "Icybox Official Website",
       "description": "德國電腦週邊品牌的多語系官網與產品管理後台（2023–2024）",
       "descriptionEn": "Multilingual brand site and product CMS for a German PC-accessories brand (2023–2024)",
-      "tags": ["Laravel", "Vue", "React", "DevOps"],
+      "tags": [
+        "Laravel",
+        "Vue",
+        "React",
+        "DevOps"
+      ],
       "type": "web"
     },
     {
@@ -359,7 +751,11 @@
       "nameEn": "Reflex",
       "description": "運動數據分析與分享平台",
       "descriptionEn": "Sports data analytics & sharing platform",
-      "tags": ["React Native", "React", "Node.js"],
+      "tags": [
+        "React Native",
+        "React",
+        "Node.js"
+      ],
       "type": "mobile+web"
     },
     {
@@ -368,7 +764,11 @@
       "nameEn": "Chat Room",
       "description": "跨平台即時通訊軟體",
       "descriptionEn": "Cross-platform real-time messaging application",
-      "tags": ["WebSocket", "React", "React Native"],
+      "tags": [
+        "WebSocket",
+        "React",
+        "React Native"
+      ],
       "type": "mobile+web"
     },
     {
@@ -377,7 +777,11 @@
       "nameEn": "Backstage",
       "description": "泛用型跨平台系統管理後台",
       "descriptionEn": "Universal cross-platform admin management system",
-      "tags": ["Vue", "Node.js", "MySQL"],
+      "tags": [
+        "Vue",
+        "Node.js",
+        "MySQL"
+      ],
       "type": "web"
     },
     {
@@ -386,7 +790,11 @@
       "nameEn": "MOI Attendance System",
       "description": "差勤、薪資計算、總務系統",
       "descriptionEn": "Attendance, payroll & general affairs management system",
-      "tags": ["ASP.NET", "MS SQL", "C#"],
+      "tags": [
+        "ASP.NET",
+        "MS SQL",
+        "C#"
+      ],
       "type": "web"
     },
     {
@@ -395,7 +803,11 @@
       "nameEn": "Crypto Exchange",
       "description": "一般交易與合約交易平台",
       "descriptionEn": "Spot & futures cryptocurrency trading platform",
-      "tags": ["React", "Node.js", "WebSocket"],
+      "tags": [
+        "React",
+        "Node.js",
+        "WebSocket"
+      ],
       "type": "mobile+web"
     },
     {
@@ -404,7 +816,11 @@
       "nameEn": "Game Center",
       "description": "多款即時互動遊戲綜合站台",
       "descriptionEn": "Multi-game platform with real-time interactive games",
-      "tags": ["React", "Canvas", "WebSocket"],
+      "tags": [
+        "React",
+        "Canvas",
+        "WebSocket"
+      ],
       "type": "mobile"
     }
   ],

@@ -6,7 +6,7 @@
 import { existsSync, statSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { ALL_RESIDENTS, PARTS, RESIDENTS } from '../../life/catalog'
+import { PARTS, RESIDENTS } from '../../life/catalog'
 import { LIFE_MANIFEST } from './manifest'
 
 const PUBLIC = join(__dirname, '../../../public')
@@ -15,8 +15,7 @@ const parts = LIFE_MANIFEST.parts as Record<string, { slot: string; id: string; 
 
 describe('life 資產清單', () => {
   it('每個有模型的居民都在 manifest 裡：pack、clip 名稱、三角面上限', () => {
-    // 資產清單照全部居民（天體暫時沒排上場的在地居民，模型還在 pack 裡）
-    const withModel = ALL_RESIDENTS.filter((r) => r.model)
+    const withModel = RESIDENTS.filter((r) => r.model)
     expect(Object.keys(nodes).sort()).toEqual(withModel.map((r) => r.model!.node).sort())
     for (const r of withModel) {
       const m = nodes[r.model!.node]

@@ -4,19 +4,24 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <style>html{background:#04050a}</style>
-    <title>Roy Liu — Full-Stack Engineer | ROY.DEV</title>
-    <meta name="description" content="Roy Liu, full-stack engineer in Taipei. Eight years building manufacturing AI desktop tools, cloud SaaS, mobile apps and rental platforms — case studies, experience and contact." />
-    <meta name="theme-color" content="#04050a" />
-    <meta name="color-scheme" content="dark" />
+    <title>Roy Liu — Senior Software Engineer (Full-Stack · AI Agents · Cloud) | ROY.DEV</title>
+    <meta name="description" content="Roy Liu, senior software engineer in Taipei. Seven years of full-stack work, now focused on AI agent systems and cloud architecture — experience, skills, work and contact." />
+    <meta name="theme-color" content="#0b0f19" />
+    <meta name="color-scheme" content="dark light" />
     <meta name="author" content="Roy Liu" />
     <link rel="canonical" href="https://roy-dev.com/" />
+    <!-- 舊網址的深連結（#works/<slug>、#trail …）屬於 3D 航行版：直接轉過去，不閃首頁 -->
+    <script>
+      (function () {
+        var h = location.hash
+        if (/^#(works(\/.*)?|launch|origin|trail|constellation|belt|signal)$/.test(h)) location.replace('/voyage.html' + h)
+      })()
+    </script>
 
-    <!-- Open Graph（圖片要絕對網址，分享卡片才抓得到） -->
     <meta property="og:site_name" content="ROY.DEV" />
-    <meta property="og:title" content="Roy Liu — Full-Stack Engineer" />
-    <meta property="og:description" content="A deep-space voyage through eight years of full-stack work: AI desktop tools, cloud SaaS, apps and platforms." />
-    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Roy Liu — Senior Software Engineer" />
+    <meta property="og:description" content="Full-stack engineer with 7 years of experience, now focused on AI agent systems and cloud architecture." />
+    <meta property="og:type" content="profile" />
     <meta property="og:url" content="https://roy-dev.com/" />
     <meta property="og:locale" content="en_US" />
     <meta property="og:locale:alternate" content="zh_TW" />
@@ -24,12 +29,9 @@
     <meta property="og:image:type" content="image/webp" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="ROY LIU — full-stack engineer. A probe named IRIS hovers over a launch pad beside a blue-gold home planet." />
-
-    <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Roy Liu — Full-Stack Engineer" />
-    <meta name="twitter:description" content="A deep-space voyage through eight years of full-stack work: AI desktop tools, cloud SaaS, apps and platforms." />
+    <meta name="twitter:title" content="Roy Liu — Senior Software Engineer" />
+    <meta name="twitter:description" content="Full-stack engineer with 7 years of experience, now focused on AI agent systems and cloud architecture." />
     <meta name="twitter:image" content="https://roy-dev.com/meta-preview.webp" />
 
     <script type="application/ld+json">
@@ -38,7 +40,7 @@
         "@type": "Person",
         "name": "Roy Liu",
         "alternateName": "劉為",
-        "jobTitle": "Full-Stack Engineer",
+        "jobTitle": "Senior Software Engineer",
         "url": "https://roy-dev.com/",
         "email": "mailto:liuwei811007@gmail.com",
         "address": { "@type": "PostalAddress", "addressLocality": "Taipei", "addressCountry": "TW" },
@@ -48,23 +50,16 @@
   </head>
   <body>
     <noscript>
-      <div style="max-width: 40rem; margin: 4rem auto; padding: 0 1.5rem; color: #e8eef7; font-family: system-ui, sans-serif; line-height: 1.6">
-        <h1>Roy Liu — Full-Stack Engineer</h1>
-        <p>This site is an interactive voyage and needs JavaScript. 這個網站需要 JavaScript 才能顯示完整內容。</p>
+      <div style="max-width: 40rem; margin: 4rem auto; padding: 0 1.5rem; font-family: system-ui, sans-serif; line-height: 1.6">
+        <h1>Roy Liu（劉為）— Senior Software Engineer</h1>
+        <p>Full-stack engineer with 7 years of experience, now focused on AI agent systems and cloud architecture.</p>
         <p>
-          <a style="color: #3de8ff" href="/resume/resume-en.pdf">Résumé (PDF)</a> · <a style="color: #3de8ff" href="/resume/resume-zh.pdf">中文履歷 (PDF)</a> ·
-          <a style="color: #3de8ff" href="mailto:liuwei811007@gmail.com">liuwei811007@gmail.com</a> · <a style="color: #3de8ff" href="https://github.com/LiuWilson00">GitHub</a>
+          <a href="/resume/resume-en.pdf">Résumé (PDF)</a> · <a href="/resume/resume-zh.pdf">中文履歷 (PDF)</a> ·
+          <a href="mailto:liuwei811007@gmail.com">liuwei811007@gmail.com</a> · <a href="https://github.com/LiuWilson00">GitHub</a>
         </p>
       </div>
     </noscript>
-    <!-- 開機畫面：inline script 沒跑時的後備（正常會被 Hero 靜態 HTML 換掉；React 掛上後整塊換掉） -->
-    <div id="root">
-      <p style="position: fixed; left: clamp(24px, 6vw, 96px); bottom: 24px; margin: 0; font: 12px/1.4 ui-monospace, Menlo, monospace; letter-spacing: 0.12em; color: #9aa6bc">
-        ROY.DEV <span style="color: #3de8ff">//</span> PREPARING VOYAGE…
-      </p>
-    </div>
-    <!-- MW-9：build 時換成 Hero 的靜態 HTML（vite.config.ts heroStaticHtml；依 localStorage 選中／英） -->
-    <!--hero-static-->
-    <script type="module" src="/src/main.tsx"></script>
+    <div id="root"></div>
+    <script type="module" src="/src/home/main.tsx"></script>
   </body>
 </html>

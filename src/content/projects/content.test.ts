@@ -8,12 +8,9 @@ import { PLANETS } from '../index'
 import * as lite from '../catalog'
 import { featuredProjects, media, projects } from '../full'
 import { planetsOf, summarize } from '../summary'
-import { ghost } from './ghost'
-import { HIDDEN_PROJECT_SLUGS } from './index'
 
 const allText = JSON.stringify({ projects, site, experience, skills, coreValues })
-// ghost 暫時隱藏（不在 projects 裡），直接讀檔，規則照樣守住
-const ghostText = JSON.stringify(ghost)
+const ghostText = JSON.stringify(projects.find((p) => p.slug === 'ghost'))
 
 describe('content (MW-5)', () => {
   it('passes schema validation without errors', () => {
@@ -21,19 +18,10 @@ describe('content (MW-5)', () => {
     expect(errors).toEqual([])
   })
 
-  it('has five featured projects (cadasu-pro／cadasu-saas／ghost 暫時隱藏), each with a distinct body and a case study', () => {
-    expect(featuredProjects).toHaveLength(5)
-    expect(new Set(featuredProjects.map((p) => p.body)).size).toBe(5)
+  it('has eight featured projects, each with a distinct body and a case study', () => {
+    expect(featuredProjects).toHaveLength(8)
+    expect(new Set(featuredProjects.map((p) => p.body)).size).toBe(8)
     for (const p of featuredProjects) expect(p.story?.approach.length).toBeGreaterThanOrEqual(2)
-  })
-
-  it('does not ship hidden projects (content, media, planets)', () => {
-    for (const slug of HIDDEN_PROJECT_SLUGS) {
-      expect(projects.map((p) => p.slug)).not.toContain(slug)
-      expect(media.map((m) => m.slug)).not.toContain(slug)
-      expect(PLANETS.map((p) => p.slug)).not.toContain(slug)
-      expect(lite.projects.map((p) => p.slug)).not.toContain(slug)
-    }
   })
 
   it('links every experienceId to resume.json', () => {

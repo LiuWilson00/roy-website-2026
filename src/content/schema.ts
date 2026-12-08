@@ -223,6 +223,8 @@ export interface ExperienceEntry {
   title: Localized
   /** 'long-term' 表示長期合作 */
   period: Period | 'long-term'
+  /** 公司一句話介紹＋我負責的範圍 */
+  summary: Localized
   responsibilities: Localized[]
   stack: string[]
 }
@@ -231,7 +233,10 @@ export interface SkillGroup {
   id: string
   name: Localized
   years: string
+  /** 星座用的短技術名 */
   technologies: string[]
+  /** 履歷／首頁顯示用：一列一組（定稿的「｜」分段） */
+  rows: Localized[][]
   highlights: Localized[]
 }
 

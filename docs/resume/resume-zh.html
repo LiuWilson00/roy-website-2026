@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>劉為 - Software Engineer</title>
+<meta name="author" content="Wei Liu">
+<style>
+  @page { size: A4; margin: 14mm 15mm 14mm; }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body {
+    margin: 0;
+    color: #1a1d24;
+    font-family: -apple-system, "Helvetica Neue", Helvetica, Arial, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+    font-size: 9.6pt;
+    line-height: 1.55;
+  }
+  a { color: inherit; text-decoration: none; }
+  h1, h2, h3, p, ul { margin: 0; }
+  header { padding-bottom: 8pt; border-bottom: 1.2pt solid #1a1d24; }
+  h1 { font-size: 20pt; line-height: 1.2; font-weight: 700; letter-spacing: 0.04em; }
+  h1 .alt { font-size: 11pt; font-weight: 500; color: #5b6272; letter-spacing: 0; }
+  .headline { margin-top: 2pt; font-size: 11pt; font-weight: 600; }
+  .headline .focus { color: #0b5f86; font-weight: 500; }
+  .contacts { margin-top: 4pt; color: #3d4350; font-size: 8.8pt; }
+  .dot { color: #9aa0ab; }
+  .contacts a { white-space: nowrap; }
+  section { margin-top: 10pt; }
+  h2 {
+    font-size: 10.5pt; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+    color: #0b5f86; padding-bottom: 2pt; margin-bottom: 5pt; border-bottom: 0.6pt solid #c9ced8;
+  }
+  .job { margin-top: 7pt; break-inside: avoid; }
+  .job:first-of-type { margin-top: 0; }
+  .job-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10pt; }
+  h3 { font-size: 10.2pt; font-weight: 700; }
+  h3 .sep { color: #9aa0ab; font-weight: 400; }
+  h3 .role { font-weight: 600; }
+  .period { flex: none; color: #4b5160; font-size: 9pt; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .job-summary { color: #4b5160; margin-top: 1pt; }
+  ul { padding-left: 13pt; margin-top: 2pt; }
+  li { margin-top: 1.2pt; }
+  .tech { margin-top: 2pt; color: #4b5160; font-size: 8.8pt; }
+  .tech strong { color: #1a1d24; font-weight: 600; }
+  .plain { list-style: none; padding-left: 0; }
+  .plain li { margin-top: 2.5pt; }
+</style>
+</head>
+<body>
+  <header>
+    <h1>劉為 <span class="alt">Wei Liu (Roy)</span></h1>
+    <p class="headline">資深軟體工程師（Senior Software Engineer）<span class="dot"> · </span><span class="focus">全端・AI agent・雲端架構</span></p>
+    <p class="contacts"><a href="mailto:liuwei811007@gmail.com">liuwei811007@gmail.com</a><span class="dot"> · </span><a href="https://roy-dev.com">roy-dev.com</a><span class="dot"> · </span><a href="https://github.com/LiuWilson00">github.com/LiuWilson00</a><span class="dot"> · </span><a href="https://www.linkedin.com/in/wei-liu-86666b1b3/">linkedin.com/in/wei-liu-86666b1b3</a><span class="dot"> · </span><a href="https://www.cake.me/me/wei-liu-1a9f76">cake.me/me/wei-liu-1a9f76</a><span class="dot"> · </span>台北</p>
+  </header>
+
+  <section>
+    <h2>簡介</h2>
+    <p>7 年經驗的全端軟體工程師，近年專注 AI agent 系統與雲端架構。目前在巴涼科技負責製造業 AI 產品的系統架構、AWS 基礎設施與 AI 輔助開發流程；過去做過遊戲前端、KYC Web SDK、跨平台 App，並帶過 5～8 人前端團隊。擅長把模糊需求從 0 做到上線。</p>
+  </section>
+
+  <section>
+    <h2>工作經歷</h2>
+    
+      <article class="job">
+        <div class="job-head">
+          <h3>巴涼科技股份有限公司<span class="sep">｜</span><span class="role">主任軟體工程師</span></h3>
+          <span class="period">2026/01 – 至今</span>
+        </div>
+        <p class="job-summary">製造業 AI 軟體公司，負責主力產品的系統架構、雲端基礎設施與 AI 開發流程。</p>
+        <ul><li>設計桌面端 + 雲端混合架構（Electron + Python sidecar／FastAPI），第三方 AI 統一由雲端 proxy 轉送，並建立可切換 Claude、OpenAI 的多模型 agent 層</li><li>以 Terraform 建置 AWS 環境（ECS Fargate、RDS、Lambda、SQS），GitHub Actions 發版累計 400 多次；負責 prod 資料庫效能調校與維運</li><li>以 Rust + Tauri 開發 Windows 自動化工具，透過 MCP 讓 AI agent 操作傳統 ERP，已在多家製造業客戶上線</li><li>串接客戶 ERP 資料庫（SQL Server），並遠端進客戶電腦除錯</li><li>設計 AI agent 參與的開發流程（spec → 審查 → 實作 → QA → PR），並開發內部工具讓多個 agent 平行開發</li></ul>
+        <p class="tech"><strong>技術：</strong>Python、TypeScript、Rust、FastAPI、Django、Electron、Tauri、PostgreSQL、AWS、Terraform、Docker、MCP</p>
+      </article>
+      <article class="job">
+        <div class="job-head">
+          <h3>云桐科技有限公司<span class="sep">｜</span><span class="role">資深前端工程師</span></h3>
+          <span class="period">2024/11 – 2026/01</span>
+        </div>
+        <p class="job-summary">線上遊戲平台，負責多款自製遊戲的前端開發與效能。</p>
+        <ul><li>開發多款即時互動網頁遊戲，以 Canvas／WebGL（P5.js、Three.js、GSAP）實作渲染與動畫</li><li>優化前端渲染與載入效能，提升低階裝置的遊戲流暢度</li><li>改善遊戲即時連線的穩定性（斷線重連、訊息同步）</li></ul>
+        <p class="tech"><strong>技術：</strong>React、Next.js、TypeScript、RxJS、P5.js、Three.js、GSAP</p>
+      </article>
+      <article class="job">
+        <div class="job-head">
+          <h3>熊熊幹大事股份有限公司<span class="sep">｜</span><span class="role">全端工程師（長期技術夥伴）</span></h3>
+          <span class="period">2024/01 – 至今</span>
+        </div>
+        <p class="job-summary">軟體服務公司，負責客戶專案的全端開發、技術顧問與維運。</p>
+        <ul><li>從 0 到上線開發多個客戶產品，包括記帳平台 Laushu、3D 線上策展平台 Virsody、實境解謎設計平台 Hanaline</li><li>負責系統架構規劃、部署與上線後維運（AWS、Docker）</li></ul>
+        <p class="tech"><strong>技術：</strong>Next.js、NestJS、React、Vue、Node.js、AWS、Docker</p>
+      </article>
+      <article class="job">
+        <div class="job-head">
+          <h3>愛伯達股份有限公司<span class="sep">｜</span><span class="role">資深全端工程師</span></h3>
+          <span class="period">2023/11 – 2024/11</span>
+        </div>
+        <p class="job-summary">德國冷鏈物流品牌 Icybox，負責系統架構與建立開發團隊。</p>
+        <ul><li>從零建立團隊開發規範、GitFlow 與 CI/CD 流程</li><li>規劃雲端與系統架構，整合各項外部服務；以漸進式重構汰換舊系統</li><li>分析並轉換舊系統資料，完成資料遷移</li><li>導入 LLM 應用至既有產品</li></ul>
+        <p class="tech"><strong>技術：</strong>Node.js、Vue、Laravel、Python、AWS</p>
+      </article>
+      <article class="job">
+        <div class="job-head">
+          <h3>數位身分股份有限公司（Authme）<span class="sep">｜</span><span class="role">前端工程師</span></h3>
+          <span class="period">2022/12 – 2023/10</span>
+        </div>
+        <p class="job-summary">KYC 身分驗證解決方案，負責 Web SDK 與後台。</p>
+        <ul><li>維護與開發身分驗證 Web SDK（React、TypeScript、RxJS），讓 SDK 能接入現代前端框架，並導入多家銀行</li><li>以 WebGL、Web Worker 優化影像辨識與運算效能；把 C++ WASM 引擎的維護帶進前端團隊</li><li>建置前端 CI/CD（Docker、GitHub Actions、GCP），改善產品發版流程</li><li>開發 Angular 後台管理系統</li></ul>
+        <p class="tech"><strong>技術：</strong>React、Angular、TypeScript、RxJS、WebGL、WASM、C++、GCP</p>
+      </article>
+      <article class="job">
+        <div class="job-head">
+          <h3>博悅網路科技有限公司<span class="sep">｜</span><span class="role">資深前端工程師／前端主管</span></h3>
+          <span class="period">2020/05 – 2022/12</span>
+        </div>
+        <p class="job-summary">帶領 5～8 人前端團隊，負責跨平台產品。</p>
+        <ul><li>建立前端開發架構（Vue、React），並建置跨平台方案（React Native、Swift、Kotlin）</li><li>規劃並開發即時互動遊戲、WebSocket 客服聊天系統、WebRTC 電競轉播系統</li><li>以 Python 分析產品商業數據；開發 Web3 應用與智能合約（Solidity）</li><li>協助後端開發（Laravel）</li></ul>
+        <p class="tech"><strong>技術：</strong>React、Vue、React Native、Swift、Kotlin、WebSocket、WebRTC、Python、Solidity</p>
+      </article>
+      <article class="job">
+        <div class="job-head">
+          <h3>YPCloud<span class="sep">｜</span><span class="role">工程師</span></h3>
+          <span class="period">2020/02 – 2020/05</span>
+        </div>
+        <p class="job-summary">雲端系統開發，負責前端與即時影像功能。</p>
+        <ul><li>以 Node.js（Express、Vue）開發雲端系統 UI</li><li>建置 WebRTC 視訊系統與視訊人臉辨識功能</li><li>以 P5.js 建置簡易動畫設計系統</li></ul>
+        <p class="tech"><strong>技術：</strong>Node.js、Express、Vue、WebRTC、WebSocket、P5.js</p>
+      </article>
+      <article class="job">
+        <div class="job-head">
+          <h3>桓基科技股份有限公司<span class="sep">｜</span><span class="role">工程師</span></h3>
+          <span class="period">2018/09 – 2019/11</span>
+        </div>
+        <p class="job-summary">政府機關資訊系統，負責差勤、薪資系統的維護與開發。</p>
+        <ul><li>維護與開發差勤、薪資計算系統（ASP.NET MVC、MS SQL）</li><li>負責系統測試、版本更新與部署（IIS、Windows Server），以及資料移轉與分析</li><li>與客戶協調專案進度</li></ul>
+        <p class="tech"><strong>技術：</strong>C#、ASP.NET MVC、MS SQL、IIS</p>
+      </article>
+  </section>
+
+  <section>
+    <h2>專長</h2>
+    <ul class="plain"><li><strong>前端／客戶端：</strong>TypeScript、JavaScript｜React、Next.js、Vue、Angular、React Native、Electron、Tauri｜WebGL、Three.js、RxJS、Tailwind CSS</li><li><strong>後端／資料庫：</strong>Python、TypeScript、Rust、C#、PHP｜FastAPI、Django、Celery、NestJS、Express、Laravel、ASP.NET MVC｜PostgreSQL、MySQL、MS SQL、SQLite、MongoDB</li><li><strong>雲端／DevOps：</strong>AWS（ECS Fargate、RDS、Lambda、SQS、S3）、GCP｜Terraform、Docker、Docker Compose｜GitHub Actions｜Linux、nginx</li><li><strong>AI 應用開發：</strong>Claude Agent SDK、MCP、多模型 agent 架構｜Anthropic、OpenAI、Gemini、Mistral API、OCR 與文件解析｜Claude Code、Codex 流程設計與團隊導入｜Python、機器學習基礎（PyTorch、TensorFlow）</li></ul>
+  </section>
+
+  <section>
+    <h2>學歷</h2>
+    <ul class="plain"><li><div class="job-head"><span><strong>私立中國文化大學</strong>｜應用數學系（肄業）</span><span class="period">2014/09 – 2018/06</span></div></li></ul>
+  </section>
+
+</body>
+</html>

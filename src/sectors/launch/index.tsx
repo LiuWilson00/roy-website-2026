@@ -2,7 +2,7 @@
  * 00 launch｜啟航（Hero）— DESIGN.md §4.2。
  * 開機序列：HUD 角框描出 → 名字逐字 → 標語／按鈕；3D 那邊（Scene.tsx）粒子聚成虹膜環、鎖進 IRIS 的鏡頭。
  * 名字與標語是 LCP 元素：只靠 DOM，不等 3D。
- * MW-9：首屏的 HTML 在 build 時就寫進 index.html（staticHtml.ts）。React 接手（handoff）時字已經在畫面上，
+ * MW-9：首屏的 HTML 在 build 時就寫進 voyage.html（staticHtml.ts）。React 接手（handoff）時字已經在畫面上，
  * 第一次進場只描 HUD 框線；離開過一次、或換語言之後，才回到完整的進場。改這裡的 JSX 要一起改 staticHtml.ts。
  */
 import { lazy, useEffect, useRef, useState } from 'react'
@@ -17,7 +17,7 @@ import './launch.css'
 const def = getSector('launch')
 const CORNERS = ['tl', 'tr', 'bl', 'br'] as const
 
-/** index.html 裡有 Hero 的靜態 HTML（module 載入時 React 還沒換掉它） */
+/** voyage.html 裡有 Hero 的靜態 HTML（module 載入時 React 還沒換掉它） */
 const prerendered = typeof document !== 'undefined' && document.querySelector(`[${STATIC_MARK}]`) !== null
 
 function Dom() {

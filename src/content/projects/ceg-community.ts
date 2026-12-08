@@ -62,8 +62,9 @@ export const cegCommunity: Project = {
       confirmed: true,
     },
     {
-      value: '287 / 304',
-      label: { zh: '住戶端 Web 的 commit 由我提交', en: 'Resident web commits authored by me' },
+      value: '94%',
+      numeric: 94,
+      label: { zh: '住戶端 Web 的程式由我提交（287／304 commit）', en: 'Of the resident web app\'s commits are mine (287 / 304)' },
       source: `${FACTS}「我的角色」git shortlog CEG-web`,
       confirmed: true,
     },

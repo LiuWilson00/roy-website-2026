@@ -1,0 +1,536 @@
+/*
+ * 首頁（單頁履歷式）。不用 Tailwind、不吃 3D 版的 token：這頁要的是好讀，不是氣氛。
+ * 預設深色（沿用品牌的深藍黑＋青色），系統是淺色時切淺色。動畫只有 hover 的顏色過場，reduced-motion 時也關掉。
+ */
+:root {
+  --hm-bg: #0b0f19;
+  --hm-bg-2: #111727;
+  --hm-card: #141b2d;
+  --hm-line: #243049;
+  --hm-text: #e9eef6;
+  --hm-dim: #a3afc4;
+  --hm-faint: #7d8aa3;
+  --hm-accent: #3de8ff;
+  --hm-accent-ink: #04121a;
+  --hm-tag: #1a2338;
+  --hm-sans: 'Inter Variable', 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', system-ui, sans-serif;
+  --hm-display: 'Space Grotesk Variable', 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', system-ui, sans-serif;
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --hm-bg: #f7f8fb;
+    --hm-bg-2: #eef1f6;
+    --hm-card: #ffffff;
+    --hm-line: #dde3ec;
+    --hm-text: #121826;
+    --hm-dim: #475166;
+    --hm-faint: #6b7589;
+    --hm-accent: #0077a8;
+    --hm-accent-ink: #ffffff;
+    --hm-tag: #eef2f7;
+    color-scheme: light;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 72px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--hm-bg);
+  color: var(--hm-text);
+  font: 400 16px/1.7 var(--hm-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+dl,
+dd {
+  margin: 0;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--hm-accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.hm-wrap {
+  width: min(100% - 40px, 1040px);
+  margin-inline: auto;
+}
+
+.hm-skip {
+  position: absolute;
+  left: -9999px;
+}
+.hm-skip:focus {
+  left: 16px;
+  top: 12px;
+  z-index: 20;
+  background: var(--hm-card);
+  padding: 6px 12px;
+}
+
+/* ── 頂列 ─────────────────────────────── */
+.hm-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: color-mix(in srgb, var(--hm-bg) 88%, transparent);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--hm-line);
+}
+.hm-header__row {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  height: 56px;
+}
+.hm-logo {
+  font: 700 15px/1 var(--hm-display);
+  letter-spacing: 0.08em;
+  text-decoration: none;
+}
+.hm-logo span {
+  color: var(--hm-accent);
+}
+.hm-nav {
+  display: flex;
+  gap: 20px;
+  font-size: 14px;
+}
+.hm-nav a {
+  color: var(--hm-dim);
+  text-decoration: none;
+}
+.hm-nav a:hover {
+  color: var(--hm-text);
+}
+.hm-header__tools {
+  margin-left: auto;
+  display: flex;
+  gap: 8px;
+}
+.hm-chip {
+  display: inline-flex;
+  align-items: center;
+  height: 30px;
+  padding: 0 12px;
+  border: 1px solid var(--hm-line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--hm-dim);
+  font: 500 13px/1 var(--hm-sans);
+  text-decoration: none;
+  cursor: pointer;
+}
+.hm-chip:hover {
+  color: var(--hm-text);
+  border-color: var(--hm-faint);
+}
+
+/* ── 第一屏 ───────────────────────────── */
+.hm-hero {
+  padding: clamp(40px, 9vh, 96px) 0 clamp(40px, 7vh, 72px);
+  border-bottom: 1px solid var(--hm-line);
+  /* 唯一的裝飾：很淡的光暈，不動 */
+  background:
+    radial-gradient(60% 80% at 85% 0%, color-mix(in srgb, var(--hm-accent) 10%, transparent), transparent 70%),
+    var(--hm-bg);
+}
+.hm-hero__name {
+  font: 700 clamp(2.4rem, 6vw, 4rem) / 1.05 var(--hm-display);
+  letter-spacing: -0.015em;
+}
+.hm-hero__alt {
+  margin-left: 0.4em;
+  color: var(--hm-faint);
+  font-size: 0.42em;
+  font-weight: 500;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+.hm-hero__title {
+  margin-top: 14px;
+  font: 600 clamp(1.25rem, 2.6vw, 1.7rem) / 1.3 var(--hm-display);
+}
+.hm-hero__title-en {
+  color: var(--hm-dim);
+  font-weight: 500;
+}
+.hm-hero__focus {
+  margin-top: 4px;
+  color: var(--hm-accent);
+  font: 600 clamp(0.95rem, 1.6vw, 1.1rem) / 1.4 var(--hm-sans);
+}
+.hm-hero__summary {
+  margin-top: 20px;
+  max-width: 46em;
+  color: var(--hm-dim);
+  font-size: clamp(1rem, 1.6vw, 1.125rem);
+}
+
+.hm-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 28px;
+}
+.hm-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 0 16px;
+  border: 1px solid var(--hm-line);
+  border-radius: 10px;
+  background: var(--hm-card);
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+  transition:
+    border-color 0.15s,
+    background-color 0.15s;
+}
+.hm-btn:hover {
+  border-color: var(--hm-accent);
+}
+.hm-btn__value {
+  color: var(--hm-dim);
+  font-weight: 400;
+}
+.hm-btn--primary {
+  background: var(--hm-accent);
+  border-color: var(--hm-accent);
+  color: var(--hm-accent-ink);
+  font-weight: 600;
+}
+.hm-btn--primary:hover {
+  background: color-mix(in srgb, var(--hm-accent) 85%, white);
+}
+
+.hm-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 36px;
+  margin-top: 28px;
+  font-size: 14px;
+}
+.hm-facts dt {
+  color: var(--hm-faint);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.hm-facts dd {
+  font-weight: 500;
+}
+
+/* ── 區塊 ─────────────────────────────── */
+.hm-section {
+  padding: clamp(48px, 8vh, 80px) 0;
+  border-bottom: 1px solid var(--hm-line);
+}
+.hm-h2 {
+  margin-bottom: 28px;
+  font: 700 clamp(1.5rem, 3vw, 2rem) / 1.2 var(--hm-display);
+}
+.hm-h3 {
+  margin: 40px 0 14px;
+  font: 600 1.05rem/1.3 var(--hm-display);
+  color: var(--hm-dim);
+}
+
+/* 經歷 */
+.hm-jobs {
+  display: grid;
+  gap: 0;
+}
+.hm-job {
+  padding: 24px 0;
+  border-top: 1px solid var(--hm-line);
+}
+.hm-job:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+.hm-job__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 16px;
+}
+.hm-job__company {
+  font: 600 1.2rem/1.35 var(--hm-display);
+}
+.hm-job__period {
+  color: var(--hm-faint);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.hm-job__title {
+  color: var(--hm-accent);
+  font-weight: 500;
+}
+.hm-job__summary {
+  margin-top: 6px;
+  color: var(--hm-dim);
+}
+.hm-job__bullets {
+  margin-top: 10px;
+  display: grid;
+  gap: 6px;
+}
+.hm-job__bullets li {
+  position: relative;
+  padding-left: 18px;
+}
+.hm-job__bullets li::before {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: 0.72em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--hm-faint);
+}
+
+.hm-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 12px;
+}
+.hm-tags li {
+  padding: 2px 9px;
+  border-radius: 6px;
+  background: var(--hm-tag);
+  color: var(--hm-dim);
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+
+/* 技能 */
+.hm-skills {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.hm-skill {
+  padding: 20px;
+  border: 1px solid var(--hm-line);
+  border-radius: 12px;
+  background: var(--hm-card);
+}
+.hm-skill__name {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font: 600 1.05rem/1.3 var(--hm-display);
+}
+.hm-skill__years {
+  color: var(--hm-faint);
+  font: 500 13px/1.6 var(--hm-sans);
+  white-space: nowrap;
+}
+.hm-skill__rows {
+  margin-top: 10px;
+  display: grid;
+  gap: 6px;
+  color: var(--hm-dim);
+  font-size: 14.5px;
+}
+
+.hm-edu {
+  display: grid;
+  gap: 6px;
+  color: var(--hm-dim);
+}
+.hm-edu strong {
+  color: var(--hm-text);
+  font-weight: 600;
+}
+
+/* 作品 */
+.hm-works {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.hm-work {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--hm-line);
+  border-radius: 12px;
+  background: var(--hm-card);
+}
+.hm-work__thumb {
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--hm-bg-2);
+  border-bottom: 1px solid var(--hm-line);
+}
+.hm-work__thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+/* 手機截圖是直的：置中、不裁成一條 */
+.hm-work__thumb--phone img {
+  width: auto;
+  margin-inline: auto;
+  object-fit: contain;
+  padding-top: 12px;
+}
+.hm-work__body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 16px 18px 18px;
+}
+.hm-work__title {
+  font: 600 1.05rem/1.35 var(--hm-display);
+}
+.hm-work__tagline {
+  margin-top: 4px;
+  color: var(--hm-dim);
+  font-size: 14.5px;
+}
+.hm-work__links {
+  display: flex;
+  gap: 16px;
+  margin-top: auto;
+  padding-top: 14px;
+  font-size: 14px;
+  font-weight: 500;
+}
+.hm-work__links a {
+  color: var(--hm-accent);
+  text-decoration: none;
+}
+.hm-work__links a:hover {
+  text-decoration: underline;
+}
+
+.hm-archive {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 28px;
+  font-size: 14.5px;
+}
+.hm-archive li {
+  display: grid;
+}
+.hm-archive__name {
+  font-weight: 600;
+}
+.hm-archive__tagline {
+  color: var(--hm-faint);
+}
+
+/* 聯絡 */
+.hm-contact {
+  border-bottom: 0;
+}
+.hm-contact__note {
+  max-width: 40em;
+  color: var(--hm-dim);
+}
+
+.hm-footer {
+  padding: 24px 0 40px;
+  color: var(--hm-faint);
+  font-size: 13.5px;
+}
+.hm-footer__row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 24px;
+}
+.hm-footer a {
+  color: var(--hm-dim);
+}
+
+/* ── 手機 ─────────────────────────────── */
+.hm-hero__summary--short {
+  display: none;
+}
+
+@media (max-width: 720px) {
+  .hm-hero__summary--long,
+  .hm-hero__title-en {
+    display: none;
+  }
+  .hm-hero__summary--short {
+    display: block;
+  }
+  .hm-nav {
+    display: none;
+  }
+  .hm-skills,
+  .hm-works,
+  .hm-archive {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .hm-btn {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+  .hm-btn--primary {
+    flex-basis: 100%;
+  }
+  .hm-btn__value {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  * {
+    transition: none !important;
+  }
+}
+
+@media print {
+  .hm-header,
+  .hm-footer,
+  .hm-actions {
+    display: none;
+  }
+}

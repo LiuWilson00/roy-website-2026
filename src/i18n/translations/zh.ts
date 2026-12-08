@@ -21,6 +21,6 @@ export const zh: Translations = {
   sector: '航段',
   placeholder: '佔位內容',
   guideName: 'IRIS',
-  metaTitle: '劉為 Roy Liu — 全端工程師 | ROY.DEV',
-  metaDescription: '劉為（Roy），台北的全端工程師。8 年經驗，做過製造業 AI 桌面工具、雲端 SaaS、住戶 App 與租屋平台——作品案例、經歷與聯絡方式。',
+  metaTitle: '劉為 Roy Liu — 資深軟體工程師（全端・AI agent・雲端架構）| ROY.DEV',
+  metaDescription: '劉為（Roy），台北的資深軟體工程師。7 年全端經驗，近年專注 AI agent 系統與雲端架構——經歷、技能、作品與聯絡方式。',
 }

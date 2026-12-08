@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Wei Liu - Software Engineer</title>
+<meta name="author" content="Wei Liu">
+<style>
+  @page { size: A4; margin: 14mm 15mm 14mm; }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body {
+    margin: 0;
+    color: #1a1d24;
+    font-family: -apple-system, "Helvetica Neue", Helvetica, Arial, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+    font-size: 9.4pt;
+    line-height: 1.45;
+  }
+  a { color: inherit; text-decoration: none; }
+  h1, h2, h3, p, ul { margin: 0; }
+  header { padding-bottom: 8pt; border-bottom: 1.2pt solid #1a1d24; }
+  h1 { font-size: 20pt; line-height: 1.2; font-weight: 700; letter-spacing: 0; }
+  h1 .alt { font-size: 11pt; font-weight: 500; color: #5b6272; letter-spacing: 0; }
+  .headline { margin-top: 2pt; font-size: 11pt; font-weight: 600; }
+  .headline .focus { color: #0b5f86; font-weight: 500; }
+  .contacts { margin-top: 4pt; color: #3d4350; font-size: 8.8pt; }
+  .dot { color: #9aa0ab; }
+  .contacts a { white-space: nowrap; }
+  section { margin-top: 10pt; }
+  h2 {
+    font-size: 10.5pt; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+    color: #0b5f86; padding-bottom: 2pt; margin-bottom: 5pt; border-bottom: 0.6pt solid #c9ced8;
+  }
+  .job { margin-top: 7pt; break-inside: avoid; }
+  .job:first-of-type { margin-top: 0; }
+  .job-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10pt; }
+  h3 { font-size: 10.2pt; font-weight: 700; }
+  h3 .sep { color: #9aa0ab; font-weight: 400; }
+  h3 .role { font-weight: 600; }
+  .period { flex: none; color: #4b5160; font-size: 9pt; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .job-summary { color: #4b5160; margin-top: 1pt; }
+  ul { padding-left: 13pt; margin-top: 2pt; }
+  li { margin-top: 1.2pt; }
+  .tech { margin-top: 2pt; color: #4b5160; font-size: 8.8pt; }
+  .tech strong { color: #1a1d24; font-weight: 600; }
+  .plain { list-style: none; padding-left: 0; }
+  .plain li { margin-top: 2.5pt; }
+</style>
+</head>
+<body>
+  <header>
+    <h1>Wei Liu <span class="alt">(Roy) 劉為</span></h1>
+    <p class="headline">Senior Software Engineer<span class="dot"> · </span><span class="focus">Full-Stack · AI Agents · Cloud Architecture</span></p>
+    <p class="contacts"><a href="mailto:liuwei811007@gmail.com">liuwei811007@gmail.com</a><span class="dot"> · </span><a href="https://roy-dev.com">roy-dev.com</a><span class="dot"> · </span><a href="https://github.com/LiuWilson00">github.com/LiuWilson00</a><span class="dot"> · </span><a href="https://www.linkedin.com/in/wei-liu-86666b1b3/">linkedin.com/in/wei-liu-86666b1b3</a><span class="dot"> · </span><a href="https://www.cake.me/me/wei-liu-1a9f76">cake.me/me/wei-liu-1a9f76</a><span class="dot"> · </span>Taipei, Taiwan</p>
+  </header>
+
+  <section>
+    <h2>Summary</h2>
+    <p>Full-stack software engineer with 7 years of experience, now focused on AI agent systems and cloud architecture. At Baliang Technology I own the system architecture, AWS infrastructure and AI-assisted development workflow for a manufacturing AI product. Previously built game front ends, a KYC web SDK and cross-platform apps, and led a 5–8 person frontend team. I take fuzzy requirements from zero to production.</p>
+  </section>
+
+  <section>
+    <h2>Experience</h2>
+    
+      <article class="job">
+        <div class="job-head">
+          <h3>Baliang Technology<span class="sep"> | </span><span class="role">Lead Software Engineer</span></h3>
+          <span class="period">2026/01 – Present</span>
+        </div>
+        <p class="job-summary">Manufacturing AI software company. I own the flagship product's system architecture, cloud infrastructure and AI development workflow.</p>
+        <ul><li>Designed a hybrid desktop + cloud architecture (Electron + Python sidecar / FastAPI); all third-party AI calls go through a cloud proxy, behind a multi-model agent layer that switches between Claude and OpenAI</li><li>Built the AWS environment with Terraform (ECS Fargate, RDS, Lambda, SQS); 400+ releases shipped via GitHub Actions; own production database tuning and operations</li><li>Built a Windows automation tool in Rust + Tauri that lets AI agents operate legacy ERPs over MCP, live at several manufacturing customers</li><li>Integrated customer ERP databases (SQL Server) and debug on-site systems remotely</li><li>Designed an agent-in-the-loop development workflow (spec → review → implement → QA → PR) and built internal tooling for running multiple agents in parallel</li></ul>
+        <p class="tech"><strong>Tech: </strong>Python, TypeScript, Rust, FastAPI, Django, Electron, Tauri, PostgreSQL, AWS, Terraform, Docker, MCP</p>
+      </article>
+      <article class="job">
+        <div class="job-head">
+          <h3>YT Game<span class="sep"> | </span><span class="role">Senior Frontend Engineer</span></h3>
+          <span class="period">2024/11 – 2026/01</span>
+        </div>
+        <p class="job-summary">Online gaming platform. Front-end development and performance for its in-house games.</p>
+        <ul><li>Built several real-time browser games, rendering and animating with Canvas / WebGL (P5.js, Three.js, GSAP)</li><li>Optimized rendering and load performance so games run smoothly on low-end devices</li><li>Hardened real-time connections (reconnects, message sync)</li></ul>
+        <p class="tech"><strong>Tech: </strong>React, Next.js, TypeScript, RxJS, P5.js, Three.js, GSAP</p>
+      </article>
+      <article class="job">
+        <div class="job-head">
+          <h3>bear_dobigthings<span class="sep"> | </span><span class="role">Full-Stack Engineer (long-term tech partner)</span></h3>
+          <span class="period">2024/01 – Present</span>
+        </div>
+        <p class="job-summary">Software services company. Full-stack development, technical consulting and operations for client projects.</p>
+        <ul><li>Took several client products from zero to launch, including the accounting platform Laushu, the 3D exhibition platform Virsody and the puzzle-game builder Hanaline</li><li>Own system architecture, deployment and post-launch operations (AWS, Docker)</li></ul>
+        <p class="tech"><strong>Tech: </strong>Next.js, NestJS, React, Vue, Node.js, AWS, Docker</p>
+      </article>
+      <article class="job">
+        <div class="job-head">
+          <h3>Aiboda (Icybox)<span class="sep"> | </span><span class="role">Senior Full-Stack Engineer</span></h3>
+          <span class="period">2023/11 – 2024/11</span>
+        </div>
+        <p class="job-summary">Icybox, a German cold-chain logistics brand. System architecture and building the development team.</p>
+        <ul><li>Set up team conventions, GitFlow and CI/CD from scratch</li><li>Planned the cloud and system architecture, integrated external services, and replaced the legacy system through incremental refactoring</li><li>Analyzed and converted legacy data and completed the migration</li><li>Brought LLM features into the existing product</li></ul>
+        <p class="tech"><strong>Tech: </strong>Node.js, Vue, Laravel, Python, AWS</p>
+      </article>
+      <article class="job">
+        <div class="job-head">
+          <h3>Authme<span class="sep"> | </span><span class="role">Frontend Engineer</span></h3>
+          <span class="period">2022/12 – 2023/10</span>
+        </div>
+        <p class="job-summary">KYC identity verification. Web SDK and admin console.</p>
+        <ul><li>Maintained and extended the identity-verification web SDK (React, TypeScript, RxJS) so it plugs into modern front-end frameworks; adopted by several banks</li><li>Sped up image recognition with WebGL and Web Workers, and brought the C++ WASM engine under the front-end team's maintenance</li><li>Built front-end CI/CD (Docker, GitHub Actions, GCP) to streamline releases</li><li>Built the Angular admin console</li></ul>
+        <p class="tech"><strong>Tech: </strong>React, Angular, TypeScript, RxJS, WebGL, WASM, C++, GCP</p>
+      </article>
+      <article class="job">
+        <div class="job-head">
+          <h3>Poyue<span class="sep"> | </span><span class="role">Senior Frontend Engineer / Team Lead</span></h3>
+          <span class="period">2020/05 – 2022/12</span>
+        </div>
+        <p class="job-summary">Led a 5–8 person frontend team building cross-platform products.</p>
+        <ul><li>Set up the front-end architecture (Vue, React) and the cross-platform stack (React Native, Swift, Kotlin)</li><li>Planned and built real-time games, a WebSocket support chat and a WebRTC esports streaming system</li><li>Analyzed product and business data with Python; built Web3 apps and Solidity smart contracts</li><li>Supported back-end development (Laravel)</li></ul>
+        <p class="tech"><strong>Tech: </strong>React, Vue, React Native, Swift, Kotlin, WebSocket, WebRTC, Python, Solidity</p>
+      </article>
+      <article class="job">
+        <div class="job-head">
+          <h3>YPCloud<span class="sep"> | </span><span class="role">Engineer</span></h3>
+          <span class="period">2020/02 – 2020/05</span>
+        </div>
+        <p class="job-summary">Cloud systems. Front end and real-time video features.</p>
+        <ul><li>Built cloud system UIs with Node.js (Express, Vue)</li><li>Built a WebRTC video system with in-call face recognition</li><li>Built a simple animation design tool with P5.js</li></ul>
+        <p class="tech"><strong>Tech: </strong>Node.js, Express, Vue, WebRTC, WebSocket, P5.js</p>
+      </article>
+      <article class="job">
+        <div class="job-head">
+          <h3>HGiga<span class="sep"> | </span><span class="role">Engineer</span></h3>
+          <span class="period">2018/09 – 2019/11</span>
+        </div>
+        <p class="job-summary">Government information systems. Maintained and developed attendance and payroll systems.</p>
+        <ul><li>Maintained and developed attendance and payroll systems (ASP.NET MVC, MS SQL)</li><li>Handled testing, releases and deployment (IIS, Windows Server), plus data migration and analysis</li><li>Coordinated project schedules with the client</li></ul>
+        <p class="tech"><strong>Tech: </strong>C#, ASP.NET MVC, MS SQL, IIS</p>
+      </article>
+  </section>
+
+  <section>
+    <h2>Skills</h2>
+    <ul class="plain"><li><strong>Frontend / Client: </strong>TypeScript, JavaScript | React, Next.js, Vue, Angular, React Native, Electron, Tauri | WebGL, Three.js, RxJS, Tailwind CSS</li><li><strong>Backend / Database: </strong>Python, TypeScript, Rust, C#, PHP | FastAPI, Django, Celery, NestJS, Express, Laravel, ASP.NET MVC | PostgreSQL, MySQL, MS SQL, SQLite, MongoDB</li><li><strong>Cloud / DevOps: </strong>AWS (ECS Fargate, RDS, Lambda, SQS, S3), GCP | Terraform, Docker, Docker Compose | GitHub Actions | Linux, nginx</li><li><strong>AI Engineering: </strong>Claude Agent SDK, MCP, Multi-model agent architecture | Anthropic, OpenAI, Gemini, Mistral APIs, OCR &amp; document parsing | Claude Code / Codex workflow design and team adoption | Python, ML fundamentals (PyTorch, TensorFlow)</li></ul>
+  </section>
+
+  <section>
+    <h2>Education</h2>
+    <ul class="plain"><li><div class="job-head"><span><strong>Chinese Culture University</strong> | Applied Mathematics (coursework, no degree)</span><span class="period">2014/09 – 2018/06</span></div></li></ul>
+  </section>
+
+</body>
+</html>

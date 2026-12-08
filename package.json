@@ -14,7 +14,7 @@
     "resume:zh": "tsx scripts/generate-resume.ts",
     "resume:en": "tsx scripts/generate-resume.ts --en",
     "resume:pdf": "tsx scripts/generate-resume.ts --all --pdf",
-    "resume:preview": "tsx scripts/generate-resume.ts && open dist/resume-zh.html",
+    "resume:preview": "tsx scripts/generate-resume.ts && open docs/resume/resume-zh.html",
     "test": "vitest run --maxWorkers=2"
   },
   "dependencies": {

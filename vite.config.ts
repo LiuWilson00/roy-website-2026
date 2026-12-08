@@ -2,13 +2,21 @@
 import { defineConfig } from 'vite'
 import type { Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
+import { fileURLToPath } from 'node:url'
 import { heroBootScript } from './src/sectors/launch/staticHtml'
+
+/**
+ * 兩個頁面：`index.html`＝單頁履歷式首頁（src/home，不載 3D）；`voyage.html`＝3D 深空航行版（src/main.tsx）。
+ * MW-9 的 Hero 靜態 HTML 與延後入口只套在航行版。
+ */
+const isVoyage = (path: string) => path.endsWith('/voyage.html')
 
 /** MW-9：把 Hero 的靜態 HTML 寫進 index.html（手機 LCP 不用等 JS）。見 src/sectors/launch/staticHtml.ts */
 function heroStaticHtml(): Plugin {
   return {
     name: 'hero-static-html',
-    transformIndexHtml(html) {
+    transformIndexHtml(html, ctx) {
+      if (!isVoyage(ctx.path)) return html
       if (!html.includes('<!--hero-static-->')) throw new Error('index.html 少了 <!--hero-static--> 標記')
       return html.replace('<!--hero-static-->', () => `<script>${heroBootScript()}</script>`)
     },
@@ -29,7 +37,8 @@ function deferEntryUntilPaint(): Plugin {
     apply: 'build',
     transformIndexHtml: {
       order: 'post',
-      handler(html) {
+      handler(html, ctx) {
+        if (!isVoyage(ctx.path)) return html
         const re = /<script type="module" crossorigin src="([^"]+)"><\/script>/g
         const srcs = [...html.matchAll(re)].map((m) => m[1])
         if (srcs.length !== 1) throw new Error(`deferEntryUntilPaint：預期 1 個入口 script，找到 ${srcs.length} 個`)
@@ -58,6 +67,7 @@ export default defineConfig({
     // 3D chunk（three＋R3F）本來就大，是 lazy 載入的；預算見 DESIGN.md §9.4
     chunkSizeWarningLimit: 1100,
     rollupOptions: {
+      input: { main: fileURLToPath(new URL('./index.html', import.meta.url)), voyage: fileURLToPath(new URL('./voyage.html', import.meta.url)) },
       output: {
         // 作品摘要只給 works／belt（延後載入的區域）與 case study 用：獨立一包，不要被併回入口 chunk
         manualChunks: (id) => (/src\/content\/(catalog\.ts|generated\/summary\.json)/.test(id) ? 'catalog' : undefined),

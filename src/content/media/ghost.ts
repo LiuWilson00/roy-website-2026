@@ -74,8 +74,8 @@ export const ghostMedia: ProjectMedia = {
         en: 'Apps page: ten capability cards including CAD to PDF, machining analysis, inspection sheet, drawing compare, meeting notes, quote sheet, sheet-metal unfold, auto entry, document stamping and an external agent app',
       },
       caption: {
-        zh: '專業能力以獨立的 add-on（Culture）安裝與更新（清單為示意資料）',
-        en: 'Specialist skills are installed and updated as separate add-ons, called Cultures (the list shown is sample data)',
+        zh: '專業能力以獨立的擴充套件安裝與更新（清單為示意資料）',
+        en: 'Specialist skills are installed and updated as separate add-ons (the list shown is sample data)',
       },
       demoData: true,
     },
@@ -152,6 +152,5 @@ export const ghostMedia: ProjectMedia = {
   ],
   needsIllustration: false,
   illustrationBrief:
-    '主題插圖「桌面上的半透明助手」：畫面是一張等角 30° 的桌面（螢幕外框＋兩三個只畫輪廓的應用程式視窗：一封 email、一張工程圖、一個資料夾），右下角浮著圓頂、波浪下擺的小鬼（線稿，臉是像素方格拼成的眼睛與微笑，用強調色 #C9B8FF，身體 8% 淡填表示半透明）。step 3：小鬼旁往上疊三張圓角卡片（由下到上：輸入框、帶進度條的工作卡、帶文件圖示的成果卡）。step 4：引線標籤 HOVER TO ASK、BACKGROUND TASK 40%、RESULT。step 5：虛線資料流從工程圖視窗流進小鬼，再從小鬼流出到成果卡，進度條脈動；重點一處洋紅放在成果卡的拖出箭頭（成果可以直接拖進 email）。' +
-    '架構圖（另一張）：四個等角方塊由左到右——Interface（桌面殼與畫面）、Agent（工作迴圈）、Petri（培養皿，裡面三個小方塊是各自獨立的 Culture add-on，其中一個標 native、一個標 node）、Gateway（雲端：帳號、模型轉接、雲端工作）；Culture 與 Petri 之間用虛線標 MCP stdio，Agent 到 Gateway 的虛線標 model，Gateway 外側畫一朵雲。尺寸標註用琥珀色寫「sandbox」「signed package」。',
+    '主題插圖：桌面角落的小鬼 AI 代理，交代一句話、交回檔案；旁邊幾個擴充套件方塊。只畫概念，不畫內部元件與代號。',
 }

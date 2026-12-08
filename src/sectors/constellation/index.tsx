@@ -1,6 +1,6 @@
 /**
  * 03 constellation｜星座（Skills）— DESIGN.md §4.2。
- * 三個星座（Frontend／Backend／DevOps），每顆星一項技術，連線用 DrawSVG 描出。
+ * 四個星座（Frontend／Backend／DevOps／AI），每顆星一項技術，連線用 DrawSVG 描出。
  * 左邊玻璃卡：群組分頁（年資 CountUp）＋亮點＋技術標籤；hover 技術名稱 ↔ 對應的星變亮。
  * 星座圖是 DOM 的 SVG（不靠 3D，static tier 與手機都看得到）；背景的星雲由引擎畫。
  * 手機：星座圖縮成卡片上方的小圖，只畫目前那個星座。
@@ -43,7 +43,7 @@ function Dom() {
   const scope = useRef<HTMLDivElement | null>(null)
   const [hot, setHot] = useState<string | null>(null)
 
-  // 桌機：捲動依序點亮三個星座；手機釘住的捲動太短，只用點的
+  // 桌機：捲動依序點亮各個星座；手機釘住的捲動太短，只用點的
   const step = usePinStep('constellation', mobile ? 1 : skills.length)
   const [manual, setManual] = useManualOverride(step)
   const current = Math.min(skills.length - 1, manual ?? step)

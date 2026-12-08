@@ -12,7 +12,7 @@ import type { PlanetRef } from './summary'
 
 export * from './schema'
 export * from './voyage'
-export { contact, coreValues, experience, skills } from './profile'
+export { contact, coreValues, experience, profile, skills } from './profile'
 export { site } from './site'
 export type { PlanetRef } from './summary'
 

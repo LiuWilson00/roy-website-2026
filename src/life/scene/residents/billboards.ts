@@ -4,7 +4,6 @@
  */
 import { Sprite, SpriteMaterial, TextureLoader, type Object3D } from 'three'
 import { lifeCardUrl } from '../../../assets3d/life'
-import { isOnStage } from '../../../content/voyage'
 import { BODY_ANCHORS } from '../../../engine/galaxy'
 import type { ResidentKind, ShipKind } from '../../types'
 import { figure8, orbit, rise, type Out3 } from '../behaviors'
@@ -96,7 +95,6 @@ export function createBillboards(touch: boolean): System {
     { kind: 'link-courier', body: 'planet-hypelink' },
   ]
   for (const { kind, body } of locals) {
-    if (!isOnStage(body)) continue
     if (residentCount(kind, 'low', touch) < 1) continue
     const anchor = BODY_ANCHORS[body]
     const r = kind === 'rock-miner' ? 0.55 : kind === 'ring-butler' ? 2.15 : 1.6

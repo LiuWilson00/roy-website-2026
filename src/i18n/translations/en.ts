@@ -48,7 +48,7 @@ export const en: Translations = {
   sector: 'Sector',
   placeholder: 'Placeholder',
   guideName: 'IRIS',
-  metaTitle: 'Roy Liu — Full-Stack Engineer | ROY.DEV',
+  metaTitle: 'Roy Liu — Senior Software Engineer (Full-Stack · AI Agents · Cloud) | ROY.DEV',
   metaDescription:
-    'Roy Liu, full-stack engineer in Taipei. Eight years building manufacturing AI desktop tools, cloud SaaS, mobile apps and rental platforms — case studies, experience and contact.',
+    'Roy Liu, senior software engineer in Taipei. Seven years of full-stack work, now focused on AI agent systems and cloud architecture — experience, skills, work and contact.',
 }

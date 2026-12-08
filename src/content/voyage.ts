@@ -71,13 +71,14 @@ export const SECTORS: readonly SectorDef[] = [
     id: 'works',
     code: '04',
     name: { zh: '作品星系', en: 'Works' },
-    // 80vh 曲速＋每顆 featured 星球 WORKS_PLANET_VH（5 顆時 = 580）。星球數變了由引擎用 worksScrollVh() 算
-    scrollVh: 580,
+    // 80vh 曲速＋每顆 featured 星球 WORKS_PLANET_VH（8 顆時 = 880）。星球數變了由引擎用 worksScrollVh() 算
+    scrollVh: 880,
     accent: '#3DE8FF',
     transitionIn: 'warp',
-    // 暫時隱藏（2026-12-03）：'planet-cadasu-pro'、'planet-cadasu-saas'、'planet-ghost' 跟著作品一起拿掉
-    // （見 src/content/projects/index.ts 的 HIDDEN_PROJECT_SLUGS）。還原時照原順序加回最前面、scrollVh 改回 880。
     bodies: [
+      'planet-cadasu-pro',
+      'planet-cadasu-saas',
+      'planet-ghost',
       'planet-ceg-community',
       'planet-shangliu',
       'planet-laushu',
@@ -115,9 +116,6 @@ export const WORKS_PLANET_VH = 100
 
 export const worksScrollVh = (featuredCount: number): number =>
   WORKS_WARP_VH + featuredCount * WORKS_PLANET_VH
-
-/** 這顆天體目前有沒有排在某一區（沒排上的不畫、沒有站；它的在地居民與互動也一起關掉） */
-export const isOnStage = (bodyId: BodyId): boolean => SECTORS.some((s) => s.bodies.includes(bodyId))
 
 export const SECTOR_IDS: readonly SectorId[] = SECTORS.map((s) => s.id)
 

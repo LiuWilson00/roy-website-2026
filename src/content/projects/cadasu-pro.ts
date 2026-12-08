@@ -1,6 +1,7 @@
 /**
  * CADASU Pro（桌面版）。事實來源：docs/redesign/projects/cadasu-pro/facts.md。
  * 地雷：repo 是淺複製，起始日與專案總 commit 查不到；「v3」叫法 repo 裡沒有；職稱待確認；客戶數不寫。
+ * 2026-12-07 重新上站：只放模糊／公開的描述，架構寫簡單（不寫內部元件、隔離做法與 repo 結構）。
  */
 import type { Project } from '../schema'
 
@@ -24,26 +25,14 @@ export const cadasuPro: Project = {
     zh: '製造業公司的工程、業務與品保人員（多數用 Windows）',
     en: 'Engineering, sales and QA staff at manufacturing companies (mostly on Windows)',
   },
-  role: { zh: '全端工程師（主要開發者之一）', en: 'Full-stack Engineer (one of the core developers)' },
+  role: { zh: '全端工程師（核心開發者）', en: 'Full-stack Engineer (core developer)' },
   responsibilities: [
-    {
-      zh: '桌面端 React UI 與 Electron 主程序：聊天、檔案管理、報價專案、圖面編輯器',
-      en: 'Desktop React UI and Electron main process: chat, file manager, quote projects, drawing editor',
-    },
-    {
-      zh: '本機 Python sidecar：資料夾索引管線、搜尋與聊天 agent 的執行環境',
-      en: 'Local Python sidecar: folder indexing pipeline, search, and the runtime for the chat agent',
-    },
-    {
-      zh: '雲端 API（FastAPI）與管理後台：認證、LLM 代理、公司與員工設定',
-      en: 'Cloud API (FastAPI) and admin console: auth, LLM proxy, company and AI-employee settings',
-    },
-    {
-      zh: '品檢表、圖檔比對、ERP 自動打單等功能模組',
-      en: 'Feature modules such as inspection sheets, drawing comparison and automated ERP data entry',
-    },
+    { zh: '桌面 app 的介面與主程式：聊天、檔案管理、報價、圖面編輯', en: 'Desktop app UI and core: chat, file management, quoting, drawing editor' },
+    { zh: '本機檔案索引與搜尋：檔案留在使用者電腦上也能被 AI 找到', en: 'Local file indexing and search, so AI can find files that never leave the PC' },
+    { zh: '雲端 API 與管理後台：帳號、公司設定、AI 服務', en: 'Cloud API and admin console: accounts, company settings, AI services' },
+    { zh: '品檢表、圖檔比對、ERP 串接等功能模組', en: 'Feature modules such as inspection sheets, drawing comparison and ERP integration' },
   ],
-  stack: ['Electron', 'React', 'TypeScript', 'Python', 'FastAPI', 'PostgreSQL', 'SQLCipher', 'AWS', 'Terraform', 'Playwright'],
+  stack: ['Electron', 'React', 'TypeScript', 'Python', 'FastAPI', 'PostgreSQL', 'AWS', 'Playwright'],
   metrics: [
     {
       value: '6,491',
@@ -55,7 +44,7 @@ export const cadasuPro: Project = {
     {
       value: '3,100+',
       numeric: 3100,
-      label: { zh: '測試檔（前端＋sidecar＋雲端）', en: 'Test files (desktop + sidecar + cloud)' },
+      label: { zh: '測試檔（桌面＋本機服務＋雲端）', en: 'Test files (desktop + local service + cloud)' },
       source: `${FACTS}「規模數字」873＋1,385＋914`,
       confirmed: true,
     },
@@ -82,24 +71,24 @@ export const cadasuPro: Project = {
       {
         title: { zh: '檔案留在本機，AI 走雲端代理', en: 'Files stay local, AI goes through a cloud proxy' },
         body: {
-          zh: '三層架構：Electron app（含本機 Python sidecar）→ 雲端 API → 模型與 OCR。客戶端不持有任何第三方 API key，金鑰、計量、換模型都集中在雲端代理。',
-          en: 'Three tiers: the Electron app (with a local Python sidecar) → cloud API → models and OCR. The client never holds a third-party API key; keys, metering and model switching all live in the cloud proxy.',
+          zh: '桌面 app 處理本機檔案，AI 一律經過雲端代理，使用者電腦上不放任何第三方金鑰。',
+          en: 'The desktop app handles local files, and every AI call goes through a cloud proxy, so no third-party keys live on the user\'s PC.',
         },
         mediaId: 'chat-drawing',
       },
       {
         title: { zh: '本機索引管線', en: 'A local indexing pipeline' },
         body: {
-          zh: '使用者指定資料夾後，sidecar 在背景逐檔掃描、OCR、分類、向量化，存進加密的本機索引庫。搜尋同時用關鍵字與語意，AI 回覆附來源，點一下就在右側開圖。',
-          en: 'Once a folder is added, the sidecar scans, OCRs, classifies and embeds each file in the background into an encrypted local index. Search combines keywords and semantics; every AI answer cites its sources and opens the drawing in a side panel.',
+          zh: '指定資料夾後在背景建立本機索引，搜尋同時用關鍵字與語意；AI 回覆附來源，點一下就開圖。',
+          en: 'Add a folder and a local index builds in the background; search combines keywords and meaning, and every AI answer cites its sources and opens the drawing in one click.',
         },
         mediaId: 'flow-find-drawing',
       },
       {
-        title: { zh: 'sidecar 掛了，app 照樣能用', en: 'The app survives a crashed sidecar' },
+        title: { zh: '穩定優先', en: 'Built to keep working' },
         body: {
-          zh: '登入與身分不經過本機行程；sidecar 出問題時 app 仍開得起來、聊天降級走雲端。換公司時 sidecar 依租戶分區重啟，畫面要等 sidecar 對齊目前登入者才放行，避免跨租戶讀到資料。',
-          en: 'Sign-in never depends on the local process, so the app still opens and chat falls back to the cloud if the sidecar fails. Switching companies relaunches the sidecar in a per-tenant partition, and the UI waits until it matches the signed-in user, so data never leaks across tenants.',
+          zh: '本機服務出狀況時 app 照樣能開、AI 改走雲端；不同公司的資料彼此隔開。',
+          en: 'If the local service has a problem, the app still opens and AI falls back to the cloud; each company\'s data stays separate.',
         },
         mediaId: 'drawing-library',
       },
@@ -114,12 +103,12 @@ export const cadasuPro: Project = {
     ],
     outcome: [
       {
-        zh: '一個 monorepo 涵蓋桌面端、sidecar、雲端 API、管理後台、推論服務與 Terraform，我在其中 8 個以上的子專案都有提交',
-        en: 'One monorepo spans the desktop app, sidecar, cloud API, admin console, inference services and Terraform; I have shipped code in 8+ of its sub-projects',
+        zh: '從桌面 app、本機服務、雲端 API 到管理後台都由我參與開發',
+        en: 'I work across the desktop app, local service, cloud API and admin console',
       },
       {
-        zh: '用 Playwright 驅動真實 Electron＋sidecar＋雲端 API 的端對端測試，跟三千多支單元／整合測試檔一起守住每次發版',
-        en: 'Playwright end-to-end tests drive the real Electron app, sidecar and cloud API, alongside 3,100+ unit and integration test files, on every release',
+        zh: '端對端測試加上三千多支單元／整合測試檔，守住每次發版',
+        en: 'End-to-end tests plus 3,100+ unit and integration test files guard every release',
       },
       {
         zh: '介面支援 8 種語系，對應海外製造業客戶',
@@ -127,8 +116,8 @@ export const cadasuPro: Project = {
       },
     ],
     architecture: {
-      zh: '左：使用者電腦（Electron renderer＋main、本機 Python sidecar、加密索引庫、本機資料夾）。中：雲端 API（認證、LLM 代理、業務資料 PostgreSQL）。右：第三方模型與 OCR。檔案 bytes 只在左邊；renderer 業務資料直連雲端 API；sidecar 只把要問模型的文字經雲端代理送出。',
-      en: 'Left: the user\'s PC (Electron renderer + main, local Python sidecar, encrypted index, local folders). Middle: cloud API (auth, LLM proxy, business data in PostgreSQL). Right: third-party models and OCR. File bytes never leave the left side; the renderer talks to the cloud API for business data; the sidecar sends only prompt text through the cloud proxy.',
+      zh: '三層：使用者電腦上的桌面 app（含本機索引，檔案不離開電腦）→ 雲端 API（帳號、AI 代理）→ AI 模型與 OCR。',
+      en: 'Three tiers: the desktop app on the user\'s PC (with a local index; files never leave the machine) → cloud API (accounts, AI proxy) → AI models and OCR.',
     },
   },
   highlights: [

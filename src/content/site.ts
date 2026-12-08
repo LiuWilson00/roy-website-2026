@@ -1,7 +1,7 @@
 /**
  * 各區域的標題文案、Hero／About／Contact 文字、IRIS 台詞。擁有者：MW-5。
  * 寫法原則：docs/redesign/content-strategy.md（讀者是發案者與面試官；具體、短句、不編數字）。
- * 「8 年」＝2018-09 第一份工作（resume.json huanji）到 2026；「合作型態」待使用者確認（content-todo.md）。
+ * 「7 年」以 104 履歷定稿為準（2026-12-07，見 resume.json profile.years）；「合作型態」待使用者確認（content-todo.md）。
  */
 import type { SiteCopy } from './schema'
 
@@ -9,14 +9,14 @@ export const site: SiteCopy = {
   status: 'ready',
   hero: {
     name: 'ROY LIU',
-    role: { zh: '全端工程師', en: 'Full-Stack Engineer' },
+    role: { zh: '資深軟體工程師', en: 'Senior Software Engineer' },
     headline: {
       zh: '把模糊的需求，做成能上線的產品。',
       en: 'I turn fuzzy requirements into software that ships.',
     },
     sub: {
-      zh: '8 年全端經驗，做過製造業 AI 桌面工具、雲端 SaaS、住戶 App 與租屋平台。前端、後端到部署，一個人接得起來。',
-      en: 'Eight years of full-stack work — manufacturing AI desktop tools, cloud SaaS, a resident app and a rental platform. Front end, back end and deployment, end to end.',
+      zh: '7 年全端經驗，近年專注 AI agent 系統與雲端架構。做過製造業 AI 產品、遊戲前端、KYC Web SDK 與跨平台 App；前端、後端到部署，一個人接得起來。',
+      en: 'Seven years of full-stack work, now focused on AI agent systems and cloud architecture — manufacturing AI, game front ends, a KYC web SDK and cross-platform apps. Front end, back end and deployment, end to end.',
     },
     cta: { zh: '開始航行', en: 'Begin the voyage' },
   },
@@ -27,8 +27,8 @@ export const site: SiteCopy = {
         en: 'I\'m Wei "Roy" Liu, a full-stack engineer in Taipei. I started in 2018 on a government HR system, then led a 5–8 person frontend team and built a KYC identity SDK, real-time game front ends and brand sites.',
       },
       {
-        zh: '現在主力在製造業 AI：開發 CADASU 的桌面版與雲端版，也參與桌面 AI 代理 Ghost。同時以熊熊幹大事的技術夥伴身分接案，交付住戶 App、租屋與代管平台、記帳事務所平台。',
-        en: 'Today I focus on AI for manufacturing: building CADASU\'s desktop and cloud products and contributing to Ghost, a desktop AI agent. As a technical partner at bear_dobigthings, I also deliver client products — a resident app, a rental platform and an accounting-firm platform.',
+        zh: '現在是巴涼科技的主任軟體工程師，負責製造業 AI 產品（CADASU 桌面版與雲端版、桌面 AI 代理 Ghost）的系統架構、AWS 基礎設施與 AI 輔助開發流程。同時以熊熊幹大事的長期技術夥伴身分，交付記帳平台、3D 線上策展與實境解謎等客戶產品。',
+        en: 'Today I\'m a lead software engineer at Baliang Technology, owning the system architecture, AWS infrastructure and AI-assisted development workflow of manufacturing AI products — CADASU (desktop and cloud) and Ghost, a desktop AI agent. As a long-term tech partner at bear_dobigthings, I also ship client products — an accounting platform, a 3D exhibition platform and a puzzle-game builder.',
       },
       {
         zh: '我習慣先寫規格、講清楚每一步怎麼驗收，再用 AI 協作把開發、測試與 QA 串成一條線。對發案者，這代表進度看得到、程式交得出去也接得下去；對團隊，這代表決策有紀錄、改動有測試。',
@@ -36,9 +36,9 @@ export const site: SiteCopy = {
       },
     ],
     facts: [
-      { label: { zh: '年資', en: 'Experience' }, value: { zh: '8 年（2018 起）', en: '8 years (since 2018)' } },
+      { label: { zh: '年資', en: 'Experience' }, value: { zh: '7 年（2018 起）', en: '7 years (since 2018)' } },
       { label: { zh: '所在地', en: 'Based in' }, value: { zh: '台北', en: 'Taipei, Taiwan' } },
-      { label: { zh: '專長', en: 'Focus' }, value: { zh: '全端、AI 應用、桌面與行動 App', en: 'Full-stack, AI apps, desktop & mobile' } },
+      { label: { zh: '專長', en: 'Focus' }, value: { zh: '全端、AI agent、雲端架構', en: 'Full-stack, AI agents, cloud architecture' } },
       { label: { zh: '合作型態', en: 'Open to' }, value: { zh: '全職・專案合作', en: 'Full-time · project work' } },
       { label: { zh: '語言', en: 'Languages' }, value: { zh: '中文（母語）・英文', en: 'Mandarin (native) · English' } },
     ],
@@ -71,8 +71,8 @@ export const site: SiteCopy = {
     constellation: {
       title: { zh: '星座：技能', en: 'Constellation: Skills' },
       lead: {
-        zh: '前端、後端、維運三個星座；每顆星都在真的專案裡用過。',
-        en: 'Three constellations — frontend, backend, DevOps. Every star has been used in a real project.',
+        zh: '前端、後端、雲端、AI 四個星座；每顆星都在真的專案裡用過。',
+        en: 'Four constellations — frontend, backend, cloud and AI. Every star has been used in a real project.',
       },
       guideLine: { zh: '每顆星都是一項實戰技術。', en: 'Every star is a battle-tested skill.' },
     },

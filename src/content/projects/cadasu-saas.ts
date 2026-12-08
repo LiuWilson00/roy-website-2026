@@ -29,32 +29,13 @@ export const cadasuSaas: Project = {
     en: 'Full-stack Engineer (joined the 2024 platform in 2026 to build new modules)',
   },
   responsibilities: [
-    {
-      zh: '角色與資源權限系統：後端權限模型、API 與 AI 工具的權限檢查、前端帳號／角色管理頁',
-      en: 'Role and resource permissions: backend permission model, checks across APIs and AI tools, account and role admin pages',
-    },
-    {
-      zh: 'Email 進件：SES 收信 → Lambda 解析 → AI 轉成訂單訊息，即時推到收件匣',
-      en: 'Email intake: SES → Lambda parsing → AI turns mail into order messages, pushed live to an inbox',
-    },
-    {
-      zh: '專案／訂單模組（前後端）與圖面編輯器的操作改版',
-      en: 'Projects/orders module (front and back end) and a usability overhaul of the drawing editor',
-    },
-    {
-      zh: '客製化品檢表模板、DWG／DXF 轉檔引擎切換、STEP 檔解析',
-      en: 'Custom inspection-sheet templates, switchable DWG/DXF conversion engines, STEP file parsing',
-    },
+    { zh: '角色與資源權限系統：從後端、API 到 AI 助手的權限檢查，以及帳號／角色管理頁', en: 'Role and resource permissions across the back end, APIs and the AI assistant, plus account and role admin pages' },
+    { zh: 'Email 進件：客戶詢價信自動進系統，由 AI 整理成訂單訊息', en: 'Email intake: customer inquiries flow in automatically and AI turns them into order messages' },
+    { zh: '專案／訂單模組（前後端）與圖面編輯器的操作改版', en: 'Projects/orders module (front and back end) and a usability overhaul of the drawing editor' },
+    { zh: '客製化品檢表模板與工程圖檔格式支援', en: 'Custom inspection-sheet templates and wider CAD file-format support' },
   ],
-  stack: ['React', 'TypeScript', 'Konva', 'TanStack Query', 'Django', 'Celery', 'Channels', 'PostgreSQL', 'pgvector', 'AWS'],
+  stack: ['React', 'TypeScript', 'Django', 'Celery', 'PostgreSQL', 'AWS'],
   metrics: [
-    {
-      value: '632',
-      numeric: 632,
-      label: { zh: '我的 commit（前端 302＋後端 330）', en: 'My commits (302 frontend + 330 backend)' },
-      source: `${FACTS}「我的角色」git shortlog --no-merges`,
-      confirmed: true,
-    },
     {
       value: '19',
       numeric: 19,
@@ -85,8 +66,8 @@ export const cadasuSaas: Project = {
       {
         title: { zh: '平台的底子（加入前就有）', en: 'The platform I inherited' },
         body: {
-          zh: '瀏覽器直傳 S3，佇列依序做轉檔、YOLO 偵測標註、CLIP 向量，再由 LLM 解讀，結果用 SSE 推回前端；相似圖用 pgvector 找候選。這一段是團隊既有的成果，我的工作建立在它上面。',
-          en: 'Browsers upload straight to S3; queues run conversion, YOLO annotation detection and CLIP embeddings, then an LLM interprets the results, streamed back over SSE; pgvector finds similar parts. This was the team\'s existing work — mine was built on top of it.',
+          zh: '圖檔上傳後，雲端自動轉檔、由 AI 讀出尺寸標註並找出相似件，結果即時回到畫面。這一段是團隊既有的成果，我的工作建立在它上面。',
+          en: 'Uploaded drawings are converted in the cloud, AI reads the dimensions and finds similar parts, and results stream back to the screen. This was the team\'s existing work — mine was built on top of it.',
         },
         mediaId: 'inspection-sheet',
       },
@@ -101,16 +82,16 @@ export const cadasuSaas: Project = {
       {
         title: { zh: 'Email 直接變成訂單', en: 'Turning email into orders' },
         body: {
-          zh: '客戶寄來的詢價信經 SES → Lambda 解析 → Django webhook，交給 AI 整理成訂單訊息，用 Channels 即時推到收件匣；白名單、已讀追蹤都有。功能先只開給實驗方案的公司驗證。',
-          en: 'Inquiry emails flow SES → Lambda → Django webhook, an AI turns them into order messages, and Channels pushes them to the inbox in real time, with allow-lists and read tracking. It was released to an experimental tier first.',
+          zh: '客戶寄來的詢價信自動進系統，AI 整理成訂單訊息、即時出現在收件匣；先開給實驗方案的公司驗證。',
+          en: 'Inquiry emails flow straight into the system, AI turns them into order messages and they appear in the inbox in real time; released to an experimental tier first.',
         },
         mediaId: 'ai-assistant',
       },
       {
         title: { zh: '讓編輯器少一點擋路', en: 'Getting the editor out of the way' },
         body: {
-          zh: '圖面編輯器的頂欄與分頁收斂、面板可收合、框選與浮動工具列重做，讓圖面本身佔更多畫面；另外加上公司層級的轉檔引擎切換與多家客戶的品檢表模板。',
-          en: 'I condensed the drawing editor\'s toolbar and tabs, made panels collapsible and rebuilt box-select and the floating toolbar so the drawing gets the screen; I also added per-company conversion engines and customer-specific inspection templates.',
+          zh: '圖面編輯器的工具列收斂、面板可收合、框選重做，讓圖面本身佔更多畫面；也加上客製化的品檢表模板。',
+          en: 'I condensed the drawing editor\'s toolbars, made panels collapsible and rebuilt box-select so the drawing gets the screen, and added custom inspection-sheet templates.',
         },
         mediaId: 'revision-compare',
       },
@@ -130,8 +111,8 @@ export const cadasuSaas: Project = {
       },
     ],
     architecture: {
-      zh: '瀏覽器 →（presigned URL）S3；Django API ↔ Redis／SQS 佇列 ↔ 影像處理服務（轉檔 → YOLO → CLIP）；Celery 叫 LLM；PostgreSQL＋pgvector。三條通道：REST（CRUD）、WebSocket（AI 助手）、SSE（任務狀態）。多租戶：User → Business → Tier → Modules。我負責的部分標亮：權限層、Email 進件（SES → Lambda → webhook）、訂單模組。',
-      en: 'Browser → (presigned URL) S3; Django API ↔ Redis/SQS queues ↔ image-processing service (convert → YOLO → CLIP); Celery calls the LLM; PostgreSQL + pgvector. Three channels: REST (CRUD), WebSocket (assistant), SSE (job status). Multi-tenant: User → Business → Tier → Modules. Highlight my parts: permission layer, email intake (SES → Lambda → webhook), orders module.',
+      zh: '瀏覽器 → 雲端 API → 背景工作（轉檔、AI 辨識、相似圖）→ 資料庫。我負責的部分：權限層、Email 進件與訂單模組。',
+      en: 'Browser → cloud API → background jobs (conversion, AI recognition, similar parts) → database. My parts: the permission layer, email intake and the orders module.',
     },
   },
   highlights: [
