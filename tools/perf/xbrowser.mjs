@@ -20,7 +20,7 @@ const PORT = 5196
 const picked = process.argv.slice(2)
 const BROWSERS = picked.length ? picked : ['webkit', 'firefox']
 
-const STOPS = ['launch', 'origin', 'trail', 'constellation', 'planet-cadasu-pro', 'planet-cadasu-saas', 'planet-ghost', 'planet-ceg-community', 'planet-shangliu', 'planet-laushu', 'planet-virsody', 'planet-hypelink', 'belt', 'signal']
+const STOPS = ['launch', 'origin', 'trail', 'constellation', 'planet-cadasu-pro', 'planet-cadasu-saas', 'planet-ghost', 'planet-ceg-community', 'planet-shangliu', 'planet-laushu', 'planet-virsody', 'planet-hypelink', 'planet-window-seat', 'belt', 'signal']
 const SECTOR_STOPS = ['origin', 'trail', 'constellation', 'belt', 'signal']
 
 /** Firefox 不支援 isMobile：手機組只給寬度＋觸控 */

@@ -133,7 +133,9 @@ describe('collections', () => {
       'exhibit-buoy': t,
     }
     expect(hasAllLocals(locals)).toBe(false)
-    expect(hasAllLocals({ ...locals, 'link-courier': t, 'pad-tug': t })).toBe(true)
+    // MW-30：九顆星球，少了 Window Seat 的座艙燈還不算集滿
+    expect(hasAllLocals({ ...locals, 'link-courier': t, 'pad-tug': t })).toBe(false)
+    expect(hasAllLocals({ ...locals, 'link-courier': t, 'seat-lantern': t, 'pad-tug': t })).toBe(true)
   })
   it('store: findEgg unlocks the reward once and emits egg:found', () => {
     const bus = createBus()

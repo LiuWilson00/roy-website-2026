@@ -1,0 +1,24 @@
+<!doctype html><meta charset="utf-8"><title>MW-30 QA #1</title><style>body{font:15px/1.6 system-ui,sans-serif;max-width:1100px;margin:2rem auto;padding:0 1rem;background:#0b0f17;color:#e8eef7}table{border-collapse:collapse;width:100%}td{border:1px solid #2a3344;padding:6px 10px;vertical-align:top}tr:first-child td{font-weight:600;background:#151c2a}img{max-width:100%;border:1px solid #2a3344}figure{margin:1.5rem 0}h2{color:#FFE45C}</style><h1>MW-30 QA 報告 #1（2026-12-09）</h1>
+<p>分支 feat/MW-30（worktree mw30），production build（`vite preview`）上驗。</p>
+<h2>驗證閘門</h2>
+<table><tr><td>項目</td><td>結果</td></tr>
+<tr><td>`npm run lint`</td><td>✓</td></tr>
+<tr><td>`npm test`</td><td>✓ 18 檔、197 測試全過（新增：galaxy MW-30 錨點、assets3d 註冊、content 九顆／case study／C1 禁字、eggs 九種在地居民）</td></tr>
+<tr><td>`npm run build`</td><td>✓</td></tr>
+<tr><td>`npm run content:check`</td><td>作品 28（featured 9）· error 0 · warn 9（都是原本就有的）</td></tr>
+<tr><td>`node tools/blender/check.mjs`</td><td>✓ 3D 資產總量 1932/2560 KB、life 592/690 KB；居民 20 種</td></tr>
+<tr><td>`node tools/perf/checks.mjs`</td><td>✓ 15/15（i18n、鍵盤、reduced-motion/static、28 個案例手機寬度都開得起來、圖片 alt、SEO）。順手修：工具原本開根目錄（現在是首頁），改開 `voyage.html`</td></tr>
+<tr><td>首屏 JS</td><td>入口 voyage chunk 61.6 KB gz（≤160）；這張票只多了 planets.json 的 86 bytes</td></tr>
+</table><h2>瀏覽器（AC8）</h2>
+<li>桌機中文 `planet-window-seat` 站：卡片「PLANET 09 / 09」、三個數字、星球窗格密度適中、刻度環、座艙燈（黃色光點）都有，console 0 error → `qa/desktop-zh-station.png`</li>
+<li>英文深連結 `#works/window-seat`：case study 開啟「09 / 09」、沒有中文殘留、四張截圖都載入且有 alt</li>
+<li>手機 390px：沒有橫向溢出</li>
+<li>首頁：9 張作品卡，第 9 張橫跨兩欄（左圖右文）→ `qa/home-grid.png`</li>
+<h2>AC10 截圖洩漏審查（逐張看過）</h2>
+<table><tr><td>截圖</td><td>看到的內容</td><td>結果</td></tr>
+<tr><td>01-board</td><td>虛構座位 aurora-web／ledger-api／pocket-app，票 AW-/LG-/PK-，PR #56–#391</td><td>無真實資料</td></tr>
+<tr><td>02-ticket-drawer</td><td>AW-214 抽屜；session id 為腳本產生的假 hex；帳號只顯示「自動」</td><td>無真實資料</td></tr>
+<tr><td>03-merge-gate</td><td>AW-209 PR review 抽屜、bot review／CI 綠／等 merge 閘門</td><td>無真實資料</td></tr>
+<tr><td>04-guard</td><td>記憶體守門：虛構 session、Chrome/Docker/Xcode 用量</td><td>無真實資料</td></tr>
+</table><p>另外：擷取腳本只回傳虛構資料、其他 API 一律擋掉，存檔前掃 innerText 禁字；`content.test.ts` C1 再掃一次文案、架構圖、插圖原始碼。沒有客戶名、公司名、email、密鑰名稱、`/Users/` 路徑、其他座位的專案名。</p>
+<p>判定：PASS</p><h2>截圖</h2><figure><img src="qa/desktop-zh-station.png"><figcaption>desktop-zh-station.png</figcaption></figure><figure><img src="qa/home-grid.png"><figcaption>home-grid.png</figcaption></figure><figure><img src="qa/01-board.webp"><figcaption>01-board.webp</figcaption></figure><figure><img src="qa/02-ticket-drawer.webp"><figcaption>02-ticket-drawer.webp</figcaption></figure><figure><img src="qa/03-merge-gate.webp"><figcaption>03-merge-gate.webp</figcaption></figure><figure><img src="qa/04-guard.webp"><figcaption>04-guard.webp</figcaption></figure>

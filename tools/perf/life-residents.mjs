@@ -6,7 +6,7 @@
  * 檢查：
  *   - 每一站：中／近景的居民沒有壓在面板（.glass）上；console 沒有錯
  *   - 每一區至少看得到一種居民（resident:seen）
- *   - 8 顆作品星球的在地居民：點得到（resident:poke）、台詞泡泡出現（中／英）
+ *   - 9 顆作品星球的在地居民：點得到（resident:poke）、台詞泡泡出現（中／英）
  *   - G 鍵與打招呼鈕
  *   - 第一次離開 origin：encounter:start（flash）
  *   - static：不載任何 life 的 3D（network）
@@ -28,7 +28,7 @@ const PORT = 5194
 const only = process.argv.slice(2)
 const want = (name) => !only.length || only.includes(name)
 
-const STOPS = ['launch', 'origin', 'trail', 'constellation', 'planet-cadasu-pro', 'planet-cadasu-saas', 'planet-ghost', 'planet-ceg-community', 'planet-shangliu', 'planet-laushu', 'planet-virsody', 'planet-hypelink', 'belt', 'signal']
+const STOPS = ['launch', 'origin', 'trail', 'constellation', 'planet-cadasu-pro', 'planet-cadasu-saas', 'planet-ghost', 'planet-ceg-community', 'planet-shangliu', 'planet-laushu', 'planet-virsody', 'planet-hypelink', 'planet-window-seat', 'belt', 'signal']
 const LOCALS = {
   'planet-cadasu-pro': 'survey-drone',
   'planet-cadasu-saas': 'sync-shuttle',
@@ -38,6 +38,7 @@ const LOCALS = {
   'planet-laushu': 'ledger-freighter',
   'planet-virsody': 'exhibit-buoy',
   'planet-hypelink': 'link-courier',
+  'planet-window-seat': 'seat-lantern',
 }
 const SETS = {
   desktop: { context: { viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 }, lang: 'en', query: 'tier=high', touch: false },

@@ -81,7 +81,7 @@ export const hasAllCreatures = (met: LifeProgress['met']): boolean => CREATURE_K
 export const hasAllLocals = (met: LifeProgress['met']): boolean => PLANET_LOCAL_KINDS.every((k) => met[k])
 
 /**
- * 敲哪些天體算 planet-knock：八顆作品星球＋母星（MW-24）。
+ * 敲哪些天體算 planet-knock：九顆作品星球＋母星（MW-24；MW-30 加 Window Seat）。
  * 目前這一站的作品星球整顆被「開案例」的鎖定環蓋住（點第一下就開案例），手機到站後則被卡片蓋住——
  * 實際敲得到的是母星、遠處的鄰近星球、與飛近途中的星球。
  */

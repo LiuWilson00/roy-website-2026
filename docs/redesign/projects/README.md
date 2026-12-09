@@ -16,6 +16,8 @@
 | `shangliu` | 上流物業 UpperClass | 6 ▶1 | masked | featured | git 幾乎全是使用者一人；主任務是前端＋自建開發用後端，**正式後端是對方團隊的**。停在 2026-08 驗收，是否上線待確認。截圖上有品牌名與 logo |
 | `hypelink` | HypeLink | 6 ▶1 | public（待確認） | **archive** | 第一代（`ton2024`）使用者 18／93 commit，全在 2024-06-01～02，做 mini app 與 TON Connect；3D 引擎與品牌頁是別人寫的。現行平台（2025–2026）他做了金流與 DB migration，但這次沒截 |
 
+| `window-seat` | Window Seat（AI 開發工作流 hub，MW-30 加） | 4 ✎ | public | featured | 個人專案；截圖全部是虛構示範資料；repo 私有、先不放連結；數字口徑見 facts「不可宣稱」 |
+
 ## 其他本機專案（調查後挑出的）
 
 | slug | 作品 | 素材 | 可公開 | facts 建議 | 備註 |

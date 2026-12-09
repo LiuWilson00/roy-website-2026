@@ -16,7 +16,7 @@ export type { BodyId, Localized, SectorId, Tier }
 export type ShipKind = 'hauler' | 'scout' | 'tender' | 'ark'
 /** 外星生物 */
 export type CreatureKind = 'whale' | 'jelly' | 'plankton' | 'pip'
-/** 在地居民：八顆作品星球各一種＋三個區域各一種 */
+/** 在地居民：九顆作品星球各一種＋三個區域各一種 */
 export type LocalKind =
   | 'survey-drone' // planet-cadasu-pro
   | 'sync-shuttle' // planet-cadasu-saas
@@ -26,6 +26,7 @@ export type LocalKind =
   | 'ledger-freighter' // planet-laushu
   | 'exhibit-buoy' // planet-virsody
   | 'link-courier' // planet-hypelink
+  | 'seat-lantern' // planet-window-seat（MW-30）
   | 'pad-tug' // launch
   | 'rock-miner' // belt
   | 'dock-hand' // signal

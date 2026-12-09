@@ -395,6 +395,18 @@ ol {
   border-radius: 12px;
   background: var(--hm-card);
 }
+/* MW-30：作品數是奇數時，最後一張橫跨兩欄、改左圖右文，不留半列空格 */
+.hm-work:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+  flex-direction: row;
+}
+.hm-work:last-child:nth-child(odd) > .hm-work__thumb {
+  flex: 0 0 50%;
+}
+.hm-work:last-child:nth-child(odd) > .hm-work__body {
+  flex: 1 1 auto;
+  min-width: 0;
+}
 .hm-work__thumb {
   aspect-ratio: 16 / 9;
   overflow: hidden;
@@ -505,6 +517,9 @@ ol {
   .hm-works,
   .hm-archive {
     grid-template-columns: minmax(0, 1fr);
+  }
+  .hm-work:last-child:nth-child(odd) {
+    flex-direction: column;
   }
   .hm-btn {
     flex: 1 1 auto;

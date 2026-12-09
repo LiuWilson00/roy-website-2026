@@ -124,11 +124,11 @@ public/
 | 01 | `origin` | 母星 Origin | About＋Core values | 母星 `homeworld`＋5 顆衛星 | 200vh | 暖金 `#FFC978` | ascent：升空 | MW-7 |
 | 02 | `trail` | 航跡 Trail | Experience 時間軸 | 航標 `beacon` ×7 | 240vh | 冰藍 `#7AA8FF` | slingshot：重力彈弓 | MW-7 |
 | 03 | `constellation` | 星座 Constellation | Skills | 星雲 `nebula`＋3 個星座 | 160vh | 紫 `#9B7BFF` | nebula：穿入星雲 | MW-7 |
-| 04 | `works` | 作品星系 Works | Featured 專案 | 8 顆星球（§4.4；MW-12 加了 Laushu、Virsody） | 80＋N×100vh | 各星球自己的 | **warp：曲速**（全站唯一一次） | MW-6 |
+| 04 | `works` | 作品星系 Works | Featured 專案 | 9 顆星球（§4.4；MW-12 加了 Laushu、Virsody；MW-30 加了 Window Seat） | 80＋N×100vh | 各星球自己的 | **warp：曲速**（全站唯一一次） | MW-6 |
 | 05 | `belt` | 小行星帶 Archive Belt | 舊案、博弈類 | `asteroid-belt` | 180vh | 沙褐 `#B8A78A` | drift：減速漂入 | MW-6 |
 | 06 | `signal` | 訊號站 Signal | Contact、履歷下載 | `signal-station` | 120vh | 訊號綠 `#5CFFB0` | beam：循訊號光束 | MW-7 |
 
-總長 1880vh（8 顆星球；原本 6 顆時 1680vh）。有星圖導覽與鍵盤可以跳站，不必一路滑到底。
+總長 1980vh（9 顆星球；6 顆時 1680vh、8 顆時 1880vh）。有星圖導覽與鍵盤可以跳站，不必一路滑到底。
 
 空間配置（建議，MW-3 定案寫進 ENGINE.md）：航線大致沿 −Z 前進，每站左右錯開讓相機有轉向；母星在右前方、航標沿一條弧線、星雲包住星座、曲速把一大段距離壓縮掉、星球左右交錯、小行星帶橫過航線、訊號站在盡頭背對一顆遠方恆星。相機路徑用 `CatmullRomCurve3`，路徑點放設定檔。
 
@@ -207,6 +207,7 @@ public/
 | Laushu 勞贖（`laushu`，MW-12 加） | `planet-laushu` | **帳本行星**：球面是帳本的欄列與對帳掃描線，上面飄著雲（雲端事務所），外圈繞著一帶單據 | `#FF8A7A` | 大 |
 | Virsody（`virsody`，MW-12 加） | `planet-virsody` | **展間行星**：實景掃描的點雲球，一道掃描環上下掃過，外面浮著一圈畫框 | `#B6F35A` | 中 |
 | hypelink（`hypelink`） | `planet-hypelink` | **節點行星**：二十面體線框，光點沿著邊線流動，節點會脈動 | `#FF4FD8` | 中 |
+| Window Seat（`window-seat`，MW-30 加） | `planet-window-seat` | **舷窗行星**：深色岩殼上一格一格的窗，一區一區輪流亮起（像很多座位上的 session 在工作），外圈一道虛線刻度環 | `#FFE45C` | 中 |
 
 - Featured 的最終名單與 slug 由 MW-2（事實）＋MW-5（內容）定。要增減星球：改 `schema.ts` 的 `BodyId` 與 `voyage.ts` 需先在板上問；作品區的捲動長度由 `worksScrollVh(featured 數)` 自動算。
 - Ghost 與 agar 若事實表顯示是兩個獨立產品，建議仍用同一顆星球、case study 內分兩段，不加星球。

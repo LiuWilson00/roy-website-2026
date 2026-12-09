@@ -125,7 +125,7 @@ else {
     }
   }
   const parts = [...catalog.matchAll(/slot: '(\w+)', id: '([\w-]+)',.*node: '([\w-]+)', paired: (true|false)/g)].map((m) => ({ slot: m[1], id: m[2], node: m[3], paired: m[4] === 'true' }))
-  if (residents.length !== 19) fail(`catalog.ts 讀到 ${residents.length} 種居民（應該 19）：check.mjs 的 regex 跟 catalog 的寫法對不上`)
+  if (residents.length !== 20) fail(`catalog.ts 讀到 ${residents.length} 種居民（應該 20）：check.mjs 的 regex 跟 catalog 的寫法對不上`)
   if (parts.length !== 12) fail(`catalog.ts 讀到 ${parts.length} 個零件（應該 12）`)
 
   const manifest = { packs: {}, nodes: {}, parts: {} }

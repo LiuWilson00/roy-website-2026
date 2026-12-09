@@ -25,7 +25,7 @@ const phase = args.includes('before') ? 'before' : 'after'
 const wantVideo = args.includes('video')
 const onlyVideo = args.includes('only-video')
 
-const STOPS = ['launch', 'origin', 'trail', 'constellation', 'planet-cadasu-pro', 'planet-cadasu-saas', 'planet-ghost', 'planet-ceg-community', 'planet-shangliu', 'planet-laushu', 'planet-virsody', 'planet-hypelink', 'belt', 'signal']
+const STOPS = ['launch', 'origin', 'trail', 'constellation', 'planet-cadasu-pro', 'planet-cadasu-saas', 'planet-ghost', 'planet-ceg-community', 'planet-shangliu', 'planet-laushu', 'planet-virsody', 'planet-hypelink', 'planet-window-seat', 'belt', 'signal']
 /** 換場中（沒有面板）的鏡頭：站前幾 vh */
 const TRANSITS = [
   ['origin', 40],

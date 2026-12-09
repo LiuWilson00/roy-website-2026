@@ -24,6 +24,7 @@ const PLANETS = [
   ['planet-laushu', 'laushu'],
   ['planet-virsody', 'virsody'],
   ['planet-hypelink', 'hypelink'],
+  ['planet-window-seat', 'window-seat'],
 ]
 mkdirSync(out, { recursive: true })
 
