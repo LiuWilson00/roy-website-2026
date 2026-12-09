@@ -18,7 +18,7 @@ const GUIDE_NODES = ['Body', 'LensRing', 'Lens', 'ThrusterL', 'ThrusterR', 'Ante
 const GUIDE_CLIPS = ['idle', 'cruise', 'boost', 'scan', 'dock']
 const BODY_IDS = [
   'launchpad', 'homeworld', 'beacon', 'nebula', 'planet-cadasu-pro', 'planet-cadasu-saas', 'planet-ghost',
-  'planet-ceg-community', 'planet-shangliu', 'planet-laushu', 'planet-virsody', 'planet-hypelink', 'asteroid-belt', 'signal-station',
+  'planet-ceg-community', 'planet-shangliu', 'planet-laushu', 'planet-virsody', 'planet-hypelink', 'planet-window-seat', 'asteroid-belt', 'signal-station',
 ]
 
 // LIFE.md §3.1

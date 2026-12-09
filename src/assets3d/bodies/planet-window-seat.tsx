@@ -12,21 +12,23 @@ void main(){
   // 經緯度格：赤道附近窗多、兩極留白
   float lon=atan(n.z,n.x)/6.28318+0.5;
   float lat=asin(clamp(n.y,-1.0,1.0))/3.14159+0.5;
-  vec2 grid=vec2(lon*56.0,lat*28.0);
+  vec2 grid=vec2(lon*84.0,lat*42.0);
   vec2 cell=floor(grid);
   vec2 f=fract(grid);
   float id=hash21(cell);
   // 窗框：格子裡一個圓角矩形
   vec2 d=abs(f-0.5);
-  float win=1.0-smoothstep(0.26,0.32,max(d.x*0.9,d.y*1.25));
+  float win=1.0-smoothstep(0.23,0.29,max(d.x*0.9,d.y*1.3));
   // 輪流亮起：每格自己的相位，亮的大約四成
   float phase=fract(id*7.31+uTime*(0.03+0.05*fract(id*13.7)));
-  float on=step(0.58,id)*smoothstep(0.0,0.08,phase)*(1.0-smoothstep(0.82,0.9,phase));
+  // 一區一區亮（像有人在的街區），不是整顆平均撒
+  float district=smoothstep(0.22,0.36,fbm(n*2.4+vec3(3.1,0.0,1.7)));
+  float on=step(0.32,id)*district*smoothstep(0.0,0.08,phase)*(1.0-smoothstep(0.82,0.9,phase));
   float band=1.0-smoothstep(0.62,0.9,abs(n.y));
   // 岩殼
   float rock=fbm(n*3.2);
   vec3 shell=mix(vec3(0.035,0.04,0.055),vec3(0.11,0.12,0.15),rock);
-  shell=mix(shell,vec3(0.02,0.022,0.03),win*0.85*band);
+  shell=mix(shell,vec3(0.025,0.028,0.036),win*0.5*band);
   float diff=clamp(dot(vNormalW,uLight),0.0,1.0);
   vec3 col=shell*(0.08+1.1*diff);
   // 窗光不吃日照（夜面也亮），靠近時更亮
