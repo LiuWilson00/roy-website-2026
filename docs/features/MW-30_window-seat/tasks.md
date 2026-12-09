@@ -6,7 +6,7 @@
 |---|---|---|---|
 | AC1 | 作品星系有 9 顆 featured 星球，`window-seat` 是其中一顆、body 唯一、有完整 case study | `src/content/projects/content.test.ts`：「has nine featured projects…」改成 9；新增 `it('MW-30: window-seat is a featured planet with a full case study')`：tier／body／accent／story.approach ≥3／outcome ≥1／中英都有 | `npx vitest run src/content` |
 | AC2 | 引擎排站：works 9 站、總長 1980 vh、錨點左右交錯、後面的天體在新星球之後 | `src/engine/layout.test.ts`（`[100,200,240,160,980,180,120]`、1980／1880）；`src/engine/galaxy.test.ts` 新增：`planet-window-seat` 的 z 介於 hypelink 與 asteroid-belt 之間、side 與 hypelink 相反 | `npx vitest run src/engine` |
-| AC3 | 天體資產存在且被註冊（high／mid 用元件，low／static 用海報） | `src/assets3d` 既有測試＋新增：`bodies['planet-window-seat']` 存在、`POSTER_FRAME` 有值；`node tools/blender/check.mjs`（海報大小、總量 ≤2.5 MB） | `npx vitest run src/assets3d`；`node tools/blender/check.mjs` |
+| AC3 | 天體資產存在且被註冊（high／mid 用元件，low／static 用海報） | 新增 `src/assets3d/index.test.ts`（目前沒有）：每個 `PLANETS[].body` 在 `bodies` 都有元件、`POSTER_FRAME` 都有值；`node tools/blender/check.mjs`（海報大小、總量 ≤2.5 MB） | `npx vitest run src/assets3d`；`node tools/blender/check.mjs` |
 | AC4 | 案例素材齊全且都是示範資料；插圖與架構圖存在 | `npm run content:check`（檔案存在、路徑前綴、demoData、mediaId）；`src/illustrations/illustrations.test.ts`（archSpec 合法、有 `mine` 節點）；`node tools/capture/audit.mjs`（尺寸與容量） | 同左 |
 | AC5 | 數字列與文案守 MW-28 規則、不出現禁用字 | `content.test.ts` 既有的 MW-28 測試與 `never shows` 清單自動涵蓋新作品；新增 `remotenc`、`/Users/`、`@remotenc.com` 不出現在 window-seat 任何欄位 | `npx vitest run src/content` |
 | AC6 | 生活層：新星球剛好一種在地居民、卡片圖存在、彩蛋「九顆」 | `src/life/life.test.ts`（既有，自動涵蓋）；`src/assets3d/life/manifest.test.ts`（卡片 ≤10 KB） | `npx vitest run src/life src/assets3d` |
