@@ -35,6 +35,7 @@ const PLANET_ACCENT: Partial<Record<BodyId, string>> = {
   'planet-laushu': '#FF8A7A',
   'planet-virsody': '#B6F35A',
   'planet-hypelink': '#FF4FD8',
+  'planet-window-seat': '#FFE45C',
 }
 const accentOf = (id: BodyId | 'iris'): string =>
   id === 'iris' ? '#3DE8FF' : (PLANET_ACCENT[id] ?? SECTORS.find((s) => s.bodies.includes(id))?.accent ?? '#3DE8FF')
@@ -52,6 +53,7 @@ const DIR: Partial<Record<BodyId | 'iris', [number, number, number]>> = {
   'planet-shangliu': [0, 0.12, 1],
   'planet-laushu': [0, 0.2, 1],
   'planet-ghost': [0, 0.1, 1],
+  'planet-window-seat': [0, 0.2, 1],
 }
 const dirOverride = params.get('dir')?.split(',').map(Number) as [number, number, number] | undefined
 const view = { frame: Number(params.get('frame')) || (bodyId === 'iris' ? 0.78 : POSTER_FRAME[bodyId]), dir: dirOverride ?? DIR[bodyId] ?? ([0, 0.15, 1] as [number, number, number]) }

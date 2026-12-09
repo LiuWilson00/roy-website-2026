@@ -9,7 +9,7 @@
 | 星球（homeworld、6 顆作品星球）、衛星 | 程式化 shader：`src/assets3d/bodies/*.tsx`、`src/assets3d/lib/Moon.tsx`，沒有貼圖 | 自製 |
 | `public/models/life/{ships,creatures,locals}.glb`（MW-20：16 種宇宙居民＋LOD） | `tools/blender/life/{ships,creatures,locals}.py`（Blender headless 程式建模＋動畫） | 自製 |
 | `public/models/life/iris-parts.glb`（MW-20：12 個 IRIS 改造零件） | `tools/blender/life/parts.py` | 自製 |
-| `public/models/life/cards/*.webp`（MW-20：收集冊圖 ×19） | `tools/blender/life/cards.mjs` 把上面的模型即時渲染後截圖；`wisp`／`link-courier`／`plankton` 是檢視頁用程式畫的示意 | 自製 |
+| `public/models/life/cards/*.webp`（MW-20：收集冊圖 ×20） | `tools/blender/life/cards.mjs` 把上面的模型即時渲染後截圖；`wisp`／`link-courier`／`seat-lantern`（MW-30）／`plankton` 是檢視頁用程式畫的示意 | 自製 |
 | `public/models/posters/*.webp` | `tools/blender/posters/render.mjs` 把上面的 3D 資產即時渲染後截圖 | 自製 |
 
 ## 用到的第三方程式碼

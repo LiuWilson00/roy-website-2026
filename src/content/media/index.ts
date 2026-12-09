@@ -32,8 +32,10 @@ import { sportsDataPlatformMedia } from './sports-data-platform'
 import { tianweiMedia } from './tianwei'
 import { virsodyMedia } from './virsody'
 import { customsFormsMedia } from './customs-forms'
+import { windowSeatMedia } from './window-seat'
 
 export const media: ProjectMedia[] = [
+  windowSeatMedia,
   cadasuProMedia,
   cadasuSaasMedia,
   ghostMedia,

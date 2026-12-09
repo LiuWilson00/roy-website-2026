@@ -306,6 +306,25 @@ export const RESIDENTS: readonly ResidentDef[] = [
     model: null,
     card: card('link-courier'),
   },
+  {
+    kind: 'seat-lantern',
+    group: 'local',
+    name: { zh: '座艙燈', en: 'Seat Lantern' },
+    blurb: { zh: '舷窗行星外的一圈小燈，有人在工作的座位就亮著。', en: 'A ring of lights around the porthole planet. A seat with someone working stays lit.' },
+    sectors: ['works'],
+    body: 'planet-window-seat',
+    layers: ['mid'],
+    behavior: 'moor',
+    cursor: 'curious',
+    pokeable: true,
+    count: { high: 8, mid: 5, low: 1 },
+    lines: [
+      { zh: '這一棒做完了，交給下一位。', en: 'Leg done. Passing it on.' },
+      { zh: '沒有 PASS，門不會開。', en: 'No PASS, no gate.' },
+    ],
+    model: null,
+    card: card('seat-lantern'),
+  },
 
   // ── 在地居民：其他區域
   {
@@ -367,7 +386,7 @@ export const getResident = (kind: ResidentKind): ResidentDef => {
 
 /** 「找齊外星生物」要的四種 */
 export const CREATURE_KINDS: readonly CreatureKind[] = ['whale', 'jelly', 'plankton', 'pip']
-/** 「找齊在地居民」要的八種（作品星球的；其他區域的三種是加分，不算在內） */
+/** 「找齊在地居民」要的九種（作品星球的；其他區域的三種是加分，不算在內） */
 export const PLANET_LOCAL_KINDS: readonly LocalKind[] = [
   'survey-drone',
   'sync-shuttle',
@@ -377,6 +396,7 @@ export const PLANET_LOCAL_KINDS: readonly LocalKind[] = [
   'ledger-freighter',
   'exhibit-buoy',
   'link-courier',
+  'seat-lantern',
 ]
 
 /* ───────────────────────── IRIS 零件與塗裝 ───────────────────────── */
@@ -493,8 +513,8 @@ export const EGGS: readonly EggDef[] = [
     id: 'all-locals',
     name: { zh: '在地通', en: 'Local Guide' },
     hint: { zh: '每顆作品星球旁邊都有人在忙。', en: 'Someone is busy beside every planet.' },
-    found: { zh: '跟八顆作品星球的在地居民都打過招呼。', en: 'Greeted the locals of all eight planets.' },
-    line: { zh: '八顆星球，都有熟人了。', en: 'Friends on all eight planets.' },
+    found: { zh: '跟九顆作品星球的在地居民都打過招呼。', en: 'Greeted the locals of all nine planets.' },
+    line: { zh: '九顆星球，都有熟人了。', en: 'Friends on all nine planets.' },
     unlocks: ['thruster:ramjet'],
     worksInStatic: false,
   },

@@ -30,6 +30,7 @@ export const STOPS = [
   'planet-laushu',
   'planet-virsody',
   'planet-hypelink',
+  'planet-window-seat',
   'belt',
   'signal',
 ]

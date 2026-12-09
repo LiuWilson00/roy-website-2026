@@ -523,7 +523,7 @@
   }
 }
 
-/* all-locals：星圖上八顆作品星球的節點依序亮起（作品區沒展開時節點是收著的，亮的是看得到的那些） */
+/* all-locals：星圖上九顆作品星球的節點依序亮起（作品區沒展開時節點是收著的，亮的是看得到的那些） */
 .egg-starmap .starmap__node--sub .starmap__pip,
 .egg-starmap .starmap [data-node='works'] .starmap__pip {
   animation: egg-node var(--dur-base) var(--ease-enter) both;
@@ -536,7 +536,8 @@
 .egg-starmap .starmap__sub li:nth-child(6) .starmap__pip { animation-delay: 1.2s; }
 .egg-starmap .starmap__sub li:nth-child(7) .starmap__pip { animation-delay: 1.4s; }
 .egg-starmap .starmap__sub li:nth-child(8) .starmap__pip { animation-delay: 1.6s; }
-/* 亮的時候作品區的子節點先展開，才看得到八顆 */
+.egg-starmap .starmap__sub li:nth-child(9) .starmap__pip { animation-delay: 1.8s; }
+/* 亮的時候作品區的子節點先展開，才看得到九顆 */
 .egg-starmap .starmap__sub {
   max-height: 240px;
 }

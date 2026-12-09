@@ -18,10 +18,43 @@ describe('content (MW-5)', () => {
     expect(errors).toEqual([])
   })
 
-  it('has eight featured projects, each with a distinct body and a case study', () => {
-    expect(featuredProjects).toHaveLength(8)
-    expect(new Set(featuredProjects.map((p) => p.body)).size).toBe(8)
+  it('has nine featured projects, each with a distinct body and a case study', () => {
+    expect(featuredProjects).toHaveLength(9)
+    expect(new Set(featuredProjects.map((p) => p.body)).size).toBe(9)
     for (const p of featuredProjects) expect(p.story?.approach.length).toBeGreaterThanOrEqual(2)
+  })
+
+  it('MW-30: window-seat is a featured planet with a full bilingual case study', () => {
+    const p = projects.find((x) => x.slug === 'window-seat')
+    expect(p?.tier).toBe('featured')
+    expect(p?.body).toBe('planet-window-seat')
+    expect(p?.accent).toMatch(/^#[0-9A-F]{6}$/i)
+    expect(p?.disclosure).toBe('public')
+    expect(p?.story?.approach.length).toBeGreaterThanOrEqual(3)
+    expect(p?.story?.outcome.length).toBeGreaterThanOrEqual(1)
+    const text = JSON.stringify(p)
+    expect(text).not.toMatch(/remotenc|\/Users\/|@remotenc\.com|cadasu\.com/i)
+    for (const l of [p!.title, p!.tagline, p!.story!.problem, ...p!.story!.approach.map((a) => a.title)]) {
+      expect(l.zh.length, l.zh).toBeGreaterThan(0)
+      expect(l.en.length, l.en).toBeGreaterThan(0)
+    }
+  })
+
+  it('MW-30: no real names leak into window-seat copy, media, architecture or illustration', async () => {
+    const { archSpecs } = await import('../../illustrations/archSpecs')
+    const { readFileSync } = await import('node:fs')
+    const theme = readFileSync(new URL('../../illustrations/themes/window-seat.tsx', import.meta.url), 'utf8')
+    const text = JSON.stringify([projects.find((p) => p.slug === 'window-seat'), media.find((m) => m.slug === 'window-seat'), archSpecs['window-seat']]) + theme
+    for (const re of [/remotenc/i, /cadasu/i, /kame/i, /龜太郎/, /laushu/i, /key-man/i, /bocchi/i, /agar\b/i, /ghost-desktop/i, /moonhalf/i, /\bceg\b/i, /@remotenc/i, /\/Users\//, /weiliu/i, /GEN-\d/]) {
+      expect(text, String(re)).not.toMatch(re)
+    }
+  })
+
+  it('MW-30: copy says nine planets, not eight', () => {
+    const lead = JSON.stringify(site)
+    expect(lead).toMatch(/九顆星球/)
+    expect(lead).toMatch(/Nine planets/)
+    expect(lead).not.toMatch(/八顆星球|Eight planets/)
   })
 
   it('links every experienceId to resume.json', () => {

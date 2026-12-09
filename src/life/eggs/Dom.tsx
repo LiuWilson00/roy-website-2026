@@ -439,7 +439,7 @@ function feedback(egg: EggId) {
       guide.state.hangar.stretchAt = nowSec()
       break
     case 'all-locals':
-      // 星圖上八顆作品星球的節點依序亮起
+      // 星圖上九顆作品星球的節點依序亮起
       flash('egg-starmap', 2400)
       break
     case 'console': {

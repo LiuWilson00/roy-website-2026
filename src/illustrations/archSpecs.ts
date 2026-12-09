@@ -184,6 +184,37 @@ const virsody: ArchSpec = {
   ],
 }
 
+const windowSeat: ArchSpec = {
+  groups: [
+    { x: 40, y: 120, w: 360, h: 700, label: { zh: 'agent session', en: 'Agent sessions' } },
+    { x: 1180, y: 120, w: 380, h: 700, label: { zh: '外部', en: 'Outside' } },
+  ],
+  nodes: [
+    node('claude-a', 80, 190, 280, 110, 'Claude Code', { zh: '寫 spec', en: 'writing spec' }),
+    node('claude-b', 80, 340, 280, 110, 'Claude Code', { zh: '實作', en: 'implementing' }),
+    node('codex', 80, 490, 280, 110, 'Codex', { zh: 'QA', en: 'QA' }),
+    node('more', 80, 640, 280, 110, '…', { zh: '更多座位', en: 'more seats' }),
+    node('hub', 520, 260, 540, 200, { zh: 'Window Seat 本機服務', en: 'Window Seat local service' }, { zh: '看板・票號・claim・交接・任務鏈', en: 'board · tickets · claims · hand-offs · chains' }, 'mine'),
+    node('gate', 520, 540, 250, 140, { zh: 'merge 閘門', en: 'Merge gate' }, { zh: 'CI＋QA PASS', en: 'CI + QA PASS' }, 'mine'),
+    node('guard', 810, 540, 250, 140, { zh: '記憶體守門', en: 'Memory guard' }, { zh: '暫停・休眠', en: 'pause · park' }, 'mine'),
+    node('github', 1220, 190, 300, 110, 'GitHub', { zh: 'PR・CI', en: 'PRs · CI' }, 'grey'),
+    node('tracker', 1220, 340, 300, 110, { zh: '票務系統', en: 'Ticket tracker' }, undefined, 'grey'),
+    node('share', 1220, 490, 300, 110, { zh: '雲端分享', en: 'Cloud sharing' }, 'Workers + R2', 'grey', 'cloud'),
+    node('win', 1220, 640, 300, 110, { zh: 'Windows QA runner', en: 'Windows QA runner' }, undefined, 'grey'),
+  ],
+  edges: [
+    { from: 'claude-a', to: 'hub', label: 'MCP', flow: true },
+    { from: 'claude-b', to: 'hub', flow: true },
+    { from: 'codex', to: 'hub', flow: true },
+    { from: 'hub', to: 'gate' },
+    { from: 'hub', to: 'guard' },
+    { from: 'gate', to: 'github', flow: true },
+    { from: 'hub', to: 'tracker' },
+    { from: 'hub', to: 'share' },
+    { from: 'hub', to: 'win', tone: 'grey' },
+  ],
+}
+
 export const archSpecs: Record<string, ArchSpec> = {
   'cadasu-pro': cadasuPro,
   'cadasu-saas': cadasuSaas,
@@ -192,4 +223,5 @@ export const archSpecs: Record<string, ArchSpec> = {
   shangliu,
   laushu,
   virsody,
+  'window-seat': windowSeat,
 }

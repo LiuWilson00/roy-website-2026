@@ -162,10 +162,10 @@ describe('航道', () => {
   })
 
   it('bodySideAt：站的位置＝那顆天體的那一側', () => {
-    for (const id of ['homeworld', 'planet-ghost', 'planet-shangliu', 'planet-hypelink', 'signal-station'] as const) {
+    for (const id of ['homeworld', 'planet-ghost', 'planet-shangliu', 'planet-hypelink', 'planet-window-seat', 'signal-station'] as const) {
       expect(bodySideAt(BODY_ANCHORS[id].pos[2])).toBeCloseTo(BODY_ANCHORS[id].side, 5)
     }
-    for (let z = 10; z > -820; z -= 3) {
+    for (let z = 10; z > -870; z -= 3) {
       expect(Math.abs(bodySideAt(z))).toBeLessThanOrEqual(1 + 1e-9)
     }
   })

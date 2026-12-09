@@ -1,6 +1,80 @@
 {
  "projects": [
   {
+   "slug": "window-seat",
+   "tier": "featured",
+   "order": 70,
+   "status": "ready",
+   "title": {
+    "zh": "Window Seat",
+    "en": "Window Seat"
+   },
+   "tagline": {
+    "zh": "同時指揮多個 AI 開發 session 的本機中控台",
+    "en": "A local control tower for running many AI coding sessions in parallel"
+   },
+   "category": "ai",
+   "period": {
+    "start": "2026-10",
+    "end": "present"
+   },
+   "role": {
+    "zh": "個人專案：設計、開發，每天自己使用",
+    "en": "Personal project: designed, built and used daily"
+   },
+   "responsibilities": [],
+   "stack": [
+    "Node.js",
+    "MCP",
+    "SQLite",
+    "Claude Code",
+    "Codex",
+    "Swift",
+    "PowerShell",
+    "Cloudflare Workers",
+    "R2"
+   ],
+   "metrics": [
+    {
+     "value": "1,804",
+     "numeric": 1804,
+     "label": {
+      "zh": "AI 開發 session（2026-10-25～12-09）",
+      "en": "AI coding sessions dispatched (Oct 25 – Dec 9, 2026)"
+     },
+     "confirmed": true
+    },
+    {
+     "value": "430+",
+     "numeric": 433,
+     "label": {
+      "zh": "合併的 PR，其中 367 個由 agent 通過閘門自己合",
+      "en": "PRs merged — 367 of them by agents through the gate"
+     },
+     "confirmed": true
+    },
+    {
+     "value": "4,000+",
+     "numeric": 4000,
+     "label": {
+      "zh": "測試案例（431 個測試檔）",
+      "en": "Test cases (431 test files)"
+     },
+     "confirmed": true
+    }
+   ],
+   "highlights": [
+    {
+     "zh": "多個 AI session 共用一份看板，票號與 claim 不撞",
+     "en": "Many AI sessions share one board; tickets and claims never collide"
+    }
+   ],
+   "links": [],
+   "disclosure": "public",
+   "body": "planet-window-seat",
+   "accent": "#FFE45C"
+  },
+  {
    "slug": "cadasu-pro",
    "tier": "featured",
    "order": 10,
@@ -1296,6 +1370,19 @@
   }
  ],
  "covers": {
+  "window-seat": {
+   "id": "board",
+   "kind": "screenshot",
+   "src": "/media/projects/window-seat/01-board.webp",
+   "width": 1920,
+   "height": 1200,
+   "frame": "browser",
+   "alt": {
+    "zh": "Window Seat 工作面板：三個專案的票依階段排成預計處理、開發中、要 QA 三欄，每張卡顯示正在跑的 session、進度與 PR 狀態（示範資料）",
+    "en": "Window Seat work board: tickets from three projects in planned, in-progress and QA columns, each card showing its live session, progress and PR status (demo data)"
+   },
+   "demoData": true
+  },
   "cadasu-pro": {
    "id": "chat-drawing",
    "kind": "screenshot",

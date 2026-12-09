@@ -1,5 +1,5 @@
 /**
- * 在地居民（LIFE.md §2.2）：八顆作品星球各一種＋小行星帶的採礦機、訊號站的泊位引導員。
+ * 在地居民（LIFE.md §2.2）：九顆作品星球各一種＋小行星帶的採礦機、訊號站的泊位引導員。
  * 有模型的 instancing（locals.glb）；幽靈光點與節點信使是程式畫的發光點。顏色吃該星球的強調色。
  */
 import { Color, Vector3, type Object3D } from 'three'
@@ -284,13 +284,13 @@ class PointLocals implements System {
   private color: Color
   private center: readonly [number, number, number]
   private radius: number
-  constructor(private kind: 'wisp' | 'link-courier', body: BodyId, count: number, accent: string) {
+  constructor(private kind: 'wisp' | 'link-courier' | 'seat-lantern', body: BodyId, count: number, accent: string) {
     this.gp = glowPoints(count)
     this.objects = [this.gp.points]
     this.color = new Color(accent)
     this.center = BODY_ANCHORS[body].pos
     this.radius = BODY_ANCHORS[body].radius
-    this.actors = Array.from({ length: count }, (_, i) => makeActor(kind, 'mid', (kind === 'wisp' ? 200 : 300) + i * 2.9, 0.5))
+    this.actors = Array.from({ length: count }, (_, i) => makeActor(kind, 'mid', (kind === 'wisp' ? 200 : kind === 'seat-lantern' ? 400 : 300) + i * 2.9, 0.5))
   }
   /** 節點信使：離游標最近的三個節點（lure < 0＝游標不在附近） */
   private lure = -1
@@ -338,6 +338,18 @@ class PointLocals implements System {
         if (close) a.b = ctx.t
         a.a += ((ctx.t - a.b < 1 ? 1 : 0) - a.a) * Math.min(1, ctx.dt * 5)
         a.c = flicker(a.seed, ctx.t) * (1 - a.a)
+      } else if (this.kind === 'seat-lantern') {
+        // MW-30 座艙燈：繞著舷窗行星的一圈（跟 HudRing 同傾角），一盞一盞輪流亮；被點到的那盞會亮一下（commit 的 pop）
+        const n = this.actors.length
+        const ang = ctx.t * -0.05 + (i / n) * Math.PI * 2
+        const r = R * 1.62
+        const x = Math.cos(ang) * r
+        const z = Math.sin(ang) * r
+        a.pos.set(cx + x, cy + z * Math.sin(0.38), cz + z * Math.cos(0.38))
+        const slot = Math.floor(ctx.t / 2.6 + hash(a.seed, 6) * 7)
+        const on = hash(a.seed, slot) > 0.35 ? 1 : 0.12
+        a.a += (on - a.a) * Math.min(1, ctx.dt * 2.5)
+        a.c = a.a
       } else {
         // 被點到：連跳三個節點（rush）
         const rush = ctx.t - a.pokeT < 1.2 ? 4 : 1
@@ -377,7 +389,7 @@ class PointLocals implements System {
       color[i * 3] = this.color.r * bright
       color[i * 3 + 1] = this.color.g * bright
       color[i * 3 + 2] = this.color.b * bright
-      size[i] = (this.kind === 'wisp' ? 0.7 : 0.5) * (1 + pop * 2.2)
+      size[i] = (this.kind === 'wisp' ? 0.7 : this.kind === 'seat-lantern' ? 0.42 : 0.5) * (1 + pop * 2.2)
     }
     this.gp.points.visible = any
     if (any) this.gp.flush()
@@ -392,6 +404,7 @@ export function createPointLocals(tier: LiveTier, touch: boolean, fallbackAccent
   return [
     new PointLocals('wisp', 'planet-ghost', residentCount('wisp', tier, touch), bodyAccent('planet-ghost', fallbackAccent)),
     new PointLocals('link-courier', 'planet-hypelink', residentCount('link-courier', tier, touch), bodyAccent('planet-hypelink', fallbackAccent)),
+    new PointLocals('seat-lantern', 'planet-window-seat', residentCount('seat-lantern', tier, touch), bodyAccent('planet-window-seat', fallbackAccent)),
   ]
 }
 

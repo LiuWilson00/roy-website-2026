@@ -93,6 +93,7 @@ export function createBillboards(touch: boolean): System {
     ...LOCAL_SPECS.map((s) => ({ kind: s.kind as ResidentKind, body: s.body })),
     { kind: 'wisp', body: 'planet-ghost' },
     { kind: 'link-courier', body: 'planet-hypelink' },
+    { kind: 'seat-lantern', body: 'planet-window-seat' },
   ]
   for (const { kind, body } of locals) {
     if (residentCount(kind, 'low', touch) < 1) continue

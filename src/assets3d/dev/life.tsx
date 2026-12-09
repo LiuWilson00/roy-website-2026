@@ -3,7 +3,7 @@
  *   ?life=Whale&clip=swim            單看一個居民並播 clip（clip 可以寫 swim 或 Whale.swim）
  *   ?life=Hauler_LOD1                看 LOD
  *   ?life=Jelly&inst=1               用 lifeGeometry()＋InstancedMesh 畫一排（確認 instancing 那條路）
- *   ?life=wisp｜link-courier｜plankton   沒有模型的三種（程式畫的示意，只用來截收集冊圖）
+ *   ?life=wisp｜link-courier｜seat-lantern｜plankton   沒有模型的四種（程式畫的示意，只用來截收集冊圖）
  *   &accent=%23FFB547                發光件換成強調色（不給＝模型自己的預設發光色）
  *   &t=1.2                           停在 clip 的第幾秒（截圖用；不給就一直播）
  *   &sing=0.4                        星鯨唱歌的斑點進度 0…1（MW-26：lifeMaterial 的 sing，跟 clip=sing&t=1.6 一起用）
@@ -101,10 +101,10 @@ function Instanced({ node }: { node: string }) {
   )
 }
 
-/** 沒有模型的三種（wisp／link-courier／plankton）：收集冊圖用的示意畫法。真正的畫法是 MW-21 的 points。 */
+/** 沒有模型的四種（wisp／link-courier／seat-lantern／plankton）：收集冊圖用的示意畫法。真正的畫法是 MW-21 的 points。 */
 function Sketch({ kind }: { kind: string }) {
   const group = useRef<Group | null>(null)
-  const color = accent ?? (kind === 'wisp' ? '#C9B8FF' : kind === 'link-courier' ? '#FF4FD8' : '#3DE8FF')
+  const color = accent ?? (kind === 'wisp' ? '#C9B8FF' : kind === 'link-courier' ? '#FF4FD8' : kind === 'seat-lantern' ? '#FFE45C' : '#3DE8FF')
   const dots = useMemo(() => {
     let s = kind.length * 7919
     const rand = () => ((s = (s * 16807) % 2147483647) - 1) / 2147483646
@@ -115,6 +115,12 @@ function Sketch({ kind }: { kind: string }) {
     } else if (kind === 'link-courier') {
       for (let i = 0; i < 6; i++) out.push({ p: [-0.9 + i * 0.3, -0.5 + i * 0.17 + (i % 2) * 0.12, 0], r: 0.035 + i * 0.012, c: color })
       out.push({ p: [0.95, 0.52, 0], r: 0.26, c: color })
+    } else if (kind === 'seat-lantern') {
+      // 一段弧上的一排燈，亮暗交錯
+      for (let i = 0; i < 7; i++) {
+        const a = -0.9 + i * 0.3
+        out.push({ p: [Math.sin(a) * 1.0, -0.35 + Math.cos(a) * 0.35 - 0.2, 0], r: i % 3 === 1 ? 0.07 : 0.15, c: i % 3 === 1 ? '#5A5F6E' : color })
+      }
     } else {
       for (let i = 0; i < 70; i++) {
         const a = rand() * 6.283
@@ -148,7 +154,7 @@ function Sketch({ kind }: { kind: string }) {
 }
 
 export function LifeSubject({ name }: { name: string }) {
-  if (name === 'wisp' || name === 'link-courier' || name === 'plankton') return <Sketch kind={name} />
+  if (name === 'wisp' || name === 'link-courier' || name === 'seat-lantern' || name === 'plankton') return <Sketch kind={name} />
   if (params.get('inst')) return <Instanced node={name} />
   return <Model node={name} clip={params.get('clip')} />
 }

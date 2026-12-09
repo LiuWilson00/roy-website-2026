@@ -38,5 +38,10 @@
   "slug": "hypelink",
   "body": "planet-hypelink",
   "accent": "#FF4FD8"
+ },
+ {
+  "slug": "window-seat",
+  "body": "planet-window-seat",
+  "accent": "#FFE45C"
  }
 ]

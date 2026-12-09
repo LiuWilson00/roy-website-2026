@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * MW-8 行為檢查（production build）：i18n、鍵盤、reduced-motion、圖片 alt、27 個案例都開得起來。
+ * MW-8 行為檢查（production build）：i18n、鍵盤、reduced-motion、圖片 alt、28 個案例都開得起來。
  *   npm run build && node tools/perf/checks.mjs
  * 輸出：docs/redesign/report/checks.json；有 fail 就 exit 1。需要先 `cd tools/capture && npm install`。
  */
@@ -14,7 +14,7 @@ const { chromium } = createRequire(join(ROOT, 'tools/capture/'))('playwright')
 const out = join(ROOT, 'docs/redesign/report')
 mkdirSync(out, { recursive: true })
 const PORT = 5197
-const STOPS = ['launch', 'origin', 'trail', 'constellation', 'planet-cadasu-pro', 'planet-cadasu-saas', 'planet-ghost', 'planet-ceg-community', 'planet-shangliu', 'planet-laushu', 'planet-virsody', 'planet-hypelink', 'belt', 'signal']
+const STOPS = ['launch', 'origin', 'trail', 'constellation', 'planet-cadasu-pro', 'planet-cadasu-saas', 'planet-ghost', 'planet-ceg-community', 'planet-shangliu', 'planet-laushu', 'planet-virsody', 'planet-hypelink', 'planet-window-seat', 'belt', 'signal']
 const slugs = JSON.parse(readFileSync(join(ROOT, 'src/content/generated/summary.json'), 'utf8')).projects.map((p) => p.slug)
 
 const server = spawn('npx', ['vite', 'preview', '--port', String(PORT), '--strictPort'], { cwd: ROOT, stdio: 'ignore' })
@@ -45,7 +45,7 @@ async function open(contextOptions, lang, query = '') {
   page.on('pageerror', (e) => errors.push(String(e).slice(0, 200)))
   page.on('request', (r) => requests.push(r.url()))
   await page.addInitScript((l) => localStorage.setItem('preferred-language', l), lang)
-  await page.goto(`${base}?debug=1&${query}`)
+  await page.goto(`${base}voyage.html?debug=1&${query}`)
   await page.waitForFunction(() => !!window.__voyage, null, { timeout: 30000 })
   await page.evaluate(() => document.querySelector('.debug')?.remove())
   await page.waitForTimeout(2500)
@@ -173,7 +173,7 @@ const desktop = { viewport: { width: 1440, height: 900 } }
   await ctx.close()
 }
 
-// ── 27 個案例：都開得起來、圖片都有 alt 與寬高 ──
+// ── 28 個案例：都開得起來、圖片都有 alt 與寬高 ──
 {
   const { ctx, page, errors } = await open({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true }, 'zh', 'tier=low')
   const bad = []

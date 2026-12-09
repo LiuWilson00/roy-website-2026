@@ -58,7 +58,7 @@ const UNLOCKS = {
   'captain-name': null,
   lullaby: 'wing:solar',
 }
-const LOCALS = ['survey-drone', 'sync-shuttle', 'wisp', 'lantern-ferry', 'ring-butler', 'ledger-freighter', 'exhibit-buoy', 'link-courier']
+const LOCALS = ['survey-drone', 'sync-shuttle', 'wisp', 'lantern-ferry', 'ring-butler', 'ledger-freighter', 'exhibit-buoy', 'link-courier', 'seat-lantern']
 
 async function open(label, { viewport, query, touch = false, device = null, init = null }) {
   const ctx = await browser.newContext(device ? { ...devices[device] } : { viewport, hasTouch: touch, isMobile: touch })
@@ -257,11 +257,11 @@ if (want.has('desktop')) {
     subs: document.querySelectorAll('.starmap__node--sub').length,
     anim: getComputedStyle(document.querySelector('.starmap__node--sub .starmap__pip')).animationName,
   }))
-  check(`${tag}-FX-starmap`, 'all-locals：星圖八顆作品星球的節點依序亮', map.cls && map.subs === 8 && map.anim === 'egg-node', JSON.stringify(map))
+  check(`${tag}-FX-starmap`, 'all-locals：星圖九顆作品星球的節點依序亮', map.cls && map.subs === 9 && map.anim === 'egg-node', JSON.stringify(map))
   await page.waitForTimeout(900)
   await shot(page, 'desktop-11-starmap-nodes')
   const met = await page.evaluate(() => Object.keys(window.__life.store.get().progress.met).length)
-  check(`${tag}-MET`, 'resident:poke 有記進 progress.met（12 種）', met === 12, `met ${met}`)
+  check(`${tag}-MET`, 'resident:poke 有記進 progress.met（13 種）', met === 13, `met ${met}`)
 
   // 12. full-voyage：真的跳完 14 站（從頭）
   const keys = await page.evaluate(() => window.__voyage.state.layout.stations.map((s) => s.key))
@@ -313,7 +313,7 @@ if (want.has('desktop')) {
       counter: document.querySelector('.egg-counter')?.textContent ?? '',
     }
   })
-  check(`${tag}-LOGBOOK`, '按 L 開收集冊：14 格彩蛋（13 找到、沒找到的是 ???＋模糊提示）、19 格居民（12 遇過）', book.eggs === 14 && book.found === 13 && book.hiddenHint.startsWith('???') && book.mons === 19 && book.met === 12 && book.focusable, JSON.stringify(book))
+  check(`${tag}-LOGBOOK`, '按 L 開收集冊：14 格彩蛋（13 找到、沒找到的是 ???＋模糊提示）、20 格居民（13 遇過）', book.eggs === 14 && book.found === 13 && book.hiddenHint.startsWith('???') && book.mons === 20 && book.met === 13 && book.focusable, JSON.stringify(book))
   await shot(page, 'desktop-5-logbook')
   // 從收集冊跳到機庫選項
   await page.locator('.logbook__egg[data-egg="konami"] .logbook__jump').click()

@@ -93,8 +93,8 @@ const shot = (page, name) => page.screenshot({ path: join(out, `mw14-${name}.jpg
   await page.waitForTimeout(900)
   await shot(page, 'iris-trail')
   await gliding
-  // 引線：八顆星球
-  for (const key of ['planet-cadasu-pro', 'planet-cadasu-saas', 'planet-ghost', 'planet-ceg-community', 'planet-shangliu', 'planet-laushu', 'planet-virsody', 'planet-hypelink']) {
+  // 引線：九顆星球
+  for (const key of ['planet-cadasu-pro', 'planet-cadasu-saas', 'planet-ghost', 'planet-ceg-community', 'planet-shangliu', 'planet-laushu', 'planet-virsody', 'planet-hypelink', 'planet-window-seat']) {
     await go(key, 1200)
     if (key === 'planet-ghost') await shot(page, 'iris-scan-planet')
     await page.waitForTimeout(2200)
