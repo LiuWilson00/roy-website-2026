@@ -50,7 +50,7 @@ export default function PlanetWindowSeat(props: BodyProps) {
         </mesh>
       </Spin>
       <Atmosphere color={props.accent} radius={1.1} strength={0.55} />
-      <HudRing inner={1.38} outer={1.5} color={props.accent} color2="#FFC978" major={12} minor={96} dash={24} speed={-0.05} tilt={[0.38, 0, 0.26]} />
+      <HudRing inner={1.38} outer={1.5} color={props.accent} color2="#FFFFFF" major={12} minor={96} dash={24} speed={-0.05} tilt={[0.38, 0, 0.26]} />
     </>
   )
 }

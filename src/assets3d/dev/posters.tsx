@@ -35,7 +35,7 @@ const PLANET_ACCENT: Partial<Record<BodyId, string>> = {
   'planet-laushu': '#FF8A7A',
   'planet-virsody': '#B6F35A',
   'planet-hypelink': '#FF4FD8',
-  'planet-window-seat': '#E6EDF7',
+  'planet-window-seat': '#FFE45C',
 }
 const accentOf = (id: BodyId | 'iris'): string =>
   id === 'iris' ? '#3DE8FF' : (PLANET_ACCENT[id] ?? SECTORS.find((s) => s.bodies.includes(id))?.accent ?? '#3DE8FF')

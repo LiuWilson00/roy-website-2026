@@ -40,6 +40,16 @@ describe('content (MW-5)', () => {
     }
   })
 
+  it('MW-30: no real names leak into window-seat copy, media, architecture or illustration', async () => {
+    const { archSpecs } = await import('../../illustrations/archSpecs')
+    const { readFileSync } = await import('node:fs')
+    const theme = readFileSync(new URL('../../illustrations/themes/window-seat.tsx', import.meta.url), 'utf8')
+    const text = JSON.stringify([projects.find((p) => p.slug === 'window-seat'), media.find((m) => m.slug === 'window-seat'), archSpecs['window-seat']]) + theme
+    for (const re of [/remotenc/i, /cadasu/i, /kame/i, /龜太郎/, /laushu/i, /key-man/i, /bocchi/i, /agar\b/i, /ghost-desktop/i, /moonhalf/i, /\bceg\b/i, /@remotenc/i, /\/Users\//, /weiliu/i, /GEN-\d/]) {
+      expect(text, String(re)).not.toMatch(re)
+    }
+  })
+
   it('MW-30: copy says nine planets, not eight', () => {
     const lead = JSON.stringify(site)
     expect(lead).toMatch(/九顆星球/)

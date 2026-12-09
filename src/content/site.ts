@@ -79,8 +79,8 @@ export const site: SiteCopy = {
     works: {
       title: { zh: '作品星系', en: 'Works' },
       lead: {
-        zh: '八顆星球，八個近期作品：問題是什麼、怎麼做、結果如何。',
-        en: 'Eight planets, eight recent projects: the problem, the approach, the result.',
+        zh: '九顆星球，九個近期作品：問題是什麼、怎麼做、結果如何。',
+        en: 'Nine planets, nine recent projects: the problem, the approach, the result.',
       },
       guideLine: { zh: '準備曲速，前方是作品星系。', en: 'Engaging warp. Works galaxy ahead.' },
     },

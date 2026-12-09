@@ -32,8 +32,10 @@ import { cryptoExchange } from './crypto-exchange'
 import { sportsDataPlatform } from './sports-data-platform'
 import { realtimeChat } from './realtime-chat'
 import { adminConsole } from './admin-console'
+import { windowSeat } from './window-seat'
 
 export const projects: Project[] = [
+  windowSeat,
   cadasuPro,
   cadasuSaas,
   ghost,

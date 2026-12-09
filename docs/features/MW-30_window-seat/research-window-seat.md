@@ -43,7 +43,7 @@ git（在 `H/`）：
 - Web UI 35 個分頁（`web/js/app.js` TABS）
 使用紀錄（`sqlite3 -readonly 'file:hub.sqlite?mode=ro'`，launches 2026-10-25～2026-12-09）：
 - 開過 1,804 次 session，涵蓋 732 張票（claude 1,767、codex 36；6 個帳號）
-- `pr:merged` 437 筆事件、381 張票
+- `pr:merged` 437 筆事件、381 張票；依「#N → base」去重 433 個 PR（2026-10-16～12-06），其中 367 個 body 寫「agent …」（agent 通過 hub_merge 閘門自己合）、62 個「使用者在 hub」；指令：`sqlite3 -readonly 'file:hub.sqlite?mode=ro' "select body from sessions_log where event='pr:merged'" | grep -oE '^#[0-9]+ → [A-Za-z0-9/_.-]+' | sort -u | wc -l`（不同 repo 同號會被併掉，所以是下限）
 - QA：qa:pass 160、qa:fail 89（129 張票）；Windows 遠端 QA 52 次
 - hub_note 3,273 則；任務鏈訊息 4,099 則（69 條鏈）
 - 座位：外部 9 個＋remotenc 主座位＋hub 自己

@@ -21,6 +21,7 @@ export const themeIllustrations: Record<string, LazyExoticComponent<ComponentTyp
   laushu: lazy(() => import('./themes/laushu')),
   virsody: lazy(() => import('./themes/virsody')),
   hypelink: lazy(() => import('./themes/hypelink')),
+  'window-seat': lazy(() => import('./themes/window-seat')),
 }
 
 export const BeltIllustration = lazy(() => import('./belt'))
