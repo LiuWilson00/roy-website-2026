@@ -8,6 +8,16 @@ describe('BODY_ANCHORS', () => {
   it('voyage.ts 列的每個天體都有錨點', () => {
     for (const def of SECTORS) for (const id of def.bodies) expect(BODY_ANCHORS[id]).toBeDefined()
   })
+  it('MW-30：Window Seat 接在 HypeLink 之後、左右交錯，後面的天體都在它之後', () => {
+    const ws = BODY_ANCHORS['planet-window-seat']
+    const hl = BODY_ANCHORS['planet-hypelink']
+    expect(ws.pos[2]).toBeLessThan(hl.pos[2])
+    expect(ws.side).toBe(-hl.side)
+    expect(BODY_ANCHORS['asteroid-belt'].pos[2]).toBeLessThan(ws.pos[2] - 40)
+    expect(BODY_ANCHORS['signal-station'].pos[2]).toBeLessThan(BODY_ANCHORS['asteroid-belt'].pos[2])
+    const works = SECTORS.find((s) => s.id === 'works')!.bodies
+    expect(works[works.length - 1]).toBe('planet-window-seat')
+  })
 })
 
 describe.each([

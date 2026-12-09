@@ -58,6 +58,7 @@ export type BodyId =
   | 'planet-laushu'
   | 'planet-virsody'
   | 'planet-hypelink'
+  | 'planet-window-seat'
   | 'asteroid-belt'
   | 'signal-station'
 

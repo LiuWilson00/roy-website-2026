@@ -12,8 +12,8 @@ import {
 } from './layout'
 
 describe('planHeights', () => {
-  it('桌機照 voyage.ts 的 scrollVh（作品區 = 80 + 8×100）', () => {
-    expect(planHeights(1)).toEqual([100, 200, 240, 160, 880, 180, 120])
+  it('桌機照 voyage.ts 的 scrollVh（作品區 = 80 + 9×100）', () => {
+    expect(planHeights(1)).toEqual([100, 200, 240, 160, 980, 180, 120])
   })
   it('手機是 0.7 倍，但每一區至少一個舞台高', () => {
     const h = planHeights(MOBILE_SCROLL_SCALE)
@@ -29,8 +29,8 @@ describe('planHeights', () => {
 describe('buildLayout', () => {
   const layout = buildLayout()
   it('總長與最大捲動', () => {
-    expect(layout.totalVh).toBe(1880)
-    expect(layout.maxVh).toBe(1780)
+    expect(layout.totalVh).toBe(1980)
+    expect(layout.maxVh).toBe(1880)
   })
   it('區域範圍首尾相接、涵蓋 0…maxVh', () => {
     expect(layout.sectors[0].startVh).toBe(0)
