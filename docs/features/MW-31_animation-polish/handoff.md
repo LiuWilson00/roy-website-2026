@@ -71,3 +71,9 @@
 工具：
 - 特寫對照：`npx vite --port 5196` 後 `node node_modules/.mw31/close.mjs <dir> station iris …`（同一頁 `?hull=off` 是改前）；目前的對照在 `hull/closeup-1.jpg`、`closeup-2.jpg`（調主光之前拍的，報告要用請重拍）。
 - 場景拼圖：`node_modules/.mw31/spots.sh <dir> 5303`（SET=iphone、COLS、W 可調）。5303 是半成品 build（`dist-wip`），5302 仍是使用者在看的第一版。
+
+## 2026-12-23 23:30 第二次追加 → 已上線
+
+使用者看過後說「我覺得很讚,可以部署了」。0473f5f 已快轉推到 `redesign` 與 `master`，正式站 https://www.roy-dev.com/voyage.html 檢查過。先前「要不要本機 merge」的問題就此解決（直接快轉，沒開 PR）。退回方法：Vercel 把上一版（6d949ef）設回 Production，或 revert。
+
+沒做／沒驗：實體手機、Safari、Firefox；手機太空人揮手；iPhone 兩個面板太滿；low 幀率 31.1 → 29.4。

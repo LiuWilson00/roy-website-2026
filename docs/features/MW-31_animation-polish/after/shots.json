@@ -58,8 +58,8 @@
      "svg.[object",
      "path.[object",
      "path.[object",
-     "path.[object",
-     "g.[object"
+     "g.[object",
+     "circle.[object"
     ]
    },
    "planet-ghost": {
@@ -70,8 +70,8 @@
      "svg.[object",
      "path.[object",
      "path.[object",
-     "path.[object",
-     "svg.[object"
+     "svg.[object",
+     "path.[object"
     ]
    },
    "planet-ceg-community": {
@@ -82,8 +82,8 @@
      "svg.[object",
      "path.[object",
      "path.[object",
-     "path.[object",
-     "svg.[object"
+     "svg.[object",
+     "path.[object"
     ]
    },
    "planet-shangliu": {
@@ -94,8 +94,8 @@
      "svg.[object",
      "path.[object",
      "path.[object",
-     "path.[object",
-     "svg.[object"
+     "svg.[object",
+     "path.[object"
     ]
    },
    "planet-laushu": {
@@ -106,8 +106,8 @@
      "svg.[object",
      "path.[object",
      "path.[object",
-     "path.[object",
-     "svg.[object"
+     "svg.[object",
+     "path.[object"
     ]
    },
    "planet-virsody": {
@@ -118,8 +118,8 @@
      "svg.[object",
      "path.[object",
      "path.[object",
-     "path.[object",
-     "svg.[object"
+     "svg.[object",
+     "path.[object"
     ]
    },
    "planet-hypelink": {
@@ -130,8 +130,8 @@
      "svg.[object",
      "path.[object",
      "path.[object",
-     "path.[object",
-     "svg.[object"
+     "svg.[object",
+     "path.[object"
     ]
    },
    "planet-window-seat": {
@@ -142,8 +142,8 @@
      "svg.[object",
      "path.[object",
      "path.[object",
-     "path.[object",
-     "svg.[object"
+     "svg.[object",
+     "path.[object"
     ]
    },
    "belt": {
@@ -155,6 +155,167 @@
    "signal": {
     "scrollW": 390,
     "vw": 390,
+    "small": [],
+    "overflow": []
+   }
+  }
+ },
+ "android": {
+  "problems": [],
+  "audits": {
+   "launch": {
+    "scrollW": 412,
+    "vw": 412,
+    "small": [],
+    "overflow": []
+   },
+   "origin": {
+    "scrollW": 412,
+    "vw": 412,
+    "small": [],
+    "overflow": [
+     "article.origin__value",
+     "header.",
+     "div.",
+     "h3.origin__value-title",
+     "p.origin__value-sub"
+    ]
+   },
+   "trail": {
+    "scrollW": 412,
+    "vw": 412,
+    "small": [],
+    "overflow": [
+     "p.trail__period",
+     "h3.trail__company",
+     "p.trail__role",
+     "ul.trail__duties",
+     "li."
+    ]
+   },
+   "constellation": {
+    "scrollW": 412,
+    "vw": 412,
+    "small": [],
+    "overflow": []
+   },
+   "planet-cadasu-pro": {
+    "scrollW": 412,
+    "vw": 412,
+    "small": [],
+    "overflow": [
+     "g.[object",
+     "circle.[object",
+     "button.works-lock",
+     "svg.[object",
+     "path.[object"
+    ]
+   },
+   "planet-cadasu-saas": {
+    "scrollW": 412,
+    "vw": 412,
+    "small": [],
+    "overflow": [
+     "g.[object",
+     "circle.[object",
+     "circle.[object",
+     "g.[object",
+     "circle.[object"
+    ]
+   },
+   "planet-ghost": {
+    "scrollW": 412,
+    "vw": 412,
+    "small": [],
+    "overflow": [
+     "svg.[object",
+     "path.[object",
+     "path.[object",
+     "g.[object",
+     "circle.[object"
+    ]
+   },
+   "planet-ceg-community": {
+    "scrollW": 412,
+    "vw": 412,
+    "small": [],
+    "overflow": [
+     "g.[object",
+     "circle.[object",
+     "button.works-lock",
+     "svg.[object",
+     "path.[object"
+    ]
+   },
+   "planet-shangliu": {
+    "scrollW": 412,
+    "vw": 412,
+    "small": [],
+    "overflow": [
+     "g.[object",
+     "circle.[object",
+     "button.works-lock",
+     "svg.[object",
+     "path.[object"
+    ]
+   },
+   "planet-laushu": {
+    "scrollW": 412,
+    "vw": 412,
+    "small": [],
+    "overflow": [
+     "svg.[object",
+     "path.[object",
+     "path.[object",
+     "svg.[object",
+     "path.[object"
+    ]
+   },
+   "planet-virsody": {
+    "scrollW": 412,
+    "vw": 412,
+    "small": [],
+    "overflow": [
+     "button.works-lock",
+     "svg.[object",
+     "path.[object",
+     "path.[object",
+     "g.[object"
+    ]
+   },
+   "planet-hypelink": {
+    "scrollW": 412,
+    "vw": 412,
+    "small": [],
+    "overflow": [
+     "button.works-lock",
+     "svg.[object",
+     "path.[object",
+     "path.[object",
+     "g.[object"
+    ]
+   },
+   "planet-window-seat": {
+    "scrollW": 412,
+    "vw": 412,
+    "small": [],
+    "overflow": [
+     "svg.[object",
+     "path.[object",
+     "g.[object",
+     "circle.[object",
+     "circle.[object"
+    ]
+   },
+   "belt": {
+    "scrollW": 412,
+    "vw": 412,
+    "small": [],
+    "overflow": []
+   },
+   "signal": {
+    "scrollW": 412,
+    "vw": 412,
     "small": [],
     "overflow": []
    }
