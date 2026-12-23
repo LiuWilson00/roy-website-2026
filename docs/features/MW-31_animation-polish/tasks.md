@@ -1,0 +1,13 @@
+# Tasks
+
+- [x] 0.1 改前基準：截圖、fps、Lighthouse、heap（`before/`）
+- [x] 0.2 修驗收工具（/voyage.html）、加 `probe.mjs`、`memory.mjs`
+- [x] 0.3 聯絡頁水母貼鏡頭、中景居民貼鏡頭淡出（lensFade）＋測試
+- [ ] 1 質感：抗鋸齒 → 深空背景 → 星星 → 大氣 → 母星（A1–A5）；量一次 high／mid fps 確認方向
+- [ ] 2 九顆星球表面套用
+- [ ] 3 曲速、航跡線、光束與環（B6–B8）
+- [ ] 4 整理（C9–C13）
+- [ ] 5 ENGINE.md／DESIGN.md 更新；星球長相變了要重產 low 用的 `public/models/posters`（tools/blender/posters/render.mjs）
+- [ ] 6 驗收：AC1–AC7、沒看過過程的 agent 挑毛病（最多兩輪）、qa-report-1.md（寫「判定:PASS」）
+- [ ] 7 報告 HTML（對照圖、影片、數字、研究結論、沒做的）→ hub_share
+- [ ] 8 PR → redesign → hub_merge；本地 dev server 留著給使用者看

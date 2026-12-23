@@ -37,7 +37,7 @@ const ctx = await browser.newContext({
 })
 const page = await ctx.newPage()
 await page.addInitScript((lang) => localStorage.setItem('preferred-language', lang), mode === 'mobile' ? 'zh' : 'en')
-await page.goto(`${base}?debug=1&tier=${mode === 'mobile' ? 'mid' : 'high'}`)
+await page.goto(`${base}voyage.html?debug=1&tier=${mode === 'mobile' ? 'mid' : 'high'}`)
 await page.waitForFunction(() => !!window.__voyage, null, { timeout: 30000 })
 await page.evaluate(() => document.querySelector('.debug')?.remove())
 await page.waitForTimeout(6500) // 開機序列

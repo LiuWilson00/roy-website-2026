@@ -41,7 +41,8 @@ export const JELLY_SPOTS: readonly { c: Out3; r: Out3 }[] = [
   { c: [BEACONS[3][0] - 7, BEACONS[3][1] + 2.5, BEACONS[3][2] - 6], r: [3, 3.5, 5] }, // 航跡中段（航標那一側）
   { c: [pro[0] + 3, pro[1] + 7.5, pro[2] + 16], r: [4, 2.5, 4] }, // 作品星系入口的上方
   { c: [lau[0] + 2, lau[1] + 7, lau[2] + 14], r: [4, 2.5, 4] }, // 作品星系後段的上方
-  { c: [sig[0] - 5, sig[1] + 1, sig[2] + 10], r: [3, 4, 3] }, // 訊號站
+  // 訊號站：排在站的後面。MW-31 之前是 z＋10，正好是相機停的地方（stationPose：半徑 × 4.2 = 9.2），水母會貼著鏡頭糊滿整個聯絡頁
+  { c: [sig[0] - 2, sig[1] + 2, sig[2] - 12], r: [5, 4, 3] },
 ]
 
 class Jellies extends Flock {

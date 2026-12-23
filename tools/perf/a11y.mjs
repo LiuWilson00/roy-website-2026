@@ -45,7 +45,7 @@ async function open(viewport, query) {
   const page = await ctx.newPage()
   const errors = []
   page.on('pageerror', (e) => errors.push(e.message))
-  await page.goto(`${base}?${query}`)
+  await page.goto(`${base}voyage.html?${query}`)
   await page.waitForFunction(() => !!window.__voyage && document.querySelectorAll('[data-station]').length > 0, null, { timeout: 20000 })
   await page.waitForTimeout(1500)
   return { ctx, page, errors }

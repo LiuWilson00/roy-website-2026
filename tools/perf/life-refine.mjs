@@ -67,7 +67,7 @@ async function open(extra = {}) {
   page.on('console', (m) => m.type() === 'error' && problems.push(m.text().slice(0, 300)))
   page.on('pageerror', (e) => problems.push(String(e).slice(0, 300)))
   await page.addInitScript(() => localStorage.setItem('preferred-language', 'en'))
-  await page.goto(`${base}?debug=1&tier=high`)
+  await page.goto(`${base}voyage.html?debug=1&tier=high`)
   await page.waitForFunction(() => !!window.__voyage, null, { timeout: 30000 })
   await page.evaluate(() => document.querySelector('.debug')?.remove())
   await page.waitForFunction(() => !!window.__life && !!window.__lifeActors, null, { timeout: 30000 })

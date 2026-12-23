@@ -13,7 +13,7 @@ import { getSector, SECTORS } from '../../content'
 import { BODY_ANCHORS, bodyAccent, guide, isTouch, voyage } from '../../engine'
 import { bridge } from '../residents/bridge'
 import { createInteraction } from './interaction'
-import { aboveDrawer, bandBottom, keepOut, liftToBand, PORTRAIT_BAND } from './keepOut'
+import { aboveDrawer, bandBottom, keepOut, lensFade, liftToBand, PORTRAIT_BAND } from './keepOut'
 import { ENCOUNTERS, type LiveTier } from './plan'
 import { createBillboards } from './residents/billboards'
 import { createCreatures, createPlankton } from './residents/creatures'
@@ -238,6 +238,8 @@ export default function LifeScene({ tier }: { tier: LiveTier }) {
         let clear = a.layer === 'far' ? 1 : keepOut(mem.v.x, mem.v.y, ctx.side, ctx.portrait, ctx.hasStation, v.locked)
         // 保險：有些站的卡片比規格的 58% 高，照 DOM 量到的面板上緣
         if (ctx.portrait && ctx.hasStation && a.layer !== 'far') clear = Math.min(clear, aboveDrawer(mem.v.y, bridge.state.panelTop))
+        // 到站後中景不可以貼著鏡頭（換場時照樣可以從旁邊掠過）
+        if (ctx.hasStation && a.layer === 'mid') clear = Math.min(clear, lensFade(a.depth, a.hitR * a.scale))
         // 小行星帶被選中的那顆石頭周圍（半徑＋自己的大小）淡出
         const av = bridge.state.avoid
         if (av.r && a.layer !== 'far') {

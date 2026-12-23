@@ -44,7 +44,7 @@ await page.addInitScript(() => {
   sessionStorage.setItem('life-hangar-hint', '1')
 })
 const t0 = Date.now()
-await page.goto(`${base}?debug=1&tier=high&life-hour=12`)
+await page.goto(`${base}voyage.html?debug=1&tier=high&life-hour=12`)
 await page.waitForFunction(() => !!window.__voyage && !!window.__life && !!window.__lifeActors && !!window.__hangar, null, { timeout: 40000 })
 await page.evaluate(() => {
   document.querySelector('.debug')?.remove()

@@ -75,7 +75,7 @@ async function open(label, { viewport, query, touch = false, device = null, init
     if (m.type() === 'error') errors.push(m.text())
     logs.push(m.text())
   })
-  await page.goto(`${base}?${query}`)
+  await page.goto(`${base}voyage.html?${query}`)
   await page.waitForFunction(() => !!window.__voyage && !!window.__life && !!window.iris, null, { timeout: 30000 })
   await page.evaluate(() => {
     document.querySelector('.debug:not(.is-closed) .debug__toggle')?.click()

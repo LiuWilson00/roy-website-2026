@@ -46,7 +46,7 @@ for (const [tier, cfg] of Object.entries(TIERS)) {
   for (const rate of [1, cfg.throttle]) {
     const ctx = await browser.newContext(cfg.context)
     const page = await ctx.newPage()
-    await page.goto(`${base}?debug=1&tier=${tier}`)
+    await page.goto(`${base}voyage.html?debug=1&tier=${tier}`)
     await page.waitForFunction(() => !!window.__voyage, null, { timeout: 30000 })
     await page.waitForTimeout(6000) // 開機序列＋3D 載完
     const cdp = await ctx.newCDPSession(page)

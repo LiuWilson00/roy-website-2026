@@ -1,0 +1,38 @@
+{
+ "url": "http://localhost:5301/voyage.html",
+ "at": "2026-12-23T12:41:35.278Z",
+ "runs": {
+  "mobile": {
+   "performance": 56,
+   "accessibility": 100,
+   "bestPractices": 100,
+   "seo": 100,
+   "fcpMs": 2648,
+   "lcpMs": 3040,
+   "tbtMs": 3350,
+   "cls": 0.005,
+   "speedIndexMs": 5870,
+   "lcpElement": "<p class=\"launch__sub js-body text-dim\">",
+   "transferKb": 1246,
+   "failed": [
+    "best-practices: valid-source-maps — Missing source maps for large first-party JavaScript"
+   ]
+  },
+  "desktop": {
+   "performance": 77,
+   "accessibility": 100,
+   "bestPractices": 100,
+   "seo": 100,
+   "fcpMs": 463,
+   "lcpMs": 463,
+   "tbtMs": 497,
+   "cls": 0.007,
+   "speedIndexMs": 1393,
+   "lcpElement": "<h1 id=\"launch-title\" class=\"launch__name js-title font-display\">",
+   "transferKb": 1292,
+   "failed": [
+    "best-practices: valid-source-maps — Missing source maps for large first-party JavaScript"
+   ]
+  }
+ }
+}

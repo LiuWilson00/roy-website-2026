@@ -42,7 +42,7 @@ async function open(label, viewport, query, { video = false, unlockAll = false, 
   const page = await ctx.newPage()
   page.on('pageerror', (e) => errors.push(`${label}: ${e.message}`))
   page.on('console', (m) => m.type() === 'error' && errors.push(`${label}: ${m.text()}`))
-  await page.goto(`${base}?${query}`)
+  await page.goto(`${base}voyage.html?${query}`)
   await page.waitForFunction(() => !!window.__voyage && !!window.__hangar, null, { timeout: 30000 })
   await collapseDebug(page)
   return { ctx, page }

@@ -67,7 +67,7 @@ for (const browserName of BROWSERS) {
     {
       const ctx = await browser.newContext(set.context)
       const page = await ctx.newPage()
-      await page.goto(`${base}?debug=1`)
+      await page.goto(`${base}voyage.html?debug=1`)
       let env = null
       try {
         await page.waitForFunction(() => !!window.__voyage, null, { timeout: 30000 })
@@ -98,7 +98,7 @@ for (const browserName of BROWSERS) {
     page.on('pageerror', (e) => errors.push(`pageerror: ${String(e).slice(0, 300)}`))
     await page.addInitScript((lang) => localStorage.setItem('preferred-language', lang), set.lang)
     // life-hour=12：半夜跑的時候不要讓真的深夜彩蛋跳出來
-    await page.goto(`${base}?debug=1&tier=${set.tier}&life-hour=12`)
+    await page.goto(`${base}voyage.html?debug=1&tier=${set.tier}&life-hour=12`)
     let ready = true
     try {
       await page.waitForFunction(() => !!window.__voyage, null, { timeout: 30000 })

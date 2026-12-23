@@ -63,3 +63,13 @@ export function liftToBand(ndcX: number, ndcY: number, bottom: number, out: [num
   out[1] = 1 - 2 * v
   return out
 }
+
+/**
+ * MW-31：中景的居民離鏡頭太近就淡出（低面數模型貼臉會變成一大片色塊，還蓋住主角）。
+ * near 以內完全看不見、far 以外完全看得見；大隻的（size＝命中半徑 × 縮放）要站得更遠。
+ */
+export function lensFade(depth: number, size: number): number {
+  const near = 3 + size * 2
+  const far = near + 4
+  return clamp01((depth - near) / (far - near))
+}

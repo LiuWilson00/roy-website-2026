@@ -2,11 +2,12 @@
  * MW-21 的純函式（LIFE.md §6.6）：keepOut、航道與行為（位置連續、留在天體那一側）、tier 數量、時機與焦點預算。
  */
 import { describe, expect, it } from 'vitest'
-import { BODY_ANCHORS } from '../../engine/galaxy'
+import { BODY_ANCHORS, stationPose } from '../../engine/galaxy'
 import { RESIDENTS } from '../catalog'
 import { SPEECH, speechVerdict } from '../residents/bridge'
 import { figure8, flicker, hash, hop, orbit, pingPong, pokeBump, rise, type Out3 } from './behaviors'
-import { aboveDrawer, bandBottom, KEEP_OUT, keepOut, liftToBand, PORTRAIT_BAND } from './keepOut'
+import { aboveDrawer, bandBottom, KEEP_OUT, keepOut, lensFade, liftToBand, PORTRAIT_BAND } from './keepOut'
+import { JELLY_SPOTS } from './residents/creatures'
 import { bodySideAt, FAR_DENSITY, innerLaneShip, LANES, laneShip, PORTRAIT_LANE, WINDOW, wrapZ } from './lanes'
 import { allocate, canStartEncounter, ENCOUNTER_RULES, ENCOUNTERS, residentCount, TOTAL_CAP } from './plan'
 
@@ -316,5 +317,19 @@ describe('台詞的焦點預算', () => {
   it('兩句之間 ≥ 6 秒', () => {
     expect(speechVerdict({ ...base, lastAt: base.now - SPEECH.gap + 1 })).toBe('drop')
     expect(speechVerdict({ ...base, lastAt: base.now - SPEECH.gap })).toBe('say')
+  })
+})
+
+describe('MW-31：居民不貼著鏡頭', () => {
+  it('lensFade：貼臉看不見、拉開距離就完全看得見、大隻的要更遠', () => {
+    expect(lensFade(2, 0.6)).toBe(0)
+    expect(lensFade(20, 0.6)).toBe(1)
+    expect(lensFade(8, 4)).toBeLessThan(lensFade(8, 0.6))
+  })
+  it('每個水母出沒點都不在任何一站的相機旁邊（6 單位內）', () => {
+    for (const a of Object.values(BODY_ANCHORS)) {
+      const { cam } = stationPose(a, false)
+      for (const s of JELLY_SPOTS) expect(Math.hypot(cam[0] - s.c[0], cam[1] - s.c[1], cam[2] - s.c[2])).toBeGreaterThan(6)
+    }
   })
 })

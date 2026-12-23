@@ -74,7 +74,7 @@ async function open(set, extra = {}) {
   page.on('console', (m) => m.type() === 'error' && problems.push(m.text().slice(0, 300)))
   page.on('pageerror', (e) => problems.push(String(e).slice(0, 300)))
   await page.addInitScript((lang) => localStorage.setItem('preferred-language', lang), set.lang)
-  await page.goto(`${base}?debug=1&${set.query}`)
+  await page.goto(`${base}voyage.html?debug=1&${set.query}`)
   await page.waitForFunction(() => !!window.__voyage, null, { timeout: 30000 })
   await page.evaluate(() => document.querySelector('.debug')?.remove())
   // LifeRoot 閒置後才掛（__life）、3D 的居民 1.8 秒後才載（__lifeActors）
@@ -224,7 +224,7 @@ if (want('static')) {
   const page = await ctx.newPage()
   const urls = []
   page.on('request', (r) => urls.push(r.url()))
-  await page.goto(`${base}?debug=1`)
+  await page.goto(`${base}voyage.html?debug=1`)
   await page.waitForTimeout(7000)
   await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight))
   await page.waitForTimeout(2500)

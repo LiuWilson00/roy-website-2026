@@ -51,7 +51,7 @@ try {
   page.on('pageerror', (e) => errors.push(e.message))
   page.on('console', (m) => m.type() === 'error' && errors.push(m.text()))
   await page.addInitScript(() => localStorage.setItem('preferred-language', 'en'))
-  await page.goto(`${base}?debug=1&tier=high&life-hour=12`)
+  await page.goto(`${base}voyage.html?debug=1&tier=high&life-hour=12`)
   await page.waitForFunction(() => !!window.__voyage && !!window.__lifeActors, null, { timeout: 40000 })
   await page.evaluate(() => document.querySelector('.debug')?.remove())
   const go = async (stop, wait) => {
@@ -136,7 +136,7 @@ try {
   for (const [tier, cfg] of Object.entries(TIERS)) {
     const ctx = await browser.newContext(cfg.context)
     const page = await ctx.newPage()
-    await page.goto(`${base}?debug=1&tier=${tier}&life-hour=12`)
+    await page.goto(`${base}voyage.html?debug=1&tier=${tier}&life-hour=12`)
     await page.waitForFunction(() => !!window.__voyage && !!window.__lifeCpu, null, { timeout: 40000 })
     await page.waitForTimeout(3000)
     const keys = await page.evaluate(() => window.__voyage.state.layout.stations.map((s) => s.key))

@@ -27,7 +27,7 @@ for (let i = 0; i < 60; i++) {
 const browser = await chromium.launch({ args: ['--use-angle=metal', '--enable-gpu', '--ignore-gpu-blocklist'] })
 const page = await browser.newPage({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 1 })
 await page.addInitScript(() => localStorage.setItem('preferred-language', 'en'))
-await page.goto(`${base}?tier=high`)
+await page.goto(`${base}voyage.html?tier=high`)
 await page.waitForSelector('.launch__name')
 await page.waitForTimeout(6000) // 開機序列播完、IRIS 就位
 // 卡片上不需要的介面：頂列按鈕、星圖、讀數、捲動提示、對話泡泡

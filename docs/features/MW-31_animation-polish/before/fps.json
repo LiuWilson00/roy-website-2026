@@ -1,0 +1,533 @@
+{
+ "at": "2026-12-23T12:39:51.583Z",
+ "loadavg": [
+  4.4,
+  10.2,
+  10
+ ],
+ "browser": "159.0.8154.6",
+ "runs": [
+  {
+   "tier": "high",
+   "cpu": 1,
+   "budget": 60,
+   "pass": true,
+   "frames": 1595,
+   "avgFps": 60,
+   "p95Ms": 16.8,
+   "p99Ms": 16.8,
+   "maxMs": 33,
+   "over33Pct": 0.1,
+   "over50": 0,
+   "panel": {
+    "samples": 53,
+    "minFps": 58,
+    "medianFps": 60,
+    "maxCalls": 112,
+    "maxTrisK": 235.3
+   },
+   "slowestSector": "works",
+   "sectors": {
+    "launch": {
+     "frames": 48,
+     "avgFps": 60,
+     "p95Ms": 16.7,
+     "p99Ms": 16.8,
+     "maxMs": 17,
+     "over33Pct": 0,
+     "over50": 0
+    },
+    "origin": {
+     "frames": 170,
+     "avgFps": 60,
+     "p95Ms": 16.8,
+     "p99Ms": 16.8,
+     "maxMs": 17,
+     "over33Pct": 0,
+     "over50": 0
+    },
+    "trail": {
+     "frames": 204,
+     "avgFps": 60,
+     "p95Ms": 16.8,
+     "p99Ms": 16.8,
+     "maxMs": 17,
+     "over33Pct": 0,
+     "over50": 0
+    },
+    "constellation": {
+     "frames": 135,
+     "avgFps": 60,
+     "p95Ms": 16.7,
+     "p99Ms": 16.8,
+     "maxMs": 17,
+     "over33Pct": 0,
+     "over50": 0
+    },
+    "works": {
+     "frames": 831,
+     "avgFps": 59.9,
+     "p95Ms": 16.8,
+     "p99Ms": 16.8,
+     "maxMs": 33,
+     "over33Pct": 0.1,
+     "over50": 0
+    },
+    "belt": {
+     "frames": 153,
+     "avgFps": 60,
+     "p95Ms": 16.7,
+     "p99Ms": 16.8,
+     "maxMs": 17,
+     "over33Pct": 0,
+     "over50": 0
+    },
+    "signal": {
+     "frames": 54,
+     "avgFps": 60,
+     "p95Ms": 16.8,
+     "p99Ms": 16.8,
+     "maxMs": 17,
+     "over33Pct": 0,
+     "over50": 0
+    }
+   },
+   "tierAtEnd": "high"
+  },
+  {
+   "tier": "high",
+   "cpu": 2,
+   "budget": 60,
+   "pass": true,
+   "frames": 1573,
+   "avgFps": 59.2,
+   "p95Ms": 16.8,
+   "p99Ms": 33.3,
+   "maxMs": 50,
+   "over33Pct": 0.4,
+   "over50": 0,
+   "panel": {
+    "samples": 53,
+    "minFps": 54,
+    "medianFps": 60,
+    "maxCalls": 112,
+    "maxTrisK": 236.2
+   },
+   "slowestSector": "signal",
+   "sectors": {
+    "launch": {
+     "frames": 48,
+     "avgFps": 60,
+     "p95Ms": 16.8,
+     "p99Ms": 16.8,
+     "maxMs": 17,
+     "over33Pct": 0,
+     "over50": 0
+    },
+    "origin": {
+     "frames": 170,
+     "avgFps": 60,
+     "p95Ms": 16.7,
+     "p99Ms": 16.8,
+     "maxMs": 17,
+     "over33Pct": 0,
+     "over50": 0
+    },
+    "trail": {
+     "frames": 203,
+     "avgFps": 60,
+     "p95Ms": 16.7,
+     "p99Ms": 16.8,
+     "maxMs": 17,
+     "over33Pct": 0,
+     "over50": 0
+    },
+    "constellation": {
+     "frames": 135,
+     "avgFps": 59.6,
+     "p95Ms": 16.8,
+     "p99Ms": 16.8,
+     "maxMs": 33,
+     "over33Pct": 0,
+     "over50": 0
+    },
+    "works": {
+     "frames": 814,
+     "avgFps": 58.8,
+     "p95Ms": 16.8,
+     "p99Ms": 33.3,
+     "maxMs": 50,
+     "over33Pct": 0.9,
+     "over50": 0
+    },
+    "belt": {
+     "frames": 151,
+     "avgFps": 59.6,
+     "p95Ms": 16.7,
+     "p99Ms": 16.8,
+     "maxMs": 33,
+     "over33Pct": 0,
+     "over50": 0
+    },
+    "signal": {
+     "frames": 52,
+     "avgFps": 57.8,
+     "p95Ms": 16.8,
+     "p99Ms": 33.3,
+     "maxMs": 33,
+     "over33Pct": 0,
+     "over50": 0
+    }
+   },
+   "tierAtEnd": "high"
+  },
+  {
+   "tier": "mid",
+   "cpu": 1,
+   "budget": 50,
+   "pass": true,
+   "frames": 1165,
+   "avgFps": 60,
+   "p95Ms": 16.7,
+   "p99Ms": 16.8,
+   "maxMs": 33,
+   "over33Pct": 0,
+   "over50": 0,
+   "panel": {
+    "samples": 38,
+    "minFps": 58,
+    "medianFps": 60,
+    "maxCalls": 104,
+    "maxTrisK": 101.4
+   },
+   "slowestSector": "works",
+   "sectors": {
+    "launch": {
+     "frames": 46,
+     "avgFps": 60,
+     "p95Ms": 16.7,
+     "p99Ms": 16.8,
+     "maxMs": 17,
+     "over33Pct": 0,
+     "over50": 0
+    },
+    "origin": {
+     "frames": 116,
+     "avgFps": 60,
+     "p95Ms": 16.7,
+     "p99Ms": 16.8,
+     "maxMs": 17,
+     "over33Pct": 0,
+     "over50": 0
+    },
+    "trail": {
+     "frames": 199,
+     "avgFps": 60,
+     "p95Ms": 16.7,
+     "p99Ms": 16.8,
+     "maxMs": 17,
+     "over33Pct": 0,
+     "over50": 0
+    },
+    "constellation": {
+     "frames": 93,
+     "avgFps": 60,
+     "p95Ms": 16.7,
+     "p99Ms": 16.8,
+     "maxMs": 17,
+     "over33Pct": 0,
+     "over50": 0
+    },
+    "works": {
+     "frames": 568,
+     "avgFps": 59.9,
+     "p95Ms": 16.7,
+     "p99Ms": 16.8,
+     "maxMs": 33,
+     "over33Pct": 0,
+     "over50": 0
+    },
+    "belt": {
+     "frames": 105,
+     "avgFps": 60,
+     "p95Ms": 16.8,
+     "p99Ms": 16.8,
+     "maxMs": 17,
+     "over33Pct": 0,
+     "over50": 0
+    },
+    "signal": {
+     "frames": 38,
+     "avgFps": 60,
+     "p95Ms": 16.8,
+     "p99Ms": 16.8,
+     "maxMs": 17,
+     "over33Pct": 0,
+     "over50": 0
+    }
+   },
+   "tierAtEnd": "mid"
+  },
+  {
+   "tier": "mid",
+   "cpu": 4,
+   "budget": 50,
+   "pass": true,
+   "frames": 1101,
+   "avgFps": 55.8,
+   "p95Ms": 16.8,
+   "p99Ms": 50,
+   "maxMs": 100,
+   "over33Pct": 2.4,
+   "over50": 11,
+   "panel": {
+    "samples": 39,
+    "minFps": 45,
+    "medianFps": 57,
+    "maxCalls": 104,
+    "maxTrisK": 99.5
+   },
+   "slowestSector": "signal",
+   "sectors": {
+    "launch": {
+     "frames": 46,
+     "avgFps": 60,
+     "p95Ms": 16.8,
+     "p99Ms": 16.8,
+     "maxMs": 17,
+     "over33Pct": 0,
+     "over50": 0
+    },
+    "origin": {
+     "frames": 113,
+     "avgFps": 58.5,
+     "p95Ms": 16.8,
+     "p99Ms": 33.4,
+     "maxMs": 33,
+     "over33Pct": 0.9,
+     "over50": 0
+    },
+    "trail": {
+     "frames": 195,
+     "avgFps": 58.8,
+     "p95Ms": 16.8,
+     "p99Ms": 33.4,
+     "maxMs": 33,
+     "over33Pct": 0,
+     "over50": 0
+    },
+    "constellation": {
+     "frames": 92,
+     "avgFps": 58.7,
+     "p95Ms": 16.7,
+     "p99Ms": 33.3,
+     "maxMs": 33,
+     "over33Pct": 0,
+     "over50": 0
+    },
+    "works": {
+     "frames": 523,
+     "avgFps": 53.6,
+     "p95Ms": 33.3,
+     "p99Ms": 66.7,
+     "maxMs": 100,
+     "over33Pct": 3.6,
+     "over50": 10
+    },
+    "belt": {
+     "frames": 101,
+     "avgFps": 58.3,
+     "p95Ms": 16.8,
+     "p99Ms": 33.4,
+     "maxMs": 50,
+     "over33Pct": 2,
+     "over50": 1
+    },
+    "signal": {
+     "frames": 31,
+     "avgFps": 47.7,
+     "p95Ms": 50,
+     "p99Ms": 50,
+     "maxMs": 50,
+     "over33Pct": 12.9,
+     "over50": 0
+    }
+   },
+   "tierAtEnd": "mid"
+  },
+  {
+   "tier": "low",
+   "cpu": 1,
+   "budget": 30,
+   "pass": true,
+   "frames": 1178,
+   "avgFps": 60,
+   "p95Ms": 16.7,
+   "p99Ms": 16.8,
+   "maxMs": 17,
+   "over33Pct": 0,
+   "over50": 0,
+   "panel": {
+    "samples": 39,
+    "minFps": 59,
+    "medianFps": 60,
+    "maxCalls": 61,
+    "maxTrisK": 39.8
+   },
+   "slowestSector": "launch",
+   "sectors": {
+    "launch": {
+     "frames": 42,
+     "avgFps": 60,
+     "p95Ms": 16.7,
+     "p99Ms": 16.8,
+     "maxMs": 17,
+     "over33Pct": 0,
+     "over50": 0
+    },
+    "origin": {
+     "frames": 118,
+     "avgFps": 60,
+     "p95Ms": 16.8,
+     "p99Ms": 16.8,
+     "maxMs": 17,
+     "over33Pct": 0,
+     "over50": 0
+    },
+    "trail": {
+     "frames": 201,
+     "avgFps": 60,
+     "p95Ms": 16.7,
+     "p99Ms": 16.8,
+     "maxMs": 17,
+     "over33Pct": 0,
+     "over50": 0
+    },
+    "constellation": {
+     "frames": 94,
+     "avgFps": 60,
+     "p95Ms": 16.7,
+     "p99Ms": 16.8,
+     "maxMs": 17,
+     "over33Pct": 0,
+     "over50": 0
+    },
+    "works": {
+     "frames": 576,
+     "avgFps": 60,
+     "p95Ms": 16.7,
+     "p99Ms": 16.8,
+     "maxMs": 17,
+     "over33Pct": 0,
+     "over50": 0
+    },
+    "belt": {
+     "frames": 106,
+     "avgFps": 60,
+     "p95Ms": 16.7,
+     "p99Ms": 16.8,
+     "maxMs": 17,
+     "over33Pct": 0,
+     "over50": 0
+    },
+    "signal": {
+     "frames": 41,
+     "avgFps": 60,
+     "p95Ms": 16.7,
+     "p99Ms": 16.8,
+     "maxMs": 17,
+     "over33Pct": 0,
+     "over50": 0
+    }
+   },
+   "tierAtEnd": "low"
+  },
+  {
+   "tier": "low",
+   "cpu": 6,
+   "budget": 30,
+   "pass": true,
+   "frames": 972,
+   "avgFps": 46.3,
+   "p95Ms": 50,
+   "p99Ms": 83.4,
+   "maxMs": 150,
+   "over33Pct": 6.6,
+   "over50": 40,
+   "panel": {
+    "samples": 41,
+    "minFps": 26,
+    "medianFps": 48,
+    "maxCalls": 61,
+    "maxTrisK": 39.8
+   },
+   "slowestSector": "signal",
+   "sectors": {
+    "launch": {
+     "frames": 40,
+     "avgFps": 52.2,
+     "p95Ms": 33.4,
+     "p99Ms": 100,
+     "maxMs": 100,
+     "over33Pct": 2.5,
+     "over50": 1
+    },
+    "origin": {
+     "frames": 95,
+     "avgFps": 46.3,
+     "p95Ms": 50,
+     "p99Ms": 83.3,
+     "maxMs": 83,
+     "over33Pct": 8.4,
+     "over50": 4
+    },
+    "trail": {
+     "frames": 165,
+     "avgFps": 48.3,
+     "p95Ms": 33.4,
+     "p99Ms": 66.6,
+     "maxMs": 67,
+     "over33Pct": 3.6,
+     "over50": 4
+    },
+    "constellation": {
+     "frames": 87,
+     "avgFps": 54.4,
+     "p95Ms": 33.2,
+     "p99Ms": 83.3,
+     "maxMs": 83,
+     "over33Pct": 2.3,
+     "over50": 1
+    },
+    "works": {
+     "frames": 455,
+     "avgFps": 43.1,
+     "p95Ms": 66.6,
+     "p99Ms": 100.1,
+     "maxMs": 150,
+     "over33Pct": 9,
+     "over50": 25
+    },
+    "belt": {
+     "frames": 98,
+     "avgFps": 53.5,
+     "p95Ms": 33.3,
+     "p99Ms": 83.3,
+     "maxMs": 83,
+     "over33Pct": 2,
+     "over50": 2
+    },
+    "signal": {
+     "frames": 32,
+     "avgFps": 40.9,
+     "p95Ms": 83.3,
+     "p99Ms": 83.3,
+     "maxMs": 83,
+     "over33Pct": 12.5,
+     "over50": 3
+    }
+   },
+   "tierAtEnd": "low"
+  }
+ ]
+}
