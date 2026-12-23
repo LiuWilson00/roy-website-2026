@@ -1,0 +1,2 @@
+# build.mjs 從 ../before、../after 複製來的
+media/*.jpg

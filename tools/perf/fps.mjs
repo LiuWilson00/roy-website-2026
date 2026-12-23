@@ -44,7 +44,7 @@ const runs = []
 
 for (const [tier, cfg] of Object.entries(TIERS)) {
   if (only.length && !only.includes(tier)) continue
-  for (const rate of [1, cfg.throttle]) {
+  for (const rate of process.env.RATE ? [Number(process.env.RATE)] : [1, cfg.throttle]) {
     const ctx = await browser.newContext(cfg.context)
     const page = await ctx.newPage()
     await page.goto(`${base}voyage.html?debug=1&tier=${tier}`)

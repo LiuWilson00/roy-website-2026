@@ -531,7 +531,17 @@ html:is([data-tier='low'], [data-tier='static']) .glass__bg {
   color: var(--c-text-faint);
   pointer-events: none;
   white-space: pre;
-  text-shadow: 0 0 3px var(--c-void), 0 0 8px var(--c-void), 0 0 14px var(--c-void);
+}
+
+/* 讀數每幀都在變，不能用模糊陰影（每幀重畫）；底下墊一塊不動的漸層（MW-31） */
+@media (min-width: 900px) {
+  .readout::before {
+    content: '';
+    position: absolute;
+    inset: -14px -28px -14px -40px;
+    z-index: -1;
+    background: radial-gradient(closest-side, color-mix(in srgb, var(--c-void) 78%, transparent) 40%, transparent);
+  }
 }
 
 .readout__sector {
@@ -593,11 +603,11 @@ html:is([data-tier='low'], [data-tier='static']) .glass__bg {
     transform: none !important;
   }
   /* 右邊留給打招呼鈕（.life-greet，同一排） */
-  body:has(.life-greet) :is(.guide-bubble, .guide-bubble.is-anchored) {
+  html[data-greet] :is(.guide-bubble, .guide-bubble.is-anchored) {
     right: calc(var(--s-4) + 88px);
   }
   /* 泡泡蓋在航段讀數的位置：讀數先退掉，字才不會疊字 */
-  body:has(.guide-bubble.is-on) .readout {
+  .readout:has(+ .guide-bubble.is-on) {
     opacity: 0;
   }
 }

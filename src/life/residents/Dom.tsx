@@ -127,6 +127,15 @@ function Layer() {
   }, [])
 
   const { hover, nearest, bubble: said } = bridge.state
+  // 打招呼鈕在不在（<html data-greet>）：手機上 IRIS 的泡泡跟它同一排，要讓出位置
+  const greeting = !!nearest
+  useEffect(() => {
+    if (!greeting) return
+    document.documentElement.dataset.greet = ''
+    return () => {
+      delete document.documentElement.dataset.greet
+    }
+  }, [greeting])
   const nearestName = nearest ? l(getResident(nearest.kind).name) : ''
 
   return (

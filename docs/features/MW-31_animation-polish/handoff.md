@@ -32,3 +32,12 @@
 - low 用的 `public/models/posters` 還是舊長相，要重產（tasks 5）。
 - 還看得到的亂：CADASU Cloud 主角被 Pro 擋（C9）、遠處星球串成一排（C10）、HUD 標籤與 WAVE 壓面板（C11）、trail 面板（C12）、手機開場大貨船與母星壓在文字後面（C13）、HypeLink 球心與 Ghost 核心偏亮可再收。
 - 工具：`node_modules/.mw31/load.mjs <取樣上限>`（各站 fps＋是不是黑畫面）、`bisect.mjs`（攔截 shader 二分）。預覽 `npx vite preview --port 5302`。
+
+## 2026-12-23 22:00 implement → review（PR）
+
+結果：tasks 3–7 做完，qa-report-1.md 判定 PASS。數字與沒做的項目在 `report/perf.json`、`report/index.html`。
+
+下一棒要知道：
+- 每幀會變的 DOM（航段讀數）不要加模糊 text-shadow：low 降速時整趟少 2.9fps。也不要用 `body:has()`。
+- 比較前後幀率要交錯量至少三對；第一次跑新 shader 沒有快取，數字會偏低。
+- `Precompile.tsx`：新的 3D 物件包在裡面，shader 會先在背景編譯好才顯示。

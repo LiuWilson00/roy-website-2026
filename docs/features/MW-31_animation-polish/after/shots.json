@@ -1,0 +1,163 @@
+{
+ "iphone": {
+  "problems": [],
+  "audits": {
+   "launch": {
+    "scrollW": 390,
+    "vw": 390,
+    "small": [],
+    "overflow": []
+   },
+   "origin": {
+    "scrollW": 390,
+    "vw": 390,
+    "small": [],
+    "overflow": [
+     "article.origin__value",
+     "header.",
+     "div.",
+     "h3.origin__value-title",
+     "p.origin__value-sub"
+    ]
+   },
+   "trail": {
+    "scrollW": 390,
+    "vw": 390,
+    "small": [],
+    "overflow": [
+     "p.trail__period",
+     "h3.trail__company",
+     "p.trail__role",
+     "ul.trail__duties",
+     "li."
+    ]
+   },
+   "constellation": {
+    "scrollW": 390,
+    "vw": 390,
+    "small": [],
+    "overflow": []
+   },
+   "planet-cadasu-pro": {
+    "scrollW": 390,
+    "vw": 390,
+    "small": [],
+    "overflow": [
+     "g.[object",
+     "circle.[object",
+     "g.[object",
+     "circle.[object",
+     "g.[object"
+    ]
+   },
+   "planet-cadasu-saas": {
+    "scrollW": 390,
+    "vw": 390,
+    "small": [],
+    "overflow": [
+     "svg.[object",
+     "path.[object",
+     "path.[object",
+     "path.[object",
+     "g.[object"
+    ]
+   },
+   "planet-ghost": {
+    "scrollW": 390,
+    "vw": 390,
+    "small": [],
+    "overflow": [
+     "svg.[object",
+     "path.[object",
+     "path.[object",
+     "path.[object",
+     "svg.[object"
+    ]
+   },
+   "planet-ceg-community": {
+    "scrollW": 390,
+    "vw": 390,
+    "small": [],
+    "overflow": [
+     "svg.[object",
+     "path.[object",
+     "path.[object",
+     "path.[object",
+     "svg.[object"
+    ]
+   },
+   "planet-shangliu": {
+    "scrollW": 390,
+    "vw": 390,
+    "small": [],
+    "overflow": [
+     "svg.[object",
+     "path.[object",
+     "path.[object",
+     "path.[object",
+     "svg.[object"
+    ]
+   },
+   "planet-laushu": {
+    "scrollW": 390,
+    "vw": 390,
+    "small": [],
+    "overflow": [
+     "svg.[object",
+     "path.[object",
+     "path.[object",
+     "path.[object",
+     "svg.[object"
+    ]
+   },
+   "planet-virsody": {
+    "scrollW": 390,
+    "vw": 390,
+    "small": [],
+    "overflow": [
+     "svg.[object",
+     "path.[object",
+     "path.[object",
+     "path.[object",
+     "svg.[object"
+    ]
+   },
+   "planet-hypelink": {
+    "scrollW": 390,
+    "vw": 390,
+    "small": [],
+    "overflow": [
+     "svg.[object",
+     "path.[object",
+     "path.[object",
+     "path.[object",
+     "svg.[object"
+    ]
+   },
+   "planet-window-seat": {
+    "scrollW": 390,
+    "vw": 390,
+    "small": [],
+    "overflow": [
+     "svg.[object",
+     "path.[object",
+     "path.[object",
+     "path.[object",
+     "svg.[object"
+    ]
+   },
+   "belt": {
+    "scrollW": 390,
+    "vw": 390,
+    "small": [],
+    "overflow": []
+   },
+   "signal": {
+    "scrollW": 390,
+    "vw": 390,
+    "small": [],
+    "overflow": []
+   }
+  }
+ }
+}
