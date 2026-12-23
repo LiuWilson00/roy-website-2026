@@ -3,7 +3,7 @@
 原則：不換風格、不加新元素；把既有的東西做細，把搶戲的東西拿開。每項都要能在三個 tier 降級。
 
 ## A. 質感（先做，全站受益）
-1. **抗鋸齒**：`Effects.tsx` multisampling 0 → 4（量不過就改 SMAA）。
+1. **抗鋸齒**：SMAA。原本要開 multisampling 4，實測會讓作品區整個畫面變黑（見 handoff），所以走備案。
 2. **深空背景**：取代 Nebulae 的圓形 sprite。用 fbm＋domain warp 的星雲與銀河帶，載入時畫一次到 render target（high 2048×1024、mid 1024×512），之後一個背面球取樣；強調色用 uniform 混一點，不整片染色。low 用更小張或維持 1 個 sprite。烤的動作放在首幀之後，不要拉長 TBT。
 3. **星星**：亮星加細微十字光芒與色溫差；遠近兩層視差。
 4. **大氣 v2**（kit.tsx Atmosphere，全部星球共用）：薄、指數衰減、向光側亮、晨昏線偏暖；背光側留一道細邊。

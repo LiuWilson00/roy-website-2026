@@ -19,7 +19,15 @@ const CORE = /* glsl */ `
 void main(){
   float f=clamp(dot(vNormalW,vViewW),0.0,1.0);
   float diff=clamp(dot(vNormalW,uLight),0.0,1.0);
-  vec3 col=vec3(0.035,0.012,0.06)*(0.5+1.6*diff)+uAccent*pow(1.0-f,4.0)*(0.22+0.2*uFocus);
+  vec3 N=normalize(vNormalW);
+  // 玻璃球：裡面有慢慢流動的光，表面有一道反光
+  vec3 n=normalize(vObj);
+  float flow=fbm(n*2.0+vec3(uTime*0.05,-uTime*0.03,0.0)+0.6*fbm(n*3.1+uTime*0.02));
+  float s=clamp(dot(N,normalize(uLight+normalize(vViewW))),0.0,1.0);
+  vec3 col=vec3(0.03,0.008,0.055)*(0.35+2.0*sunlight(dot(N,uLight)));
+  col+=uAccent*vec3(0.7,0.5,1.0)*smoothstep(0.05,0.7,flow)*(0.1+0.16*f);
+  col+=vec3(1.0,0.85,1.0)*(pow(s,40.0)*0.22+pow(s,220.0)*0.5);
+  col+=uAccent*pow(1.0-f,3.2)*(0.2+0.35*diff+0.15*uFocus);
   gl_FragColor=vec4(col,0.9);
 }
 `

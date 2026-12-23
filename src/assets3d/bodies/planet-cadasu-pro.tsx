@@ -49,17 +49,26 @@ void main(){
   // 掃描帶：由南往北掃，掃到的線變亮（工程圖被辨識）
   float sweep=fract(uTime*0.045);
   float band=smoothstep(0.1,0.0,abs(uv.y-sweep))+smoothstep(0.1,0.0,abs(uv.y-sweep+1.0));
-  float diff=clamp(dot(vNormalW,uLight),0.0,1.0);
+  // 線條微微凸起，會接到太陽的光；底是暗色玻璃
+  vec3 N=normalize(vNormalW);
+  float mu=dot(N,uLight);
+  vec3 B=bump(N,max(shape,coarse*0.5),0.006);
+  float diff=clamp(mu,0.0,1.0);
+  float s=clamp(dot(B,normalize(uLight+normalize(vViewW))),0.0,1.0);
   float rim=pow(1.0-clamp(dot(vNormalW,vViewW),0.0,1.0),2.6);
-  vec3 base=vec3(0.006,0.02,0.05)*(0.5+1.6*diff)+uAccent*0.05*diff;
-  float glow=0.55+0.45*diff;
+  float topo=fbm(n*2.2+4.0);
+  vec3 base=mix(vec3(0.004,0.013,0.035),vec3(0.01,0.045,0.085),smoothstep(-0.4,0.5,topo))*(0.35+2.4*sunlight(mu));
+  base+=uAccent*lineAA(fract(topo*7.0)-0.5,0.0)*0.05*(0.4+diff);
+  base+=vec3(0.75,0.95,1.0)*(pow(s,18.0)*0.1+pow(s,110.0)*0.35)*smoothstep(0.0,0.3,mu);
+  float glow=0.42+0.58*smoothstep(-0.3,0.7,mu);
   float power=(0.7+0.3*uProx+0.25*uFocus);
   vec3 col=base;
   col+=uAccent*(coarse*0.34+fine*0.09)*glow;
   col+=uAccent*shape*(0.9+1.6*band)*glow*power;
   col+=uAmber*dim*(0.8+1.2*band)*glow*power;
   col+=uAccent*band*0.05;
-  col+=uAccent*rim*0.55;
+  col=aerial(col,uAccent,mu,0.55);
+  col+=uAccent*rim*0.12;
   gl_FragColor=vec4(col,1.0);
 }
 `
@@ -73,7 +82,7 @@ export default function PlanetCadasuPro(props: BodyProps) {
           <sphereGeometry args={sphereArgs(props.tier)} />
         </mesh>
       </Spin>
-      <Atmosphere color={props.accent} radius={1.1} strength={0.5} lit={0.2} />
+      <Atmosphere color={props.accent} radius={1.1} strength={0.62} lit={0.75} />
       <HudRing inner={1.32} outer={1.46} color={props.accent} color2={AMBER} major={36} minor={180} tilt={[0.32, 0, 0.18]} />
       <HudRing inner={1.62} outer={1.67} color={props.accent} major={0} minor={72} opacity={0.5} speed={-0.02} tilt={[-0.5, 0, -0.35]} />
     </>

@@ -30,11 +30,13 @@ void main(){
   float dx=fract(uv.x-uTime*0.03+1.0);
   float band=smoothstep(0.1,0.0,dx);
   float done=smoothstep(0.55,0.45,dx);
-  float diff=clamp(dot(vNormalW,uLight),0.0,1.0);
+  vec3 N=normalize(vNormalW);
+  float mu=dot(N,uLight);
+  float diff=clamp(mu,0.0,1.0);
   float rim=pow(1.0-clamp(dot(vNormalW,vViewW),0.0,1.0),2.8);
-  float glow=0.5+0.5*diff;
+  float glow=0.38+0.62*smoothstep(-0.3,0.7,mu);
   float power=0.75+0.3*uProx+0.25*uFocus;
-  vec3 col=vec3(0.04,0.014,0.035)*(0.45+1.7*diff)+uAccent*0.05*diff;
+  vec3 col=vec3(0.045,0.014,0.03)*(0.3+2.4*sunlight(mu));
   col+=uAccent*header*0.07*pole*glow;
   col+=uAccent*(rule*0.2+colLine*0.42)*pole*glow;
   vec3 ink=mix(vec3(0.82,0.74,0.78),uAccent,0.25);
@@ -43,9 +45,15 @@ void main(){
   col+=uAccent*band*0.07;
   // 雲：慢慢飄的雲團蓋在帳本上
   float cl=smoothstep(0.12,0.62,fbm(n*2.3+vec3(uTime*0.014,0.0,uTime*0.006)));
-  vec3 cloud=mix(vec3(1.0,0.96,0.95),uAccent,0.3)*(0.06+1.0*diff);
-  col=mix(col,cloud,cl*0.62);
-  col+=uAccent*rim*(0.5+0.25*uFocus);
+  #if OCTAVES > 3
+  vec3 sn=normalize(n+vLightO*0.05);
+  float sh=smoothstep(0.12,0.62,fbm(sn*2.3+vec3(uTime*0.014,0.0,uTime*0.006)));
+  col*=1.0-0.6*sh*(1.0-cl);
+  #endif
+  vec3 cloud=mix(vec3(1.0,0.95,0.93),uAccent,0.22)*(sunlight(dot(bump(N,cl,0.04),uLight))*0.95+NIGHT);
+  col=mix(col,cloud,cl*0.72);
+  col=aerial(col,uAccent,mu,0.6+0.2*uFocus);
+  col+=uAccent*rim*0.1;
   gl_FragColor=vec4(col,1.0);
 }
 `
@@ -149,7 +157,7 @@ export default function PlanetLaushu(props: BodyProps) {
           <sphereGeometry args={sphereArgs(props.tier)} />
         </mesh>
       </Spin>
-      <Atmosphere color={props.accent} radius={1.1} strength={0.55} lit={0.3} />
+      <Atmosphere color={props.accent} radius={1.1} strength={0.7} lit={0.8} />
       <HudRing inner={1.24} outer={1.3} color={props.accent} color2={AMBER} major={12} minor={120} opacity={0.55} speed={-0.02} />
       <Spin speed={0.11}>
         <Receipts count={props.tier === 'high' ? 44 : 24} accent={props.accent} />

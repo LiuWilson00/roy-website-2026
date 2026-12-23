@@ -178,7 +178,7 @@ function Placeholder({ bodyId, accent, tier, variant }: { bodyId: BodyId; accent
   if (bodyId === 'beacon') return <BeaconPlaceholder accent={accent} double={variant === 0} />
   if (bodyId === 'signal-station') return <StationPlaceholder accent={accent} />
   if (bodyId === 'asteroid-belt') return <AsteroidsPlaceholder tier={tier} />
-  if (bodyId === 'nebula') return null // 星雲的霧在 Nebulae；星座由區域的 Scene 畫
+  if (bodyId === 'nebula') return null // 星雲的雲氣在 Sky.tsx；星座由區域的 Scene 畫
   return <PlanetPlaceholder accent={accent} low={tier === 'low'} />
 }
 

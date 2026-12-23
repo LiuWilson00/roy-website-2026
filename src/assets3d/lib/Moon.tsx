@@ -89,10 +89,13 @@ void main(){
   }
   // 只留一點區域色，不再把每顆都染成同一個色調
   col=mix(col,uAccent,0.04+0.12*uFocus);
-  float diff=clamp(dot(vNormalW,uLight),0.0,1.0);
+  vec3 N=normalize(vNormalW);
+  float mu=dot(N,uLight);
+  float diff=clamp(mu,0.0,1.0);
+  vec3 sun=sunlight(dot(bump(N,h,uKind>3.5?0.0:0.05),uLight));
   float spec=pow(clamp(dot(reflect(-uLight,vNormalW),vViewW),0.0,1.0),24.0)*(1.0-rough)*0.6;
   float rim=pow(1.0-clamp(dot(vNormalW,vViewW),0.0,1.0),3.0);
-  vec3 lit=col*(0.05+1.15*diff)+vec3(spec)*diff+glow*(0.35+0.65*(1.0-diff));
+  vec3 lit=col*(sun*1.05+NIGHT*2.0)+vec3(spec)*diff+glow*(0.35+0.65*(1.0-diff));
   gl_FragColor=vec4(lit+uAccent*rim*(0.12+0.6*uFocus),1.0);
 }
 `

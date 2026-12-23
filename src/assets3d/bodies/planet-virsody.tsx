@@ -29,7 +29,7 @@ void main(){
   vec2 g=uv*vec2(32.0,16.0);
   vec2 gd=0.5-abs(fract(g)-0.5);
   float grid=max(lineAA(gd.x,0.0),lineAA(gd.y,0.0))*smoothstep(1.0,0.6,abs(n.y));
-  vec3 col=vec3(0.012,0.02,0.03)*(0.5+1.5*diff)+uAccent*grid*0.07*(0.4+0.6*diff)+uAccent*pow(1.0-f,3.5)*(0.25+0.2*uFocus);
+  vec3 col=vec3(0.012,0.022,0.03)*(0.3+2.4*sunlight(dot(vNormalW,uLight)))+uAccent*grid*0.07*(0.4+0.6*diff)+uAccent*pow(1.0-f,3.5)*(0.1+0.4*diff+0.15*uFocus);
   gl_FragColor=vec4(col,1.0);
 }
 `

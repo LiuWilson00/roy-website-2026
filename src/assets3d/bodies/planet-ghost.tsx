@@ -22,13 +22,18 @@ void main(){
   float d=fbm(p+0.8*fbm(p*2.1-vec3(t*2.0)));
   float f=clamp(dot(vNormalW,vViewW),0.0,1.0);
   float diff=clamp(dot(vNormalW,uLight)*0.6+0.5,0.0,1.0);
+  // 霧的自遮：往光的方向再看一眼，前面有霧擋著的地方比較暗
+  #if OCTAVES > 3
+  float ahead=fbm(p+vLightO*0.28+0.8*d);
+  diff*=1.0-0.6*smoothstep(-0.1,0.6,ahead);
+  #endif
   // 中心透出核心的光，邊緣霧比較厚
   float density=smoothstep(-0.35,0.55,d);
   float edge=mix(1.0,0.45,pow(f,1.5));
   float alpha=density*edge*(0.46-0.16*uLayer);
   alpha*=smoothstep(0.0,0.25,f);
   vec3 violet=uAccent*vec3(0.55,0.42,1.0);
-  vec3 col=mix(violet*0.45,uAccent*0.8,density*0.7)*(0.3+0.6*diff);
+  vec3 col=mix(violet*0.45,uAccent*0.8,density*0.7)*(0.2+0.95*diff);
   float inner=pow(f,2.4)*(0.55+0.45*sin(uTime*1.3+d*4.0));
   col+=uAccent*inner*0.3;
   col+=violet*pow(1.0-f,2.0)*0.3;

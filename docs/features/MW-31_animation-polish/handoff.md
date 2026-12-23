@@ -12,3 +12,23 @@
 - 專案硬規則在 worktree 的 CLAUDE.md（不是主 checkout 那份舊的）。
 
 使用者的限制：安排好直接做、中間不用問；先在本地呈現，要不要上線之後再討論；不改履歷內容與數字；不動主 checkout 未 commit 的檔；測試瀏覽器不跳前景；座位設定 autoMerge: true（驗證全過就併回 redesign，不併 master）。
+
+## 2026-12-23 21:00 implement（質感）→ implement（動作＋整理）
+
+結果：tasks 1、2 做完。199 測試、lint、build 通過。曲速、航跡、整理（C9–C13）、驗收、報告、PR 都還沒開始。
+
+改了什麼：
+- `src/engine/scene/Sky.tsx`（新）：深空背景，載入後分 16 幀烤成一張貼圖（存遮罩，顏色每幀用強調色配），之後每幀取樣一次。取代 Starfield.tsx 的 Nebulae（已刪）。天球方向由 `shared.ts` 的 `skyRotation()` 跟著航程慢慢轉。
+- `Starfield.tsx`：遠近兩層（同一個 draw call）、色溫、亮星十字光芒、遠處淡出。
+- `assets3d/lib/glsl.ts`：共用 `bump`／`sunlight`／`aerial`／`NIGHT`、varying `vRelW`／`vLightO`；`kit.tsx` 大氣改成指數衰減＋晨昏線。母星、九顆星球、Moon 都套用。
+- `Effects.tsx`：加 SMAA，Vignette 0.72 → 0.62。
+
+試過不行的：
+- `EffectComposer multisampling={4}`：飛到作品星球後整個 3D 畫面變黑，之後各站都黑（1440×900，cap 4 兩輪都黑、cap 0 不黑，fps 都 60）。uniform 裡沒有 NaN；為什麼會這樣沒查到底，只確認關掉就好。不要再開。
+- 上一則訊息裡一度以為是 HudRing 的 smoothstep(0,0)：不是根因，但那個修正（門檻加 1e-5）留著。
+
+下一棒要知道：
+- 沒量過正式的 fps／Lighthouse／heap；三個 tier 都要跟改前版連著量。機器忙的時候（load average 20 以上）數字不準。
+- low 用的 `public/models/posters` 還是舊長相，要重產（tasks 5）。
+- 還看得到的亂：CADASU Cloud 主角被 Pro 擋（C9）、遠處星球串成一排（C10）、HUD 標籤與 WAVE 壓面板（C11）、trail 面板（C12）、手機開場大貨船與母星壓在文字後面（C13）、HypeLink 球心與 Ghost 核心偏亮可再收。
+- 工具：`node_modules/.mw31/load.mjs <取樣上限>`（各站 fps＋是不是黑畫面）、`bisect.mjs`（攔截 shader 二分）。預覽 `npx vite preview --port 5302`。

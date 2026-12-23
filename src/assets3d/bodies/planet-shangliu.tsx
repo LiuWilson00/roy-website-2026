@@ -19,11 +19,21 @@ void main(){
   vec3 col=mix(stone,cream,smoothstep(0.15,0.75,m));
   col=mix(col,uAccent,smoothstep(0.06,0.0,abs(vein))*0.85);
   col=mix(col,vec3(0.14,0.11,0.1),smoothstep(0.55,0.9,fbm(n*6.0+w))*0.35);
-  float diff=clamp(dot(vNormalW,uLight),0.0,1.0);
-  vec3 hv=normalize(uLight+vViewW);
-  float spec=pow(clamp(dot(vNormalW,hv),0.0,1.0),60.0)*0.35;
-  float rim=pow(1.0-clamp(dot(vNormalW,vViewW),0.0,1.0),3.0);
-  vec3 lit=col*(0.05+1.1*diff)+vec3(1.0,0.95,0.85)*spec*diff+uAccent*rim*(0.3+0.25*uFocus);
+  vec3 N=normalize(vNormalW);
+  float mu=dot(N,uLight);
+  // 金色紋理微微凹下去；拋光大理石的反光
+  float groove=smoothstep(0.1,0.0,abs(vein));
+  vec3 B=bump(N,-groove*0.6+0.4*w,0.004);
+  // 環落在星球上的影子：從表面往光走，碰到環面（物件座標的 y=0）的位置是不是在環的範圍裡
+  float tr=-n.y/(abs(vLightO.y)<1e-3?1e-3:vLightO.y);
+  float rr=length(n.xz+vLightO.xz*tr);
+  float rt=(rr-1.28)/(2.15-1.28);
+  float ringShade=step(0.0,tr)*smoothstep(0.0,0.05,rt)*smoothstep(1.0,0.92,rt);
+  ringShade*=(0.62+0.3*sin(rr*58.0))*(1.0-0.8*smoothstep(0.04,0.0,abs(rt-0.42)));
+  vec3 sun=sunlight(dot(B,uLight))*(1.0-0.8*ringShade);
+  float s=clamp(dot(B,normalize(uLight+normalize(vViewW))),0.0,1.0);
+  vec3 lit=col*(sun+NIGHT)+vec3(1.0,0.94,0.82)*(pow(s,26.0)*0.12+pow(s,140.0)*0.35)*smoothstep(0.0,0.3,mu)*(1.0-ringShade);
+  lit=aerial(lit,uAccent,mu,0.45+0.2*uFocus);
   gl_FragColor=vec4(lit,1.0);
 }
 `
@@ -39,10 +49,14 @@ void main(){
   float r=length(vPos);
   float t=(r-1.28)/(2.15-1.28);
   // 一圈圈粗細不同的環縫
+  // 細紋比一個像素還密時收成平均值：遠處、側看才不會閃成鋸齒
+  float px=fwidth(r);
+  float f1=smoothstep(0.02,0.006,px);float f2=smoothstep(0.006,0.0018,px);
+  float n1=mix(0.5,h1(floor(r*90.0)),f1);float n2=mix(0.5,h1(floor(r*260.0)),f2);
   float a=0.0;
   a+=0.55*(0.5+0.5*sin(r*58.0));
-  a+=0.3*h1(floor(r*90.0));
-  a+=0.25*h1(floor(r*260.0));
+  a+=0.3*n1;
+  a+=0.25*n2;
   a*=smoothstep(0.0,0.04,t)*smoothstep(1.0,0.9,t);
   a*=1.0-0.85*smoothstep(0.03,0.0,abs(t-0.42));
   a*=1.0-0.6*smoothstep(0.015,0.0,abs(t-0.74));
@@ -52,7 +66,9 @@ void main(){
   float off=length(rel-uLight*along);
   float shadow=1.0-smoothstep(1.02,0.92,off)*step(along,0.0)*0.85;
   vec3 gold=uColor*vec3(1.05,0.9,0.62);
-  vec3 col=mix(gold*0.7,mix(gold,vec3(1.0,0.95,0.8),0.3),h1(floor(r*90.0)+3.0))*1.25*shadow;
+  vec3 col=mix(gold*0.62,mix(gold,vec3(1.0,0.95,0.8),0.35),mix(0.5,h1(floor(r*90.0)+3.0),f1)*0.7+0.3*n2)*1.15*shadow;
+  // 逆光時冰粒會往前散射：環靠近光的那側比較亮
+  col*=0.82+0.4*pow(clamp(dot(normalize(vWorld-cameraPosition),uLight)*0.5+0.5,0.0,1.0),3.0);
   gl_FragColor=vec4(col,clamp(a*1.25,0.0,1.0)*0.92);
   #include <tonemapping_fragment>
   #include <colorspace_fragment>

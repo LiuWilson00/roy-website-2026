@@ -1,22 +1,29 @@
-/** 星空（GPU 點）、曲速星線、星雲霧團。全部是程式產生的，不吃外部資產。 */
+/**
+ * 星空（GPU 點）與曲速星線。全部是程式產生的，不吃外部資產。星雲背景在 Sky.tsx。
+ * 星星兩層、一個 draw call：近的分布在航線四周（飛過去有視差），遠的釘在天球上（跟背景一起轉、沿銀河帶比較密）。
+ */
 import { useEffect, useMemo, useRef } from 'react'
 import { useFrame, useThree } from '@react-three/fiber'
 import {
   AdditiveBlending,
   BufferAttribute,
   BufferGeometry,
-  CanvasTexture,
   Color,
+  Matrix3,
   ShaderMaterial,
+  Vector3,
   type Group,
 } from 'three'
-import { SECTORS } from '../../content'
-import { BODY_ANCHORS, STAR_TUBE } from '../galaxy'
+import { STAR_TUBE } from '../galaxy'
 import { seeded } from '../math'
 import { voyage } from '../voyage'
-import { rig, STAR_COUNT, type GlTier } from './shared'
+import { rig, skyRotation, STAR_COUNT, type GlTier } from './shared'
 
-const STAR_TINTS = ['#ffffff', '#cfe4ff', '#ffe9c9', '#9fd8ff', '#ffd0f0']
+// 依色溫：藍白、白、黃白、橘（熱的星少、暗橘的多，跟真的星空一樣）
+const STAR_TINTS = ['#9db8ff', '#cfdcff', '#dfe8ff', '#ffffff', '#ffffff', '#fff3e2', '#ffd9ae']
+/** 釘在天球上的比例 */
+const FAR_SHARE = 0.4
+const BAND = new Vector3(0.42, 0.82, 0.38).normalize()
 
 export function Starfield({ tier }: { tier: GlTier }) {
   const dpr = useThree((s) => s.viewport.dpr)
@@ -28,17 +35,29 @@ export function Starfield({ tier }: { tier: GlTier }) {
     const size = new Float32Array(count)
     const phase = new Float32Array(count)
     const c = new Color()
+    const far = new Float32Array(count)
+    const d = new Vector3()
     for (let i = 0; i < count; i++) {
-      const a = rand() * Math.PI * 2
-      const r = STAR_TUBE.rMin + (STAR_TUBE.rMax - STAR_TUBE.rMin) * Math.pow(rand(), 1.6)
-      pos[i * 3] = Math.cos(a) * r
-      pos[i * 3 + 1] = Math.sin(a) * r * 0.8
-      pos[i * 3 + 2] = STAR_TUBE.zNear + (STAR_TUBE.zFar - STAR_TUBE.zNear) * rand()
-      c.set(STAR_TINTS[Math.floor(rand() * STAR_TINTS.length)]).multiplyScalar(0.55 + rand() * 0.45)
+      const isFar = i < count * FAR_SHARE
+      if (isFar) {
+        d.set(rand() * 2 - 1, rand() * 2 - 1, rand() * 2 - 1).normalize()
+        // 一半的星往銀河帶靠
+        if (rand() < 0.55) d.addScaledVector(BAND, -d.dot(BAND) * (0.7 + rand() * 0.28)).normalize()
+        pos.set([d.x, d.y, d.z], i * 3)
+      } else {
+        const a = rand() * Math.PI * 2
+        const r = STAR_TUBE.rMin + (STAR_TUBE.rMax - STAR_TUBE.rMin) * Math.pow(rand(), 1.6)
+        pos[i * 3] = Math.cos(a) * r
+        pos[i * 3 + 1] = Math.sin(a) * r * 0.8
+        pos[i * 3 + 2] = STAR_TUBE.zNear + (STAR_TUBE.zFar - STAR_TUBE.zNear) * rand()
+      }
+      far[i] = isFar ? 1 : 0
+      c.set(STAR_TINTS[Math.floor(rand() * STAR_TINTS.length)]).multiplyScalar(isFar ? 0.25 + rand() * 0.45 : 0.5 + rand() * 0.5)
       col[i * 3] = c.r
       col[i * 3 + 1] = c.g
       col[i * 3 + 2] = c.b
-      size[i] = 1 + Math.pow(rand(), 4) * 4
+      // 大部分很小，極少數亮星（才有十字光芒）
+      size[i] = isFar ? 1.1 + Math.pow(rand(), 6) * 2.2 : 1.1 + Math.pow(rand(), 9) * 7
       phase[i] = rand()
     }
     const geometry = new BufferGeometry()
@@ -46,8 +65,9 @@ export function Starfield({ tier }: { tier: GlTier }) {
     geometry.setAttribute('color', new BufferAttribute(col, 3))
     geometry.setAttribute('aSize', new BufferAttribute(size, 1))
     geometry.setAttribute('aPhase', new BufferAttribute(phase, 1))
+    geometry.setAttribute('aFar', new BufferAttribute(far, 1))
     const material = new ShaderMaterial({
-      uniforms: { uTime: { value: 0 }, uPx: { value: 1 } },
+      uniforms: { uTime: { value: 0 }, uPx: { value: 1 }, uSky: { value: new Matrix3() } },
       vertexColors: true,
       transparent: true,
       depthWrite: false,
@@ -55,24 +75,42 @@ export function Starfield({ tier }: { tier: GlTier }) {
       vertexShader: /* glsl */ `
         attribute float aSize;
         attribute float aPhase;
+        attribute float aFar;
         uniform float uTime;
         uniform float uPx;
+        uniform mat3 uSky;
         varying vec3 vColor;
-        varying float vTwinkle;
+        varying float vSpike;
         void main() {
-          vec4 mv = modelViewMatrix * vec4(position, 1.0);
+          vec4 mv = aFar > 0.5 ? vec4(mat3(viewMatrix) * (uSky * position) * 1500.0, 1.0) : modelViewMatrix * vec4(position, 1.0);
           gl_Position = projectionMatrix * mv;
-          vTwinkle = 0.72 + 0.28 * sin(uTime * 1.4 + aPhase * 6.2831);
-          gl_PointSize = aSize * uPx * clamp(70.0 / max(1.0, -mv.z), 0.55, 2.6);
-          vColor = color;
+          // 兩個不成比例的頻率相乘：閃得不規律，不會像呼吸燈
+          float tw = sin(uTime * (0.7 + aPhase * 1.6) + aPhase * 40.0) * sin(uTime * 2.3 + aPhase * 91.0);
+          float px = aSize * uPx * (aFar > 0.5 ? 1.0 : clamp(70.0 / max(1.0, -mv.z), 0.6, 2.4));
+          vSpike = smoothstep(4.0, 7.5, px / uPx);
+          // 亮星放大成 3 倍的面片，才有空間畫光芒；太小的點固定 1.4px、改用亮度變暗，移動時才不會閃爍
+          float draw = max(px * mix(1.0, 3.2, vSpike), 1.4 * uPx);
+          // 航線盡頭的星會擠在消失點變成一團：越遠越淡，飛近才亮起來
+          float reach = aFar > 0.5 ? 1.0 : smoothstep(620.0, 160.0, -mv.z);
+          vColor = color * reach * (0.82 + 0.3 * tw) * min(1.0, px / (1.4 * uPx));
+          gl_PointSize = draw;
         }`,
       fragmentShader: /* glsl */ `
         varying vec3 vColor;
-        varying float vTwinkle;
+        varying float vSpike;
         void main() {
-          float d = length(gl_PointCoord - 0.5);
-          float a = smoothstep(0.5, 0.05, d);
-          gl_FragColor = vec4(vColor * vTwinkle, a);
+          vec2 p = (gl_PointCoord - 0.5) * 2.0;
+          float r = length(p);
+          float dotShape = smoothstep(1.0, 0.1, r);
+          // 亮星：小而亮的核、柔的光暈、細的十字光芒
+          float edge = smoothstep(1.0, 0.35, r);
+          float core = smoothstep(0.3, 0.06, r);
+          float halo = 0.1 / (0.1 + r * r * 9.0);
+          vec2 q = abs(p);
+          float spike = exp(-q.y * 34.0) * exp(-q.x * 4.2) + exp(-q.x * 34.0) * exp(-q.y * 4.2);
+          float bright = core + (halo * 0.35 + spike * 0.55) * edge;
+          float a = mix(dotShape, bright, vSpike);
+          gl_FragColor = vec4(mix(vColor, vec3(1.0), core * vSpike * 0.7), min(a, 1.0));
         }`,
     })
     return { geometry, material }
@@ -88,6 +126,7 @@ export function Starfield({ tier }: { tier: GlTier }) {
   useFrame((state) => {
     material.uniforms.uTime.value = state.clock.elapsedTime
     material.uniforms.uPx.value = dpr
+    material.uniforms.uSky.value.copy(skyRotation())
   })
   return <points geometry={geometry} material={material} frustumCulled={false} />
 }
@@ -169,55 +208,5 @@ export function WarpStreaks({ tier }: { tier: GlTier }) {
     <group ref={group} visible={false}>
       <lineSegments geometry={geometry} material={material} frustumCulled={false} />
     </group>
-  )
-}
-
-function glowTexture(): CanvasTexture {
-  const c = document.createElement('canvas')
-  c.width = c.height = 128
-  const g = c.getContext('2d')
-  if (g) {
-    const grad = g.createRadialGradient(64, 64, 0, 64, 64, 64)
-    grad.addColorStop(0, 'rgba(255,255,255,0.9)')
-    grad.addColorStop(0.35, 'rgba(255,255,255,0.28)')
-    grad.addColorStop(1, 'rgba(255,255,255,0)')
-    g.fillStyle = grad
-    g.fillRect(0, 0, 128, 128)
-  }
-  return new CanvasTexture(c)
-}
-
-/** 每一區一團帶該區光色的霧（additive sprite）。星座區的星雲比較濃 */
-export function Nebulae({ tier }: { tier: GlTier }) {
-  const texture = useMemo(glowTexture, [])
-  const clouds = useMemo(() => {
-    const rand = seeded(42)
-    const per = tier === 'low' ? 1 : tier === 'mid' ? 2 : 3
-    return SECTORS.flatMap((def) => {
-      const anchor = BODY_ANCHORS[def.bodies[Math.floor(def.bodies.length / 2)]]
-      const dense = def.id === 'constellation'
-      const n = dense ? per * 3 : per
-      const spread = def.id === 'works' ? 140 : dense ? 22 : 34
-      return Array.from({ length: n }, () => ({
-        position: [
-          anchor.pos[0] + (rand() - 0.5) * spread,
-          anchor.pos[1] + (rand() - 0.5) * spread * 0.5,
-          anchor.pos[2] - (dense ? 10 : 70) - rand() * (def.id === 'works' ? 220 : 90),
-        ] as [number, number, number],
-        scale: (dense ? 46 : 70) + rand() * 60,
-        color: def.accent,
-        opacity: dense ? 0.1 : 0.04,
-      }))
-    })
-  }, [tier])
-  useEffect(() => () => texture.dispose(), [texture])
-  return (
-    <>
-      {clouds.map((c, i) => (
-        <sprite key={i} position={c.position} scale={c.scale}>
-          <spriteMaterial map={texture} color={c.color} opacity={c.opacity} transparent depthWrite={false} blending={AdditiveBlending} />
-        </sprite>
-      ))}
-    </>
   )
 }

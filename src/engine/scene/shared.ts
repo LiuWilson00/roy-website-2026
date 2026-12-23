@@ -1,8 +1,9 @@
 /** 3D 場景內部共用的每幀狀態與小工具（只在 lazy 的 scene chunk 裡用）。 */
-import { Color, Vector3 } from 'three'
+import { Color, Matrix3, Matrix4, Euler, Vector3 } from 'three'
 import type { Tier } from '../tier'
 import type { Vec3 } from '../math'
 import { renderStats } from '../stats'
+import { voyage } from '../voyage'
 
 export type GlTier = Exclude<Tier, 'static'>
 
@@ -22,3 +23,12 @@ export const rig = {
 }
 
 export const toVector3 = (v: Vec3, out = new Vector3()): Vector3 => out.set(v[0], v[1], v[2])
+
+const skyMatrix4 = new Matrix4()
+const skyMatrix = new Matrix3()
+const skyEuler = new Euler()
+/** 天球的方向：跟著航程慢慢轉，每一站背後的銀河角度都不同（背景與最遠那層星星共用） */
+export function skyRotation(): Matrix3 {
+  const p = voyage.state.progress
+  return skyMatrix.setFromMatrix4(skyMatrix4.makeRotationFromEuler(skyEuler.set(0.25 - p * 0.5, 0.6 + p * 2.6, 0.15 + p * 0.4)))
+}

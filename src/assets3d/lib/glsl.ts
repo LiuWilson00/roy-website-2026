@@ -42,8 +42,14 @@ export const BODY_VERTEX = /* glsl */ `
 varying vec3 vObj;
 varying vec3 vNormalW;
 varying vec3 vViewW;
+varying vec3 vRelW;
+varying vec3 vLightO;
+uniform vec3 uLight;
 void main(){
   vObj=position;
+  vRelW=mat3(modelMatrix)*position;
+  // 光的方向換到物件座標：雲影、環影要沿著光往回找，圖樣又是跟著自轉的
+  vLightO=normalize(transpose(mat3(modelMatrix))*uLight);
   vec4 wp=modelMatrix*vec4(position,1.0);
   vNormalW=normalize(mat3(modelMatrix)*normal);
   vViewW=normalize(cameraPosition-wp.xyz);
@@ -61,8 +67,37 @@ uniform vec3 uLight;
 varying vec3 vObj;
 varying vec3 vNormalW;
 varying vec3 vViewW;
+varying vec3 vRelW;
+varying vec3 vLightO;
 ${NOISE}
-float lineAA(float d,float w){float fw=fwidth(d);return 1.0-smoothstep(w,w+fw*1.5,abs(d));}
+float lineAA(float d,float w){float fw=fwidth(d)+1e-6;return 1.0-smoothstep(w,w+fw*1.5,abs(d));}
+// ── 光影（MW-31，每顆星球共用）──
+// 凹凸：用高度場在螢幕上的變化量推歪法線（Mikkelsen 的做法），不用多取樣雜訊。h 以星球半徑為單位
+vec3 bump(vec3 n,float h,float k){
+  vec3 p=vRelW/max(length(vRelW),1e-4);
+  vec3 dx=dFdx(p);vec3 dy=dFdy(p);
+  vec3 r1=cross(dy,n);vec3 r2=cross(n,dx);
+  float det=dot(dx,r1);
+  vec3 g=sign(det)*(dFdx(h)*r1+dFdy(h)*r2);
+  // 導數剛好是 0 的像素（極點、整塊同色）會變成 normalize(0)＝NaN，Bloom 會把它擴散成整片黑
+  vec3 v=abs(det)*n-k*g;
+  float l=length(v);
+  vec3 b=l>1e-12?v/l:n;
+  // 邊緣的像素跨很大一塊表面，導數不可靠：越靠邊越收回原本的法線
+  return normalize(mix(n,b,smoothstep(0.05,0.35,dot(n,normalize(vViewW)))));
+}
+// 日照：晨昏線那一帶是低角度的暖光，正午是白光。mu＝法線．光
+vec3 sunlight(float mu){
+  return mix(vec3(1.0,0.46,0.22),vec3(1.0,0.98,0.95),smoothstep(-0.02,0.42,mu))*smoothstep(-0.05,0.95,mu)*1.12;
+}
+// 夜面不是全黑：天光一點點藍
+const vec3 NIGHT=vec3(0.012,0.017,0.03);
+// 空氣透視：越靠近邊緣、越向光，表面被大氣的顏色蓋過去越多
+vec3 aerial(vec3 col,vec3 air,float mu,float k){
+  float f=1.0-clamp(dot(normalize(vNormalW),normalize(vViewW)),0.0,1.0);
+  float day=smoothstep(-0.25,0.5,mu);
+  return col+air*(pow(f,2.2)*0.55+pow(f,6.0)*0.6)*k*(0.1+0.9*day);
+}
 `
 
 /** fragment 結尾：跟場景其他材質一樣走 tone mapping 與輸出色域 */

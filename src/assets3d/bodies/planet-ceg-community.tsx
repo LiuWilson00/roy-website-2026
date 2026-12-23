@@ -26,14 +26,18 @@ void main(){
   float city=(l+roads*0.6)*settle;
   float sun=dot(vNormalW,uLight);
   float day=smoothstep(-0.1,0.3,sun);
-  float diff=clamp(sun,0.0,1.0);
-  vec3 ground=mix(vec3(0.02,0.05,0.09),vec3(0.1,0.085,0.07),land);
-  vec3 col=ground*(0.25+1.6*diff);
+  vec3 N=normalize(vNormalW);
+  vec3 ground=mix(vec3(0.014,0.04,0.08),mix(vec3(0.075,0.07,0.06),vec3(0.2,0.15,0.1),smoothstep(0.1,0.6,h)),land);
+  vec3 col=ground*(sunlight(dot(bump(N,max(h,0.03),0.06),uLight))*2.0+vec3(0.13,0.16,0.24));
+  // 城市的光暈：聚落上空一層暖霧，燈才不會像貼上去的點
+  float haze=settle*settle*(1.0-day);
+  col+=uAccent*vec3(1.0,0.7,0.45)*haze*0.1;
   col+=mix(uAccent,vec3(1.0,0.9,0.7),0.25)*city*(1.0-day)*(1.5+0.6*uFocus+0.4*uProx);
   // 晨昏線的暖光
   col+=uAccent*smoothstep(0.25,0.0,abs(sun-0.05))*0.12;
   float rim=pow(1.0-clamp(dot(vNormalW,vViewW),0.0,1.0),3.2);
-  col+=mix(vec3(0.12,0.2,0.4),uAccent,day)*rim*0.6;
+  col+=vec3(0.1,0.18,0.4)*rim*0.45*(1.0-day);
+  col=aerial(col,uAccent,sun,0.8);
   gl_FragColor=vec4(col,1.0);
 }
 `

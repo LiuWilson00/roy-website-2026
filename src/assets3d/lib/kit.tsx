@@ -93,19 +93,31 @@ export function Spin({ speed = 0.05, tilt = 0, children }: { speed?: number; til
 
 const ATMOSPHERE_FRAG = /* glsl */ `
 uniform vec3 uColor;
-uniform float uPower;
+uniform float uFalloff;
 uniform float uStrength;
-uniform float uLimb;
+uniform float uRadius;
 uniform vec3 uLight;
 uniform float uLit;
 varying vec3 vNormalW;
 varying vec3 vViewW;
 void main(){
-  // 背面殼：輪廓處 a=0，越靠近星球邊緣（a=uLimb）越亮
-  float a=clamp(-dot(vNormalW,vViewW),0.0,1.0);
-  float i=pow(clamp(a/uLimb,0.0,1.0),uPower);
-  float lit=mix(1.0,clamp(dot(-vNormalW,uLight)*0.7+0.55,0.0,1.0),uLit);
-  gl_FragColor=vec4(uColor,i*uStrength*lit);
+  // 背面殼：由法線與視線的夾角反推「視線離星球表面最近時的高度」h（0＝貼地、1＝殼的外緣）
+  vec3 n=normalize(vNormalW);vec3 v=normalize(vViewW);
+  float a=dot(n,v);
+  float b=uRadius*sqrt(max(0.0,1.0-a*a));
+  float h=clamp((b-1.0)/(uRadius-1.0),0.0,1.0);
+  // 空氣密度隨高度指數下降：貼地一道亮線、往外很快變薄
+  float haze=exp(-h*uFalloff);
+  float line=exp(-h*uFalloff*5.0);
+  float i=(haze*0.62+line*0.75)*smoothstep(1.0,0.72,h);
+  // 晨昏線：向光側亮、背光側只留一道細邊；交界帶偏暖
+  float mu=dot(normalize(n-v*a),uLight);
+  float day=smoothstep(-0.42,0.55,mu);
+  float dusk=smoothstep(0.5,0.0,abs(mu+0.02));
+  float lit=mix(0.75,0.07+1.08*day,uLit);
+  vec3 col=mix(uColor,mix(uColor,vec3(1.0,0.5,0.24),0.55),dusk*0.6*uLit);
+  col=mix(col,vec3(1.0),line*day*0.32);
+  gl_FragColor=vec4(col,i*uStrength*lit);
   #include <tonemapping_fragment>
   #include <colorspace_fragment>
 }
@@ -121,13 +133,13 @@ void main(){
 }
 `
 
-/** 大氣光暈：比星球大一圈的背面殼，加色混合。lit=1 時只有向光那側亮 */
+/** 大氣：比星球大一圈的背面殼，加色混合。power 越大空氣越薄；lit=1 時明暗完全跟著太陽 */
 export function Atmosphere({
   color,
   radius = 1.14,
   power = 3,
   strength = 0.9,
-  lit = 0.6,
+  lit = 0.9,
   light = KEY_LIGHT,
 }: {
   color: string
@@ -142,9 +154,9 @@ export function Atmosphere({
       new ShaderMaterial({
         uniforms: {
           uColor: { value: new Color(color) },
-          uPower: { value: power },
+          uFalloff: { value: power * 1.25 },
           uStrength: { value: strength },
-          uLimb: { value: Math.sqrt(1 - 1 / (radius * radius)) },
+          uRadius: { value: radius },
           uLight: { value: light.clone() },
           uLit: { value: lit },
         },
@@ -160,7 +172,7 @@ export function Atmosphere({
   useEffect(() => () => material.dispose(), [material])
   return (
     <mesh material={material}>
-      <sphereGeometry args={[radius, 48, 32]} />
+      <sphereGeometry args={[radius, 64, 48]} />
     </mesh>
   )
 }
@@ -184,10 +196,11 @@ void main(){
   float r=length(vPos);
   float t=(r-uInner)/(uOuter-uInner);
   float ang=atan(vPos.y,vPos.x)/6.2831853+0.5;
-  float fr=fwidth(t);
+  float fr=fwidth(t)+1e-5;
   float base=1.0-smoothstep(0.06,0.06+fr*1.5,abs(t-0.08));
   float am=abs(fract(ang*uMinor)-0.5);float aM=abs(fract(ang*uMajor)-0.5);
-  float wm=fwidth(ang*uMinor)*1.2;float wM=fwidth(ang*uMajor)*1.5;
+  // 加一點底：刻度數 0 或剛好沒有變化的像素，兩個門檻會相等，smoothstep 沒有定義（NaN 會被 Bloom 擴散成整片黑）
+  float wm=fwidth(ang*uMinor)*1.2+1e-5;float wM=fwidth(ang*uMajor)*1.5+1e-5;
   float minor=(1.0-smoothstep(wm,wm*2.0,am))*step(t,0.4)*step(0.08,t);
   float major=(1.0-smoothstep(wM,wM*2.0,aM))*step(t,0.95)*step(0.08,t);
   // 資料流：外緣一圈會流動的虛線
