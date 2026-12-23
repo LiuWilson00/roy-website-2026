@@ -223,7 +223,7 @@ for (const [label, viewport] of [
       inDialog: !!document.activeElement?.closest('.hangar'),
     }
   })
-  check(`${tag}-EGG-2`, `${label}：快捷鍵 L 打開機庫的收集冊分頁；33 格都有名稱、可聚焦`, book.tab === 'true' && book.cells === 33 && book.unnamed === 0 && book.unfocusable === 0 && book.inDialog, JSON.stringify(book))
+  check(`${tag}-EGG-2`, `${label}：快捷鍵 L 打開機庫的收集冊分頁；34 格都有名稱、可聚焦`, book.tab === 'true' && book.cells === 34 && book.unnamed === 0 && book.unfocusable === 0 && book.inDialog, JSON.stringify(book))
   await page.keyboard.press('Escape')
   await page.waitForTimeout(600)
   await page.evaluate(() => window.__voyage.goTo('signal', { immediate: true }))

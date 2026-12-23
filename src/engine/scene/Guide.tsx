@@ -15,6 +15,7 @@ import { voyage } from '../voyage'
 import { isTouch } from '../tier'
 import { cursorLean } from './guideFxMath'
 import { guideClearance } from './clearance'
+import { Precompile } from './Precompile'
 import { portraitGuideY, rig, VOID_COLOR, type GlTier } from './shared'
 
 const GuideGlb = lazy(() => import('./GuideGlb'))
@@ -23,17 +24,17 @@ const GuideFx = lazy(() => import('./GuideFx'))
 // MW-22：外觀（塗裝、零件）套到模型上。外觀不是原廠、或開過機庫才載（iris-parts.glb 也是那時才抓）
 const IrisLook = lazy(() => import('../../life/scene/iris/IrisLook'))
 
-/** glb 在不在（dev server 對不存在的檔會回 index.html，所以要看 content-type） */
-function useGuideModelAvailable(): boolean {
-  const [ok, setOk] = useState(false)
+/** glb 在不在，null＝還在問（這時什麼都不畫：先畫 placeholder 要白白多編譯一組 shader）（dev server 對不存在的檔會回 index.html，所以要看 content-type） */
+function useGuideModelAvailable(): boolean | null {
+  const [ok, setOk] = useState<boolean | null>(null)
   useEffect(() => {
     let alive = true
     fetch(GUIDE.model, { method: 'HEAD' })
       .then((res) => {
         const type = res.headers.get('content-type') ?? ''
-        if (alive && res.ok && !type.includes('text/html')) setOk(true)
+        if (alive) setOk(res.ok && !type.includes('text/html'))
       })
-      .catch(() => undefined)
+      .catch(() => alive && setOk(false))
     return () => {
       alive = false
     }
@@ -388,15 +389,18 @@ export function Guide({ tier }: { tier: GlTier }) {
             mem.parts = null
           }}
         >
-          {available ? (
+          {available === null ? null : available ? (
             <ModelBoundary fallback={placeholder}>
-              <Suspense fallback={placeholder}>
-                <GuideGlb
-                  tier={tier}
-                  onReady={() => {
-                    mem.parts = null
-                  }}
-                />
+              <Suspense fallback={null}>
+                {/* 船殼 shader 大，第一次來的訪客在畫面上編譯會卡近 1 秒：背景編好才出現 */}
+                <Precompile tier={tier}>
+                  <GuideGlb
+                    tier={tier}
+                    onReady={() => {
+                      mem.parts = null
+                    }}
+                  />
+                </Precompile>
               </Suspense>
             </ModelBoundary>
           ) : (
