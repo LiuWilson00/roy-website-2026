@@ -8,6 +8,7 @@ import { Suspense, useEffect, useMemo, useState, type RefObject } from 'react'
 import { useFrame } from '@react-three/fiber'
 import { Color, EdgesGeometry, Group, LineBasicMaterial, LineSegments, type Mesh, type MeshStandardMaterial, type Object3D } from 'three'
 import { PART_MOUNTS, partNodeNames, useLifePack } from '../../../assets3d/life'
+import { plateIris } from '../../../assets3d/lib/irisHull'
 import { guide, type GuideLook, type GuidePaint } from '../../../engine/guide'
 import { PAINT_KEYS, finishParams, swapScale, type PaintKey } from './math'
 import type { PartSlot } from '../../types'
@@ -224,7 +225,9 @@ function Parts({ model, look, onChange }: { model: RefObject<Group | null>; look
             }
             const wrap = new Group()
             wrap.name = `IrisPart_${slot}_${i}`
-            wrap.add(src.clone(true))
+            const part = src.clone(true)
+            plateIris(part)
+            wrap.add(part)
             mount.add(wrap)
             wraps.push(wrap)
           })

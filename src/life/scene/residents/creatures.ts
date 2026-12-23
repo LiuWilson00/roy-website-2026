@@ -252,7 +252,7 @@ export class Solo {
   constructor(scene: Object3D, animations: AnimationClip[], node: string, accent: string | undefined, strength: number, rim = 0.4, sing = false) {
     this.model = cloneLifeNode(scene, animations, node, { accent, strength, rim, sing })
     this.mixer = new AnimationMixer(this.model.root)
-    this.mats = this.model.glass ? [this.model.material, this.model.glass] : [this.model.material]
+    this.mats = this.model.mats
     this.strength = strength
     this.model.root.visible = false
   }

@@ -13,6 +13,8 @@ import type { BodyId } from '../../content/schema'
 import { bodies, POSTER_FRAME } from '../index'
 import { NOISE } from '../lib/glsl'
 import { KEY_LIGHT } from '../lib/kit'
+import { setHullTier } from '../lib/hull'
+import { plateIris } from '../lib/irisHull'
 import { useRocks } from '../lib/rocks'
 import { IrisParts, LifeSubject } from './life'
 
@@ -83,6 +85,7 @@ function Ready() {
 function Iris() {
   const group = useRef<Group | null>(null)
   const { scene, animations } = useGLTF(GUIDE.model, false, true)
+  useMemo(() => plateIris(scene), [scene])
   const { actions } = useAnimations(animations, group)
   useEffect(() => {
     actions[clip]?.reset().play()
@@ -179,6 +182,10 @@ void main(){
 function Subject() {
   const accent = accentOf(bodyId)
   const proximity = useRef(1)
+  const gl = useThree((s) => s.gl)
+  // ?hull=off：看改前的材質（不套船殼、舊的打光）
+  const plated = params.get('hull') !== 'off'
+  useMemo(() => setHullTier(gl, plated ? 'high' : 'low'), [gl, plated])
   let node: ReactNode
   if (lifeName) node = <LifeSubject name={lifeName} />
   else if (bodyId === 'iris') node = <Iris />
@@ -190,9 +197,9 @@ function Subject() {
   }
   return (
     <>
-      <ambientLight intensity={0.55} />
-      <directionalLight intensity={2.2} color="#fff4e0" position={KEY_LIGHT.clone().multiplyScalar(10)} />
-      <pointLight intensity={0.9} decay={0} color={accent} position={[3, -2, 4]} />
+      <ambientLight intensity={plated ? 0.22 : 0.55} />
+      <directionalLight intensity={plated ? 1.75 : 2.2} color="#fff1dc" position={KEY_LIGHT.clone().multiplyScalar(10)} />
+      <pointLight intensity={plated ? 0.22 : 0.9} decay={0} color={accent} position={[3, -2, 4]} />
       {node}
       <Ready />
     </>

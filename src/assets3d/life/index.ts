@@ -23,6 +23,7 @@ import { useMemo } from 'react'
 import { useGLTF } from '@react-three/drei'
 import { BufferAttribute, BufferGeometry, Color, Matrix3, Matrix4, MeshStandardMaterial, Vector3, type AnimationClip, type Mesh, type Object3D } from 'three'
 import type { PartSlot } from '../../life/types'
+import { GLOW_CORE, HULL_CELL, HULL_ROUND, hullEnabled, hullKey, injectHull, tuneHull, type HullOptions } from '../lib/hull'
 import { LIFE_MANIFEST } from './manifest'
 
 export { LIFE_MANIFEST }
@@ -64,6 +65,8 @@ export interface LifeMaterialOptions {
    * 照 `sing.value`（唱歌進度 0…1，其餘時間 −1）由第 0 組到第 5 組依序亮，額外亮度＝`singGain.value`。
    */
   sing?: boolean
+  /** MW-31 船殼（鋼板接縫、反射；見 lib/hull.ts）：居民的節點名稱（查 HULL_CELL；LOD1、生物不套）或直接給參數 */
+  hull?: string | HullOptions
 }
 
 export interface LifeUniforms {
@@ -89,8 +92,8 @@ export const lifeTime = { value: 0 }
  * 每幀要改亮度／顏色：直接改 `material.userData.life.strength.value`、`.glow.value.set(…)`，不用重編 shader。
  * instanceColor 照常可用（會乘在底色與預設發光色上）。
  */
-export function lifeMaterial(opts: LifeMaterialOptions = {}): LifeMaterial {
-  const life: LifeUniforms = {
+export function lifeMaterial(opts: LifeMaterialOptions = {}, shared?: LifeUniforms): LifeMaterial {
+  const life: LifeUniforms = shared ?? {
     glow: { value: new Color(opts.accent ?? '#3DE8FF') },
     tint: { value: opts.accent ? 1 : 0 },
     strength: { value: opts.strength ?? 1.6 },
@@ -104,6 +107,8 @@ export function lifeMaterial(opts: LifeMaterialOptions = {}): LifeMaterial {
   const sing = !!opts.sing
   const alive = opts.sway != null || opts.pulse != null
   const mat = new MeshStandardMaterial({ vertexColors: true, metalness: 0.15, roughness: 0.5 }) as LifeMaterial
+  const hull = hullOf(opts.hull)
+  if (hull) tuneHull(mat, hull)
   if (opts.glass != null) {
     mat.transparent = true
     mat.depthWrite = false
@@ -121,6 +126,7 @@ export function lifeMaterial(opts: LifeMaterialOptions = {}): LifeMaterial {
     shader.uniforms.uLifeTime = lifeTime
     shader.uniforms.uLifeSing = life.sing
     shader.uniforms.uLifeSingGain = life.singGain
+    if (hull) injectHull(shader, hull)
     if (alive) {
       shader.vertexShader = shader.vertexShader
         .replace('#include <common>', '#include <common>\nuniform float uLifeSway;\nuniform float uLifeTime;\nvarying float vLifePhase;')
@@ -147,6 +153,7 @@ uniform float uLifeTint;
 uniform float uLifeStrength;
 uniform float uLifeGlass;
 uniform float uLifeRim;
+${hull ? GLOW_CORE : ''}
 ${alive ? 'uniform float uLifePulse;\nuniform float uLifeTime;\nvarying float vLifePhase;' : ''}
 ${sing ? 'uniform float uLifeSing;\nuniform float uLifeSingGain;' : ''}
 float lifeGlow = 0.0;
@@ -179,12 +186,20 @@ vec3 lifeBase = vec3( 1.0 );`,
   }
   totalEmissiveRadiance += mix( vColor.rgb, uLifeGlow, uLifeTint ) * lifeGlow * ( uLifeStrength * lifeBreath + lifeBoost );
 #endif
+  ${hull ? 'totalEmissiveRadiance = mix( totalEmissiveRadiance, hullGlowCore( totalEmissiveRadiance, clamp( abs( dot( normalize( normal ), normalize( vViewPosition ) ) ), 0.0, 1.0 ) ), lifeGlow );' : ''}
   float lifeFresnel = pow( 1.0 - clamp( abs( dot( normalize( normal ), normalize( vViewPosition ) ) ), 0.0, 1.0 ), 2.6 );
   totalEmissiveRadiance += mix( lifeBase, uLifeGlow, 0.5 ) * lifeFresnel * uLifeRim * ( 1.0 - lifeGlow ) * diffuseColor.a;`,
       )
   }
-  mat.customProgramCacheKey = () => `life-v2${alive ? '-alive' : ''}${sing ? '-sing' : ''}`
+  mat.customProgramCacheKey = () => `life-v3${alive ? '-alive' : ''}${sing ? '-sing' : ''}${hull ? `-${hullKey(hull)}` : ''}`
   return mat
+}
+
+/** 居民的船殼參數：塗裝過的金屬；表上沒有的（生物、LOD）與 low tier 回 null */
+function hullOf(hull: LifeMaterialOptions['hull']): HullOptions | null {
+  if (!hull || !hullEnabled()) return null
+  if (typeof hull !== 'string') return hull
+  return HULL_CELL[hull] ? { cell: HULL_CELL[hull], polar: HULL_ROUND.has(hull) ? 'z' : undefined, metalness: 0.5, roughness: 0.42, envIntensity: 1 } : null
 }
 
 export const setLifeAccent = (mat: LifeMaterial, accent: string | null): void => {
@@ -202,6 +217,8 @@ export interface LifeModel {
   material: LifeMaterial
   /** 半透明件（水母傘蓋）的材質；沒有半透明件的是 null */
   glass: LifeMaterial | null
+  /** 這一隻用到的全部材質（套船殼時每種縮放一份）；淡入淡出、dispose 要整組一起 */
+  mats: LifeMaterial[]
 }
 
 export function cloneLifeNode(scene: Object3D, animations: AnimationClip[], node: string, opts: LifeMaterialOptions = {}): LifeModel {
@@ -209,6 +226,17 @@ export function cloneLifeNode(scene: Object3D, animations: AnimationClip[], node
   if (!src) throw new Error(`[life] pack 裡沒有節點 ${node}`)
   const root = src.clone(true)
   const material = lifeMaterial(opts)
+  // 船殼的板塊大小要除掉每個網格自己的量化縮放：縮放不同的網格各一份材質，uniform（亮度、顏色）共用同一組
+  const hull = hullOf(node)
+  const byScale = new Map<number, LifeMaterial>()
+  const plated = (scale: number): LifeMaterial => {
+    let m = byScale.get(scale)
+    if (!m) {
+      m = lifeMaterial({ ...opts, hull: { ...hull!, scale } }, material.userData.life)
+      byScale.set(scale, m)
+    }
+    return m
+  }
   let glass: LifeMaterial | null = null
   root.traverse((o) => {
     const mesh = o as Mesh
@@ -217,9 +245,9 @@ export function cloneLifeNode(scene: Object3D, animations: AnimationClip[], node
       glass ??= Object.assign(lifeMaterial(opts), { transparent: true, depthWrite: false, opacity: opts.glass ?? 0.5 })
       mesh.material = glass
       mesh.renderOrder = 1
-    } else mesh.material = material
+    } else mesh.material = hull ? plated(mesh.scale.x) : material
   })
-  return { root, clips: animations.filter((a) => a.name.startsWith(`${node}.`)), material, glass }
+  return { root, clips: animations.filter((a) => a.name.startsWith(`${node}.`)), material, glass, mats: [...(hull ? byScale.values() : [material]), ...(glass ? [glass] : [])] }
 }
 
 /** 載入＋clone 一個居民。`node` 可以是 `Whale` 或 `Whale_LOD1`。用完記得 dispose material（元件卸載時）。 */

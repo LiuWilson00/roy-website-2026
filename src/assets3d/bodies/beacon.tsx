@@ -6,12 +6,15 @@
 import { useEffect, useMemo } from 'react'
 import { useFrame } from '@react-three/fiber'
 import type { BodyProps } from '../../content'
+import type { HullOptions } from '../lib/hull'
 import { useBodyModel } from '../lib/kit'
+
+const HULL: Record<string, HullOptions> = { Frame: { cell: 0.24, metalness: 0.8, roughness: 0.34, envIntensity: 1.2 } }
 
 let mounted = 0
 
 export default function Beacon({ accent, proximity, focused, double = false }: BodyProps & { double?: boolean }) {
-  const model = useBodyModel('beacon', accent)
+  const model = useBodyModel('beacon', accent, HULL)
   // 每顆的相位錯開，7 顆不會同步閃
   const phase = useMemo(() => (mounted++ % 7) * 0.9, [])
   const parts = useMemo(

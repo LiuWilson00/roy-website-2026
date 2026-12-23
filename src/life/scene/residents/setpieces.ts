@@ -73,10 +73,10 @@ class ShipPieces implements System {
   private anchor = new Anchor()
 
   constructor(scene: Object3D) {
-    this.haulers = new Flock(lifeGeometry(scene, 'Hauler'), lifeMaterial({ strength: 1.4 }), Array.from({ length: 5 }, (_, i) => makeActor('hauler', 'mid', 1100 + i * 3.1, 2.2)), 'z')
-    this.scouts = new Flock(lifeGeometry(scene, 'Scout'), lifeMaterial({ strength: 1.6 }), Array.from({ length: 5 }, (_, i) => makeActor('scout', 'mid', 1200 + i * 3.1, 1.1)), 'z')
+    this.haulers = new Flock(lifeGeometry(scene, 'Hauler'), lifeMaterial({ strength: 1.4, rim: 0.12, hull: 'Hauler' }), Array.from({ length: 5 }, (_, i) => makeActor('hauler', 'mid', 1100 + i * 3.1, 2.2)), 'z')
+    this.scouts = new Flock(lifeGeometry(scene, 'Scout'), lifeMaterial({ strength: 1.6, rim: 0.12, hull: 'Scout' }), Array.from({ length: 5 }, (_, i) => makeActor('scout', 'mid', 1200 + i * 3.1, 1.1)), 'z')
     // 殖民船很遠（far 層：不受禁區限制，可以從面板的玻璃後面經過），亮度壓在 Bloom 門檻下
-    this.ark = new Flock(lifeGeometry(scene, 'Ark'), lifeMaterial({ strength: 0.6, rim: 0.3 }), [makeActor('ark', 'far', 1300, 8, false)], 'none')
+    this.ark = new Flock(lifeGeometry(scene, 'Ark'), lifeMaterial({ strength: 0.6, rim: 0.16, hull: 'Ark' }), [makeActor('ark', 'far', 1300, 8, false)], 'none')
     this.halos = new Halos([
       engineGlow('hauler', this.haulers.actors, false),
       engineGlow('scout', this.scouts.actors, false),

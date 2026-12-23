@@ -12,7 +12,7 @@ import {
   Color,
   DoubleSide,
   ShaderMaterial,
-  Vector3,
+  type Vector3,
   type Group,
   type IUniform,
   type Mesh,
@@ -22,11 +22,12 @@ import {
 } from 'three'
 import type { BodyProps } from '../../content'
 import { BODY_HEAD, BODY_TAIL, BODY_VERTEX } from './glsl'
+import { applyHull, KEY_LIGHT, type HullOptions } from './hull'
 
 export type GlTier = BodyProps['tier']
 
-/** 主光方向（世界座標，指向光源）：左上前方。星球自己打光，不吃場景的燈（場景的太陽在航線盡頭，會讓所有星球背光） */
-export const KEY_LIGHT = new Vector3(-0.55, 0.5, 0.67).normalize()
+/** 主光方向：定義在 hull.ts（人造物共用同一個方向）。星球自己打光，不吃場景的燈 */
+export { KEY_LIGHT }
 
 /** 球體分段：high 夠圓，mid 省一半 */
 export const sphereArgs = (tier: GlTier, radius = 1): [number, number, number] =>
@@ -288,9 +289,9 @@ export interface BodyModel {
 
 /**
  * 載入 public/models/bodies/<name>.glb（Meshopt），回傳這個元件自己的一份（同一個 glb 掛很多次時互不影響，例：7 個航標）。
- * 發光材質（Glow*）的顏色換成 accent。
+ * 發光材質（Glow*）的顏色換成 accent。`hull`：材質名稱 → 船殼參數（hull.ts；放在模組層級的常數，不要每次新建）。
  */
-export function useBodyModel(name: string, accent: string): BodyModel {
+export function useBodyModel(name: string, accent: string, hull?: Record<string, HullOptions>): BodyModel {
   const { scene } = useGLTF(bodyModelPath(name), false, true)
   const model = useMemo<BodyModel>(() => {
     const root = scene.clone(true)
@@ -304,12 +305,15 @@ export function useBodyModel(name: string, accent: string): BodyModel {
       if (!mat) {
         mat = src.clone()
         cloned.set(src.uuid, mat)
-        if (mat.name.startsWith('Glow')) glows.push(mat)
+        if (mat.name.startsWith('Glow')) {
+          glows.push(mat)
+          if (hull) applyHull(mat, { cell: 1, glow: true })
+        } else if (hull?.[mat.name]) applyHull(mat, { ...hull[mat.name], scale: mesh.scale.x })
       }
       mesh.material = mat
     })
     return { root, glows, node: (n) => root.getObjectByName(n) }
-  }, [scene])
+  }, [scene, hull])
   useEffect(() => {
     for (const m of model.glows) m.emissive.set(accent)
   }, [model, accent])

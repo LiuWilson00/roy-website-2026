@@ -381,6 +381,7 @@ export function Guide({ tier }: { tier: GlTier }) {
             <ModelBoundary fallback={placeholder}>
               <Suspense fallback={placeholder}>
                 <GuideGlb
+                  tier={tier}
                   onReady={() => {
                     mem.parts = null
                   }}

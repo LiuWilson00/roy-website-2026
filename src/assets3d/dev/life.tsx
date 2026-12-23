@@ -83,7 +83,7 @@ function Instanced({ node }: { node: string }) {
   const mesh = useMemo(() => {
     const geometry = lifeGeometry(scene, node)
     const r = geometry.boundingSphere!.radius
-    const im = new InstancedMesh(geometry, lifeMaterial({ accent, glass: 0.5 }), 5)
+    const im = new InstancedMesh(geometry, lifeMaterial({ accent, glass: 0.5, hull: node }), 5)
     const tints = ['#FFFFFF', '#FFD9C0', '#C0E4FF', '#D8FFC0', '#F0C0FF']
     for (let i = 0; i < 5; i++) {
       im.setMatrixAt(i, new Matrix4().makeRotationY(i * 0.5).setPosition((i - 2) * r * 1.7, Math.sin(i * 1.7) * r * 0.4, 0))

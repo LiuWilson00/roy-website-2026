@@ -97,7 +97,7 @@ class Locals extends Flock {
     const accent = bodyAccent(spec.body, fallbackAccent)
     super(
       lifeGeometry(scene, spec.node),
-      lifeMaterial({ accent, strength: 1.9, rim: 0.5 }),
+      lifeMaterial({ accent, strength: 1.9, rim: 0.2, hull: spec.node }),
       Array.from({ length: count }, (_, i) => makeActor(spec.kind, 'mid', spec.node.length * 3.3 + i * 5.1, 0.45)),
     )
     this.tint = new Color(accent)

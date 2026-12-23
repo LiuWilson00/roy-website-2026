@@ -20,8 +20,8 @@ export default function Effects() {
       <SMAA />
       <Bloom ref={bloom} mipmapBlur luminanceThreshold={0.72} luminanceSmoothing={0.2} intensity={0.5} />
       <ChromaticAberration offset={offset} radialModulation={false} modulationOffset={0} />
-      {/* 顆粒用 soft-light：不會把太空黑洗成灰 */}
-      <Noise blendFunction={BlendFunction.SOFT_LIGHT} opacity={0.18} />
+      {/* 顆粒用 soft-light：不會把太空黑洗成灰。0.18 時中灰的船殼上看得到一粒一粒的雜點 */}
+      <Noise blendFunction={BlendFunction.SOFT_LIGHT} opacity={0.09} />
       <Vignette eskil={false} offset={0.22} darkness={0.62} />
     </EffectComposer>
   )

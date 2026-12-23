@@ -45,7 +45,7 @@ class FarLane extends Flock {
   constructor(scene: Object3D, private kind: ShipKind, node: string, private lanes: readonly LaneDef[], count: number, detail = false) {
     super(
       lifeGeometry(scene, detail ? node : `${node}_LOD1`),
-      lifeMaterial({ strength: 0.45, rim: 0.22 }),
+      lifeMaterial({ strength: 0.45, rim: 0.22, hull: detail ? node : undefined }),
       Array.from({ length: count }, (_, i) => makeActor(kind, 'far', i * 7.31 + node.length, 2, false)),
       'none',
     )
@@ -90,7 +90,7 @@ class InnerScouts extends Flock {
   constructor(scene: Object3D, count: number) {
     super(
       lifeGeometry(scene, 'Scout'),
-      lifeMaterial({ strength: 1.4 }),
+      lifeMaterial({ strength: 1.4, rim: 0.12, hull: 'Scout' }),
       Array.from({ length: count }, (_, i) => makeActor('scout', 'mid', 40 + i * 3.7, 1.1)),
       'z',
     )
@@ -112,7 +112,7 @@ class InnerHaulers extends Flock {
   constructor(scene: Object3D, count: number) {
     super(
       lifeGeometry(scene, 'Hauler'),
-      lifeMaterial({ strength: 1.3 }),
+      lifeMaterial({ strength: 1.3, rim: 0.12, hull: 'Hauler' }),
       Array.from({ length: count }, (_, i) => makeActor('hauler', 'mid', 140 + i * 5.3, 2.2)),
       'z',
     )
@@ -141,7 +141,7 @@ class Tenders extends Flock {
   constructor(scene: Object3D, count: number) {
     super(
       lifeGeometry(scene, 'Tender'),
-      lifeMaterial({ strength: 1.3 }),
+      lifeMaterial({ strength: 1.3, rim: 0.12, hull: 'Tender' }),
       Array.from({ length: Math.min(count, TENDER_SPOTS.length) }, (_, i) => makeActor('tender', 'mid', 60 + i, 1.2)),
     )
     for (const a of this.actors) a.lift = true
@@ -167,7 +167,7 @@ class PadTugs extends Flock {
   constructor(scene: Object3D, count: number) {
     super(
       lifeGeometry(scene, 'PadTug'),
-      lifeMaterial({ strength: 1.6 }),
+      lifeMaterial({ strength: 1.6, rim: 0.12, hull: 'PadTug' }),
       Array.from({ length: count }, (_, i) => makeActor('pad-tug', 'mid', 80 + i, 0.5)),
     )
   }

@@ -2,10 +2,19 @@
 import { useMemo } from 'react'
 import { useFrame } from '@react-three/fiber'
 import type { BodyProps } from '../../content'
+import type { HullOptions } from '../lib/hull'
 import { useBodyModel } from '../lib/kit'
 
+/** 塗裝的艙體、偏亮的碟盤（放射狀接縫）、深色金屬桁架、會反光的太陽能板 */
+const HULL: Record<string, HullOptions> = {
+  StationHull: { cell: 0.17, polar: 'y', metalness: 0.45, roughness: 0.46, envIntensity: 0.9 },
+  Dish: { cell: 0.13, polar: 'y', split: 16, metalness: 0.5, roughness: 0.4, envIntensity: 0.85 },
+  StationDark: { cell: 0.12, metalness: 0.85, roughness: 0.36, envIntensity: 1.3 },
+  StationPanel: { cell: 0.085, metalness: 0.7, roughness: 0.2, envIntensity: 1.6, amount: 0.8 },
+}
+
 export default function SignalStation({ accent, proximity, focused }: BodyProps) {
-  const model = useBodyModel('signal-station', accent)
+  const model = useBodyModel('signal-station', accent, HULL)
   const parts = useMemo(() => {
     const joint = model.node('DishJoint')
     return { joint, baseX: joint?.rotation.x ?? 0, baseY: joint?.rotation.y ?? 0 }

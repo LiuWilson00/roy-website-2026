@@ -2,11 +2,14 @@
 import { useEffect, useMemo, useRef } from 'react'
 import { useFrame, useThree } from '@react-three/fiber'
 import { Color, Vector3, type DirectionalLight, type PerspectiveCamera, type PointLight } from 'three'
+import { KEY_LIGHT } from '../../assets3d/lib/hull'
 import { getSector } from '../../content'
 import { bodyAccent, buildCameraKeys, FAR_STAR, sampleCamera, type CameraKey } from '../galaxy'
 import { damp } from '../math'
 import { voyage } from '../voyage'
 import { BASE_FOV, rig, VOID_COLOR, WARP_FOV, type GlTier } from './shared'
+
+const KEY = KEY_LIGHT.clone().multiplyScalar(100)
 
 export function CameraRig({ tier }: { tier: GlTier }) {
   const camera = useThree((s) => s.camera) as PerspectiveCamera
@@ -80,9 +83,13 @@ export function CameraRig({ tier }: { tier: GlTier }) {
 
   return (
     <>
-      <ambientLight intensity={0.55} />
-      <directionalLight ref={sun} intensity={2.2} color="#fff4e0" />
-      <pointLight ref={key} intensity={0.9} decay={0} />
+      <ambientLight intensity={tier === 'low' ? 0.55 : 0.22} />
+      {/* 航線盡頭那顆恆星：從背後勾一圈暖邊 */}
+      <directionalLight ref={sun} intensity={tier === 'low' ? 2.2 : 1.5} color="#fff4e0" />
+      {/* 主光：跟星球的 KEY_LIGHT 同方向，人造物才有明確的向光面與背光面 */}
+      {tier !== 'low' && <directionalLight position={KEY} intensity={1.75} color="#fff1dc" />}
+      {/* 貼著相機的強調色只當補光；太強會把整座站平平地染成一個顏色 */}
+      <pointLight ref={key} intensity={tier === 'low' ? 0.9 : 0.22} decay={0} />
     </>
   )
 }

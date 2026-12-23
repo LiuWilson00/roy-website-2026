@@ -2,8 +2,8 @@
  * 3D 層的入口（lazy chunk：three／R3F 只在這個資料夾底下 import）。
  * fixed 的 <canvas> 在最底層、aria-hidden；static tier 整層不存在。
  */
-import { lazy, Suspense, useEffect, useState } from 'react'
-import { Canvas, useFrame } from '@react-three/fiber'
+import { lazy, Suspense, useEffect, useMemo, useState } from 'react'
+import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import { SECTORS } from '../../content'
 import { SectorContext } from '../hooks'
 import { tierStore, useTier } from '../tier'
@@ -12,6 +12,7 @@ import { voyage } from '../voyage'
 import { Bodies } from './Bodies'
 import { CameraRig } from './CameraRig'
 import { Guide } from './Guide'
+import { setHullTier } from '../../assets3d/lib/hull'
 import { BASE_FOV, DPR_MAX, VOID_COLOR, type GlTier } from './shared'
 import { Precompile } from './Precompile'
 import { Sky } from './Sky'
@@ -58,6 +59,14 @@ function FpsGuard() {
       tierStore.degrade()
     }
   })
+  return null
+}
+
+/** 人造物共用的環境反射（MW-31）：要排在所有人造物前面，它們建材質時就要有 */
+function HullEnvironment({ tier }: { tier: GlTier }) {
+  const gl = useThree((s) => s.gl)
+  const dispose = useMemo(() => setHullTier(gl, tier), [gl, tier])
+  useEffect(() => dispose, [dispose])
   return null
 }
 
@@ -114,6 +123,7 @@ export default function Scene({ sectors }: { sectors: readonly SectorModule[] })
       onCreated={() => setReady(true)}
     >
       <color attach="background" args={[VOID_COLOR]} />
+      <HullEnvironment tier={tier} />
       <CameraRig tier={tier} />
       <Sky tier={tier} />
       <Starfield tier={tier} />
