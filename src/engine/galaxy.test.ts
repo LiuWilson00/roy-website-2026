@@ -49,6 +49,13 @@ describe.each([
     }
     expect(sampleCamera(keys, layout.maxVh).cam[2]).toBeLessThan(sampleCamera(keys, 0).cam[2] - 500)
   })
+  it('MW-31：整段飛行不會穿進任何一顆星球', () => {
+    const planets = Object.entries(BODY_ANCHORS).filter(([id]) => id.startsWith('planet-') || id === 'homeworld')
+    for (let s = 0; s <= layout.maxVh; s += 0.5) {
+      const { cam } = sampleCamera(keys, s)
+      for (const [id, a] of planets) expect(v3.dist(cam, a.pos), `${id} @${s}`).toBeGreaterThan(a.radius * 1.1)
+    }
+  })
 })
 
 /** 把世界座標投影到 NDC（−1…1；y 往上為正），不依賴 three */
@@ -86,6 +93,24 @@ describe('手機直式的航跡構圖（MW-13）', () => {
       expect(Math.abs(next.x)).toBeLessThan(0.95)
       expect(next.y).toBeGreaterThan(now.y)
       expect(next.y).toBeLessThan(0.9)
+    }
+  })
+  it('MW-31：停在每顆作品星球時，前面沒有別顆星球擋著', () => {
+    const planets = Object.entries(BODY_ANCHORS).filter(([id]) => id.startsWith('planet-'))
+    for (const portrait of [false, true]) {
+      const aspect = portrait ? ASPECT : 1440 / 900
+      for (const [id, a] of planets) {
+        const pose = stationPose(a, portrait)
+        const hero = project(pose, a.pos, aspect)
+        for (const [other, b] of planets) {
+          if (other === id) continue
+          const p = project(pose, b.pos, aspect)
+          if (p.depth <= 0 || p.depth >= hero.depth) continue
+          const k = Math.tan((25 * Math.PI) / 180)
+          const gap = Math.hypot((p.x - hero.x) * aspect, p.y - hero.y) - a.radius / (hero.depth * k) - b.radius / (p.depth * k)
+          expect(gap, `${other} 擋到 ${id}`).toBeGreaterThan(0)
+        }
+      }
     }
   })
   it('橫式的姿勢沒變：航標仍在面板的另一側', () => {

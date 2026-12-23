@@ -2,6 +2,7 @@
 /**
  * MW-16 幀率：high／mid／low 三個 tier 各從頭等速滑到尾，量每一幀的間隔（rAF）與 debug 面板（?debug=1）的 fps。
  *   npm run build && node tools/perf/fps.mjs [high|mid|low ...]
+ *   BASE=http://localhost:5301 OUT=/tmp/x.json node tools/perf/fps.mjs high   # 量已經在跑的網址（比較改前改後用）
  * Chromium headless＋本機 GPU；每個 tier 跑兩輪：CPU 不降速、CPU 降速（high 2×／mid 4×／low 6×，CDP 的 setCPUThrottlingRate）。
  * 限制：CPU 降速不會讓 GPU 變慢，headless 的 rAF 上限 60；手機真正的幀率要實機看（MW-11）。
  * 預算（DESIGN.md §9）：high 60／mid ≥ 50／low ≥ 30。「達標」＝整趟平均 ≥ 預算（high 取 ≥ 57，rAF 量到的 60 會有零點幾的誤差）。
@@ -26,9 +27,9 @@ const TIERS = {
   low: { context: { ...devices['Pixel 7'] }, budget: 30, pass: 30, throttle: 6 },
 }
 
-const server = spawn('npx', ['vite', 'preview', '--port', String(PORT), '--strictPort'], { cwd: ROOT, stdio: 'ignore' })
-process.on('exit', () => server.kill('SIGTERM'))
-const base = `http://localhost:${PORT}/`
+const server = process.env.BASE ? null : spawn('npx', ['vite', 'preview', '--port', String(PORT), '--strictPort'], { cwd: ROOT, stdio: 'ignore' })
+process.on('exit', () => server?.kill('SIGTERM'))
+const base = process.env.BASE ? `${process.env.BASE}/` : `http://localhost:${PORT}/`
 for (let i = 0; i < 60; i++) {
   try {
     if ((await fetch(base)).ok) break
@@ -126,7 +127,7 @@ for (const [tier, cfg] of Object.entries(TIERS)) {
   }
 }
 
-writeFileSync(join(out, 'fps.json'), JSON.stringify({ at: new Date().toISOString(), loadavg: loadavg().map((n) => Number(n.toFixed(1))), browser: browser.version(), runs }, null, 1))
+writeFileSync(process.env.OUT ?? join(out, 'fps.json'), JSON.stringify({ at: new Date().toISOString(), loadavg: loadavg().map((n) => Number(n.toFixed(1))), browser: browser.version(), runs }, null, 1))
 await browser.close()
-server.kill('SIGTERM')
+server?.kill('SIGTERM')
 process.exit(0)

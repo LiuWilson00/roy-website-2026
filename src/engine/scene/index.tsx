@@ -13,6 +13,7 @@ import { Bodies } from './Bodies'
 import { CameraRig } from './CameraRig'
 import { Guide } from './Guide'
 import { BASE_FOV, DPR_MAX, VOID_COLOR, type GlTier } from './shared'
+import { Precompile } from './Precompile'
 import { Sky } from './Sky'
 import { Warp } from './Warp'
 import { Starfield } from './Starfield'
@@ -61,7 +62,7 @@ function FpsGuard() {
 }
 
 /** 各區自己的 3D 佈景：只掛目前這一區與前後各一區 */
-function SectorScenes({ sectors }: { sectors: readonly SectorModule[] }) {
+function SectorScenes({ sectors, tier }: { sectors: readonly SectorModule[]; tier: GlTier }) {
   const [index, setIndex] = useState(voyage.state.sectorIndex)
   useEffect(() => voyage.onSector((s) => setIndex(s.sectorIndex)), [])
   return (
@@ -72,7 +73,9 @@ function SectorScenes({ sectors }: { sectors: readonly SectorModule[] }) {
         return (
           <SectorContext.Provider key={mod.id} value={mod.id}>
             <Suspense fallback={null}>
-              <mod.Scene />
+              <Precompile tier={tier}>
+                <mod.Scene />
+              </Precompile>
             </Suspense>
           </SectorContext.Provider>
         )
@@ -114,11 +117,13 @@ export default function Scene({ sectors }: { sectors: readonly SectorModule[] })
       <CameraRig tier={tier} />
       <Sky tier={tier} />
       <Starfield tier={tier} />
-      <Warp tier={tier} />
+      <Precompile tier={tier}>
+        <Warp tier={tier} />
+      </Precompile>
       <Bodies tier={tier} />
       <Guide tier={tier} />
       <Life tier={tier} />
-      <SectorScenes sectors={sectors} />
+      <SectorScenes sectors={sectors} tier={tier} />
       {tier === 'high' && (
         <Suspense fallback={null}>
           <Effects />

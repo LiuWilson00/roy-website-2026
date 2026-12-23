@@ -9,6 +9,7 @@ import {
   sectorProgressAt,
   stationAt,
   warpAt,
+  warpProgressAt,
 } from './layout'
 
 describe('planHeights', () => {
@@ -92,6 +93,13 @@ describe('查詢', () => {
     expect(warpAt(layout, works.startVh - 1)).toBe(0)
     expect(warpAt(layout, works.warpEndVh! + 1)).toBe(0)
     expect(warpAt(layout, (works.startVh + works.warpEndVh!) / 2)).toBeCloseTo(1)
+  })
+
+  it('warpProgressAt：曲速段內 0→1 遞增，段外停在 0／1', () => {
+    const works = layout.sectors.find((s) => s.id === 'works')!
+    expect(warpProgressAt(layout, works.startVh - 10)).toBe(0)
+    expect(warpProgressAt(layout, (works.startVh + works.warpEndVh!) / 2)).toBeCloseTo(0.5)
+    expect(warpProgressAt(layout, works.warpEndVh! + 10)).toBe(1)
   })
 
   it('keeps every works planet station inside the pinned stage (desktop and mobile)', () => {

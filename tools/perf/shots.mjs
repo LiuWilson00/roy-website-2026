@@ -12,9 +12,9 @@ import { join } from 'node:path'
 
 const ROOT = new URL('../../', import.meta.url).pathname
 const { chromium, devices } = createRequire(join(ROOT, 'tools/capture/'))('playwright')
-const out = join(ROOT, 'docs/redesign/report/shots')
+const out = process.env.OUT ?? join(ROOT, 'docs/redesign/report/shots')
 mkdirSync(out, { recursive: true })
-const PORT = 5198
+const PORT = Number(process.env.PORT ?? 5198) // 幾組同時跑時各給一個
 const only = process.argv.slice(2)
 
 export const STOPS = [

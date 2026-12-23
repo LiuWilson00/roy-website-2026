@@ -22,6 +22,7 @@ import { createEncounter, createPip } from './residents/near'
 import { createShipPieces } from './residents/setpieces'
 import { createTraffic } from './residents/ships'
 import { directStage, PIECES, stage, type PieceId } from './stage'
+import { Precompile } from '../../engine/scene/Precompile'
 import type { Ctx, System } from './world'
 
 type Registry = Set<System>
@@ -45,7 +46,7 @@ class Boundary extends Component<{ children: ReactNode }, { failed: boolean }> {
 }
 
 /** 建立一批 System、掛進場景與註冊表；卸載時清掉 */
-function Systems({ registry, make }: { registry: Registry; make: () => System[] }) {
+function Systems({ registry, make, tier }: { registry: Registry; make: () => System[]; tier: LiveTier }) {
   const [list, setList] = useState<System[]>([])
   useEffect(() => {
     const made = make()
@@ -58,12 +59,13 @@ function Systems({ registry, make }: { registry: Registry; make: () => System[] 
       })
     }
   }, [registry, make])
+  if (list.length === 0) return null
   return (
-    <>
+    <Precompile tier={tier}>
       {list.flatMap((s) => s.objects).map((o) => (
         <primitive key={o.uuid} object={o} />
       ))}
-    </>
+    </Precompile>
   )
 }
 
@@ -79,19 +81,19 @@ function ShipsPack({ registry, tier, touch }: PackProps) {
     () => () => [...createTraffic(scene, tier, touch), ...(ENCOUNTERS[tier].length ? [createEncounter(scene, animations, tier)] : []), createShipPieces(scene)],
     [scene, animations, tier, touch],
   )
-  return <Systems registry={registry} make={make} />
+  return <Systems tier={tier} registry={registry} make={make} />
 }
 
 function CreaturesPack({ registry, tier, touch }: PackProps) {
   const { scene, animations } = useLifePack('creatures')
   const make = useMemo(() => () => [...createCreatures(scene, animations, tier, touch), createPip(scene, animations)], [scene, animations, tier, touch])
-  return <Systems registry={registry} make={make} />
+  return <Systems tier={tier} registry={registry} make={make} />
 }
 
 function LocalsPack({ registry, tier, touch }: PackProps) {
   const { scene } = useLifePack('locals')
   const make = useMemo(() => () => createLocals(scene, tier, touch, getSector('works').accent), [scene, tier, touch])
-  return <Systems registry={registry} make={make} />
+  return <Systems tier={tier} registry={registry} make={make} />
 }
 
 /** 不需要模型的：螢游群、幽靈光點、節點信使；low tier 再加圖卡版的居民 */
@@ -100,7 +102,7 @@ function Procedural({ registry, tier, touch }: PackProps) {
     () => () => [createPlankton(tier, touch), ...createPointLocals(tier, touch, getSector('works').accent), ...(tier === 'low' ? [createBillboards(touch)] : [])],
     [tier, touch],
   )
-  return <Systems registry={registry} make={make} />
+  return <Systems tier={tier} registry={registry} make={make} />
 }
 
 /** 走到第幾區才載哪個 pack（只增不減） */

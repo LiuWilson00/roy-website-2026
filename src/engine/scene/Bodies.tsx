@@ -12,6 +12,7 @@ import { anchorStore } from '../anchors'
 import { BEACONS, BODY_ANCHORS, bodyAccent } from '../galaxy'
 import { useStation } from '../hooks'
 import { clamp, seeded, smoothstep, type Vec3 } from '../math'
+import { Precompile } from './Precompile'
 import { ASTEROID_COUNT, type GlTier } from './shared'
 
 type BodyComponent = ComponentType<BodyProps>
@@ -234,9 +235,6 @@ const CULL = 300
  * 在 near–far 之間從小長到原本的大小（邊飛邊長，看起來是從遠方浮現）。
  */
 const REVEAL = { near: 58, far: 100 }
-/** 剛掛上的天體先用看不見的大小畫幾幀：shader 在遠處編譯好，真的出現時不會頓 */
-const WARM_FRAMES = 60
-const HIDDEN_SCALE = 1e-4
 
 function BodySlot({ bodyId, pos, radius, accent, tier, Asset, focused, anchor, variant }: SlotProps) {
   const group = useRef<Group | null>(null)
@@ -248,7 +246,6 @@ function BodySlot({ bodyId, pos, radius, accent, tier, Asset, focused, anchor, v
   // 進到看得見的距離才掛元件（掛了就留著）：一開場只編譯前兩區的 shader、只抓前兩區的模型，
   // 作品星球、小行星帶、訊號站等飛近了才載（DESIGN.md §9.4；手機的主執行緒阻塞主要在這裡）
   const [mounted, setMounted] = useState(false)
-  const warm = useRef(0)
   const lineup = bodyId.startsWith('planet-') || bodyId === 'asteroid-belt'
 
   useFrame(() => {
@@ -260,10 +257,8 @@ function BodySlot({ bodyId, pos, radius, accent, tier, Asset, focused, anchor, v
     if (inRange && !mounted) setMounted(true)
     const reveal = lineup ? 1 - smoothstep(clamp((dist - radius - REVEAL.near) / (REVEAL.far - REVEAL.near))) : 1
     const visible = inRange && reveal > 0.01
-    const warming = inRange && !visible && warm.current < WARM_FRAMES
-    if (warming && mounted) warm.current++
-    g.visible = visible || warming
-    g.scale.setScalar(radius * (visible ? reveal : HIDDEN_SCALE))
+    g.visible = visible
+    g.scale.setScalar(radius * Math.max(reveal, 0.01))
     const near = radius * 4.6
     proximity.current = visible ? 1 - smoothstep(clamp((dist - near) / 90)) : 0
     if (!anchor) return
@@ -283,7 +278,9 @@ function BodySlot({ bodyId, pos, radius, accent, tier, Asset, focused, anchor, v
       ) : Asset ? (
         <AssetBoundary fallback={fallback}>
           <Suspense fallback={fallback}>
-            <Asset tier={tier} accent={accent} proximity={proximity} focused={focused} />
+            <Precompile tier={tier}>
+              <Asset tier={tier} accent={accent} proximity={proximity} focused={focused} />
+            </Precompile>
           </Suspense>
         </AssetBoundary>
       ) : (
