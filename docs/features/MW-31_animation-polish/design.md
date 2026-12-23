@@ -24,3 +24,32 @@
 ## 替使用者做的假設
 - 「官方網站」指 3D 航行版（/voyage.html）；單頁履歷首頁不改。
 - 併進 `redesign` 不等於上線：正式站是 `master`，只由使用者合。push `redesign` 會產生 Vercel preview。
+
+## D. 人造物質感（追加）
+
+診斷（`after/desktop-signal.jpg`、`desktop-launch.jpg`、`desktop-trail.jpg`）：
+1. 沒有環境貼圖，`MeshStandardMaterial` 的金屬沒東西可反射，看起來是灰塑膠。
+2. `CameraRig.tsx` 的 pointLight 貼著相機、顏色是強調色、decay 0：訊號站整座被平平地染綠。
+3. 只有頂點色，沒有鋼板接縫、粗糙度變化、磨損；大面積的碟盤與圓筒是一整片單色。
+4. 發光件是單色實心塊（平台的燈球、天線尖）。
+5. 訊號站碟盤、IRIS 身上看得到細雜點，原因還沒查。
+
+做法（一套共用，不重建模）：
+- `src/assets3d/lib/hull.ts`：注入 MeshStandardMaterial 的共用片段。物件座標的鋼板分割線（暗縫＋一側亮邊）、每塊板的明度與粗糙度微差、少量磨損；離鏡頭遠就淡掉（fwidth），不閃。強度可調，low 不做。
+- 環境反射：開機時用現有的天空色加一顆主光，程式產生一張小的 PMREM（128），只給人造物的材質 `envMap`，不設 `scene.environment`（避免影響別的材質）。
+- 打光：人造物固定從左上前方受光（跟星球的 KEY_LIGHT 同方向），相機燈的強調色只留一點當補光。
+- 發光件：中心偏白、邊緣是強調色，外面接既有的 Halo。
+- 套用點：`assets3d/life/index.ts` 的 `lifeMaterial`（所有居民與船；生物 sway／pulse 不套）、`kit.tsx` 的 `useBodyModel`（訊號站、平台、航標）、`Guide.tsx` 的 IRIS。
+- 先做訊號站＋IRIS 到滿意，再擴到船與平台。
+
+## E. UI 小特效（追加）
+
+原則：一次一個、短（≤ 0.8 秒）、只動 transform／opacity／clip-path，用現有 token 與 GSAP。候選，挑有感的做：
+1. 面板到站：四角框線畫出來，邊框一道光掃過一次。
+2. 按鈕 hover／focus：切角邊框一道細光跑過，主按鈕底部微亮。
+3. 作品的大數字跳完時，底下一條細線展開。
+4. 星圖：目前的點換站時滑過去，留一小段尾光。
+5. 複製 Email 成功：按鈕打勾，跟既有的 3D 脈衝同時發生。
+6. 分頁（關於我的 01／02／03）底線滑動。
+
+不做：常駐閃爍、故障風、游標拖尾、面板傾斜加強。每幀會變的 DOM 不加模糊陰影（第一版踩過，low 降 2.9fps）。

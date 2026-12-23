@@ -41,3 +41,13 @@
 - 每幀會變的 DOM（航段讀數）不要加模糊 text-shadow：low 降速時整趟少 2.9fps。也不要用 `body:has()`。
 - 比較前後幀率要交錯量至少三對；第一次跑新 shader 沒有快取，數字會偏低。
 - `Precompile.tsx`：新的 3D 物件包在裡面，shader 會先在背景編譯好才顯示。
+
+## 2026-12-23 22:10 追加需求 → implement
+
+使用者看過第一版：星球滿意（不要再動）；要優化人造物質感，並准許優化 UI（「不用太炫,加一些畫龍點睛的小小特效」）。需求、設計、tasks 9–12 已寫，程式還沒動。
+
+下一棒要知道：
+- 分支 feat/MW-31 接著做。**還沒併進 redesign**：gh 登入的 royliu1992 不是 repo 協作者，開不了 PR；問過使用者要不要照舊本機 merge，他還沒回答，不要自己併。
+- 報告連結用 update 更新：https://hub-share.roy-a7c.workers.dev/s/I_jT-bl91Q8Hzl1B-aCC6g/ ；內容由 report/build.mjs＋perf.json 產生。
+- 量測：`node_modules/.mw31/compare.sh <dir>`（5301 改前、5302 改後要先開 vite preview）、`cold.mjs <port> <tier> 1000`（沒快取）、`look.sh <dir>`（全站拼圖）。改 dist 時不要有人在用 5302 量測。
+- 本地預覽 5302 留給使用者看，重 build 會直接換掉他看到的版本：改到一半不要 build 到 dist，用 `npx vite build --outDir node_modules/.mw31/dist-wip` 配 5303。
