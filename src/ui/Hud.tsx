@@ -3,7 +3,7 @@
  */
 import { useEffect, useRef, useState } from 'react'
 import { getSector } from '../content'
-import { guide, tierStore, useBodyAnchor, useStation, useTier, voyage } from '../engine'
+import { BODY_ANCHORS, guide, tierStore, useBodyAnchor, useStation, useTier, voyage } from '../engine'
 import { LANGUAGES, useLanguage, useLocalize } from '../i18n'
 import { Reticle } from './Reticle'
 import { ScrambleText } from './ScrambleText'
@@ -141,7 +141,21 @@ function GuideBubble() {
   )
 }
 
+/** 目前這一站的面板在哪一側（<html data-panel="left|right">）：星圖標籤與打招呼鈕照它讓位，不壓在面板的字上 */
+function usePanelSide() {
+  const station = useStation()
+  useEffect(() => {
+    const root = document.documentElement
+    if (station?.bodyId) root.dataset.panel = BODY_ANCHORS[station.bodyId].side === 1 ? 'left' : 'right'
+    else delete root.dataset.panel
+    return () => {
+      delete root.dataset.panel
+    }
+  }, [station])
+}
+
 export function Hud() {
+  usePanelSide()
   const { t } = useLanguage()
   const tier = useTier()
   const [mapOpen, setMapOpen] = useState(false)

@@ -14,7 +14,8 @@ import { CameraRig } from './CameraRig'
 import { Guide } from './Guide'
 import { BASE_FOV, DPR_MAX, VOID_COLOR, type GlTier } from './shared'
 import { Sky } from './Sky'
-import { Starfield, WarpStreaks } from './Starfield'
+import { Warp } from './Warp'
+import { Starfield } from './Starfield'
 
 const Effects = lazy(() => import('./Effects'))
 // 宇宙居民（MW-21，LIFE.md §6.1）：自己一個 lazy chunk；MW-22／MW-23 的 3D 由它再往下掛
@@ -113,7 +114,7 @@ export default function Scene({ sectors }: { sectors: readonly SectorModule[] })
       <CameraRig tier={tier} />
       <Sky tier={tier} />
       <Starfield tier={tier} />
-      <WarpStreaks tier={tier} />
+      <Warp tier={tier} />
       <Bodies tier={tier} />
       <Guide tier={tier} />
       <Life tier={tier} />

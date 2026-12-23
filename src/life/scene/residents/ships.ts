@@ -130,7 +130,8 @@ class InnerHaulers extends Flock {
 
 /** 補給艦停靠的位置（launch 平台旁、小行星帶、訊號站；都在天體那一側） */
 export const TENDER_SPOTS: readonly Out3[] = [
-  [BODY_ANCHORS.launchpad.pos[0] + 4.2, BODY_ANCHORS.launchpad.pos[1] + 2.6, BODY_ANCHORS.launchpad.pos[2] - 3],
+  // MW-31：開場的主角是母星與平台，補給艦退到遠處右上（原本貼在母星旁邊、跟它一樣大）
+  [BODY_ANCHORS.launchpad.pos[0] + 14, BODY_ANCHORS.launchpad.pos[1] + 8.6, BODY_ANCHORS.launchpad.pos[2] - 18],
   [BODY_ANCHORS['signal-station'].pos[0] - 0.5, BODY_ANCHORS['signal-station'].pos[1] + 3.4, BODY_ANCHORS['signal-station'].pos[2] - 4],
   [BODY_ANCHORS['asteroid-belt'].pos[0] + 8, BODY_ANCHORS['asteroid-belt'].pos[1] + 4, BODY_ANCHORS['asteroid-belt'].pos[2] + 6],
 ]
@@ -154,7 +155,8 @@ class Tenders extends Flock {
       patrol(P, c[0], c[1], c[2], 1.4, 0.9, ang + 0.3)
       faceTo(a, P[0], P[1], P[2])
       a.scale = 1.4
-      a.want = Math.abs(ctx.camera.position.z - c[2]) < 120 ? 1 : 0
+      // 直式的開場畫面全是字，不放
+      a.want = Math.abs(ctx.camera.position.z - c[2]) < 120 && !(i === 0 && ctx.portrait) ? 1 : 0
     }
   }
 }

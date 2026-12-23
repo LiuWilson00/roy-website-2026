@@ -241,6 +241,43 @@ html.is-flat .trail__entry[data-long]::before {
   }
 }
 
+/* ── 桌機：面板不長到頂列底下（MW-31）。矮螢幕先省導言與行距，還是放不下就在面板裡捲 ── */
+@media (min-width: 900px) {
+  html:not(.is-flat) .trail {
+    padding-block: calc(var(--topbar-h) + var(--s-3)) var(--s-5);
+  }
+  html:not(.is-flat) .trail__panel {
+    display: flex;
+    flex-direction: column;
+    max-height: 100%;
+  }
+  html:not(.is-flat) .trail__panel .glass__body {
+    min-height: 0;
+    overflow-y: auto;
+    scrollbar-width: none;
+  }
+}
+@media (min-width: 900px) and (max-height: 960px) {
+  html:not(.is-flat) .trail__panel {
+    padding-block: var(--s-5);
+  }
+  html:not(.is-flat) .trail__panel .glass__label {
+    margin-bottom: var(--s-3);
+  }
+  html:not(.is-flat) .trail__panel .glass__body {
+    gap: var(--s-3);
+  }
+  html:not(.is-flat) .trail__lead {
+    display: none;
+  }
+  html:not(.is-flat) .trail__body {
+    padding-top: var(--s-3);
+  }
+  html:not(.is-flat) .trail__duties {
+    line-height: 1.5;
+  }
+}
+
 /* ── 手機：刻度尺橫放在上面 ── */
 @media (max-width: 899px) {
   .trail__panel {

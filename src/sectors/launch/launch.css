@@ -22,6 +22,20 @@
   margin: 0;
 }
 
+/* 文字底下一塊柔和的暗區：平台支柱與母星經過字後面時還是讀得清楚（MW-31） */
+.launch__copy {
+  position: relative;
+  isolation: isolate;
+}
+.launch__copy::before {
+  content: '';
+  position: absolute;
+  inset: -12% -14% -10% -30%;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--c-void) 82%, transparent) 45%, transparent);
+}
+
 .launch__role {
   color: var(--c-accent);
   font-size: var(--t-small);

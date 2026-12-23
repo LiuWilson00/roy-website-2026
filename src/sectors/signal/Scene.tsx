@@ -7,8 +7,9 @@
  */
 import { useEffect, useMemo, useRef } from 'react'
 import { useFrame, useThree } from '@react-three/fiber'
-import { AdditiveBlending, Color, DoubleSide, ShaderMaterial, Vector2, type Group, type Mesh, type MeshBasicMaterial } from 'three'
+import { AdditiveBlending, Color, DoubleSide, ShaderMaterial, Vector2, type Group, type Mesh } from 'three'
 import { getSector, SECTOR_IDS } from '../../content'
+import { SOFT_RING_GEOMETRY, softRingMaterial } from '../../assets3d/lib/softRing'
 import { BODY_ANCHORS, motion, useTier, voyage } from '../../engine'
 import { pulseCount } from './store'
 
@@ -21,7 +22,8 @@ const RINGS = 3
 const BEAM_VERT = /* glsl */ `
 varying vec2 vUv;
 varying float vDepth;
-void main(){vUv=uv;vec4 mv=modelViewMatrix*vec4(position,1.0);vDepth=-mv.z;gl_Position=projectionMatrix*mv;}
+varying float vFace;
+void main(){vUv=uv;vec4 mv=modelViewMatrix*vec4(position,1.0);vDepth=-mv.z;vFace=dot(normalize(normalMatrix*normal),normalize(-mv.xyz));gl_Position=projectionMatrix*mv;}
 `
 // 沿長度方向漸淡，中間有幾段往外流動的亮帶
 const BEAM_FRAG = /* glsl */ `
@@ -31,11 +33,16 @@ uniform float uTime;
 uniform vec2 uNear;
 varying vec2 vUv;
 varying float vDepth;
+varying float vFace;
 void main(){
   float along=vUv.y;
-  float band=0.55+0.45*sin(along*42.0-uTime*5.0);
+  // 往外流的亮帶：頭利、尾長，不是等寬的條紋
+  float f=fract(along*7.0-uTime*0.55);
+  float band=pow(f,3.0)*smoothstep(1.0,0.9,f);
+  // 柔邊：圓柱的輪廓邊淡到 0，看起來是一束光而不是一根管子
+  float soft=pow(abs(vFace),2.2);
   // 靠近鏡頭的那一段淡掉（MW-24）：光束遠端半徑 1.1，掃過相機旁邊時會變成一大片綠色楔形、透進面板
-  float a=(1.0-along)*(0.25+0.75*band)*uOpacity*smoothstep(uNear.x,uNear.y,vDepth);
+  float a=(1.0-along)*(0.3+0.9*band)*soft*1.35*uOpacity*smoothstep(uNear.x,uNear.y,vDepth);
   gl_FragColor=vec4(uColor,a);
   #include <tonemapping_fragment>
   #include <colorspace_fragment>
@@ -63,6 +70,8 @@ export default function SignalScene() {
     [],
   )
   useEffect(() => () => material.dispose(), [material])
+  const ringMaterials = useMemo(() => Array.from({ length: RINGS }, () => softRingMaterial(def.accent, { trail: 0.18 })), [])
+  useEffect(() => () => ringMaterials.forEach((m) => m.dispose()), [ringMaterials])
 
   // 複製成功 → 發脈衝
   useEffect(
@@ -97,7 +106,7 @@ export default function SignalScene() {
       m.quaternion.copy(camera.quaternion)
       const e = 1 - Math.pow(1 - k, 3)
       m.scale.setScalar(station.radius * (0.5 + e * 2.1))
-      ;(m.material as MeshBasicMaterial).opacity = (1 - k) * 0.7
+      ringMaterials[i].uniforms.uOpacity.value = (1 - k) * 0.9
     }
   })
 
@@ -117,11 +126,10 @@ export default function SignalScene() {
             rings.current[i] = el
           }}
           position={[0, station.radius * 0.35, 0]}
+          geometry={SOFT_RING_GEOMETRY}
+          material={ringMaterials[i]}
           visible={false}
-        >
-          <ringGeometry args={[0.985, 1, 96]} />
-          <meshBasicMaterial color={def.accent} transparent opacity={0} blending={AdditiveBlending} depthWrite={false} side={DoubleSide} />
-        </mesh>
+        />
       ))}
     </group>
   )

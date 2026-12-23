@@ -59,7 +59,7 @@ void main(){
   float topo=fbm(n*2.2+4.0);
   vec3 base=mix(vec3(0.004,0.013,0.035),vec3(0.01,0.045,0.085),smoothstep(-0.4,0.5,topo))*(0.35+2.4*sunlight(mu));
   base+=uAccent*lineAA(fract(topo*7.0)-0.5,0.0)*0.05*(0.4+diff);
-  base+=vec3(0.75,0.95,1.0)*(pow(s,18.0)*0.1+pow(s,110.0)*0.35)*smoothstep(0.0,0.3,mu);
+  base+=vec3(0.75,0.95,1.0)*(pow(s,30.0)*0.035+pow(s,320.0)*0.3)*smoothstep(0.0,0.3,mu);
   float glow=0.42+0.58*smoothstep(-0.3,0.7,mu);
   float power=(0.7+0.3*uProx+0.25*uFocus);
   vec3 col=base;

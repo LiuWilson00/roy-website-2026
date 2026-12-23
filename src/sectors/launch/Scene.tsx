@@ -11,15 +11,14 @@ import {
   BufferAttribute,
   BufferGeometry,
   Color,
-  DoubleSide,
   ShaderMaterial,
   type Group,
   type Mesh,
-  type MeshBasicMaterial,
   type PerspectiveCamera,
   type Points,
 } from 'three'
 import { getSector } from '../../content'
+import { SOFT_RING_GEOMETRY, softRingMaterial } from '../../assets3d/lib/softRing'
 import { BODY_ANCHORS, motion, useTier, voyage } from '../../engine'
 
 const def = getSector('launch')
@@ -180,6 +179,8 @@ function IrisParticles() {
 function Ignition() {
   const ring = useRef<Mesh | null>(null)
   const pad = BODY_ANCHORS.launchpad
+  const material = useMemo(() => softRingMaterial(def.accent, { trail: 0.3, width: 0.008 }), [])
+  useEffect(() => () => material.dispose(), [material])
   useFrame(() => {
     const m = ring.current
     if (!m) return
@@ -188,13 +189,17 @@ function Ignition() {
     if (!m.visible) return
     const k = pad.radius * (0.35 + p * 1.9)
     m.scale.set(k, k, k)
-    ;(m.material as MeshBasicMaterial).opacity = Math.sin(Math.PI * p) * 0.85
+    material.uniforms.uOpacity.value = Math.sin(Math.PI * p) * 0.95
   })
   return (
-    <mesh ref={ring} position={[pad.pos[0], pad.pos[1] + 0.35, pad.pos[2]]} rotation-x={-Math.PI / 2} visible={false}>
-      <ringGeometry args={[0.93, 1, 96]} />
-      <meshBasicMaterial color={def.accent} transparent opacity={0} blending={AdditiveBlending} depthWrite={false} side={DoubleSide} />
-    </mesh>
+    <mesh
+      ref={ring}
+      geometry={SOFT_RING_GEOMETRY}
+      material={material}
+      position={[pad.pos[0], pad.pos[1] + 0.35, pad.pos[2]]}
+      rotation-x={-Math.PI / 2}
+      visible={false}
+    />
   )
 }
 

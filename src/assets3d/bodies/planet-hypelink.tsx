@@ -26,7 +26,7 @@ void main(){
   float s=clamp(dot(N,normalize(uLight+normalize(vViewW))),0.0,1.0);
   vec3 col=vec3(0.03,0.008,0.055)*(0.35+2.0*sunlight(dot(N,uLight)));
   col+=uAccent*vec3(0.7,0.5,1.0)*smoothstep(0.05,0.7,flow)*(0.1+0.16*f);
-  col+=vec3(1.0,0.85,1.0)*(pow(s,40.0)*0.22+pow(s,220.0)*0.5);
+  col+=vec3(1.0,0.85,1.0)*(pow(s,60.0)*0.05+pow(s,420.0)*0.45);
   col+=uAccent*pow(1.0-f,3.2)*(0.2+0.35*diff+0.15*uFocus);
   gl_FragColor=vec4(col,0.9);
 }

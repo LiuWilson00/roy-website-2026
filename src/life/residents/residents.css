@@ -74,10 +74,19 @@
   outline-offset: 2px;
 }
 
+/* 面板在右側的站：移到面板左邊、貼底，跟航段讀數同一排（MW-31） */
+@media (min-width: 900px) {
+  html[data-panel='right'] .life-greet {
+    right: calc(var(--gutter) + var(--panel-max) + var(--s-5));
+    bottom: var(--s-5);
+  }
+}
+
 @media (max-width: 899px) {
   .life-greet {
     right: var(--s-4);
-    bottom: 64px;
+    /* MW-31：面板底下那一排（原本 64px 會壓在面板右下角的字上） */
+    bottom: calc(env(safe-area-inset-bottom, 0px) + var(--s-2));
   }
   .life-greet kbd {
     display: none;

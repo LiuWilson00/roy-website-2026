@@ -117,7 +117,7 @@ export function convoyShip(out: Out3, lane: LaneDef, kind: ShipKind, convoy: num
 
 /** 有站的天體，沿 z 由近到遠 */
 const STOPS: readonly { z: number; side: number }[] = (Object.keys(BODY_ANCHORS) as BodyId[])
-  .filter((id) => id !== 'beacon' && id !== 'planet-cadasu-saas')
+  .filter((id) => id !== 'beacon')
   .map((id) => ({ z: BODY_ANCHORS[id].pos[2], side: BODY_ANCHORS[id].side as number }))
   .sort((a, b) => b.z - a.z)
 

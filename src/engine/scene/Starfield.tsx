@@ -1,8 +1,8 @@
 /**
- * 星空（GPU 點）與曲速星線。全部是程式產生的，不吃外部資產。星雲背景在 Sky.tsx。
+ * 星空（GPU 點）。全部是程式產生的，不吃外部資產。星雲背景在 Sky.tsx、曲速在 Warp.tsx。
  * 星星兩層、一個 draw call：近的分布在航線四周（飛過去有視差），遠的釘在天球上（跟背景一起轉、沿銀河帶比較密）。
  */
-import { useEffect, useMemo, useRef } from 'react'
+import { useEffect, useMemo } from 'react'
 import { useFrame, useThree } from '@react-three/fiber'
 import {
   AdditiveBlending,
@@ -12,12 +12,10 @@ import {
   Matrix3,
   ShaderMaterial,
   Vector3,
-  type Group,
 } from 'three'
 import { STAR_TUBE } from '../galaxy'
 import { seeded } from '../math'
-import { voyage } from '../voyage'
-import { rig, skyRotation, STAR_COUNT, type GlTier } from './shared'
+import { skyRotation, STAR_COUNT, type GlTier } from './shared'
 
 // 依色溫：藍白、白、黃白、橘（熱的星少、暗橘的多，跟真的星空一樣）
 const STAR_TINTS = ['#9db8ff', '#cfdcff', '#dfe8ff', '#ffffff', '#ffffff', '#fff3e2', '#ffd9ae']
@@ -131,82 +129,3 @@ export function Starfield({ tier }: { tier: GlTier }) {
   return <points geometry={geometry} material={material} frustumCulled={false} />
 }
 
-/** 曲速星線：貼著相機的一圈線段，強度跟 voyage.state.warp */
-export function WarpStreaks({ tier }: { tier: GlTier }) {
-  const group = useRef<Group | null>(null)
-  const camera = useThree((s) => s.camera)
-  const { geometry, material } = useMemo(() => {
-    const count = tier === 'high' ? 520 : 260
-    const rand = seeded(7)
-    const pos = new Float32Array(count * 2 * 3)
-    const end = new Float32Array(count * 2)
-    for (let i = 0; i < count; i++) {
-      const a = rand() * Math.PI * 2
-      const r = 1.6 + rand() * 13
-      const z = -rand() * 90
-      for (let k = 0; k < 2; k++) {
-        const o = (i * 2 + k) * 3
-        pos[o] = Math.cos(a) * r
-        pos[o + 1] = Math.sin(a) * r
-        pos[o + 2] = z
-        end[i * 2 + k] = k
-      }
-    }
-    const geometry = new BufferGeometry()
-    geometry.setAttribute('position', new BufferAttribute(pos, 3))
-    geometry.setAttribute('aEnd', new BufferAttribute(end, 1))
-    const material = new ShaderMaterial({
-      uniforms: { uShift: { value: 0 }, uLen: { value: 0 }, uOpacity: { value: 0 }, uColor: { value: new Color('#ffffff') } },
-      transparent: true,
-      depthWrite: false,
-      blending: AdditiveBlending,
-      vertexShader: /* glsl */ `
-        attribute float aEnd;
-        uniform float uShift;
-        uniform float uLen;
-        varying float vHead;
-        void main() {
-          vec3 p = position;
-          p.z = -mod(-position.z - uShift, 90.0) - 1.5;
-          p.z -= aEnd * uLen * (0.4 + fract(position.x * 7.31));
-          vHead = 1.0 - aEnd;
-          gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0);
-        }`,
-      fragmentShader: /* glsl */ `
-        uniform float uOpacity;
-        uniform vec3 uColor;
-        varying float vHead;
-        void main() {
-          gl_FragColor = vec4(mix(uColor, vec3(1.0), vHead * 0.6), uOpacity * (0.15 + 0.85 * vHead));
-        }`,
-    })
-    return { geometry, material }
-  }, [tier])
-
-  useEffect(
-    () => () => {
-      geometry.dispose()
-      material.dispose()
-    },
-    [geometry, material],
-  )
-  useFrame((_, dt) => {
-    const g = group.current
-    if (!g) return
-    const w = voyage.state.warp
-    g.visible = w > 0.01
-    if (!g.visible) return
-    g.position.copy(camera.position)
-    g.quaternion.copy(camera.quaternion)
-    material.uniforms.uShift.value += dt * (20 + w * 220)
-    material.uniforms.uLen.value = w * 26
-    material.uniforms.uOpacity.value = Math.min(1, w * 1.4)
-    material.uniforms.uColor.value.copy(rig.accent)
-  })
-  if (tier === 'low') return null // low：轉場只做淡出淡入
-  return (
-    <group ref={group} visible={false}>
-      <lineSegments geometry={geometry} material={material} frustumCulled={false} />
-    </group>
-  )
-}

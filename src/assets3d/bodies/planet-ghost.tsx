@@ -9,7 +9,7 @@ void main(){
   float f=clamp(dot(vNormalW,vViewW),0.0,1.0);
   float flick=0.55+0.45*snoise(vec3(uTime*0.7,n.x*2.0,n.y*2.0));
   float pulse=0.75+0.25*sin(uTime*1.3);
-  vec3 col=mix(uAccent*vec3(0.8,0.7,1.0),vec3(1.0),pow(f,4.0)*0.45)*(0.6+0.6*flick)*pulse*(1.0+0.4*uFocus);
+  vec3 col=mix(uAccent*vec3(0.8,0.7,1.0),vec3(1.0),pow(f,6.0)*0.22)*(0.38+0.4*flick)*pulse*(1.0+0.4*uFocus);
   gl_FragColor=vec4(col,pow(f,1.8)*0.9);
 }
 `
@@ -35,7 +35,7 @@ void main(){
   vec3 violet=uAccent*vec3(0.55,0.42,1.0);
   vec3 col=mix(violet*0.45,uAccent*0.8,density*0.7)*(0.2+0.95*diff);
   float inner=pow(f,2.4)*(0.55+0.45*sin(uTime*1.3+d*4.0));
-  col+=uAccent*inner*0.3;
+  col+=uAccent*inner*0.2;
   col+=violet*pow(1.0-f,2.0)*0.3;
   gl_FragColor=vec4(col,alpha);
 }

@@ -173,13 +173,16 @@ export function nearestStation(layout: Layout, s: number): Station {
   return best
 }
 
+/** 曲速那一段走了多少（0–1）；不在曲速裡是 0 或 1 */
+export function warpProgressAt(layout: Layout, s: number): number {
+  const works = layout.sectors.find((x) => x.id === 'works')
+  if (!works || works.warpEndVh === undefined || works.warpEndVh <= works.startVh) return 0
+  return clamp((s - works.startVh) / (works.warpEndVh - works.startVh))
+}
+
 /** 曲速強度 0→1→0（只在作品區開頭那一段） */
 export function warpAt(layout: Layout, s: number): number {
-  const works = layout.sectors.find((x) => x.id === 'works')
-  if (!works || works.warpEndVh === undefined) return 0
-  const span = works.warpEndVh - works.startVh
-  if (span <= 0) return 0
-  const t = (s - works.startVh) / span
+  const t = warpProgressAt(layout, s)
   if (t <= 0 || t >= 1) return 0
   return Math.sin(Math.PI * t) ** 1.5
 }

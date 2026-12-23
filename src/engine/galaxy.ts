@@ -29,14 +29,8 @@ export const BODY_ANCHORS: Record<BodyId, BodyAnchor> = {
   beacon: { pos: [-2, -1, -75], radius: 0.6, side: -1 },
   nebula: { pos: [0, 3, -190], radius: 16, side: 1 },
   'planet-cadasu-pro': { pos: [7, 0, -340], radius: 4.2, side: 1, accent: '#3DE8FF' },
-  'planet-cadasu-saas': {
-    pos: [13, 3, -346],
-    radius: 1.9,
-    side: 1,
-    accent: '#5B8CFF',
-    // 伴星：跟主星同框
-    pose: { cam: [3.5, 2.2, -328], look: [8.5, 1.4, -344] },
-  },
+  // MW-31：原本貼在主星背後（13, 3, −346），那一站主角被主星擋住。改到主星後面、航線左側，自己一站
+  'planet-cadasu-saas': { pos: [-5, 2, -366], radius: 1.9, side: -1, accent: '#5B8CFF' },
   'planet-ghost': { pos: [-8, 1, -395], radius: 3.6, side: -1, accent: '#C9B8FF' },
   'planet-ceg-community': { pos: [8, -0.5, -445], radius: 3.6, side: 1, accent: '#FFB547' },
   'planet-shangliu': { pos: [-8, 0.5, -495], radius: 3.2, side: -1, accent: '#E8C98A' },
