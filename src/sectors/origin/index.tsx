@@ -8,7 +8,7 @@ import { lazy, useEffect, useRef } from 'react'
 import { coreValues, getSector, site } from '../../content'
 import { guide, sectorTitleId, useEnterTimeline, useStationPresent, useTier, type SectorModule } from '../../engine'
 import { useLanguage, useLocalize } from '../../i18n'
-import { GlassPanel } from '../../ui'
+import { GlassPanel, useSlidingLine } from '../../ui'
 import { useIsMobile, useManualOverride, usePinStep } from '../trail/kit'
 import { activeValue, moonRequest } from './store'
 import { strings } from './strings'
@@ -85,6 +85,8 @@ function Dom() {
   }
 
   const tabs = [s.about, s.how, s.values]
+  const tabBar = useRef<HTMLDivElement | null>(null)
+  useSlidingLine(tabBar, page, [language, flat])
   const [first, ...rest] = site.about.paragraphs
 
   return (
@@ -95,12 +97,13 @@ function Dom() {
         </h2>
 
         {!flat && (
-          <div className="origin__tabs js-body" role="group" aria-label={s.pages}>
+          <div ref={tabBar} className="origin__tabs js-body" role="group" aria-label={s.pages}>
             {tabs.map((label, i) => (
               <button key={label} type="button" className="origin__tab font-hud" aria-pressed={page === i} onClick={() => goPage(i)}>
                 <span aria-hidden="true">{String(i + 1).padStart(2, '0')}</span> {label}
               </button>
             ))}
+            <i className="ui-tabline" aria-hidden="true" />
           </div>
         )}
 

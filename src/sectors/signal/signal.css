@@ -57,7 +57,12 @@
 }
 
 .signal__copy {
-  min-width: 72px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-2);
+  /* 放得下「打勾＋已複製」，按下去寬度不跳 */
+  min-width: 116px;
   min-height: 44px;
   padding: 0 var(--s-4);
   border: 1px solid var(--c-accent);
@@ -160,6 +165,13 @@
 }
 
 @media (max-width: 899px) {
+  /* Email 要排得進一行 */
+  .signal__copy {
+    min-width: 72px;
+    padding: 0 var(--s-2);
+    letter-spacing: 0.06em;
+    gap: var(--s-1);
+  }
   .signal__panel {
     padding: var(--s-5) var(--s-4);
   }

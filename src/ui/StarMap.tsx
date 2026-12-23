@@ -4,8 +4,9 @@
  */
 import { useEffect, useRef, useState } from 'react'
 import { SECTORS } from '../content'
-import { useStation, voyage } from '../engine'
+import { isReduced, useStation, voyage } from '../engine'
 import { useLanguage, useLocalize } from '../i18n'
+import { tailLength } from './tail'
 
 const planetName = (bodyId: string) => bodyId.replace(/^planet-/, '').replace(/-/g, ' ')
 
@@ -21,6 +22,7 @@ export function StarMap({ open, onClose }: StarMapProps) {
   const station = useStation()
   const nav = useRef<HTMLElement | null>(null)
   const dot = useRef<HTMLSpanElement | null>(null)
+  const tail = useRef<HTMLElement | null>(null)
   const [sectorId, setSectorId] = useState(voyage.state.sectorId)
 
   useEffect(() => voyage.onSector((s) => setSectorId(s.sectorId)), [])
@@ -39,6 +41,19 @@ export function StarMap({ open, onClose }: StarMapProps) {
         return [{ at: st.atVh, y: r.top + r.height / 2 - top }]
       })
     }
+    // 尾光：長度跟著亮點的速度，停下來就縮掉（只寫 transform；沒動時不寫）
+    let lastY: number | null = null
+    let len = 0
+    const trail = (y: number) => {
+      const el = tail.current
+      const dy = lastY === null ? 0 : y - lastY
+      lastY = y
+      if (!el || isReduced()) return
+      const next = tailLength(len, dy)
+      if (next === len) return
+      len = next
+      el.style.transform = `scaleY(${(-len).toFixed(2)})`
+    }
     const place = () => {
       const d = dot.current
       if (!d || stops.length === 0) return
@@ -50,9 +65,11 @@ export function StarMap({ open, onClose }: StarMapProps) {
         if (s >= a.at) y = b.at > a.at ? a.y + (b.y - a.y) * Math.min(1, (s - a.at) / (b.at - a.at)) : b.y
       }
       d.style.transform = `translate3d(0, ${y.toFixed(1)}px, 0)`
+      trail(y)
     }
     const remeasure = () => {
       measure()
+      lastY = null // 重新量的位移不是移動，不要拖尾
       place()
     }
     // 作品區展開／收合有轉場，等它排完再量
@@ -80,7 +97,9 @@ export function StarMap({ open, onClose }: StarMapProps) {
         {t.closeStarMap}
       </button>
       <span className="starmap__line" aria-hidden="true" />
-      <span ref={dot} className="starmap__dot" aria-hidden="true" />
+      <span ref={dot} className="starmap__dot" aria-hidden="true">
+        <i ref={tail} className="starmap__tail" />
+      </span>
       <ol className="starmap__list">
         {SECTORS.map((def) => {
           const current = def.id === sectorId

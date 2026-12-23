@@ -20,7 +20,7 @@ const out = join(ROOT, 'docs/redesign/report')
 mkdirSync(out, { recursive: true })
 const PORT = 5196
 
-const server = spawn('npx', ['vite', 'preview', '--port', String(PORT), '--strictPort'], { cwd: ROOT, stdio: 'ignore' })
+const server = spawn('npx', ['vite', 'preview', '--port', String(PORT), '--strictPort', ...(process.env.DIST ? ['--outDir', process.env.DIST] : [])], { cwd: ROOT, stdio: 'ignore' })
 process.on('exit', () => server.kill('SIGTERM'))
 const base = `http://localhost:${PORT}/`
 for (let i = 0; i < 60; i++) {

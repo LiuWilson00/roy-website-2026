@@ -14,7 +14,7 @@ import { useGSAP } from '@gsap/react'
 
 gsap.registerPlugin(SplitText, ScrambleTextPlugin, DrawSVGPlugin, useGSAP)
 
-/** ScrambleText 用的字元集（HUD 風） */
-export const SCRAMBLE_CHARS = '01<>/\\_-+*#'
+/** ScrambleText 用的字元集（HUD 風）。不要放 < > &：外掛會把 HTML 實體拆開，畫面上出現「LT;&」 */
+export const SCRAMBLE_CHARS = '01/\\_-+*#='
 
 export { gsap, SplitText, ScrambleTextPlugin, DrawSVGPlugin, useGSAP }

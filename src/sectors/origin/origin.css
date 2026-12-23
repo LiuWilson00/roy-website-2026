@@ -2,6 +2,7 @@
 
 /* ── 分頁 ── */
 .origin__tabs {
+  position: relative;
   display: flex;
   gap: var(--s-2);
   border-bottom: 1px solid var(--c-line);
@@ -22,24 +23,9 @@
   transition: color var(--dur-micro) var(--ease-enter);
 }
 
-.origin__tab::after {
-  content: '';
-  position: absolute;
-  inset: auto 0 -1px 0;
-  height: 2px;
-  background: var(--c-accent);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform var(--dur-fast) var(--ease-enter);
-}
-
 .origin__tab:hover,
 .origin__tab[aria-pressed='true'] {
   color: var(--c-text);
-}
-
-.origin__tab[aria-pressed='true']::after {
-  transform: scaleX(1);
 }
 
 /* ── 頁：疊在同一格，面板高度＝最高的那頁，換頁不跳 ── */

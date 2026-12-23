@@ -52,6 +52,7 @@
 }
 
 .case-metrics__num {
+  position: relative;
   font-size: var(--t-display);
   font-weight: 700;
   line-height: 1;

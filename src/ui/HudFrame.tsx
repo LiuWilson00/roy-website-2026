@@ -38,6 +38,8 @@ export function HudFrame({ cut = 14, code, className }: HudFrameProps) {
           <path className="hud-line hud-frame__outline" d={outline} />
           <path className="hud-line hud-frame__tick" d={`M${w - i - t},${4.5} H${w - 4.5} V${4.5 + t}`} />
           <path className="hud-line hud-frame__tick" d={`M${4.5},${h - 4.5 - t} V${h - 4.5} H${4.5 + t}`} />
+          {/* 到站時沿外框跑一次的光（MW-31）：pathLength 固定 100，改尺寸也對得上；平常 opacity 0 */}
+          <path className="hud-frame__glint" d={outline} pathLength={100} />
           {code && (
             <text className="hud-frame__code" x={w - 12} y={h - cut - 8} textAnchor="end">
               {code}

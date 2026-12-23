@@ -9,6 +9,7 @@ import { splitMetric } from './format'
 
 export function MetricValue({ metric, play = true, className }: { metric: Metric; play?: boolean; className?: string }) {
   const fx = useRef<HTMLSpanElement | null>(null)
+  const rule = useRef<HTMLElement | null>(null)
   const reduced = useReducedMotion()
   const parts = splitMetric(metric)
 
@@ -22,8 +23,11 @@ export function MetricValue({ metric, play = true, className }: { metric: Metric
       }
       if (reduced) return write(parts.value)
       write(0)
+      gsap.set(rule.current, { scaleX: 0 })
       if (!play) return
       const proxy = { n: 0 }
+      // expo.out 到 dur.base 時數字已經看不出在跳，這時展開底下的細線
+      gsap.to(rule.current, { scaleX: 1, duration: motion.dur.base, delay: motion.dur.base, ease: motion.ease.enter })
       gsap.to(proxy, { n: parts.value, duration: motion.dur.slow, ease: motion.ease.enter, onUpdate: () => write(proxy.n) })
     },
     { dependencies: [metric.value, play, reduced], revertOnUpdate: true },
@@ -36,6 +40,7 @@ export function MetricValue({ metric, play = true, className }: { metric: Metric
       <span ref={fx} aria-hidden="true">
         {metric.value}
       </span>
+      <i ref={rule} className="ui-rule" aria-hidden="true" />
     </span>
   )
 }

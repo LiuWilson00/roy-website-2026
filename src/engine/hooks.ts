@@ -195,6 +195,13 @@ export function useEnterTimeline(
           if (lines.length) {
             tl.fromTo(lines, { drawSVG: '0%' }, { drawSVG: '100%', duration: dur.fast, stagger: stagger.frame }, 'frame')
           }
+          // 框描完後一道光沿外框跑一圈，只跑一次（MW-31）
+          const glints = els.flatMap((e) => Array.from(e.querySelectorAll('.hud-frame__glint')))
+          if (glints.length) {
+            tl.set(glints, { opacity: 1 }, `frame+=${dur.fast}`)
+            tl.fromTo(glints, { strokeDashoffset: 10 }, { strokeDashoffset: -100, duration: dur.base, ease: motion.ease.move }, '<')
+            tl.set(glints, { opacity: 0 }, '>')
+          }
         },
         text({ kicker, title, body }) {
           for (const k of list(kicker)) {
@@ -253,9 +260,10 @@ export function useEnterTimeline(
         exit?.kill()
         el.removeAttribute(ABSENT)
         gsap.set(el, { opacity: 1, y: 0 })
-        // 一次甩過好幾站：中間的站直接跳到結束狀態，不排隊播
+        // 一次甩過好幾站：中間的站直接跳到結束狀態，不排隊播；跳站的目的地照樣播進場（MW-31）
         const t = ensure()
-        if (Math.abs(voyage.state.velocity) > 260 || voyage.state.jumping) t.progress(1)
+        const { velocity, jumping, jumpTo } = voyage.state
+        if (jumping ? jumpTo !== key : Math.abs(velocity) > 260) t.progress(1)
         else t.restart()
       }
       const leave = () => {

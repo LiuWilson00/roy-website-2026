@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * MW-8 行為檢查（production build）：i18n、鍵盤、reduced-motion、圖片 alt、28 個案例都開得起來。
- *   npm run build && node tools/perf/checks.mjs
+ *   npm run build && node tools/perf/checks.mjs（DIST=別的輸出資料夾 可驗還沒換上的版本；hangar／a11y／eggs 也一樣）
  * 輸出：docs/redesign/report/checks.json；有 fail 就 exit 1。需要先 `cd tools/capture && npm install`。
  */
 import { spawn } from 'node:child_process'
@@ -17,7 +17,7 @@ const PORT = 5197
 const STOPS = ['launch', 'origin', 'trail', 'constellation', 'planet-cadasu-pro', 'planet-cadasu-saas', 'planet-ghost', 'planet-ceg-community', 'planet-shangliu', 'planet-laushu', 'planet-virsody', 'planet-hypelink', 'planet-window-seat', 'belt', 'signal']
 const slugs = JSON.parse(readFileSync(join(ROOT, 'src/content/generated/summary.json'), 'utf8')).projects.map((p) => p.slug)
 
-const server = spawn('npx', ['vite', 'preview', '--port', String(PORT), '--strictPort'], { cwd: ROOT, stdio: 'ignore' })
+const server = spawn('npx', ['vite', 'preview', '--port', String(PORT), '--strictPort', ...(process.env.DIST ? ['--outDir', process.env.DIST] : [])], { cwd: ROOT, stdio: 'ignore' })
 process.on('exit', () => server.kill('SIGTERM'))
 const base = `http://localhost:${PORT}/`
 for (let i = 0; i < 60; i++) {

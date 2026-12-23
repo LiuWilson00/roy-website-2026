@@ -76,6 +76,11 @@ function Dom() {
               </a>
               <ClickSpark>
                 <button type="button" className="signal__copy font-hud" onClick={onCopy} aria-label={s.copyLabel}>
+                  {copy === 'copied' && (
+                    <svg className="ui-check" viewBox="0 0 12 12" aria-hidden="true">
+                      <path d="M1.5 6.5 L4.5 9.5 L10.5 2.5" pathLength={1} />
+                    </svg>
+                  )}
                   {copy === 'copied' ? s.copied : s.copy}
                 </button>
               </ClickSpark>

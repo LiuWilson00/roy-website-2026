@@ -72,11 +72,12 @@ html.is-flat .works-planet {
 
 .works-card__metrics li {
   display: grid;
-  gap: var(--s-1);
+  gap: var(--s-2);
   align-content: start;
 }
 
 .works-card__num {
+  position: relative;
   font-size: var(--t-title);
   font-weight: 700;
   line-height: 1;
@@ -258,6 +259,17 @@ html.is-flat .works-planet {
   }
   .works-card .works-tags li:nth-child(n + 5) {
     display: none;
+  }
+  /* 標籤只留一行，標題長的作品按鈕才不會被面板底切掉（MW-31） */
+  .works-card .works-tags {
+    max-height: 28px;
+    overflow: hidden;
+  }
+  .works-card__metrics li {
+    gap: var(--s-1);
+  }
+  .works-card .ui-rule {
+    bottom: -3px;
   }
   .works-lock__label {
     display: none;

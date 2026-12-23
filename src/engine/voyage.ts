@@ -46,6 +46,8 @@ export interface VoyageState {
   locked: boolean
   /** 正在程式跳站 */
   jumping: boolean
+  /** 跳站的目的地（跟 Station.key 同一套；不是站就 null） */
+  jumpTo: string | null
   /** 1vh 等於幾 px */
   vhPx: number
   /** static tier：原生捲動、區域高度由內容決定 */
@@ -67,6 +69,7 @@ const state: VoyageState = {
   warp: 0,
   locked: false,
   jumping: false,
+  jumpTo: null,
   vhPx: 8,
   flat: true,
 }
@@ -207,9 +210,11 @@ function scrollToVh(vh: number, immediate: boolean) {
   }
   const duration = lerp(motion.jump.durMin, motion.jump.durMax, clamp(dist / 600))
   state.jumping = true
+  state.jumpTo = nearestStation(state.layout, px / state.vhPx).key
   window.clearTimeout(jumpTimer)
   const done = () => {
     state.jumping = false
+    state.jumpTo = null
     syncHash()
   }
   jumpTimer = window.setTimeout(done, duration * 1000 + 200)

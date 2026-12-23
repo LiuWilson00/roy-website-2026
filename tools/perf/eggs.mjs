@@ -23,7 +23,7 @@ mkdirSync(report, { recursive: true })
 const PORT = 5201
 const want = new Set(process.argv.slice(2).length ? process.argv.slice(2) : ['desktop', 'mobile', 'static'])
 
-const server = spawn('npx', ['vite', 'preview', '--port', String(PORT), '--strictPort'], { cwd: ROOT, stdio: 'ignore' })
+const server = spawn('npx', ['vite', 'preview', '--port', String(PORT), '--strictPort', ...(process.env.DIST ? ['--outDir', process.env.DIST] : [])], { cwd: ROOT, stdio: 'ignore' })
 process.on('exit', () => server.kill('SIGTERM'))
 const base = `http://localhost:${PORT}/`
 for (let i = 0; i < 60; i++) {

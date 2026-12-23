@@ -269,6 +269,14 @@ html:is([data-tier='low'], [data-tier='static']) .glass__bg {
   stroke: var(--c-accent);
 }
 
+.hud-frame .hud-frame__glint {
+  stroke: var(--c-accent);
+  stroke-width: 1.5;
+  stroke-dasharray: 10 110;
+  stroke-dashoffset: 10;
+  opacity: 0;
+}
+
 .hud-frame__code {
   font-family: var(--font-hud);
   font-size: 10px;
@@ -375,6 +383,18 @@ html:is([data-tier='low'], [data-tier='static']) .glass__bg {
   background: var(--c-cyan);
   box-shadow: var(--glow-1);
   pointer-events: none;
+}
+
+/* 1px 高的漸層，scaleY 拉長；負值往上長（往下移動時尾巴在上面） */
+.starmap__tail {
+  position: absolute;
+  top: 50%;
+  left: calc(50% - 1px);
+  width: 2px;
+  height: 1px;
+  background: linear-gradient(180deg, var(--c-cyan), transparent);
+  transform: scaleY(0);
+  transform-origin: top;
 }
 
 .starmap__list,
