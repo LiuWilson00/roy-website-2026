@@ -44,6 +44,8 @@ export function StarMap({ open, onClose }: StarMapProps) {
     // 尾光：長度跟著亮點的速度，停下來就縮掉（只寫 transform；沒動時不寫）
     let lastY: number | null = null
     let len = 0
+    let settle = 0
+    if (tail.current) tail.current.style.transform = 'scaleY(0)'
     const trail = (y: number) => {
       const el = tail.current
       const dy = lastY === null ? 0 : y - lastY
@@ -53,6 +55,9 @@ export function StarMap({ open, onClose }: StarMapProps) {
       if (next === len) return
       len = next
       el.style.transform = `scaleY(${(-len).toFixed(2)})`
+      // 航程停下來就不再發 frame：自己把剩下的尾光收完
+      window.cancelAnimationFrame(settle)
+      if (len !== 0) settle = window.requestAnimationFrame(() => (settle = window.requestAnimationFrame(place)))
     }
     const place = () => {
       const d = dot.current
@@ -80,6 +85,7 @@ export function StarMap({ open, onClose }: StarMapProps) {
     window.addEventListener('resize', remeasure)
     return () => {
       window.clearTimeout(timer)
+      window.cancelAnimationFrame(settle)
       offFrame()
       offLayout()
       window.removeEventListener('resize', remeasure)

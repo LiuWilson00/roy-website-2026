@@ -215,6 +215,21 @@ function Dom() {
         </div>
       ) : (
         <div ref={field} className="belt-field">
+          {/* 石頭的明暗：跟 3D 場景同一個光向（左上前方） */}
+          <svg className="belt-defs" width="0" height="0" aria-hidden="true">
+            <defs>
+              <radialGradient id="belt-lit" cx="0.32" cy="0.26" r="0.85">
+                <stop offset="0" stopColor="#b9ad9b" />
+                <stop offset="0.45" stopColor="#6d655c" />
+                <stop offset="1" stopColor="#1b1a20" />
+              </radialGradient>
+              <radialGradient id="belt-lit-dark" cx="0.32" cy="0.26" r="0.85">
+                <stop offset="0" stopColor="#7d7a86" />
+                <stop offset="0.45" stopColor="#403e4a" />
+                <stop offset="1" stopColor="#131319" />
+              </radialGradient>
+            </defs>
+          </svg>
           {rocks.map((rock) => {
             const p = bySlug.get(rock.slug)
             if (!p) return null
@@ -248,7 +263,12 @@ function Dom() {
                   <svg viewBox="0 0 100 100" aria-hidden="true">
                     <polygon className="belt-rock__fill" points={rock.points} />
                     <polygon className="belt-rock__line" points={rock.points} />
-                    <path className="belt-rock__ridge" d={rock.ridge} />
+                    {rock.craters.map(([x, y, r], i) => (
+                      <g key={i} className="belt-rock__crater">
+                        <circle cx={x} cy={y} r={r} />
+                        <path d={`M${x - r} ${y}A${r} ${r} 0 0 0 ${x + r} ${y}`} />
+                      </g>
+                    ))}
                   </svg>
                 </span>
                 <span className="belt-rock__label font-hud" aria-hidden="true">

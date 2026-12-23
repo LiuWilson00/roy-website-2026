@@ -6,6 +6,7 @@
  * - planet-knock：被敲的星球外圈的八角框，第 3、5 下輕彈、第 7 下大彈；星球本體跟著抖一下（MW-24）
  * - hidden-lane：把遠方恆星的螢幕位置寫給 DOM（點它也能開深空信箱，MW-24）
  * - full-voyage：訊號站連發三道脈衝環
+ * - 修航標的太空人（./walker.ts，MW-31）：經歷航段遇到一次，不用觸發、不算收集
  * 狀態從 src/life/eggs/fx.ts 讀（DOM 寫），全部在一個 useFrame，不配置新物件。
  */
 import { useEffect, useMemo } from 'react'
@@ -25,11 +26,13 @@ import {
   RingGeometry,
   Vector3,
   type Object3D,
+  type PerspectiveCamera,
 } from 'three'
 import { SOFT_RING_GEOMETRY, softRingMaterial } from '../../../assets3d/lib/softRing'
 import { BODY_ANCHORS, FAR_STAR, voyage } from '../../../engine'
 import { eggFx, nowSec } from '../../eggs/fx'
 import type { LiveTier } from '../plan'
+import { createWalker } from './walker'
 
 const RAINBOW_S = 1.5
 const KNOCK_S = 1.6
@@ -148,7 +151,12 @@ export default function EggScene({ tier }: { tier: LiveTier }) {
     [fx],
   )
 
+  const walker = useMemo(() => createWalker(), [])
+  useEffect(() => () => walker.dispose(), [walker])
+
   useFrame((state) => {
+    const v = voyage.state
+    walker.update(camera as PerspectiveCamera, state.clock.elapsedTime, v.jumping || v.locked || v.warp > 0.15)
     const t = nowSec()
     const time = state.clock.elapsedTime
 
@@ -267,6 +275,7 @@ export default function EggScene({ tier }: { tier: LiveTier }) {
 
   return (
     <>
+      <primitive object={walker.root} />
       <primitive object={fx.group} />
       <primitive object={fx.rainbow} />
       <primitive object={fx.meteors} />

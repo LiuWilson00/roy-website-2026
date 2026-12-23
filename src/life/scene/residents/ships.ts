@@ -6,10 +6,13 @@ import { Quaternion, Vector3, type Object3D } from 'three'
 import { lifeGeometry, lifeMaterial } from '../../../assets3d/life'
 import { BODY_ANCHORS } from '../../../engine/galaxy'
 import type { ShipKind } from '../../types'
-import { hash, patrol, type Out3 } from '../behaviors'
+import { patrol, type Out3 } from '../behaviors'
+import { berthAt, PORT, TENDER_SCALE } from '../berth'
+import { steerClear } from '../clear'
 import { CONVOY, convoyShip, FAR_DENSITY, FAR_SCALE, innerLaneShip, LANES, laneShip, MID_HAULER_SECTORS, MID_SCOUT_SECTORS, type LaneDef } from '../lanes'
+import { TUG_LANE, TUG_SCALE, tugAngle } from '../pad'
 import { allocate, residentCount, TOTAL_CAP, type LiveTier } from '../plan'
-import { faceTo, Flock, makeActor, type Ctx, type System } from '../world'
+import { faceTo, faceToSmooth, Flock, makeActor, type Ctx, type System } from '../world'
 import { Halos, type HaloSource } from './fx'
 
 const P: Out3 = [0, 0, 0]
@@ -99,7 +102,9 @@ class InnerScouts extends Flock {
     const on = MID_SCOUT_SECTORS.includes(ctx.sectorId) ? 1 : 0
     for (const a of this.actors) {
       const r = innerLaneShip(P, 'scout', a.seed, ctx.t, ctx.camera.position.z, ctx.portrait)
-      a.pos.set(P[0], P[1] + Math.sin(ctx.t * 0.7 + a.seed) * 0.5, P[2])
+      P[1] += Math.sin(ctx.t * 0.7 + a.seed) * 0.5
+      steerClear(P, 2)
+      a.pos.set(P[0], P[1], P[2])
       a.quat.copy(r.dir === -1 ? FWD : BACK)
       a.scale = 1.8
       a.want = on * r.fade
@@ -121,7 +126,10 @@ class InnerHaulers extends Flock {
     const on = MID_HAULER_SECTORS.includes(ctx.sectorId) ? 1 : 0
     for (const a of this.actors) {
       const r = innerLaneShip(P, 'hauler', a.seed, ctx.t, ctx.camera.position.z, ctx.portrait)
-      a.pos.set(P[0] * 1.15, P[1] + 2, P[2])
+      P[0] *= 1.15
+      P[1] += 2
+      steerClear(P, 3.5)
+      a.pos.set(P[0], P[1], P[2])
       a.quat.copy(r.dir === -1 ? FWD : BACK)
       a.scale = 1.7
       a.want = on * r.fade
@@ -129,12 +137,13 @@ class InnerHaulers extends Flock {
   }
 }
 
-/** 補給艦停靠的位置（launch 平台旁、小行星帶、訊號站；都在天體那一側） */
+/**
+ * 補給艦：第一艘在開場的遠處右上巡航（MW-31：主角是母星與平台，不貼在旁邊）；
+ * 第二艘在訊號站跑進港 → 靠泊 → 離港（../berth.ts）。小行星帶那艘拿掉了（那一站太擠）。
+ */
 export const TENDER_SPOTS: readonly Out3[] = [
-  // MW-31：開場的主角是母星與平台，補給艦退到遠處右上（原本貼在母星旁邊、跟它一樣大）
   [BODY_ANCHORS.launchpad.pos[0] + 14, BODY_ANCHORS.launchpad.pos[1] + 8.6, BODY_ANCHORS.launchpad.pos[2] - 18],
-  [BODY_ANCHORS['signal-station'].pos[0] - 0.5, BODY_ANCHORS['signal-station'].pos[1] + 3.4, BODY_ANCHORS['signal-station'].pos[2] - 4],
-  [BODY_ANCHORS['asteroid-belt'].pos[0] + 8, BODY_ANCHORS['asteroid-belt'].pos[1] + 4, BODY_ANCHORS['asteroid-belt'].pos[2] + 6],
+  PORT,
 ]
 
 class Tenders extends Flock {
@@ -142,47 +151,74 @@ class Tenders extends Flock {
     super(
       lifeGeometry(scene, 'Tender'),
       lifeMaterial({ strength: 1.3, rim: 0.12, hull: 'Tender' }),
-      Array.from({ length: Math.min(count, TENDER_SPOTS.length) }, (_, i) => makeActor('tender', 'mid', 60 + i, 1.2)),
+      Array.from({ length: TENDER_SPOTS.length }, (_, i) => makeActor('tender', 'mid', 60 + i, 1.2)),
     )
-    for (const a of this.actors) a.lift = true
+    // 只有一艘的 tier 留訊號站那艘
+    this.solo = count < 2
   }
+  private solo: boolean
   update(ctx: Ctx): void {
-    for (let i = 0; i < this.actors.length; i++) {
-      const a = this.actors[i]
-      const c = TENDER_SPOTS[i]
-      const ang = ctx.t * 0.12 + i * 2
-      patrol(P, c[0], c[1], c[2], 1.4, 0.9, ang)
-      a.pos.set(P[0], P[1], P[2])
-      patrol(P, c[0], c[1], c[2], 1.4, 0.9, ang + 0.3)
-      faceTo(a, P[0], P[1], P[2])
-      a.scale = 1.4
-      // 直式的開場畫面全是字，不放
-      a.want = Math.abs(ctx.camera.position.z - c[2]) < 120 && !(i === 0 && ctx.portrait) ? 1 : 0
+    const [cruise, dock] = this.actors
+    const c = TENDER_SPOTS[0]
+    const ang = ctx.t * 0.12
+    patrol(P, c[0], c[1], c[2], 1.4, 0.9, ang)
+    cruise.pos.set(P[0], P[1], P[2])
+    patrol(P, c[0], c[1], c[2], 1.4, 0.9, ang + 0.3)
+    faceTo(cruise, P[0], P[1], P[2])
+    cruise.scale = 1.4
+    cruise.a = 1
+    // 直式的開場畫面全是字，不放
+    cruise.want = !this.solo && Math.abs(ctx.camera.position.z - c[2]) < 120 && !ctx.portrait ? 1 : 0
+
+    dock.scale = TENDER_SCALE
+    // 直式不搬進上方的帶子（lift）：要跟太空站的泊位對得起來
+    if (Math.abs(ctx.camera.position.z - PORT[2]) > 110) {
+      dock.want = 0
+      return
     }
+    berthAt(P, ctx.t + 0.4)
+    const nx = P[0]
+    const ny = P[1]
+    const nz = P[2]
+    const b = berthAt(P, ctx.t)
+    dock.pos.set(P[0], P[1], P[2])
+    // 離泊位近的時候機頭對著對接環；其他時候朝前進方向
+    if (b.phase === 'docked' || b.phase === 'back' || (b.phase === 'approach' && b.u > 0.6)) faceToSmooth(dock, PORT[0], PORT[1], PORT[2], ctx.dt * 1.8)
+    else faceToSmooth(dock, nx, ny, nz, ctx.dt * (b.phase === 'approach' ? 6 : 1.6))
+    dock.want = b.fade
+    // 推力：越靠近泊位越小，靠好就關掉，離港再點火
+    const burn = b.phase === 'approach' ? 1 - 0.8 * b.u : b.phase === 'depart' ? 1 : b.phase === 'back' ? 0.15 : 0
+    dock.a += (burn - dock.a) * Math.min(1, ctx.dt * 2)
   }
 }
 
-/** 發射平台上的拖車：在平台右半邊來回（左半邊是 Hero 的字） */
+/** 發射平台上的地勤車：沿起降墊外圈的車道開、停下來作業、再開走（../pad.ts） */
 class PadTugs extends Flock {
+  /** 車輪貼地：模型最低點到原點的距離 */
+  private foot: number
   constructor(scene: Object3D, count: number) {
+    const geo = lifeGeometry(scene, 'PadTug')
     super(
-      lifeGeometry(scene, 'PadTug'),
+      geo,
       lifeMaterial({ strength: 1.6, rim: 0.12, hull: 'PadTug' }),
       Array.from({ length: count }, (_, i) => makeActor('pad-tug', 'mid', 80 + i, 0.5)),
     )
+    geo.computeBoundingBox()
+    this.foot = -(geo.boundingBox?.min.y ?? 0)
   }
   update(ctx: Ctx): void {
     const pad = BODY_ANCHORS.launchpad
     const near = ctx.camera.position.z > pad.pos[2] - 60 ? 1 : 0
+    const y = pad.pos[1] + 0.02 + this.foot * TUG_SCALE
     for (let i = 0; i < this.actors.length; i++) {
       const a = this.actors[i]
-      const ang = ctx.t * (0.35 + hash(a.seed, 1) * 0.2) + i * 2.6
-      const cx = pad.pos[0] + pad.radius * 0.5
-      const cz = pad.pos[2] + (i === 0 ? 0.9 : -0.6)
-      const y = pad.pos[1] + 0.34
-      a.pos.set(cx + Math.cos(ang) * pad.radius * 0.3, y, cz + Math.sin(ang) * 0.5)
-      faceTo(a, cx + Math.cos(ang + 0.25) * pad.radius * 0.3, y, cz + Math.sin(ang + 0.25) * 0.5)
-      a.scale = 1.3
+      const { ang } = tugAngle(ctx.t, i, this.actors.length)
+      const x = pad.pos[0] + Math.cos(ang) * TUG_LANE
+      const z = pad.pos[2] + Math.sin(ang) * TUG_LANE
+      a.pos.set(x, y, z)
+      // 切線方向＝車頭（停著的時候也一樣，不會原地轉）
+      faceTo(a, x - Math.sin(ang), y, z + Math.cos(ang))
+      a.scale = TUG_SCALE
       a.want = near
     }
   }
@@ -202,7 +238,7 @@ export function createTraffic(scene: Object3D, tier: LiveTier, touch: boolean): 
   const scouts = new FarLane(scene, 'scout', 'Scout', [LANES.A, LANES.B, LANES.A], nScout)
   const tenders = new Tenders(scene, residentCount('tender', tier, touch))
   const systems: System[] = [haulers, arks, scouts, tenders]
-  const glow: HaloSource[] = [engineGlow('hauler', haulers.actors, true), engineGlow('ark', arks.actors, true), engineGlow('scout', scouts.actors, true), engineGlow('tender', tenders.actors, false)]
+  const glow: HaloSource[] = [engineGlow('hauler', haulers.actors, true), engineGlow('ark', arks.actors, true), engineGlow('scout', scouts.actors, true), { ...engineGlow('tender', tenders.actors, false), power: (a) => a.a }]
   if (midScouts > 0) {
     const inner = new InnerScouts(scene, midScouts)
     systems.push(inner)

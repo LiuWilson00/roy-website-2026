@@ -1,7 +1,8 @@
-/** 訊號站（glb）：居住環慢慢轉、碟型天線擺動並發出脈衝、泊位的對接環面向來船（+Z）。 */
+/** 訊號站（glb）：碟型天線擺動並發出脈衝、泊位的對接環面向來船（+Z）。 */
 import { useMemo } from 'react'
 import { useFrame } from '@react-three/fiber'
 import type { BodyProps } from '../../content'
+import { SIGNAL_YAW } from '../../engine/galaxy'
 import type { HullOptions } from '../lib/hull'
 import { useBodyModel } from '../lib/kit'
 
@@ -21,7 +22,8 @@ export default function SignalStation({ accent, proximity, focused }: BodyProps)
   }, [model])
   useFrame(({ clock }) => {
     const t = clock.elapsedTime
-    model.root.rotation.y = t * 0.05
+    // 站體不轉：泊位有船在靠（life/scene/berth.ts）
+    model.root.rotation.y = SIGNAL_YAW
     if (parts.joint) {
       parts.joint.rotation.x = parts.baseX + Math.sin(t * 0.35) * 0.12
       parts.joint.rotation.y = parts.baseY + Math.sin(t * 0.22) * 0.3

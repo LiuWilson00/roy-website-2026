@@ -3,11 +3,13 @@
  */
 import { Quaternion, Vector3, type AnimationAction, type AnimationClip, type Object3D } from 'three'
 import { guide, voyage } from '../../../engine'
+import { guideClearance } from '../../../engine/scene/clearance'
 import { life } from '../../bus'
 import { getResident } from '../../catalog'
 import { lifeStore } from '../../store'
 import type { EncounterKind, SectorId } from '../../types'
-import { easeOut, smooth } from '../behaviors'
+import { easeOut, smooth, type Out3 } from '../behaviors'
+import { steerClear } from '../clear'
 import { canStartEncounter, ENCOUNTER_RULES, ENCOUNTERS, type LiveTier } from '../plan'
 import { stage } from '../stage'
 import { faceToSmooth, makeActor, type Actor, type Ctx, type System } from '../world'
@@ -22,6 +24,24 @@ const Z = new Vector3(0, 0, 1)
 /** 相機 local → 世界 */
 const toWorld = (out: Vector3, ctx: Ctx, x: number, y: number, z: number): Vector3 => out.set(x, y, z).applyMatrix4(ctx.camera.matrixWorld)
 
+/** 往前方飛遠的船繞過天體（MW-31） */
+function dodge(p: Vector3): void {
+  C[0] = p.x
+  C[1] = p.y
+  C[2] = p.z
+  steerClear(C, 0.8)
+  p.set(C[0], C[1], C[2])
+}
+const C: Out3 = [0, 0, 0]
+
+/** 陪在旁邊的船、皮普不插進前面的天體：跟 IRIS 同一套（往鏡頭拉近、同比例縮小）。k＝套用多少 */
+function keepClear(a: Actor, ctx: Ctx, reach: number, k = 1): void {
+  const f = 1 - (1 - guideClearance(ctx.camera.position, a.pos, reach)) * k
+  if (f >= 1) return
+  a.pos.sub(ctx.camera.position).multiplyScalar(f).add(ctx.camera.position)
+  a.scale *= f
+}
+
 /** 深度 d 的半個畫面有多大（世界單位） */
 function half(ctx: Ctx, d: number): { w: number; h: number } {
   HALF.h = Math.tan((ctx.camera.fov * Math.PI) / 360) * d
@@ -33,7 +53,7 @@ const HALF = { w: 0, h: 0 }
 /** IRIS 在相機 local 的位置（跟 engine/scene/Guide.tsx 同一套算法；深度 5） */
 function irisLocal(out: Vector3, ctx: Ctx): Vector3 {
   const { w, h } = half(ctx, 5)
-  return ctx.portrait ? out.set(w * 0.62, h * 0.66, -5) : out.set(ctx.side * w * 0.6, -h * 0.48, -5)
+  return ctx.portrait ? out.set(w * 0.62, h * 0.66, -5) : out.set(ctx.side * w * 0.6, -h * (ctx.hasStation && ctx.sectorId === 'signal' ? 0.74 : 0.48), -5)
 }
 
 /* ───────────────────────── 近景事件 ───────────────────────── */
@@ -159,8 +179,10 @@ class Encounter implements System {
       const out = Math.max(0, e - this.leaveAt)
       const z = 3 - 9 * easeOut(e / FLASH.enter) - out * out * 38
       toWorld(a0.pos, ctx, x + side * out * 2, y + Math.sin(e * 1.3) * 0.08 + out * 0.8, z)
+      if (out > 0) dodge(a0.pos)
       a0.quat.copy(ctx.camera.quaternion).multiply(ROLL.setFromAxisAngle(Z, -side * 0.18 * (1 - smooth(e / FLASH.enter)) + side * out * 0.5))
       a0.scale = 0.85
+      keepClear(a0, ctx, 0.9, Math.max(0, 1 - out * 2))
       a0.want = out > FLASH.out ? 0 : 1
       a0.priority = e >= FLASH.blink && e <= FLASH.leave && this.answeredAt < 0
       a0.a = this.blink(e)
@@ -177,6 +199,7 @@ class Encounter implements System {
       // 從後方快速掠過 IRIS、做一個桶滾、消失在前方
       const u = e / 2.6
       toWorld(a0.pos, ctx, side * w * (0.55 - u * 0.2), -h * 0.25 + u * h * 0.3, 4 - u * u * 80 - u * 12)
+      dodge(a0.pos)
       a0.quat.copy(ctx.camera.quaternion)
       a0.scale = 0.85
       a0.want = u < 1 ? 1 : 0
@@ -197,6 +220,7 @@ class Encounter implements System {
         toWorld(a.pos, ctx, L.x + s * (0.95 + out * out * 6), L.y + 0.3 + Math.sin(e * 1.1 + i) * 0.06 + out * out * 2, L.z + 1 + (1 - inn) * 7 - out * 6)
         a.quat.copy(ctx.camera.quaternion).multiply(ROLL.setFromAxisAngle(Z, -s * (0.12 + out * 0.8)))
         a.scale = 0.6
+        keepClear(a, ctx, 0.65, Math.max(0, 1 - out * 2))
         a.want = out > 1 ? 0 : 1
         a.a = 1
       }
@@ -326,6 +350,7 @@ class Pip implements System {
     faceToSmooth(a, ctx.camera.position.x, ctx.camera.position.y, ctx.camera.position.z, ctx.dt * 4)
     // 比 IRIS 小一半
     a.scale = 0.32
+    keepClear(a, ctx, 0.4)
     // 游標太快經過牠 → 嚇跑
     if (ctx.pointer.active && ctx.pointer.speed > PIP_SCARE_SPEED && a.vis > 0.6 && Math.hypot(ctx.pointer.x - a.sx, ctx.pointer.y - a.sy) < Math.max(40, a.sr * 1.5)) this.scare(ctx)
   }

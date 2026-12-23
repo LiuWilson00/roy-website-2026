@@ -10,6 +10,7 @@
 import { Matrix4, Quaternion, Vector3, type Object3D } from 'three'
 import { lifeGeometry, lifeMaterial, type LifeMaterial } from '../../../assets3d/life'
 import type { Out3 } from '../behaviors'
+import { steerClear } from '../clear'
 import { PIECE_CAST, pieceFade, piecePath, PIECES, stage, stageReady, type PieceId } from '../stage'
 import { Flock, makeActor, type Actor, type Ctx, type System } from '../world'
 import { Halos } from './fx'
@@ -31,6 +32,9 @@ function half(ctx: Ctx, d: number, out: { w: number; h: number }) {
 }
 const HALF = { w: 0, h: 0 }
 
+/** 每一場的船身半徑（讓路時多留的距離） */
+const PIECE_CLEAR: Partial<Record<PieceId, number>> = { origin: 16, trail: 3.2, signal: 3.2 }
+
 /** 共用：把 piecePath 的相機 local 位置放進世界（用這一場開始時的相機） */
 export class Anchor {
   private m = new Matrix4()
@@ -48,7 +52,14 @@ export class Anchor {
     const { w, h } = half(ctx, depth, HALF)
     piecePath(P, id, i, u, this.side, w, ctx.portrait ? h * 0.6 : h)
     // 直式：畫面很窄，整場往上半部收
-    return out.set(P[0], P[1] + (ctx.portrait ? h * 0.35 : 0), -depth + P[2]).applyMatrix4(this.m)
+    out.set(P[0], P[1] + (ctx.portrait ? h * 0.35 : 0), -depth + P[2]).applyMatrix4(this.m)
+    // MW-31：船繞過天體，不從星球裡面穿過去
+    if (PIECES[id].pack !== 'ships') return out
+    P[0] = out.x
+    P[1] = out.y
+    P[2] = out.z
+    steerClear(P, PIECE_CLEAR[id] ?? 2)
+    return out.set(P[0], P[1], P[2])
   }
 }
 

@@ -2,11 +2,12 @@
  * 在地居民（LIFE.md §2.2）：九顆作品星球各一種＋小行星帶的採礦機、訊號站的泊位引導員。
  * 有模型的 instancing（locals.glb）；幽靈光點與節點信使是程式畫的發光點。顏色吃該星球的強調色。
  */
-import { Color, Vector3, type Object3D } from 'three'
+import { Color, Quaternion, Vector3, type Object3D } from 'three'
 import { lifeGeometry, lifeMaterial } from '../../../assets3d/life'
 import { BODY_ANCHORS, bodyAccent } from '../../../engine/galaxy'
 import type { BodyId, LocalKind } from '../../types'
 import { duty, flicker, hash, hop, mix, orbit, pingPong, type Out3 } from '../behaviors'
+import { berthAt, HAND } from '../berth'
 import { residentCount, type LiveTier } from '../plan'
 import { faceToSmooth, Flock, glowPoints, makeActor, POKE_DUR, setPointScale, type Actor, type Ctx, type GlowPoints, type System } from '../world'
 import { Beams, Halos, Wake, type HaloSource } from './fx'
@@ -53,9 +54,10 @@ export const LOCAL_SPECS: readonly LocalSpec[] = [
     kind: 'rock-miner',
     node: 'RockMiner',
     body: 'asteroid-belt',
-    mode: { type: 'moor', sway: 0.03, spots: [[0.42, 0.08, 0.5], [0.62, -0.12, 0.2], [0.3, 0.2, 0.05], [0.75, 0.1, 0.45]] },
+    mode: { type: 'moor', sway: 0.03, spots: [[0.42, 0.08, 0.5], [0.75, 0.1, 0.45]] },
   },
-  { kind: 'dock-hand', node: 'DockHand', body: 'signal-station', mode: { type: 'moor', sway: 0.06, spots: [[-0.3, 1.15, 0.6], [-0.9, -0.6, 0.9]] } },
+  // 位置與動作看泊位（../berth.ts）：待在泊位下方，用燈棒引導補給艦進出
+  { kind: 'dock-hand', node: 'DockHand', body: 'signal-station', mode: { type: 'moor', sway: 0.06, spots: [[0, 0, 0]] } },
 ]
 
 /**
@@ -92,6 +94,8 @@ class Locals extends Flock {
   private center: readonly [number, number, number]
   private radius: number
   private tint: Color
+  /** 引導員看的方向（揮燈棒的側傾另外乘上去） */
+  private aim = new Quaternion()
   constructor(scene: Object3D, private spec: LocalSpec, count: number, fallbackAccent: string, private fx: LocalFx) {
     const body = BODY_ANCHORS[spec.body]
     const accent = bodyAccent(spec.body, fallbackAccent)
@@ -104,7 +108,7 @@ class Locals extends Flock {
     this.center = body.pos
     this.radius = body.radius
     // 停泊的（浮標、採礦機、引導員）是定點：直式時搬進畫面上方
-    if (spec.mode.type === 'moor') for (const a of this.actors) a.lift = true
+    if (spec.mode.type === 'moor' && spec.kind !== 'dock-hand') for (const a of this.actors) a.lift = true
   }
   update(ctx: Ctx): void {
     const [cx, cy, cz] = this.center
@@ -204,13 +208,25 @@ class Locals extends Flock {
             0.05, this.tint, a.vis * 0.45 * (0.25 + 0.75 * edge),
           )
         }
+      } else if (kind === 'dock-hand') {
+        const b = berthAt(N, ctx.t)
+        a.scale = HAND_SCALE
+        a.pos.set(HAND[0], HAND[1] + Math.sin(ctx.t * 0.8) * 0.05, HAND[2])
+        // 平常半側身看著泊位外面，被點到整個轉過來對你
+        a.quat.copy(this.aim)
+        const k = poked ? 0 : 3.2
+        faceToSmooth(a, ctx.camera.position.x - k, a.pos.y, ctx.camera.position.z, ctx.dt * (poked ? 8 : 2))
+        this.aim.copy(a.quat)
+        // 進港、離港時左右揮燈棒；靠好之後只是慢慢飄
+        const wave = b.phase === 'docked' || b.fade < 0.5 ? 0 : 1
+        a.a += (wave - a.a) * Math.min(1, ctx.dt * 2)
+        a.quat.multiply(TILT.setFromAxisAngle(FORWARD, Math.sin(ctx.t * 3.2) * 0.3 * a.a))
       } else {
         const s = m.spots[i % m.spots.length]
         const bob = Math.sin(ctx.t * 0.6 + a.seed) * m.sway
         a.pos.set(cx + s[0] * R, cy + s[1] * R + bob, cz + s[2] * R)
         // 停泊的：鏡頭慢慢跟著相機轉（浮標），被點到轉過來對你
         faceToSmooth(a, ctx.camera.position.x, a.pos.y, ctx.camera.position.z, ctx.dt * (poked ? 8 : 1.2))
-        if (kind === 'dock-hand') a.stretch.set(1, 1 + Math.sin(ctx.t * 5 + a.seed) * 0.06, 1)
         if (kind === 'rock-miner') {
           a.pos.x += Math.sin(ctx.t * 38 + a.seed) * 0.012
           // 鑽頭底下偶爾噴一小撮火花
@@ -252,11 +268,15 @@ class Locals extends Flock {
   }
 }
 const V = new Vector3()
+const TILT = new Quaternion()
+const FORWARD = new Vector3(0, 0, 1)
+/** 引導員跟補給艦同一個比例 */
+const HAND_SCALE = 0.95
 
 /** 在地居民身上的燈（模型 local；機頭 −Z、+Y 上）：燈籠、發光棒、採礦機頭燈 */
 const LOCAL_LAMPS: Partial<Record<LocalKind, { at: HaloSource['at']; size: number; color: string | 'accent'; gain: number }>> = {
   'lantern-ferry': { at: [[0, 0.18, 0.36]], size: 0.9, color: '#FFB547', gain: 0.6 },
-  'dock-hand': { at: [[-0.14, 0.42, 0], [0.14, 0.42, 0]], size: 0.5, color: '#5CFFB0', gain: 0.55 },
+  'dock-hand': { at: [[-0.14, 0.42, 0], [0.14, 0.42, 0]], size: 0.3, color: '#5CFFB0', gain: 0.55 },
   'rock-miner': { at: [[0, 0.145, 0]], size: 0.5, color: '#FFB547', gain: 0.5 },
   'sync-shuttle': { at: [[0, 0, 0.36]], size: 0.5, color: 'accent', gain: 0.6 },
   'ledger-freighter': { at: [[-0.31, -0.1, 0.6], [0.31, -0.1, 0.6]], size: 0.45, color: '#FF8A7A', gain: 0.6 },

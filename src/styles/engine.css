@@ -284,6 +284,13 @@ html:is([data-tier='low'], [data-tier='static']) .glass__bg {
   fill: var(--c-text-faint);
 }
 
+/* 窄螢幕：面板貼著內容，角落的裝飾編號會壓到字 */
+@media (max-width: 899px) {
+  .hud-frame__code {
+    display: none;
+  }
+}
+
 /* ── 頂列 ── */
 .topbar {
   position: fixed;
@@ -560,7 +567,7 @@ html:is([data-tier='low'], [data-tier='static']) .glass__bg {
     position: absolute;
     inset: -14px -28px -14px -40px;
     z-index: -1;
-    background: radial-gradient(closest-side, color-mix(in srgb, var(--c-void) 78%, transparent) 40%, transparent);
+    background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--c-void) 86%, transparent) 16% 66%, transparent);
   }
 }
 

@@ -93,7 +93,7 @@ html[lang^='zh'] .launch__sub {
   min-height: 44px;
   padding: 0 var(--s-2);
   color: var(--c-text);
-  background: color-mix(in srgb, var(--c-void) 72%, transparent);
+  text-shadow: 0 0 10px var(--c-void), 0 0 20px var(--c-void);
   font-size: var(--t-hud);
   letter-spacing: 0.12em;
   text-transform: uppercase;

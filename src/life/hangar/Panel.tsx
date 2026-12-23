@@ -386,7 +386,7 @@ export default function Panel({ tier, initialTab, onClose }: { tier: Tier; initi
       )}
       <section ref={sheet} className="hangar__panel">
         <span className="hangar__bg" aria-hidden="true" />
-        <HudFrame code="HGR-01" />
+        <HudFrame />
         <header className="hangar__head" data-beat>
           <p className="hangar__label font-hud" aria-hidden="true">
             // HANGAR · IRIS-01

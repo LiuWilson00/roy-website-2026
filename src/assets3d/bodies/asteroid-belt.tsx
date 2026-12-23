@@ -1,6 +1,6 @@
 /**
  * 小行星帶：4 種石塊 instancing。引擎只掛 1 次、外層縮放 14；帶狀範圍跟引擎的 placeholder 一樣
- * （x ±1.7、y ±0.25、z ±1.1），數量 high 400／mid 150。個別專案的小行星（可 hover）由 belt 區的 Scene 畫（../lib/rocks）。
+ * （x ±1.7、y ±0.25、z ±1.1），數量 high 110／mid 80。個別專案的小行星（可 hover）由 belt 區的 Scene 畫（../lib/rocks）。
  */
 import { useLayoutEffect, useMemo, useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
@@ -8,7 +8,8 @@ import { Color, Matrix4, MeshStandardMaterial, Quaternion, Vector3, type Group, 
 import type { BodyProps } from '../../content'
 import { useRocks } from '../lib/rocks'
 
-const COUNT = { high: 400, mid: 150, low: 0 } as const
+// MW-31：400／150 → 110／80，而且往後退、壓暗：前面那排一顆一個專案的石頭才是主角
+const COUNT = { high: 110, mid: 80, low: 0 } as const
 const VARIANTS = 4
 
 function seeded(seed: number) {
@@ -22,7 +23,7 @@ export default function AsteroidBelt({ tier, accent }: BodyProps) {
   const meshes = useRef<(InstancedMesh | null)[]>([])
   const per = Math.ceil(COUNT[tier] / VARIANTS)
   const material = useMemo(
-    () => new MeshStandardMaterial({ color: new Color('#8c7f6a').lerp(new Color(accent), 0.35), roughness: 0.95, metalness: 0.05, flatShading: true }),
+    () => new MeshStandardMaterial({ color: new Color('#5d574f').lerp(new Color(accent), 0.12), roughness: 1, metalness: 0 }),
     [accent],
   )
   useLayoutEffect(() => {
@@ -40,13 +41,13 @@ export default function AsteroidBelt({ tier, accent }: BodyProps) {
       for (let i = 0; i < per; i++) {
         // 中間密、上下薄的一條帶
         const y = (rand() + rand() + rand() - 1.5) * 0.22
-        p.set((rand() - 0.5) * 3.4, y, (rand() - 0.5) * 2.2)
+        p.set((rand() - 0.5) * 3.4, y * 0.8, (rand() - 0.5) * 2.2)
         q.setFromAxisAngle(axis.set(rand() - 0.5, rand() - 0.5, rand() - 0.5).normalize(), rand() * Math.PI * 2)
-        const k = 0.012 + Math.pow(rand(), 3) * 0.05
+        const k = 0.01 + Math.pow(rand(), 3) * 0.034
         s.set(k, k, k)
         mesh.setMatrixAt(i, m.compose(p, q, s).multiply(rock.base))
-        // 明暗不一，少數帶一點強調色
-        const shade = 0.55 + rand() * 0.6
+        // 明暗不一，整體偏暗
+        const shade = 0.25 + rand() * 0.35
         mesh.setColorAt(i, tint.setScalar(shade))
       }
       mesh.instanceMatrix.needsUpdate = true

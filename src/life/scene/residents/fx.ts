@@ -24,6 +24,8 @@ export interface HaloSource {
   gain: number
   /** 尾焰：每個噴口往後再拖幾顆越來越小的點 */
   trail?: number
+  /** 推力 0…1（靠泊時怠速）；不給就是全開 */
+  power?: (a: Actor) => number
   /** 尾焰每顆的間距（模型 local 的 +Z，單位） */
   gap?: number
 }
@@ -55,7 +57,8 @@ export class Halos implements System {
       const trail = src.trail ?? 0
       const gap = src.gap ?? 0.25
       for (const a of src.actors) {
-        const on = a.vis > 0.02
+        const power = src.power?.(a) ?? 1
+        const on = a.vis > 0.02 && power > 0.02
         if (on) any = true
         for (const at of src.at) {
           for (let k = 0; k <= trail; k++, i++) {
@@ -65,7 +68,7 @@ export class Halos implements System {
             }
             // 尾焰會抖：每顆的亮度與位置隨時間閃
             const flick = k === 0 ? 1 : 0.75 + 0.25 * Math.sin(ctx.t * 17 + a.seed * 3 + k * 1.7)
-            V.set(at[0] * a.stretch.x, at[1] * a.stretch.y, (at[2] + k * gap * flick) * a.stretch.z)
+            V.set(at[0] * a.stretch.x, at[1] * a.stretch.y, (at[2] + k * gap * flick * power) * a.stretch.z)
               .multiplyScalar(a.scale)
               .applyQuaternion(a.quat)
               .add(a.pos)
@@ -73,7 +76,7 @@ export class Halos implements System {
             position[i * 3 + 1] = V.y
             position[i * 3 + 2] = V.z
             const fall = 1 - k / (trail + 1)
-            const g = src.gain * a.vis * fall * fall * flick
+            const g = src.gain * power * a.vis * fall * fall * flick
             color[i * 3] = c.r * g
             color[i * 3 + 1] = c.g * g
             color[i * 3 + 2] = c.b * g

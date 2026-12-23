@@ -181,25 +181,36 @@
 }
 
 .belt-rock__fill {
-  fill: color-mix(in srgb, currentColor 10%, var(--c-void));
+  fill: url(#belt-lit);
   stroke: none;
 }
 
 .belt-rock__line {
   fill: none;
   stroke: currentColor;
-  stroke-width: 1.5;
-  stroke-linejoin: round;
-  vector-effect: non-scaling-stroke;
-}
-
-.belt-rock__ridge {
-  fill: none;
-  stroke: currentColor;
   stroke-width: 1;
   stroke-linejoin: round;
   vector-effect: non-scaling-stroke;
-  opacity: 0.5;
+  opacity: 0.45;
+}
+
+.belt-rock--dark .belt-rock__fill {
+  fill: url(#belt-lit-dark);
+}
+
+.belt-defs {
+  position: absolute;
+}
+
+/* 坑洞：暗底＋下緣一道亮邊（光從左上來） */
+.belt-rock__crater circle {
+  fill: rgb(8 8 14 / 0.38);
+}
+
+.belt-rock__crater path {
+  fill: none;
+  stroke: rgb(255 240 220 / 0.32);
+  stroke-width: 1.2;
 }
 
 .belt-rock.is-dim {
@@ -210,13 +221,12 @@
   opacity: 0.14;
 }
 
-.belt-rock.is-on .belt-rock__fill,
-.belt-rock:hover .belt-rock__fill,
-.belt-rock:focus-visible .belt-rock__fill {
-  fill: color-mix(in srgb, currentColor 28%, var(--c-void));
+.belt-rock:is(:hover, :focus-visible) .belt-rock__line {
+  opacity: 1;
 }
 
 .belt-rock.is-on .belt-rock__line {
+  opacity: 1;
   stroke: var(--c-cyan);
   stroke-width: 2;
   filter: drop-shadow(0 0 6px color-mix(in srgb, var(--c-cyan) 60%, transparent));

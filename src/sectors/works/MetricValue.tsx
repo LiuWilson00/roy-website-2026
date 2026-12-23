@@ -33,7 +33,13 @@ export function MetricValue({ metric, play = true, className }: { metric: Metric
     { dependencies: [metric.value, play, reduced], revertOnUpdate: true },
   )
 
-  if (!parts) return <span className={className}>{metric.value}</span>
+  if (!parts)
+    return (
+      <span className={className}>
+        {metric.value}
+        <i className="ui-rule" aria-hidden="true" />
+      </span>
+    )
   return (
     <span className={className}>
       <span className="ui-sr-only">{metric.value}</span>

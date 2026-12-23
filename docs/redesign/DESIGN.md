@@ -337,6 +337,7 @@ MW-3 把這個範本做成一個 hook（`useEnterTimeline` 或同等的東西）
 | `Marquee` | 無限橫向捲動 | 技術名稱帶 |
 | `Reticle` | 準星游標，hover 可互動物件時收成鎖定框 | 全站桌機（觸控不啟用，系統游標保留給文字輸入） |
 | `StarMap` | §4.7 的迷你導覽 | 全站 |
+| `useSlidingLine` | 分頁底線滑到目前的分頁 | 關於我的分頁 |
 | `ShinyText` | 一道光掃過文字 | Hero 名字、重點詞（一個畫面最多一處） |
 | `ClickSpark` | 點擊處迸出幾道短線 | 點星球、點主要按鈕 |
 | `DeviceFrame` | 程式畫的瀏覽器／桌面視窗／手機外框 | 作品素材 |

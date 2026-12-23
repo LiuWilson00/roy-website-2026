@@ -4,7 +4,7 @@
 import { beforeEach, describe, expect, it } from 'vitest'
 import { SECTORS } from '../../content'
 import { duty, type Out3 } from './behaviors'
-import { CONVOY, convoyShip, FAR_DENSITY, LANES, MID_HAULER_SECTORS, WINDOW } from './lanes'
+import { CONVOY, convoyShip, FAR_DENSITY, LANES, MID_HAULER_SECTORS, MID_SCOUT_SECTORS, WINDOW } from './lanes'
 import { TOTAL_CAP } from './plan'
 import { canStartPiece, directStage, PIECE_CAST, pieceFade, piecePath, PIECES, stage, STAGE_RULES, stageReady, type PieceId, type StageInput } from './stage'
 
@@ -45,9 +45,12 @@ describe('遠景船隊', () => {
       }
     }
   })
-  it('每一區的遠景密度不超過 high 的總上限；除了發射平台與星雲，每一區都有中景的貨船', () => {
+  it('每一區的遠景密度不超過 high 的總上限；開場、星圖、小行星帶、訊號站沒有中景的貨船（MW-31：主角不是船）', () => {
     for (const d of Object.values(FAR_DENSITY)) expect(Object.values(d).reduce((a, b) => a + (b ?? 0), 0)).toBeLessThanOrEqual(TOTAL_CAP.far.high)
-    for (const s of SECTORS) if (s.id !== 'launch' && s.id !== 'constellation') expect(MID_HAULER_SECTORS).toContain(s.id)
+    for (const id of ['launch', 'constellation', 'belt', 'signal'] as const) {
+      expect(MID_HAULER_SECTORS).not.toContain(id)
+      expect(MID_SCOUT_SECTORS).not.toContain(id)
+    }
   })
 })
 

@@ -24,9 +24,6 @@ export const pxPerUnit = (ctx: Ctx, depth: number): number => ctx.height / (2 * 
 
 const home = BODY_ANCHORS.homeworld.pos
 const neb = BODY_ANCHORS.nebula.pos
-const belt = BODY_ANCHORS['asteroid-belt'].pos
-
-const sig = BODY_ANCHORS['signal-station'].pos
 const pro = BODY_ANCHORS['planet-cadasu-pro'].pos
 const lau = BODY_ANCHORS['planet-laushu'].pos
 
@@ -36,13 +33,12 @@ const lau = BODY_ANCHORS['planet-laushu'].pos
  */
 export const JELLY_SPOTS: readonly { c: Out3; r: Out3 }[] = [
   { c: [home[0] - 6.5, home[1] + 3, home[2] + 5], r: [2.5, 4, 2] }, // 母星晨昏線附近
-  { c: [neb[0] + 7.5, neb[1], neb[2] + 9], r: [3.5, 4.5, 4] }, // 星雲
-  { c: [belt[0] + 7, belt[1] + 2, belt[2] + 8], r: [3, 3, 4] }, // 小行星帶
+  // 星雲：MW-31 之前在星圖正前方，會蓋住技能。退到星雲後面、偏外側，從星圖邊緣看得到牠們在飄
+  { c: [neb[0] + 30, neb[1] + 4, neb[2] - 14], r: [6, 7, 6] },
   { c: [BEACONS[3][0] - 7, BEACONS[3][1] + 2.5, BEACONS[3][2] - 6], r: [3, 3.5, 5] }, // 航跡中段（航標那一側）
   { c: [pro[0] + 3, pro[1] + 7.5, pro[2] + 16], r: [4, 2.5, 4] }, // 作品星系入口的上方
   { c: [lau[0] + 2, lau[1] + 7, lau[2] + 14], r: [4, 2.5, 4] }, // 作品星系後段的上方
-  // 訊號站：排在站的後面。MW-31 之前是 z＋10，正好是相機停的地方（stationPose：半徑 × 4.2 = 9.2），水母會貼著鏡頭糊滿整個聯絡頁
-  { c: [sig[0] - 2, sig[1] + 2, sig[2] - 12], r: [5, 4, 3] },
+  // MW-31：小行星帶與訊號站不放——那兩站的主角是石頭（一顆一個專案）與泊位的進出港
 ]
 
 class Jellies extends Flock {
@@ -133,11 +129,8 @@ class Jellies extends Flock {
 const SWARM_SPOTS: readonly Out3[] = [
   [BEACONS[2][0] - 2.5, BEACONS[2][1] + 1.6, BEACONS[2][2] - 2],
   [BEACONS[Math.min(5, BEACONS.length - 1)][0] - 2.5, BEACONS[Math.min(5, BEACONS.length - 1)][1] + 1.2, BEACONS[Math.min(5, BEACONS.length - 1)][2] - 2],
-  [belt[0] + 5.5, belt[1] + 3.5, belt[2] + 12],
-  [BODY_ANCHORS['signal-station'].pos[0] - 1.5, BODY_ANCHORS['signal-station'].pos[1] - 2.2, BODY_ANCHORS['signal-station'].pos[2] - 3],
-  // MW-25：母星、星雲、作品星系也各有一群（每一群待在離相機最近的地方）
+  // MW-25：母星、星雲、作品星系也各有一群（每一群待在離相機最近的地方）；MW-31：星圖、小行星帶、訊號站不放
   [home[0] - 6, home[1] + 3.5, home[2] + 6],
-  [neb[0] + 5, neb[1] - 1.5, neb[2] + 16],
   [BODY_ANCHORS['planet-ghost'].pos[0] + 1, BODY_ANCHORS['planet-ghost'].pos[1] + 6.5, BODY_ANCHORS['planet-ghost'].pos[2] + 10],
   [BODY_ANCHORS['planet-virsody'].pos[0] + 2, BODY_ANCHORS['planet-virsody'].pos[1] + 6.5, BODY_ANCHORS['planet-virsody'].pos[2] + 10],
 ]
@@ -293,7 +286,7 @@ export class Solo {
 
 /* ───────────────────────── 星鯨 ───────────────────────── */
 
-export const WHALE = { c: [neb[0] + 13, neb[1] + 4, neb[2] - 24] as Out3, a: 8, b: 5, bob: 1.6, period: 70 }
+export const WHALE = { c: [neb[0] + 27, neb[1] + 11, neb[2] - 24] as Out3, a: 8, b: 5, bob: 1.6, period: 70 }
 const WHALE_ACCENT = '#9B7BFF'
 const SING_DUR = 4
 

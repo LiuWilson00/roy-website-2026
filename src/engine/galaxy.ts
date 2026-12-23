@@ -56,6 +56,9 @@ export const BEACONS: readonly Vec3[] = Array.from({ length: BEACON_COUNT }, (_,
   return [Math.sin(i * 0.9) * 5 - 2, t * BEACON_SPAN_Y - 1, -75 - t * BEACON_SPAN_Z]
 })
 
+/** 訊號站模型的朝向（弧度）：泊位朝畫面內側（面板與太空站之間的空位），整艘船都看得到。固定不轉，補給艦才靠得上去（src/life/scene/berth.ts） */
+export const SIGNAL_YAW = -1.13
+
 /** 訊號站背後的遠方恆星（也是主光源的方向） */
 export const FAR_STAR: Vec3 = [-22, 14, -1050]
 /** 星空圓筒的範圍 */

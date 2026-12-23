@@ -32,8 +32,8 @@ export interface Rock {
   size: number
   /** 多邊形頂點，viewBox 0 0 100 100 */
   points: string
-  /** 內部的一條稜線（讓石頭有立體感） */
-  ridge: string
+  /** 坑洞 [x, y, 半徑]（讓石頭看起來是石頭） */
+  craters: [number, number, number][]
   /** 0–1：越大越「近」（視差與漂移幅度） */
   depth: number
   /** 漂移動畫的延遲（秒，負值＝從中間開始） */
@@ -59,10 +59,10 @@ export function seeded(key: string): () => number {
 }
 
 const MIN_SIZE = 46
-const MAX_SIZE = 108
+const MAX_SIZE = 90
 
-function rockShape(rand: () => number): { points: string; ridge: string } {
-  const n = 8 + Math.floor(rand() * 4)
+function rockShape(rand: () => number): { points: string; craters: [number, number, number][] } {
+  const n = 11 + Math.floor(rand() * 4)
   const verts: [number, number][] = []
   for (let i = 0; i < n; i++) {
     const a = (i / n) * Math.PI * 2 + (rand() - 0.5) * 0.3
@@ -70,12 +70,16 @@ function rockShape(rand: () => number): { points: string; ridge: string } {
     verts.push([50 + Math.cos(a) * r, 50 + Math.sin(a) * r])
   }
   const f = (v: number) => v.toFixed(1)
-  const a = verts[1]
-  const b = verts[Math.floor(n / 2) + 1]
-  const mid: [number, number] = [50 + (rand() - 0.5) * 16, 50 + (rand() - 0.5) * 16]
+  // 三個坑分在三個方向，大小遞減，不會疊在一起
+  const turn = rand() * Math.PI * 2
+  const craters = [8, 5.5, 3.5].map((r, i): [number, number, number] => {
+    const a = turn + i * 2.1
+    const d = 13 + rand() * 7
+    return [Math.round(50 + Math.cos(a) * d), Math.round(50 + Math.sin(a) * d), r]
+  })
   return {
     points: verts.map(([x, y]) => `${f(x)},${f(y)}`).join(' '),
-    ridge: `M${f(a[0])} ${f(a[1])}L${f(mid[0])} ${f(mid[1])}L${f(b[0])} ${f(b[1])}`,
+    craters,
   }
 }
 

@@ -267,3 +267,16 @@ export const bodies: Partial<Record<BodyId, LazyExoticComponent<ComponentType<Bo
 - `Bodies.tsx` 的 `REVEAL`：作品星球與小行星帶在 58–100 單位之間長出來，畫面上最多看到下一顆。
 - `<html data-panel="left|right">`（`ui/Hud.tsx`）：目前這一站的面板在哪一側。HUD 上會壓到面板的東西照它讓位。
 - `EffectComposer` 不要開 `multisampling`：實測飛到作品區後整個 3D 畫面會變黑（原因沒查到底），抗鋸齒用 SMAA。
+
+### 人造物與 UI 小特效（MW-31 追加）
+
+- 人造物（船、站、平台、航標、IRIS）用 `src/assets3d/lib/hull.ts` 的共用船殼：接縫、板差、環境反射。新的居民在 `lifeMaterial({ hull: 節點名 })` 開；生物與 low 不套。
+- UI 特效只在互動或到站時出現一次，減少動態時停在最終狀態：`HudFrame` 的 `.hud-frame__glint`（到站由 `useEnterTimeline` 的 frame 拍播）、`MagneticButton` 的邊框掃光（hover／focus-visible 都有）、`MetricValue` 的細線、`StarMap` 的尾光（`src/ui/tail.ts`）、`useSlidingLine`（分頁底線）。
+- 跳站（`voyage.goTo`）時，目的地那一站照樣播進場，沿途的站直接到結束狀態（`voyage.state.jumpTo`）。
+- `SCRAMBLE_CHARS` 不要放 `<`、`>`、`&`：外掛會把 HTML 實體拆開，畫面上出現「LT;&」。
+
+### 居民的行為（MW-31 第二次追加）
+
+- 新的船路徑一律過 `src/life/scene/clear.ts` 的 `steerClear()`（推離實心天體，連續、有測試）；天體改大小或位置不用改它。
+- 發射平台的車道在 `pad.ts`、訊號站的進出港在 `berth.ts`（`SIGNAL_YAW` 固定站體朝向，模型與泊位共用）。兩個都是純函式，`clear.test.ts` 驗距離。
+- 技能、小行星帶、訊號站三站不放中景的船、水母群、螢游群：主角是內容。要加居民先想「牠在這一站做什麼事」。

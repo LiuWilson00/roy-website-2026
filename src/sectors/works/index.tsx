@@ -95,7 +95,6 @@ function PlanetLock({ bodyId, label, present, onOpen }: { bodyId: BodyId; label:
       <svg className="works-lock__ring" viewBox="0 0 100 100" aria-hidden="true">
         <path ref={orbit} d={LOCK_CIRCLE} className="works-lock__orbit" />
         <path d="M50 0v7M100 50h-7M50 100v-7M0 50h7" className="works-lock__tick" />
-        <path d="M14 22L8 16M86 22l6 -6M14 78l-6 6M86 78l6 6" className="works-lock__tick" />
       </svg>
       <span className="works-lock__label font-hud" aria-hidden="true">
         {label}

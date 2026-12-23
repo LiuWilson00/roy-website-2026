@@ -48,19 +48,19 @@ export const FAR_DENSITY: Record<SectorId, Partial<Record<ShipKind, number>>> = 
   launch: {},
   origin: { hauler: 4, ark: 1 },
   trail: { hauler: 8, scout: 4 },
-  constellation: { hauler: 4, ark: 1 },
+  constellation: { hauler: 4 },
   works: { hauler: 8, scout: 4 },
-  belt: { hauler: 4, scout: 2 },
-  signal: { hauler: 8, ark: 1, scout: 2 },
+  belt: { hauler: 4 },
+  signal: { hauler: 4 },
 }
 
 /** MW-25 遠景的貨船排成船隊：每隊幾艘、前後間距、每往後一艘往外／往上錯開多少（梯形編隊）、護航機離領頭船多遠 */
 export const CONVOY = { size: 4, gap: 13, echelon: [2.6, 1.1], escort: [7, 4] } as const
 
-/** 內航道的偵察機：哪些區域有 */
-export const MID_SCOUT_SECTORS: readonly SectorId[] = ['origin', 'trail', 'works', 'belt', 'signal']
+/** 內航道的偵察機：哪些區域有。MW-31：小行星帶、訊號站的主角是石頭與泊位，中景的船不進來 */
+export const MID_SCOUT_SECTORS: readonly SectorId[] = ['origin', 'trail', 'works']
 /** MW-25 內航道的貨船（中景、看得清楚的那種）：哪些區域有 */
-export const MID_HAULER_SECTORS: readonly SectorId[] = ['origin', 'trail', 'works', 'belt', 'signal']
+export const MID_HAULER_SECTORS: readonly SectorId[] = ['origin', 'trail', 'works']
 
 /** 把世界 z 摺進相機附近的視窗；lap 是摺了幾圈（出視窗回來時換種子用） */
 export function wrapZ(raw: number, camZ: number): { z: number; lap: number } {

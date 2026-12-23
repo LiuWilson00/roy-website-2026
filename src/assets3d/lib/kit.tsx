@@ -22,6 +22,7 @@ import {
 } from 'three'
 import type { BodyProps } from '../../content'
 import { BODY_HEAD, BODY_TAIL, BODY_VERTEX } from './glsl'
+import { useTier } from '../../engine/tier'
 import { applyHull, KEY_LIGHT, type HullOptions } from './hull'
 
 export type GlTier = BodyProps['tier']
@@ -293,6 +294,8 @@ export interface BodyModel {
  */
 export function useBodyModel(name: string, accent: string, hull?: Record<string, HullOptions>): BodyModel {
   const { scene } = useGLTF(bodyModelPath(name), false, true)
+  // 降到 low 時換回沒有船殼的材質（省效能）；high ↔ mid 不用重建
+  const plated = useTier() !== 'low'
   const model = useMemo<BodyModel>(() => {
     const root = scene.clone(true)
     const glows: MeshStandardMaterial[] = []
@@ -313,7 +316,8 @@ export function useBodyModel(name: string, accent: string, hull?: Record<string,
       mesh.material = mat
     })
     return { root, glows, node: (n) => root.getObjectByName(n) }
-  }, [scene, hull])
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- plated：applyHull 讀的是模組狀態
+  }, [scene, hull, plated])
   useEffect(() => {
     for (const m of model.glows) m.emissive.set(accent)
   }, [model, accent])

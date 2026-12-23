@@ -14,6 +14,7 @@ import { damp } from '../math'
 import { voyage } from '../voyage'
 import { isTouch } from '../tier'
 import { cursorLean } from './guideFxMath'
+import { guideClearance } from './clearance'
 import { portraitGuideY, rig, VOID_COLOR, type GlTier } from './shared'
 
 const GuideGlb = lazy(() => import('./GuideGlb'))
@@ -97,6 +98,9 @@ const GLOW_KEYS = new Set(['LensRing', 'Lens'])
 const THRUSTER_KEYS = new Set(['ThrusterL', 'ThrusterR'])
 const TINT_KEYS = new Set(['Stripe', 'Antenna'])
 
+/** IRIS 從中心到最遠處（機頭、噴口、翼尖）的世界長度（scale 0.44） */
+const GUIDE_REACH = 0.85
+
 export function Guide({ tier }: { tier: GlTier }) {
   const root = useRef<Group | null>(null)
   const model = useRef<Group | null>(null)
@@ -134,6 +138,8 @@ export function Guide({ tier }: { tier: GlTier }) {
         tints: MeshStandardMaterial[]
       },
       scale: 0.44,
+      /** 前面有天體時拉近多少（clearance.ts；1＝不用讓） */
+      room: 1,
       lookGlow: new Color('#3de8ff'),
       jet: new Color('#3de8ff'),
       yAxis: new Vector3(0, 1, 0),
@@ -212,16 +218,21 @@ export function Guide({ tier }: { tier: GlTier }) {
     if (hangar.open) mem.target.set(hangar.cx * halfW, hangar.cy * halfH, -d)
     else if (mode === 'boost') mem.target.set(0, -halfH * 0.18, -d)
     else if (portrait) mem.target.set(halfW * 0.62, halfH * portraitGuideY(size.width / size.height, v.sectorId === 'launch'), -d)
-    else mem.target.set(side * halfW * 0.6, -halfH * 0.48, -d)
+    // 訊號站：太空站的底部就在平常的位置，IRIS 停低一點，不疊在站體上（life/scene/residents/near.ts 有同一個數字）
+    else mem.target.set(side * halfW * 0.6, -halfH * (mode === 'dock' ? 0.74 : 0.48), -d)
     const k = 1 - Math.exp(-dt * 2.4)
     mem.offset.lerp(mem.target, hangar.open ? 1 - Math.exp(-dt * 4) : k)
     mem.world.copy(mem.offset)
     camera.localToWorld(mem.world)
+    // 前面有天體擋著就往鏡頭拉近、同比例縮小（畫面上看起來一樣，但不會插進星球裡）
+    const room = hangar.open ? 1 : guideClearance(camera.position, mem.world, GUIDE_REACH)
+    mem.room += (room - mem.room) * (1 - Math.exp(-dt * (room < mem.room ? 14 : 3)))
+    mem.world.sub(camera.position).multiplyScalar(mem.room).add(camera.position)
     const bob = mode === 'sleep' ? 0.02 : 0.06
     g.position.copy(mem.world)
     g.position.y += Math.sin(now * ((Math.PI * 2) / 3)) * bob
     mem.scale = damp(mem.scale, hangar.open ? hangar.size * 2 * halfH : portrait ? 0.3 : 0.44, 0.22, dt)
-    const base = mem.scale
+    const base = mem.scale * mem.room
     // 伸展（睡醒）：身體往前後拉長再彈回來；立正：瞬間挺高一點
     const stretchT = (now - hangar.stretchAt) / 1.2
     const stretch = stretchT >= 0 && stretchT < 1 ? Math.sin(stretchT * Math.PI) : 0

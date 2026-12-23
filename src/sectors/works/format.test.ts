@@ -12,6 +12,9 @@ describe('works format', () => {
     expect(splitMetric({ value: '3,100+', numeric: 3100 })).toEqual({ prefix: '', suffix: '+', value: 3100, decimals: 0, grouped: true })
     expect(splitMetric({ value: '-40%', numeric: 40 })).toEqual({ prefix: '-', suffix: '%', value: 40, decimals: 0, grouped: false })
     expect(splitMetric({ value: '99.9%', numeric: 99.9 })?.decimals).toBe(1)
+    // 「+」＝至少：numeric 比字面大也算數，跳到字面上的數字
+    expect(splitMetric({ value: '430+', numeric: 433 })?.value).toBe(430)
+    expect(splitMetric({ value: '430+', numeric: 420 })).toBeNull()
     expect(splitMetric({ value: '8' })).toBeNull()
     expect(splitMetric({ value: 'n/a', numeric: 3 })).toBeNull()
     // numeric 跟字面對不上就不滾動，直接顯示原字串

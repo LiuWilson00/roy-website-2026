@@ -19,7 +19,7 @@ export const PIECES: Record<PieceId, { dur: number; pack: 'ships' | 'creatures';
   trail: { dur: 16, pack: 'ships', title: '貨船船隊（五艘＋護航）從頭頂編隊超過' },
   constellation: { dur: 18, pack: 'creatures', title: '星鯨從畫面前方緩慢橫越' },
   works: { dur: 6, pack: 'ships', title: '偵察機五機 V 字編隊從星球之間穿過' },
-  belt: { dur: 14, pack: 'creatures', title: '水母群從下方升起、包圍 IRIS' },
+  belt: { dur: 14, pack: 'creatures', title: '一小群水母從下方升起、飄過 IRIS 後面' },
   signal: { dur: 18, pack: 'ships', title: '進港的船隊排隊靠站' },
 }
 
@@ -148,10 +148,11 @@ export function piecePath(out: Out3, id: PieceId, i: number, u: number, side: 1 
       return out
     }
     case 'constellation': {
-      // 星鯨：從天體那一側的畫面外游進來，橫過畫面中上方，再往上、往遠處游走（深度 ~14，身長佔半個畫面）
-      out[0] = side * w * (1.55 - 2.35 * u)
-      out[1] = h * (0.18 + 0.22 * Math.sin(u * Math.PI) + 0.5 * Math.max(0, u - 0.7))
-      out[2] = -3 * Math.sin(u * Math.PI)
+      // 星鯨：從天體那一側的畫面外游進來，沿著上緣游，再往上離開（深度 ~26）
+      out[0] = side * w * (1.5 - 1.3 * u)
+      // MW-31：走畫面上緣、離遠一點，不從技能星圖中間壓過去
+      out[1] = h * (0.62 + 0.12 * Math.sin(u * Math.PI) + 0.9 * Math.max(0, u - 0.6))
+      out[2] = -4 * Math.sin(u * Math.PI)
       return out
     }
     case 'works': {
@@ -164,8 +165,8 @@ export function piecePath(out: Out3, id: PieceId, i: number, u: number, side: 1 
       return out
     }
     case 'belt': {
-      // 水母群：在 IRIS 周圍排成一圈半，從畫面下緣慢慢升到上緣（每隻的高度、遠近不同）
-      const n = 12
+      // 水母群：從 IRIS 後面慢慢升到上緣（每隻的高度、遠近不同）
+      const n = PIECE_CAST.belt.count
       const ang = (i / n) * Math.PI * 3 + 0.4
       const r = 0.42 + 0.22 * ((i * 7) % 5) * 0.25
       out[0] = side * w * 0.5 + Math.cos(ang) * w * r
@@ -181,8 +182,9 @@ export const PIECE_CAST: Record<PieceId, { count: number; depth: number }> = {
   launch: { count: 3, depth: 22 },
   origin: { count: 1, depth: 72 },
   trail: { count: 7, depth: 30 },
-  constellation: { count: 1, depth: 15 },
+  constellation: { count: 1, depth: 26 },
   works: { count: 5, depth: 20 },
-  belt: { count: 12, depth: 11 },
+  // MW-31：12 → 5，小行星帶的主角是石頭
+  belt: { count: 5, depth: 16 },
   signal: { count: 6, depth: 30 },
 }
