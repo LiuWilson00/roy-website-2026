@@ -106,15 +106,15 @@
   bottom: calc(var(--s-9) + 128px);
 }
 
-/* 手機：到站後卡片從螢幕上段一路蓋到底，下方沒有空位 → 放頂列下面（3D 那一段） */
+/* 手機：通知放底部（IRIS 說話的那一排，MW-31；原本放頂列下面會蓋住面板的標題），計數放頂列下面 */
 @media (max-width: 899px) {
   .egg-toast-host,
   .egg-dodge .egg-toast-host {
     left: var(--s-4);
     right: auto;
-    top: calc(env(safe-area-inset-top, 0px) + 64px);
-    bottom: auto;
-    /* 直式時 IRIS 在右上角：留 88px 給它（機庫按鈕）與計數 */
+    top: auto;
+    bottom: calc(env(safe-area-inset-bottom, 0px) + var(--s-2));
+    /* 右邊留 88px 給打招呼鈕 */
     width: min(320px, calc(100vw - 2 * var(--s-4) - 88px));
     transform: none;
   }

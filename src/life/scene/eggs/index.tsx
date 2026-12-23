@@ -26,6 +26,7 @@ import {
   Vector3,
   type Object3D,
 } from 'three'
+import { SOFT_RING_GEOMETRY, softRingMaterial } from '../../../assets3d/lib/softRing'
 import { BODY_ANCHORS, FAR_STAR, voyage } from '../../../engine'
 import { eggFx, nowSec } from '../../eggs/fx'
 import type { LiveTier } from '../plan'
@@ -123,7 +124,12 @@ export default function EggScene({ tier }: { tier: LiveTier }) {
     const rainbow = makeRainbow(tier === 'low' ? 48 : 120)
     const auroras = [makeAurora(BODY_ANCHORS.nebula.pos, 220, 0), makeAurora(BODY_ANCHORS['signal-station'].pos, 200, 1.7)]
     const knock = makeRing(8, '#3de8ff')
-    const pulses = [0, 1, 2].map(() => makeRing(48, '#5cffb0'))
+    // 全程航行的脈衝：柔邊環（MW-31；原本是實心環，擴到鏡頭邊時變成幾條粗綠弧）
+    const pulses = [0, 1, 2].map(() => {
+      const m = new Mesh(SOFT_RING_GEOMETRY.clone(), softRingMaterial('#5cffb0', { trail: 0.12, width: 0.003 }))
+      m.visible = false
+      return m
+    })
     const meteors = makeMeteors()
     const group = new Group()
     group.add(...auroras, knock, ...pulses)
@@ -134,7 +140,7 @@ export default function EggScene({ tier }: { tier: LiveTier }) {
     () => () => {
       for (const o of [fx.rainbow, ...fx.auroras, fx.knock, ...fx.pulses, fx.meteors]) {
         o.geometry.dispose()
-        ;(o.material as MeshBasicMaterial).dispose()
+        o.material.dispose()
       }
       if (fx.shaken) fx.shaken.obj.position.setX(fx.shaken.x).setY(fx.shaken.y)
       eggFx.star.on = false
@@ -255,7 +261,7 @@ export default function EggScene({ tier }: { tier: LiveTier }) {
       ring.position.set(...station.pos)
       ring.scale.setScalar(station.radius * (1 + ease(pt) * 4))
       ring.lookAt(camera.position)
-      ;(ring.material as MeshBasicMaterial).opacity = (1 - pt) * 0.8
+      ring.material.uniforms.uOpacity.value = (1 - pt) ** 1.5 * 0.7
     })
   })
 

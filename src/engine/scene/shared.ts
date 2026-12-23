@@ -22,6 +22,9 @@ export const rig = {
   stats: renderStats,
 }
 
+/** 直式時 IRIS 的高度（半個畫面高的比例）。矮螢幕的開場，職稱那行就在它底下，要再高一點（MW-31） */
+export const portraitGuideY = (aspect: number, launch: boolean): number => (launch && aspect > 0.52 ? 0.79 : 0.66)
+
 export const toVector3 = (v: Vec3, out = new Vector3()): Vector3 => out.set(v[0], v[1], v[2])
 
 const skyMatrix4 = new Matrix4()

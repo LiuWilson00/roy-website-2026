@@ -434,6 +434,7 @@ html:is([data-tier='low'], [data-tier='static']) .glass__bg {
 }
 
 .starmap__label {
+  text-shadow: 0 0 3px var(--c-void), 0 0 8px var(--c-void), 0 0 14px var(--c-void);
   opacity: 0;
   transform: translateX(8px);
   transition:
@@ -530,6 +531,7 @@ html:is([data-tier='low'], [data-tier='static']) .glass__bg {
   color: var(--c-text-faint);
   pointer-events: none;
   white-space: pre;
+  text-shadow: 0 0 3px var(--c-void), 0 0 8px var(--c-void), 0 0 14px var(--c-void);
 }
 
 .readout__sector {
@@ -589,6 +591,14 @@ html:is([data-tier='low'], [data-tier='static']) .glass__bg {
     align-items: center;
     gap: var(--s-2);
     transform: none !important;
+  }
+  /* 右邊留給打招呼鈕（.life-greet，同一排） */
+  body:has(.life-greet) :is(.guide-bubble, .guide-bubble.is-anchored) {
+    right: calc(var(--s-4) + 88px);
+  }
+  /* 泡泡蓋在航段讀數的位置：讀數先退掉，字才不會疊字 */
+  body:has(.guide-bubble.is-on) .readout {
+    opacity: 0;
   }
 }
 

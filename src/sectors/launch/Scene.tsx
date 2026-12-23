@@ -19,6 +19,7 @@ import {
 } from 'three'
 import { getSector } from '../../content'
 import { SOFT_RING_GEOMETRY, softRingMaterial } from '../../assets3d/lib/softRing'
+import { portraitGuideY } from '../../engine/scene/shared'
 import { BODY_ANCHORS, motion, useTier, voyage } from '../../engine'
 
 const def = getSector('launch')
@@ -158,7 +159,7 @@ function IrisParticles() {
     const u = material.uniforms
     const c = u.uCenter.value as number[]
     c[0] = portrait ? halfW * 0.62 : halfW * 0.6
-    c[1] = portrait ? halfH * 0.66 : -halfH * 0.48
+    c[1] = portrait ? halfH * portraitGuideY(size.width / size.height, true) : -halfH * 0.48
     c[2] = -GUIDE_DEPTH
     u.uGather.value = gather
     u.uShrink.value = shrink

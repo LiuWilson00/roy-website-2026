@@ -102,7 +102,8 @@ class ShipPieces implements System {
       const a = this.ark.actors[0]
       fly(a, this.anchor, ctx, id, 0, u)
       a.scale = 2.4
-      a.want = fade
+      // MW-31：直式畫面太窄，這艘船只看得到一截、還蓋住母星，不演
+      a.want = ctx.portrait ? 0 : fade
     } else if (id === 'trail' || id === 'signal') {
       for (let i = 0; i < 5; i++) {
         fly(H[i], this.anchor, ctx, id, i, u)

@@ -79,7 +79,8 @@ class FarLane extends Flock {
       a.pos.set(P[0], P[1], P[2])
       a.quat.copy(dir === -1 ? FWD : BACK)
       a.scale = FAR_SCALE[this.kind]
-      a.want = i < show ? fade : 0
+      // MW-31：直式的母星那一站很擠，殖民船不進來
+      a.want = i < show && !(ctx.portrait && this.kind === 'ark' && ctx.sectorId === 'origin') ? fade : 0
     }
   }
 }

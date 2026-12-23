@@ -156,6 +156,11 @@
   translate: calc(var(--belt-p) * var(--depth, 0.5) * 140px) 0;
 }
 
+/* 選到的那顆疊到最上面：名稱才不會被隔壁的石頭切掉（MW-31） */
+.belt-rock:is(.is-on, :hover, :focus-visible) {
+  z-index: 2;
+}
+
 .belt-rock--dark {
   color: var(--c-text-faint);
 }

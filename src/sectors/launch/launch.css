@@ -30,10 +30,10 @@
 .launch__copy::before {
   content: '';
   position: absolute;
-  inset: -12% -14% -10% -30%;
+  inset: -14% -16% -16% -40%;
   z-index: -1;
   pointer-events: none;
-  background: radial-gradient(closest-side, color-mix(in srgb, var(--c-void) 82%, transparent) 45%, transparent);
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--c-void) 90%, transparent) 68%, transparent);
 }
 
 .launch__role {
@@ -92,7 +92,8 @@ html[lang^='zh'] .launch__sub {
   gap: var(--s-2);
   min-height: 44px;
   padding: 0 var(--s-2);
-  color: var(--c-text-dim);
+  color: var(--c-text);
+  background: color-mix(in srgb, var(--c-void) 72%, transparent);
   font-size: var(--t-hud);
   letter-spacing: 0.12em;
   text-transform: uppercase;

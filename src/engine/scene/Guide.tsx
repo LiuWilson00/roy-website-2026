@@ -14,7 +14,7 @@ import { damp } from '../math'
 import { voyage } from '../voyage'
 import { isTouch } from '../tier'
 import { cursorLean } from './guideFxMath'
-import { rig, VOID_COLOR, type GlTier } from './shared'
+import { portraitGuideY, rig, VOID_COLOR, type GlTier } from './shared'
 
 const GuideGlb = lazy(() => import('./GuideGlb'))
 // MW-14：尾跡＋掃描光錐，自己一個 chunk（low tier 不載）
@@ -211,7 +211,7 @@ export function Guide({ tier }: { tier: GlTier }) {
     const side = v.station?.bodyId ? BODY_ANCHORS[v.station.bodyId].side : 1
     if (hangar.open) mem.target.set(hangar.cx * halfW, hangar.cy * halfH, -d)
     else if (mode === 'boost') mem.target.set(0, -halfH * 0.18, -d)
-    else if (portrait) mem.target.set(halfW * 0.62, halfH * 0.66, -d)
+    else if (portrait) mem.target.set(halfW * 0.62, halfH * portraitGuideY(size.width / size.height, v.sectorId === 'launch'), -d)
     else mem.target.set(side * halfW * 0.6, -halfH * 0.48, -d)
     const k = 1 - Math.exp(-dt * 2.4)
     mem.offset.lerp(mem.target, hangar.open ? 1 - Math.exp(-dt * 4) : k)
