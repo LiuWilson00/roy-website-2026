@@ -200,7 +200,7 @@ public/
 | 專案（slug） | 星球 `body` | 造型 | 強調色 | 版面 |
 |---|---|---|---|---|
 | CADASU Pro／v3（`cadasu-pro`） | `planet-cadasu-pro` | **藍圖行星**：深色球體上是發光的工程圖線框與經緯格，外圈繞著尺寸標註線與刻度環 | `#3DE8FF` | 旗艦，最大顆，case study 最長 |
-| CADASU v2 SaaS（`cadasu-saas`） | `planet-cadasu-saas` | **雲層伴星**：較小，藍白雲帶，一圈資料環；跟 Pro 同框成雙星 | `#5B8CFF` | 中 |
+| CADASU v2 SaaS（`cadasu-saas`） | `planet-cadasu-saas` | **雲層伴星**：較小，藍白雲帶，一圈資料環；緊跟在 Pro 後面、自己一站（MW-31；原本同框會被 Pro 擋住） | `#5B8CFF` | 中 |
 | Ghost Desktop／agar（`ghost`） | `planet-ghost` | **霧行星**：半透明霧殼，內部有忽明忽暗的光，邊緣有飄散的霧絲 | `#C9B8FF` | 大 |
 | 全社區（`ceg-community`） | `planet-ceg-community` | **聚落行星**：夜面佈滿一簇簇暖色燈火，像社區的窗 | `#FFB547` | 大 |
 | 上流物業（`shangliu`） | `planet-shangliu` | **環帶行星**：大理石紋氣態行星，細緻的金色行星環 | `#E8C98A` | 中 |

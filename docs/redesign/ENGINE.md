@@ -81,7 +81,8 @@ src/
 | homeworld | (8, 0, −40) | 6 | 右 |
 | beacon ×7 | z −75 … −141，左右擺動 | 0.6 | — |
 | nebula | (0, 3, −190) | 16 | 中 |
-| planet-cadasu-pro／saas | (7, 0, −340)／(13, 3, −346) | 4.2／1.9 | 右（雙星同框） |
+| planet-cadasu-pro | (7, 0, −340) | 4.2 | 右 |
+| planet-cadasu-saas（MW-31 起自己一站） | (−5, 2, −366) | 1.9 | 左 |
 | planet-ghost | (−8, 1, −395) | 3.6 | 左 |
 | planet-ceg-community | (8, −0.5, −445) | 3.6 | 右 |
 | planet-shangliu | (−8, 0.5, −495) | 3.2 | 左 |
@@ -256,3 +257,13 @@ export const bodies: Partial<Record<BodyId, LazyExoticComponent<ComponentType<Bo
 | Noto Sans TC 400／500／700 | 只載 400／700 | 三個字重的切片 CSS 要 164KB gz |
 | 頂列捲動時縮成細條、IRIS 的 point／look（看游標）／尾跡／掃描光錐 | 頂列只縮 padding；IRIS 有 idle／cruise／boost／scan／dock／sleep 與 `guide.focus`，沒有尾跡、光錐、看游標、點它開星圖 | 骨架先求動起來；MW-4 的正式模型進來後由 MW-8 收 |
 | （MW-14 補上）IRIS 尾跡／掃描光錐／看游標 | `scene/GuideFx.tsx`（lazy chunk；high：尾跡＋光錐，mid：少量尾跡，low 不載）、`scene/Guide.tsx` 的 look（桌機 idle 時頭偏向游標）。還沒做：點 IRIS 開星圖、HUD 框線從光錐碰到的那一角開始描、頂列縮成細條 | 見 `docs/features/MW-14_visual-extras/handoff.md` |
+
+## MW-31 補充：背景、曲速、光效、讓位規則
+
+- `scene/Sky.tsx`：星雲背景載入後分 16 幀烤成一張貼圖，之後每幀只取樣一次。`scene/Starfield.tsx` 只剩星星。
+- `scene/Warp.tsx`：曲速（光帶、隧道、出曲速的光環），進度讀 `warpProgressAt(layout, s)`，往回捲會倒著播；low 不畫。
+- `assets3d/lib/softRing.ts`：要畫往外擴的能量環用這個，不要用實心的 `ringGeometry`。
+- `sectors/trail/scene/energyLine.ts`：航跡線，粗細在螢幕上限制在 5–11px（半寬、含光暈）。
+- `Bodies.tsx` 的 `REVEAL`：作品星球與小行星帶在 58–100 單位之間長出來，畫面上最多看到下一顆。
+- `<html data-panel="left|right">`（`ui/Hud.tsx`）：目前這一站的面板在哪一側。HUD 上會壓到面板的東西照它讓位。
+- `EffectComposer` 不要開 `multisampling`：實測飛到作品區後整個 3D 畫面會變黑（原因沒查到底），抗鋸齒用 SMAA。
