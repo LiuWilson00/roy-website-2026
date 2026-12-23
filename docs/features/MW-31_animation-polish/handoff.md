@@ -51,3 +51,23 @@
 - 報告連結用 update 更新：https://hub-share.roy-a7c.workers.dev/s/I_jT-bl91Q8Hzl1B-aCC6g/ ；內容由 report/build.mjs＋perf.json 產生。
 - 量測：`node_modules/.mw31/compare.sh <dir>`（5301 改前、5302 改後要先開 vite preview）、`cold.mjs <port> <tier> 1000`（沒快取）、`look.sh <dir>`（全站拼圖）。改 dist 時不要有人在用 5302 量測。
 - 本地預覽 5302 留給使用者看，重 build 會直接換掉他看到的版本：改到一半不要 build 到 dist，用 `npx vite build --outDir node_modules/.mw31/dist-wip` 配 5303。
+
+## 2026-12-23 22:20 implement（人造物）→ implement（UI 特效）→ 驗收
+
+結果：tasks 9.1–9.3 做完（commit 6ae059f）。203 測試、lint、tsc、build 通過。UI 特效（task 10）程式還沒動。
+
+改了什麼：
+- `src/assets3d/lib/hull.ts`（新）：共用船殼（接縫、板差、磨亮、程式畫的環境反射、發光件中心偏白）。迴轉體用 `polar`，方的用直角格線。`irisHull.ts` 給 IRIS 與換裝零件。居民在 `lifeMaterial({ hull: 節點名 })` 開，生物與 LOD1 不套，low 整套不套。
+- `CameraRig.tsx`：high／mid 加固定方向主光、相機燈 0.9 → 0.22、環境光 0.55 → 0.22；low 打光不變。小行星也因此有立體感。
+- `Effects.tsx`：顆粒 0.18 → 0.09。它就是船殼上「細雜點」的來源；反光超過 1.5 時還會變黑點，所以 hull.ts 有壓上限。
+
+還沒驗：
+- 手機尺寸截圖、換裝機庫（IrisLook 的塗裝與零件）、殖民船與在地機器在場景裡的樣子、減少動態。
+- 幀率只量了 mid 一對：CPU 4× 改前（5302 第一版）49.1、改後 50.1；CPU 1× 60 對 58.5（改後有一次 250ms 頓點，可能是第一次跑沒快取，沒確認）。high、low、沒快取首訪、Lighthouse 都沒量。
+- 換 tier（FpsGuard 降級）時，天體材質有沒有正確重建沒測。
+- `public/models/posters` 的 signal-station／launchpad／beacon／iris 海報是舊材質（low 與 static 用），要不要重產看效果決定。
+- 開發模式的主控台有一則 `glGetProgramiv: Expected a program name`，正式 build 沒有；原因沒查。
+
+工具：
+- 特寫對照：`npx vite --port 5196` 後 `node node_modules/.mw31/close.mjs <dir> station iris …`（同一頁 `?hull=off` 是改前）；目前的對照在 `hull/closeup-1.jpg`、`closeup-2.jpg`（調主光之前拍的，報告要用請重拍）。
+- 場景拼圖：`node_modules/.mw31/spots.sh <dir> 5303`（SET=iphone、COLS、W 可調）。5303 是半成品 build（`dist-wip`），5302 仍是使用者在看的第一版。
