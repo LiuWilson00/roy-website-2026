@@ -69,7 +69,8 @@ export class Halos implements System {
             // 尾焰會抖：每顆的亮度與位置隨時間閃
             const flick = k === 0 ? 1 : 0.75 + 0.25 * Math.sin(ctx.t * 17 + a.seed * 3 + k * 1.7)
             V.set(at[0] * a.stretch.x, at[1] * a.stretch.y, (at[2] + k * gap * flick * power) * a.stretch.z)
-              .multiplyScalar(a.scale)
+              // 淡入淡出是用縮放做的：光暈的位置要跟著縮，不然會飄離船身
+              .multiplyScalar(a.scale * a.vis)
               .applyQuaternion(a.quat)
               .add(a.pos)
             position[i * 3] = V.x

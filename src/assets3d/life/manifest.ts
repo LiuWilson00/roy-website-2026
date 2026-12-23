@@ -4,7 +4,7 @@ export const LIFE_MANIFEST = {
   "packs": {
     "ships": {
       "url": "/models/life/ships.glb",
-      "sizeKB": 167.8
+      "sizeKB": 258.7
     },
     "creatures": {
       "url": "/models/life/creatures.glb",
@@ -12,7 +12,7 @@ export const LIFE_MANIFEST = {
     },
     "locals": {
       "url": "/models/life/locals.glb",
-      "sizeKB": 89.6
+      "sizeKB": 102.8
     },
     "iris-parts": {
       "url": "/models/life/iris-parts.glb",
@@ -23,7 +23,7 @@ export const LIFE_MANIFEST = {
     "Hauler": {
       "kind": "hauler",
       "pack": "ships",
-      "tris": 3244,
+      "tris": 8376,
       "lod1": 236,
       "meshes": 7,
       "clips": {
@@ -34,7 +34,7 @@ export const LIFE_MANIFEST = {
     "Scout": {
       "kind": "scout",
       "pack": "ships",
-      "tris": 1576,
+      "tris": 3764,
       "lod1": 204,
       "meshes": 5,
       "clips": {
@@ -46,7 +46,7 @@ export const LIFE_MANIFEST = {
     "Tender": {
       "kind": "tender",
       "pack": "ships",
-      "tris": 2820,
+      "tris": 8744,
       "lod1": 412,
       "meshes": 4,
       "clips": {
@@ -57,7 +57,7 @@ export const LIFE_MANIFEST = {
     "Ark": {
       "kind": "ark",
       "pack": "ships",
-      "tris": 6184,
+      "tris": 6124,
       "lod1": 556,
       "meshes": 3,
       "clips": {
@@ -102,7 +102,7 @@ export const LIFE_MANIFEST = {
     "SurveyDrone": {
       "kind": "survey-drone",
       "pack": "locals",
-      "tris": 1268,
+      "tris": 1240,
       "lod1": null,
       "meshes": 3,
       "clips": {
@@ -112,7 +112,7 @@ export const LIFE_MANIFEST = {
     "SyncShuttle": {
       "kind": "sync-shuttle",
       "pack": "locals",
-      "tris": 1140,
+      "tris": 1136,
       "lod1": null,
       "meshes": 1,
       "clips": {}
@@ -120,7 +120,7 @@ export const LIFE_MANIFEST = {
     "LanternFerry": {
       "kind": "lantern-ferry",
       "pack": "locals",
-      "tris": 868,
+      "tris": 848,
       "lod1": null,
       "meshes": 1,
       "clips": {}
@@ -128,7 +128,7 @@ export const LIFE_MANIFEST = {
     "RingButler": {
       "kind": "ring-butler",
       "pack": "locals",
-      "tris": 736,
+      "tris": 720,
       "lod1": null,
       "meshes": 1,
       "clips": {}
@@ -136,7 +136,7 @@ export const LIFE_MANIFEST = {
     "LedgerFreighter": {
       "kind": "ledger-freighter",
       "pack": "locals",
-      "tris": 956,
+      "tris": 948,
       "lod1": null,
       "meshes": 1,
       "clips": {}
@@ -144,7 +144,7 @@ export const LIFE_MANIFEST = {
     "ExhibitBuoy": {
       "kind": "exhibit-buoy",
       "pack": "locals",
-      "tris": 712,
+      "tris": 708,
       "lod1": null,
       "meshes": 2,
       "clips": {
@@ -154,7 +154,7 @@ export const LIFE_MANIFEST = {
     "PadTug": {
       "kind": "pad-tug",
       "pack": "ships",
-      "tris": 720,
+      "tris": 5479,
       "lod1": null,
       "meshes": 1,
       "clips": {}
@@ -162,7 +162,7 @@ export const LIFE_MANIFEST = {
     "RockMiner": {
       "kind": "rock-miner",
       "pack": "locals",
-      "tris": 708,
+      "tris": 684,
       "lod1": null,
       "meshes": 2,
       "clips": {
@@ -172,7 +172,7 @@ export const LIFE_MANIFEST = {
     "DockHand": {
       "kind": "dock-hand",
       "pack": "locals",
-      "tris": 764,
+      "tris": 5643,
       "lod1": null,
       "meshes": 3,
       "clips": {

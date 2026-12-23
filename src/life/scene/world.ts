@@ -45,6 +45,8 @@ export interface Actor extends Anchor {
   priority: boolean
   /** 定點的居民（不是繞著星球轉的）：直式時搬進畫面上方的帶子（下方是抽屜） */
   lift: boolean
+  /** 固定在場景裡的（平台上的車、泊位的船）：經過面板附近不縮小——面板的玻璃本來就蓋在上面 */
+  fixed: boolean
   /** 各系統自己用的數字 */
   a: number
   b: number
@@ -72,6 +74,7 @@ export function makeActor(kind: ResidentKind, layer: ResidentLayer, seed: number
     pokeT: -1e6,
     priority: false,
     lift: false,
+    fixed: false,
     a: 0,
     b: 0,
     c: 0,

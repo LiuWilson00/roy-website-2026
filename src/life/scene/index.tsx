@@ -237,11 +237,11 @@ export default function LifeScene({ tier }: { tier: LiveTier }) {
           mem.v.copy(a.pos).project(camera)
         }
         a.depth = a.pos.distanceTo(camera.position)
-        let clear = a.layer === 'far' ? 1 : keepOut(mem.v.x, mem.v.y, ctx.side, ctx.portrait, ctx.hasStation, v.locked)
+        let clear = a.layer === 'far' || a.fixed ? 1 : keepOut(mem.v.x, mem.v.y, ctx.side, ctx.portrait, ctx.hasStation, v.locked)
         // 保險：有些站的卡片比規格的 58% 高，照 DOM 量到的面板上緣
-        if (ctx.portrait && ctx.hasStation && a.layer !== 'far') clear = Math.min(clear, aboveDrawer(mem.v.y, bridge.state.panelTop))
+        if (ctx.portrait && ctx.hasStation && a.layer !== 'far' && !a.fixed) clear = Math.min(clear, aboveDrawer(mem.v.y, bridge.state.panelTop))
         // 到站後中景不可以貼著鏡頭（換場時照樣可以從旁邊掠過）
-        if (ctx.hasStation && a.layer === 'mid') clear = Math.min(clear, lensFade(a.depth, a.hitR * a.scale))
+        if (ctx.hasStation && a.layer === 'mid' && !a.fixed) clear = Math.min(clear, lensFade(a.depth, a.hitR * a.scale))
         // 小行星帶被選中的那顆石頭周圍（半徑＋自己的大小）淡出
         const av = bridge.state.avoid
         if (av.r && a.layer !== 'far') {

@@ -190,12 +190,12 @@
 
 | 檔 | 內容 | 上限 | 什麼時候載 |
 |---|---|---|---|
-| `public/models/life/ships.glb` | `Hauler`、`Scout`、`Tender`、`Ark` ＋各自的 `_LOD1`；另外放 `PadTug`（發射平台的拖車，開場就要用） | 190 KB（MW-25 前 110；實際 168） | 3D 場景好了之後、瀏覽器閒下來 |
+| `public/models/life/ships.glb` | `Hauler`、`Scout`、`Tender`、`Ark` ＋各自的 `_LOD1`；另外放 `PadTug`（發射平台的拖車，開場就要用） | 260 KB（MW-31 前 190；實際 259） | 3D 場景好了之後、瀏覽器閒下來 |
 | `public/models/life/creatures.glb` | `Whale`、`Jelly`、`Pip` ＋ `Whale_LOD1`、`Jelly_LOD1` | 200 KB（MW-25 前 150；實際 178） | 離開 launch 之後（origin 就有水母，比原訂的 trail 早） |
-| `public/models/life/locals.glb` | `SurveyDrone`、`SyncShuttle`、`LanternFerry`、`RingButler`、`LedgerFreighter`、`ExhibitBuoy`、`RockMiner`、`DockHand` | 110 KB（MW-25 前 130；實際 90） | 進到星雲（constellation）之後（或直接跳到後面的區域時） |
+| `public/models/life/locals.glb` | `SurveyDrone`、`SyncShuttle`、`LanternFerry`、`RingButler`、`LedgerFreighter`、`ExhibitBuoy`、`RockMiner`、`DockHand` | 130 KB（MW-31 前 110；實際 103） | 進到星雲（constellation）之後（或直接跳到後面的區域時） |
 | `public/models/life/iris-parts.glb` | 12 個可換零件（§3.3） | 110 KB（實際 66） | 機庫第一次打開，或存檔的外觀用了非標準零件（那就跟 IRIS 一起載） |
 | `public/models/life/cards/<kind>.webp` ×19 | 收集冊圖：256×256、透明底、三分之二側面、該居民的代表色 | 每張 ≤ 10 KB（19 張合計約 100） | 收集冊打開；`low` tier 當 billboard |
-| **合計** | | **≤ 690 KB**（實際 602）→ `public/models/` 實際 1.87 MB／上限 2.5 MB | |
+| **合計** | | **≤ 790 KB**（實際 706）→ `public/models/` 實際 2.07 MB／上限 2.5 MB | |
 
 `wisp`、`link-courier`、`plankton` 是程式畫的（points／sprite），沒有模型，只有收集冊圖。`tools/blender/check.mjs` 要加上 `life/` 的規則（上限、節點、clip、Meshopt、19 張圖齊不齊）。DESIGN §9.4「到作品區之前只載 IRIS＋前兩區的天體 ≤ 600 KB」：加上 ships＋creatures 之後約 430 KB，仍在預算內。
 

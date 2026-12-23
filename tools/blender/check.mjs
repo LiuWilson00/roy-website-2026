@@ -22,10 +22,11 @@ const BODY_IDS = [
 ]
 
 // LIFE.md §3.1
+// MW-31 人造物加第二、三層細節：ships 190→260、locals 110→130、合計 690→790KB
 // MW-25 精修後調整各 pack 的上限（合計仍 ≤ 690KB）：ships 110→190、creatures 150→200、locals 130→110
-const LIFE_PACKS = { ships: 190 * KB, creatures: 200 * KB, locals: 110 * KB, 'iris-parts': 110 * KB }
+const LIFE_PACKS = { ships: 260 * KB, creatures: 200 * KB, locals: 130 * KB, 'iris-parts': 110 * KB }
 const LIFE_CARD = 10 * KB
-const LIFE_TOTAL = 690 * KB
+const LIFE_TOTAL = 790 * KB
 const LIFE_LOD = ['Hauler', 'Scout', 'Tender', 'Ark', 'Whale', 'Jelly']
 const PART_TRIS = 900
 const PART_MATERIALS = /^(Hull|Nacelle|Wing|Gunmetal|PipSkin|Glow.*)$/

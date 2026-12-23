@@ -13,7 +13,7 @@ const AZ = Math.cos(SIGNAL_YAW)
 export const PORT: Out3 = [S.pos[0] + AX * 0.89 * S.radius, S.pos[1] - 0.25 * S.radius, S.pos[2] + AZ * 0.89 * S.radius]
 export const TENDER_SCALE = 0.85
 /** 靠好時船身中心離對接環多遠（船長 1.8，機頭 −Z） */
-const NOSE = 0.92 * TENDER_SCALE
+const NOSE = 1 * TENDER_SCALE
 export const DOCKED: Out3 = [PORT[0] + AX * NOSE, PORT[1], PORT[2] + AZ * NOSE]
 /** 引導員：泊位下方、靠相機這一側，不在船的航道上（船從上方進出） */
 export const HAND: Out3 = [PORT[0] + AX * 0.9 + AZ * 0.5, PORT[1] - 1.05, PORT[2] + AZ * 0.9 - AX * 0.5]

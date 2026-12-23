@@ -199,7 +199,7 @@ vec3 lifeBase = vec3( 1.0 );`,
 function hullOf(hull: LifeMaterialOptions['hull']): HullOptions | null {
   if (!hull || !hullEnabled()) return null
   if (typeof hull !== 'string') return hull
-  return HULL_CELL[hull] ? { cell: HULL_CELL[hull], polar: HULL_ROUND.has(hull) ? 'z' : undefined, metalness: 0.5, roughness: 0.42, envIntensity: 1 } : null
+  return HULL_CELL[hull] ? { cell: HULL_CELL[hull], polar: HULL_ROUND.has(hull) ? 'z' : undefined, glass: true, metalness: 0.5, roughness: 0.42, envIntensity: 1 } : null
 }
 
 export const setLifeAccent = (mat: LifeMaterial, accent: string | null): void => {

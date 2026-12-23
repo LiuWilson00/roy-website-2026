@@ -15,6 +15,7 @@ import type { Actor, Ctx, System } from './world'
  * 指標在這些東西上時，居民不可以反應（面板是 GlassPanel 的 .glass）。
  * 例外：作品星球的鎖定環（.works-lock）是一顆蓋住整顆星球的按鈕——居民飄到星球前面時要點得到，敲星球（body:knock）也要聽得到。
  */
+// 注意：<html> 上不可以有 data-panel（那會讓整頁都算 UI、居民點不到，MW-31）；面板在哪一側用 data-panel-side
 const UI = 'a, button:not(.works-lock), input, textarea, select, .glass, [data-panel], .glass-panel, .case-overlay, [role="dialog"]'
 /** 觸控的最小命中半徑（px）：44×44 */
 const MIN_HIT = 22

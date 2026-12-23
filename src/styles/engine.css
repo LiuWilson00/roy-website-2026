@@ -496,7 +496,7 @@ html:is([data-tier='low'], [data-tier='static']) .glass__bg {
 
 /* 面板在右側的站：目前這站的標籤會壓在面板的字上，只在滑過／聚焦星圖時顯示（MW-31） */
 @media (min-width: 900px) {
-  html[data-panel='right'] .starmap:not(:hover, :focus-within) .starmap__label {
+  html[data-panel-side='right'] .starmap:not(:hover, :focus-within) .starmap__label {
     opacity: 0;
   }
   .starmap:is(:hover, :focus-within)::before {

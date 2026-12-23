@@ -12,15 +12,16 @@ import sys
 import bmesh
 
 sys.path.insert(0, os.path.dirname(__file__))
-from kit import (mark, AXIS_X, AXIS_Y, CYAN, DARK, FPS, GREY, HULL, TAU, WING, Anim, Model, band, begin, box, capsule, cyl,  # noqa: E402
-                 dish, export, hull_boxes, ico, loft, nozzle, paint, plate, ribbon, sphere, strut, torus, trs, wave, xform)
+from kit import (mark, AXIS_X, AXIS_Y, CYAN, DARK, FPS, GREY, HULL, TAU, WING, Anim, Model, band, begin, box, capsule, cbox, cyl,  # noqa: E402
+                 dish, export, face, grille, hazard, hull_boxes, ico, ink, label, lathe, loft, nozzle, paint, pipe, plate, rect, ribbon, slab, soften,
+                 sphere, strut, torus, trs, wave, xform)
 from mathutils import Matrix, Vector  # noqa: E402
 
-clips = begin()
+clips = begin(weighted=True)
 AMBER, GOLD, CORAL, LIME, MAGENTA, BLUE = "#FFB547", "#E8C98A", "#FF8A7A", "#B6F35A", "#FF4FD8", "#5B8CFF"
 GLASS, RED, WARM = "#0E1B33", "#FF5A5A", "#FFF1CF"
 # 三角面上限（＝src/life/catalog.ts 的 maxTris）
-LIMITS = dict(SurveyDrone=1400, SyncShuttle=1200, LanternFerry=1400, RingButler=1200, LedgerFreighter=1600, ExhibitBuoy=1000, RockMiner=1400, DockHand=1200)
+LIMITS = dict(SurveyDrone=1400, SyncShuttle=1200, LanternFerry=1400, RingButler=1200, LedgerFreighter=1600, ExhibitBuoy=1000, RockMiner=1400, DockHand=5700)
 
 
 def spin(i, n, off=0.0):
@@ -337,57 +338,144 @@ def rock_miner():
               rotation=(0.012 * wave(f, N, 4), 0.012 * wave(f, N, 3, 0.2), 0))
 
 
-# ───────────────────────── DockHand：泊位引導員（訊號站），高 0.6 ─────────────────────────
+# ───────────────────────── DockHand：泊位引導員（訊號站），高 0.8 ─────────────────────────
+# 作業機器人：感測頭（面罩＋兩盞頭燈）、反光背心的胸甲、波紋腰、磁力靴的短腿、背包推進器；兩支發光棒的位置與 wave 不變
+# （場景的光暈在 (±0.14, 0.42, 0)，見 src/life/scene/residents/locals.ts 的 LOCAL_LAMPS）。
+VEST, YELLOW, STEEL, PALE, MINT = "#C4551C", "#D9A032", "#6A7484", "#C9D0D9", "#5CFFB0"
+
+
 def dock_hand():
     m = Model("DockHand")
+    lie = Matrix.Rotation(math.pi / 2, 4, "Y")  # +Z → +X
+    fwd = Matrix.Rotation(-math.pi / 2, 4, "X")  # +Z → +Y
     bm = bmesh.new()
-    sphere(bm, 0.11, 10, 6, trs((0, 0, -0.02), scale=(0.95, 0.85, 1.3)))
-    s = mark(bm)
-    sphere(bm, 0.08, 8, 5, trs((0, 0, 0.21)))
-    paint(bm, s, HULL)
-    s = mark(bm)
-    cyl(bm, 0.03, 0.09, 0.1, 8, trs((0, 0, -0.2)))  # 懸浮底座
-    box(bm, (0.26, 0.05, 0.05), trs((0, 0, 0.1)))  # 肩
-    paint(bm, s, DARK)
-    s = mark(bm)
-    box(bm, (0.1, 0.012, 0.03), trs((0, 0.072, 0.22)))  # 眼罩
-    torus(bm, 0.07, 0.012, 8, 3, trs((0, 0, -0.27)))  # 底座的光環
-    for dx in (-0.05, 0.05):
-        box(bm, (0.014, 0.012, 0.13), trs((dx, 0.088, 0.0)))  # 反光背心的直條
-    box(bm, (0.16, 0.012, 0.014), trs((0, 0.092, -0.05)))
-    paint(bm, s, "#5CFFB0", glow=True)
-    s = mark(bm)  # 安全帽、背包推進器、天線
-    sphere(bm, 0.086, 10, 5, trs((0, -0.005, 0.235), scale=(1, 1.05, 0.75)))
-    box(bm, (0.12, 0.05, 0.012), trs((0, 0.075, 0.245)))
-    paint(bm, s, "#F2B63A")
-    s = mark(bm)
-    box(bm, (0.13, 0.06, 0.15), trs((0, -0.11, 0.02)))
-    for dx in (-0.04, 0.04):
-        nozzle(bm, 0.022, 0.05, (dx, -0.11, -0.09), 6, 1.2, 0)
-    strut(bm, (0.05, -0.12, 0.09), (0.05, -0.12, 0.3), 0.005)
-    paint(bm, s, DARK)
-    m.mesh(bm, "#FF8A3D")
+    # 軀幹：上寬下窄的胸甲（橘色背心）、深色的腰與骨盆
+    with ink(bm, VEST):
+        upright = Matrix.Rotation(math.pi / 2, 4, "X")  # 放樣的 +Y → +Z
+        xform(bm, loft(bm, [(-0.055, 0.062, 0.05), (-0.045, 0.072, 0.058), (0.05, 0.1, 0.066), (0.095, 0.098, 0.062), (0.112, 0.08, 0.05)], 20, power=4.0), upright)
+    with ink(bm, DARK):
+        lathe(bm, [(0.05, -0.05), (0.052, -0.058), (0.043, -0.066), (0.05, -0.074), (0.041, -0.082), (0.048, -0.09), (0.04, -0.098), (0.05, -0.108)], 14, Matrix.Identity(4))
+        cbox(bm, (0.12, 0.08, 0.05), trs((0, 0, -0.128)), 0.012)
+        lathe(bm, [(0.04, 0.105), (0.04, 0.12), (0.031, 0.124), (0.036, 0.132), (0.03, 0.142), (0.034, 0.155)], 12, Matrix.Identity(4), cap=False)  # 頸
+    # 反光背心：兩條直的、一條橫的；灰色反光帶中間夾一條微光
+    def vest(y_sign):
+        for z, w, h, x in ((0.028, 0.02, 0.142, -0.048), (0.028, 0.02, 0.142, 0.048), (-0.02, 0.132, 0.022, 0)):
+            k = (z + 0.02) * 0.09
+            yield face((x, y_sign * (0.0625 + k), z), (0, y_sign, -0.09), (0, 0, 1)), w, h
+
+    for sgn in (1, -1):
+        for f, w, h in vest(sgn):
+            with ink(bm, "#D6DCE4"):
+                slab(bm, (w, h, 0.005), f, 0.002)
+            with ink(bm, MINT, glow=True):
+                rect(bm, f @ trs((0, 0, 0.0058)), w * 0.3 if w < h else w * 0.96, h * 0.96 if w < h else h * 0.3)
+    label(bm, face((0, 0.0715, 0.07), (0, 1, -0.09), (0, 0, 1)), "06", 0.03, "#F2F5F8")
+    with ink(bm, DARK):  # 胸前的狀態盒、肩樑
+        cbox(bm, (0.052, 0.02, 0.03), trs((0, 0.076, 0.022)), 0.004)
+        cbox(bm, (0.23, 0.042, 0.04), trs((0, -0.006, 0.098)), 0.008)
+    with ink(bm, "#FFB547", glow=True):
+        for k in range(3):
+            slab(bm, (0.008, 0.008, 0.002), face((-0.014 + 0.014 * k, 0.086, 0.026), (0, 1, 0)), 0.001)
+    with ink(bm, YELLOW):  # 護肩
+        for side in (-1, 1):
+            cbox(bm, (0.05, 0.075, 0.014), trs((side * 0.122, 0, 0.128), (0, side * 0.25, 0)), 0.005)
+    # 頭：方的感測頭，黃色外殼＋深色面罩（裡面一條光）＋兩側頭燈
+    with ink(bm, YELLOW):
+        cbox(bm, (0.128, 0.108, 0.078), trs((0, -0.006, 0.204)), 0.016)
+        cbox(bm, (0.026, 0.12, 0.012), trs((0, -0.006, 0.245)), 0.004)  # 頂上的加強脊
+        cbox(bm, (0.134, 0.03, 0.01), trs((0, 0.052, 0.234), (-0.15, 0, 0)), 0.003)  # 帽簷
+    with ink(bm, PALE):
+        cbox(bm, (0.092, 0.05, 0.03), trs((0, 0.024, 0.166)), 0.01)  # 下顎
+    with ink(bm, GLASS):
+        cbox(bm, (0.112, 0.02, 0.044), trs((0, 0.049, 0.203)), 0.008)
+    with ink(bm, MINT, glow=True):
+        for x in (-0.026, 0.026):  # 兩隻「眼」：短的橫條
+            rect(bm, face((x, 0.0597, 0.205), (0, 1, 0)), 0.026, 0.011)
+    for side in (-1, 1):
+        with ink(bm, DARK):
+            soften(bm, lathe(bm, [(0.012, -0.026), (0.017, -0.014), (0.0175, 0.018), (0.013, 0.02), (0.0115, 0.013)], 12, trs((side * 0.079, 0.03, 0.184)) @ fwd))
+            lathe(bm, [(0.026, -0.006), (0.026, 0.006), (0.014, 0.01)], 12, trs((side * 0.064, -0.012, 0.194)) @ trs((0, 0, 0), (0, side * math.pi / 2, 0)))
+        with ink(bm, WARM, glow=True):
+            lathe(bm, [(0.012, 0.014), (0.006, 0.019)], 12, trs((side * 0.079, 0.03, 0.184)) @ fwd)
+    with ink(bm, DARK):
+        strut(bm, (0.045, -0.04, 0.24), (0.052, -0.05, 0.33), 0.003, 5)
+    with ink(bm, "#FFB547", glow=True):
+        box(bm, (0.01, 0.01, 0.014), trs((0.052, -0.05, 0.335)))
+    # 背包推進器：主箱、兩顆氣瓶、兩具可轉的噴嘴、管線、格柵
+    with ink(bm, STEEL):
+        cbox(bm, (0.13, 0.05, 0.15), trs((0, -0.096, 0.03)), 0.01)
+    grille(bm, face((0, -0.1215, 0.055), (0, -1, 0)), 0.075, 0.06, 5, PALE, t=0.006, frame=0.005)
+    hazard(bm, face((0, -0.1215, -0.014), (0, -1, 0)), 0.1, 0.018, 6)
+    for side in (-1, 1):
+        x = side * 0.092
+        with ink(bm, PALE):
+            soften(bm, lathe(bm, [(0.004, -0.062), (0.018, -0.052), (0.022, -0.036), (0.022, 0.05), (0.018, 0.066), (0.008, 0.074)], 12, trs((x, -0.105, 0.045))))
+        with ink(bm, DARK):
+            for z in (0.012, 0.075):
+                soften(bm, torus(bm, 0.0225, 0.0035, 12, 4, trs((x, -0.105, z))))
+            pipe(bm, [(x, -0.105, 0.115), (x, -0.105, 0.128), (side * 0.06, -0.1, 0.128), (side * 0.045, -0.1, 0.1)], 0.0045, 5)
+            strut(bm, (side * 0.05, -0.1, -0.03), (side * 0.085, -0.115, -0.062), 0.012, 6)
+            soften(bm, lathe(bm, [(0.012, 0.03), (0.018, 0.012), (0.025, -0.024), (0.021, -0.024), (0.01, 0.0)], 12, trs((side * 0.09, -0.118, -0.068), (-0.25, side * -0.2, 0))))
+        with ink(bm, CYAN, glow=True):
+            lathe(bm, [(0.018, -0.016), (0.005, -0.034)], 10, trs((side * 0.09, -0.118, -0.068), (-0.25, side * -0.2, 0)))
+    # 短腿：髖、大腿、膝、小腿、磁力靴（微微往後彎，漂浮的姿勢）
+    for side in (-1, 1):
+        x = side * 0.044
+        hip, knee, ankle = Vector((x, 0, -0.142)), Vector((x * 1.15, 0.022, -0.208)), Vector((x * 1.2, -0.012, -0.272))
+        with ink(bm, DARK):
+            for c, r in ((hip, 0.019), (knee, 0.0145), (ankle, 0.0105)):
+                soften(bm, lathe(bm, [(0.004, -0.022), (r, -0.021), (r, 0.021), (0.004, 0.022)], 12, trs(c) @ lie))
+            strut(bm, hip, knee, 0.012, 6)
+            strut(bm, knee, ankle, 0.011, 6)
+        with ink(bm, PALE):
+            cbox(bm, (0.038, 0.032, 0.052), trs((hip + knee) / 2 + Vector((0, 0.005, 0)), (0.32, 0, 0)), 0.005)
+            cbox(bm, (0.036, 0.036, 0.056), trs((knee + ankle) / 2 + Vector((0, 0.003, 0)), (-0.48, 0, 0)), 0.005)
+        with ink(bm, STEEL):
+            strut(bm, hip + Vector((side * 0.018, -0.02, -0.012)), knee + Vector((side * 0.018, -0.022, 0.012)), 0.0045, 5)
+        with ink(bm, YELLOW):
+            cbox(bm, (0.044, 0.078, 0.02), trs(ankle + Vector((0, 0.014, -0.018)), (-0.2, 0, 0)), 0.007)
+        with ink(bm, DARK):
+            cbox(bm, (0.048, 0.084, 0.008), trs(ankle + Vector((0, 0.017, -0.031)), (-0.2, 0, 0)), 0.003)
+    with ink(bm, WARM, glow=True):  # 骨盆下的懸浮環（小）
+        lathe(bm, [(0.024, -0.153), (0.016, -0.158)], 12, Matrix.Identity(4))
+    m.mesh(bm, DARK)
     arms = {}
     for tag, side in (("L", -1), ("R", 1)):
         arms[tag] = m.pivot(f"Arm{tag}Pivot", (side * 0.14, 0, 0.1))
         bm = bmesh.new()
-        box(bm, (0.035, 0.035, 0.14), trs((side * 0.14, 0, 0.17)))
-        s = mark(bm)
-        cyl(bm, 0.014, 0.02, 0.22, 8, trs((side * 0.14, 0, 0.35)))  # 發光棒
-        cyl(bm, 0.0, 0.014, 0.04, 8, trs((side * 0.14, 0, 0.48)))
-        paint(bm, s, "#5CFFB0", glow=True)
-        s = mark(bm)
-        cyl(bm, 0.022, 0.022, 0.03, 8, trs((side * 0.14, 0, 0.235)))  # 握把
-        sphere(bm, 0.028, 6, 4, trs((side * 0.14, 0, 0.1)))  # 肩關節
-        paint(bm, s, DARK)
-        m.mesh(bm, HULL, parent=arms[tag])
+        sh, el, wr = Vector((side * 0.14, 0, 0.1)), Vector((side * 0.178, 0.018, 0.158)), Vector((side * 0.142, 0.004, 0.216))
+        with ink(bm, DARK):  # 肩、肘、腕
+            sphere(bm, 0.024, 12, 8, trs(sh))
+            for c, r in ((el, 0.0145), (wr, 0.0105)):
+                lathe(bm, [(0.004, -0.021), (r * 0.75, -0.021), (r, -0.017), (r, 0.017), (r * 0.75, 0.021), (0.004, 0.021)], 12, trs(c) @ fwd)
+            strut(bm, sh, el, 0.012, 6)
+            strut(bm, el, wr, 0.011, 6)
+        with ink(bm, PALE):  # 前臂的護甲
+            d = (wr - el).normalized()
+            cbox(bm, (0.03, 0.03, 0.05), face(el.lerp(wr, 0.52), d, (0, 1, 0)), 0.0045)
+        with ink(bm, VEST):
+            d = (el - sh).normalized()
+            cbox(bm, (0.032, 0.034, 0.042), face(sh.lerp(el, 0.52), d, (0, 1, 0)), 0.0045)
+        with ink(bm, STEEL):  # 油壓桿、夾爪
+            strut(bm, sh + Vector((side * 0.012, -0.02, 0.014)), el + Vector((side * 0.012, -0.018, 0.004)), 0.004, 5)
+            for k in range(3):
+                a_ = TAU * k / 3
+                soften(bm, box(bm, (0.009, 0.007, 0.036), trs((side * 0.14 + 0.0205 * math.cos(a_), 0.0205 * math.sin(a_), 0.239), (0, 0, a_))))
+        with ink(bm, DARK):  # 發光棒的握把
+            lathe(bm, [(0.012, 0.205), (0.016, 0.212), (0.016, 0.252), (0.021, 0.256), (0.021, 0.266), (0.016, 0.268)], 12, trs((side * 0.14, 0, 0)))
+        with ink(bm, MINT, glow=True):
+            lathe(bm, [(0.0145, 0.266), (0.0155, 0.3), (0.0145, 0.45), (0.01, 0.468), (0.003, 0.474)], 12, trs((side * 0.14, 0, 0)))
+        with ink(bm, PALE):  # 棒身的箍
+            for z in (0.33, 0.395):
+                soften(bm, torus(bm, 0.0158, 0.002, 12, 4, trs((side * 0.14, 0, z))))
+        m.mesh(bm, DARK, parent=arms[tag])
     m.finish(LIMITS[m.name])
     a = Anim(clips, m)
-    N = 38  # wave：1.6 秒循環，兩支發光棒在頭上交叉揮
+    N = 38  # wave：1.6 秒循環，兩支發光棒一起往內收、往外揮（往內最多 0.22：再多手會穿過頭、兩支棒子互相穿過）
     for f in range(0, N + 1):
         w = wave(f, N, 1)
-        a.key("wave", arms["R"], f, rotation=(0.12 * wave(f, N, 2), 0.15 - 0.75 * w, 0))
-        a.key("wave", arms["L"], f, rotation=(0.12 * wave(f, N, 2), -0.15 + 0.75 * w, 0))
+        a.key("wave", arms["R"], f, rotation=(0.12 * wave(f, N, 2), 0.33 - 0.55 * w, 0))
+        a.key("wave", arms["L"], f, rotation=(0.12 * wave(f, N, 2), -0.33 + 0.55 * w, 0))
         a.key("wave", m.rig, f, rotation=(0, 0.04 * w, 0))
 
 

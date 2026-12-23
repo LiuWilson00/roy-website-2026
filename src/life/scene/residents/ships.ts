@@ -155,6 +155,7 @@ class Tenders extends Flock {
     )
     // 只有一艘的 tier 留訊號站那艘
     this.solo = count < 2
+    this.actors[1].fixed = true
   }
   private solo: boolean
   update(ctx: Ctx): void {
@@ -168,7 +169,7 @@ class Tenders extends Flock {
     cruise.scale = 1.4
     cruise.a = 1
     // 直式的開場畫面全是字，不放
-    cruise.want = !this.solo && Math.abs(ctx.camera.position.z - c[2]) < 120 && !ctx.portrait ? 1 : 0
+    cruise.want = !this.solo && ctx.camera.position.z > c[2] + 6 && !ctx.portrait ? 1 : 0
 
     dock.scale = TENDER_SCALE
     // 直式不搬進上方的帶子（lift）：要跟太空站的泊位對得起來
@@ -203,12 +204,13 @@ class PadTugs extends Flock {
       lifeMaterial({ strength: 1.6, rim: 0.12, hull: 'PadTug' }),
       Array.from({ length: count }, (_, i) => makeActor('pad-tug', 'mid', 80 + i, 0.5)),
     )
+    for (const a of this.actors) a.fixed = true
     geo.computeBoundingBox()
     this.foot = -(geo.boundingBox?.min.y ?? 0)
   }
   update(ctx: Ctx): void {
     const pad = BODY_ANCHORS.launchpad
-    const near = ctx.camera.position.z > pad.pos[2] - 60 ? 1 : 0
+    const near = ctx.camera.position.z > pad.pos[2] + 2 ? 1 : 0 // 飛過去之後就在鏡頭後面了
     const y = pad.pos[1] + 0.02 + this.foot * TUG_SCALE
     for (let i = 0; i < this.actors.length; i++) {
       const a = this.actors[i]
@@ -254,7 +256,7 @@ export function createTraffic(scene: Object3D, tier: LiveTier, touch: boolean): 
     const pad = new PadTugs(scene, tugs)
     systems.push(pad)
     // 拖車的警示燈
-    glow.push({ actors: pad.actors, at: [[0.08, 0.29, 0.08]], size: 0.5, color: '#FFB547', gain: 0.7 })
+    glow.push({ actors: pad.actors, at: [[0.08, 0.29, 0.08]], size: 0.26, color: '#FFB547', gain: 0.7 })
   }
   systems.push(new Halos(glow))
   return systems

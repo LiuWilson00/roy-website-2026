@@ -97,12 +97,12 @@ describe('船不穿過天體', () => {
 describe('發射平台的地勤車', () => {
   // tools/blender/bodies.py：起降墊半徑 0.56、甲板 1.0、夾臂塔內緣 0.78（底座 0.85）
   const R = BODY_ANCHORS.launchpad.radius
-  const half = { len: 0.3 * TUG_SCALE, wid: 0.2 * TUG_SCALE }
+  const half = { len: 0.357 * TUG_SCALE, wid: 0.207 * TUG_SCALE }
   it('整台車都在甲板上：不壓起降墊、不撞塔、不出平台', () => {
     expect(TUG_LANE - half.wid).toBeGreaterThan(0.56 * R)
     expect(Math.hypot(TUG_LANE + half.wid, half.len)).toBeLessThan(0.78 * R)
   })
-  it('角度連續、會停下來、停的位置在兩座塔中間；兩台永遠隔半圈', () => {
+  it('角度連續、會停下來、停的位置不碰夾臂塔；兩台永遠隔半圈', () => {
     let prev = tugAngle(0, 0, 2).ang
     let parked = 0
     for (let t = 0; t < 90; t += 0.05) {
@@ -112,8 +112,10 @@ describe('發射平台的地勤車', () => {
       expect(tugAngle(t, 1, 2).ang - a.ang).toBeCloseTo(Math.PI, 9)
       if (!a.moving && t > 1) {
         parked++
-        const q = (a.ang / (Math.PI / 2)) % 1
-        expect(Math.min(q, 1 - q)).toBeLessThan(1e-6)
+        // 塔在 45°、135°…，底座半寬 0.08 × 平台半徑；車頭到塔底座之間要有空隙
+        const q = (((a.ang - Math.PI / 4) % (Math.PI / 2)) + Math.PI / 2) % (Math.PI / 2)
+        const arc = Math.min(q, Math.PI / 2 - q) * TUG_LANE
+        expect(arc).toBeGreaterThan(half.len + 0.08 * R)
       }
       prev = a.ang
     }

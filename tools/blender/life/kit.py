@@ -20,6 +20,7 @@ IRIS 的零件（parts.py）不走這套：照 IRIS 本體用具名材質 Hull�
 import math
 import os
 import sys
+from contextlib import contextmanager
 
 import bmesh
 import bpy
@@ -35,12 +36,20 @@ TAU = math.tau
 AXIS_Y = Matrix.Rotation(-HALF_PI, 4, "X")  # 沿 Z 的形狀 → 沿 +Y
 AXIS_X = Matrix.Rotation(HALF_PI, 4, "Y")   # 沿 Z 的形狀 → 沿 +X
 CYAN = "#3DE8FF"
+HULL, DARK, GREY, WING = "#E6EBF2", "#232B3D", "#9AA5B8", "#24459A"
 
 _mats = {}
 REPORT = []  # (node, tris, limit)
 
 
-def begin():
+_weighted = False
+
+
+def begin(weighted=False):
+    """weighted＝頂點法線照面積加權（人造物用）：倒角塊的大面維持平的、倒角自己漸層，不必把每個稜線的頂點拆開——
+    倒角方塊從 96 個頂點變 24 個，近看反而更像真的倒角。生物不開（輪廓是軟的，法線照舊）。"""
+    global _weighted
+    _weighted = weighted
     reset_scene()
     _mats.clear()
     REPORT.clear()
@@ -161,7 +170,17 @@ def strut(bm, a, b, r=0.01, n=4):
     a, b = Vector(a), Vector(b)
     d = b - a
     q = Vector((0, 0, 1)).rotation_difference(d.normalized()).to_matrix().to_4x4()
+    if _weighted:  # 人造物的細桿：平滑著色、兩端開口（都插在別的零件裡），頂點是原本的三分之一
+        return soften(bm, cyl(bm, r, r, d.length, n, Matrix.Translation((a + b) / 2) @ q, caps=False))
     return cyl(bm, r, r, d.length, n, Matrix.Translation((a + b) / 2) @ q)
+
+
+def soften(bm, verts):
+    """這些面不拆硬邊（小件：平滑著色就好，省頂點）。"""
+    soft = bm.faces.layers.int.get("soft") or bm.faces.layers.int.new("soft")
+    for f in {f for v in verts for f in v.link_faces}:
+        f[soft] = 1
+    return verts
 
 
 def ribbon(bm, pts, width, taper=0.25, twist=0.0, thick=0.12):
@@ -239,6 +258,261 @@ def paint_by(bm, fn, since=None):
             loop[layer] = (*hex_linear(fn(loop.vert.co)), 1.0)
 
 
+# ───────────────────────── MW-31：第二、三層細節（倒角塊、管線、柵欄、艙門、鉚釘、貼花） ─────────────────────────
+# 貼花（decal／label／hazard）是單片的四邊形，浮在表面上一點點；mesh() 重算法線時會跳過它們（單片面沒有「外側」可以判斷）。
+
+@contextmanager
+def ink(bm, color, glow=False):
+    """with ink(bm, '#334'): …這段加的形狀都塗這個顏色。不要巢狀（柵欄、艙門、標字自己會塗，放在 ink 外面用）。"""
+    mark(bm)
+    yield
+    paint(bm, True, color, glow)
+
+
+def face(p, normal, up=(0, 0, 1)):
+    """貼在表面上的座標系：+Z＝法線、+Y＝盡量朝 up、原點 p。"""
+    z = Vector(normal).normalized()
+    u = Vector(up)
+    y = (u - z * u.dot(z)).normalized()
+    x = y.cross(z)
+    return Matrix.Translation(Vector(p)) @ Matrix((x, y, z)).transposed().to_4x4()
+
+
+def on_loft(y, a, rx, rz, power=2.0, zo=0.0, xo=0.0, slope=0.0, up=(0, 1, 0), lift=0.0):
+    """放樣機身（超橢圓截面）表面上的座標系；a＝角度（0＝+X、π/2＝+Z），slope＝半徑沿 +Y 的變化率。"""
+    c, s = math.cos(a), math.sin(a)
+    k = (abs(c) ** power + abs(s) ** power) ** (-1.0 / power)
+    nx = math.copysign(abs(c * k) ** (power - 1), c) / rx
+    nz = math.copysign(abs(s * k) ** (power - 1), s) / rz
+    ln = math.hypot(nx, nz)
+    n = Vector((nx / ln, -slope, nz / ln)).normalized()
+    return face(Vector((c * k * rx + xo, y, s * k * rz + zo)) + n * lift, n, up)
+
+
+def cbox(bm, size, matrix=None, c=0.006):
+    """倒角的方塊（44 三角面）：稜線會吃到一條光，近看不像紙箱。"""
+    verts = bmesh.ops.create_cube(bm, size=1.0)["verts"]
+    bmesh.ops.transform(bm, matrix=Matrix.Diagonal((*size, 1.0)), verts=verts)
+    edges = list({e for v in verts for e in v.link_edges})
+    out = bmesh.ops.bevel(bm, geom=edges, offset=min(c, min(size) * 0.45), segments=1, affect="EDGES", profile=0.5)["verts"]
+    if matrix:
+        bmesh.ops.transform(bm, matrix=matrix, verts=out)
+    return out
+
+
+def slab(bm, size, matrix=None, c=0.004):
+    """貼在表面的凸起板（底在 z=0、沒有底面，10 三角面、8 個頂點）：頂面往內收 c。c＝0 是直邊（硬邊）。"""
+    soft = bm.faces.layers.int.get("soft") or bm.faces.layers.int.new("soft")  # 加圖層會讓手上的面失效，所以先建
+    w, h, t = size[0] / 2, size[1] / 2, size[2]
+    c = min(c, w * 0.8, h * 0.8)
+    m = matrix or Matrix.Identity(4)
+    lo = [bm.verts.new(m @ Vector(v)) for v in ((-w, -h, 0), (w, -h, 0), (w, h, 0), (-w, h, 0))]
+    hi = [bm.verts.new(m @ Vector(v)) for v in ((-w + c, -h + c, t), (w - c, -h + c, t), (w - c, h - c, t), (-w + c, h - c, t))]
+    faces = [bm.faces.new(hi)]
+    for i in range(4):
+        j = (i + 1) % 4
+        faces.append(bm.faces.new((lo[i], lo[j], hi[j], hi[i])))
+    if c > 0:
+        for f in faces:
+            f[soft] = 1
+    return lo + hi
+
+
+def studs(bm, matrices, r=0.004, t=0.003):
+    """一排鉚釘／螺栓頭（每顆 4 三角面的小尖丘，平滑著色）；matrices＝face()／on_loft() 的座標系。"""
+    soft = bm.faces.layers.int.get("soft") or bm.faces.layers.int.new("soft")
+    for m in matrices:
+        rim = [bm.verts.new(m @ Vector(v)) for v in ((r, 0, 0), (0, r, 0), (-r, 0, 0), (0, -r, 0))]
+        tip = bm.verts.new(m @ Vector((0, 0, t * 1.4)))
+        for i in range(4):
+            bm.faces.new((rim[i], rim[(i + 1) % 4], tip))[soft] = 1
+
+
+def pipe(bm, pts, r=0.01, n=6, caps=True):
+    """沿折線的管子（轉角共用一圈，不會斷）。"""
+    pts = [Vector(p) for p in pts]
+    rings, ref = [], None
+    for i, p in enumerate(pts):
+        a = (p - pts[i - 1]).normalized() if i else None
+        b = (pts[i + 1] - p).normalized() if i < len(pts) - 1 else None
+        t = ((a or b) + (b or a)).normalized()
+        miter = 1.0 / max(t.dot(b or a), 0.6)
+        if ref is None:
+            ref = Vector((0, 0, 1)) if abs(t.z) < 0.9 else Vector((1, 0, 0))
+        u = (ref - t * ref.dot(t)).normalized()
+        ref = u
+        w = t.cross(u)
+        rings.append([bm.verts.new(p + (u * math.cos(TAU * k / n) + w * math.sin(TAU * k / n)) * r * miter) for k in range(n)])
+    for r0, r1 in zip(rings, rings[1:]):
+        for k in range(n):
+            j = (k + 1) % n
+            bm.faces.new((r0[k], r0[j], r1[j], r1[k]))
+    if caps and not _weighted:
+        bm.faces.new(list(reversed(rings[0])))
+        bm.faces.new(rings[-1])
+    out = [v for ring in rings for v in ring]
+    return soften(bm, out) if _weighted else out
+
+
+def lathe(bm, profile, n=12, matrix=None, cap=True):
+    """繞 +Z 的迴轉體：profile＝[(半徑, z)…]。cap＝最後一圈封起來（第一圈一律開口，藏在別的零件裡）。輪子、輪轂、噴口內環用。"""
+    m = matrix or Matrix.Identity(4)
+    rings = [[bm.verts.new(m @ Vector((r * math.cos(TAU * i / n), r * math.sin(TAU * i / n), z))) for i in range(n)] for r, z in profile]
+    for a, b in zip(rings, rings[1:]):
+        for i in range(n):
+            j = (i + 1) % n
+            bm.faces.new((a[i], a[j], b[j], b[i]))
+    if cap:
+        bm.faces.new(rings[-1])
+    return [v for r in rings for v in r]
+
+
+def grille(bm, m, w, h, n=5, color=GREY, back="#070A12", t=0.008, frame=0.006):
+    """散熱格柵：深色底＋框＋斜的葉片。m 的 +Z 是外面，葉片沿 X。"""
+    with ink(bm, back):
+        slab(bm, (w, h, t * 0.25), m, 0.0)
+    with ink(bm, color):
+        for sy in (-1, 1):
+            slab(bm, (w + frame, frame, t), m @ trs((0, sy * h / 2, 0)), frame * 0.25)
+        for sx in (-1, 1):
+            slab(bm, (frame, h, t), m @ trs((sx * w / 2, 0, 0)), frame * 0.25)
+        for i in range(n):
+            slab(bm, (w - frame, h / n * 0.6, t * 0.5), m @ trs((0, -h / 2 + h * (i + 0.5) / n, t * 0.15), (0.5, 0, 0)), 0.0)
+
+
+def hatch(bm, m, w, h, color, t=0.005, handle=DARK, bolts=True):
+    """維修艙門：深色縫框＋凸起的門板＋把手＋四角螺栓。"""
+    g = min(w, h) * 0.08
+    with ink(bm, DARK):
+        slab(bm, (w + g, h + g, t * 0.3), m, 0.0)
+    with ink(bm, color):
+        slab(bm, (w - g, h - g, t), m, min(w, h) * 0.06)
+    with ink(bm, handle):
+        slab(bm, (w * 0.3, h * 0.1, t * 0.8), m @ trs((0, -h * 0.22, t)), h * 0.02)
+        if bolts:
+            studs(bm, [m @ trs((sx * w * 0.36, sy * h * 0.36, t)) for sx in (-1, 1) for sy in (-1, 1)], min(w, h) * 0.04, t * 0.4)
+
+
+def decal(bm, m, pts):
+    """貼花：m 座標系裡的平面多邊形（逆時針）。"""
+    layer = bm.faces.layers.int.get("decal") or bm.faces.layers.int.new("decal")
+    f = bm.faces.new([bm.verts.new(m @ Vector((x, y, 0))) for x, y in pts])
+    f[layer] = 1
+
+
+def rect(bm, m, w, h, x=0.0, y=0.0):
+    decal(bm, m, [(x - w / 2, y - h / 2), (x + w / 2, y - h / 2), (x + w / 2, y + h / 2), (x - w / 2, y + h / 2)])
+
+
+def hazard(bm, m, w, h, n=6, base="#D9A032", dark="#12151D", t=0.003):
+    """警示斜紋板。"""
+    with ink(bm, base):
+        slab(bm, (w, h, t), m, 0.0)
+    m = m @ trs((0, 0, t + 0.0008))
+    step = w / n
+    with ink(bm, dark):
+        for i in range(-1, n + 1):
+            x = -w / 2 + i * step
+            pts = []
+            for px, py in ((x, -h / 2), (x + step / 2, -h / 2), (x + step / 2 + h * 0.8, h / 2), (x + h * 0.8, h / 2)):
+                q = (min(max(px, -w / 2), w / 2), py)
+                if q not in pts:
+                    pts.append(q)
+            if len(pts) > 2:
+                decal(bm, m, pts)
+
+
+GLYPH = {  # 3×5 點陣，由上到下
+    "0": "111 101 101 101 111", "1": "010 110 010 010 111", "2": "111 001 111 100 111", "3": "111 001 111 001 111",
+    "4": "101 101 111 001 001", "5": "111 100 111 001 111", "6": "111 100 111 101 111", "7": "111 001 010 010 010",
+    "8": "111 101 111 101 111", "9": "111 101 111 001 111", "T": "111 010 010 010 010", "H": "101 101 111 101 101",
+    "S": "111 100 111 001 111", "R": "110 101 110 101 101", "I": "111 010 010 010 111", "K": "101 101 110 101 101",
+    "-": "000 000 111 000 000",
+}
+
+
+def glyph_runs(text, h):
+    """編號切成矩形：[(寬, 高, x, y)]，置中。直的筆畫先併成一長條，剩下的再併橫的。"""
+    px = h / 5
+    x0 = -(len(text) * 4 - 1) * px / 2
+    out = []
+    for k, ch in enumerate(text):
+        rows = GLYPH[ch].split()
+        left = {(c, r) for r in range(5) for c in range(3) if rows[r][c] == "1"}
+        while left:
+            best = []
+            for c, r in sorted(left):
+                run = [(c, r)]
+                while (c, run[-1][1] + 1) in left:
+                    run.append((c, run[-1][1] + 1))
+                row = [(c, r)]
+                while (row[-1][0] + 1, r) in left:
+                    row.append((row[-1][0] + 1, r))
+                best = max(best, run, row, key=len)
+            left -= set(best)
+            (c0, r0), (c1, r1) = best[0], best[-1]
+            out.append(((c1 - c0 + 1) * px, (r1 - r0 + 1) * px, x0 + (k * 4 + (c0 + c1 + 1) / 2) * px, h / 2 - (r0 + r1 + 1) / 2 * px))
+    return out
+
+
+def label(bm, m, text, h, color, glow=False):
+    """噴漆編號：3×5 點陣，橫向連續的點合併成一片（每片 2 三角面）。"""
+    with ink(bm, color, glow):
+        for w, ph, x, y in glyph_runs(text, h):
+            rect(bm, m, w, ph, x, y)
+
+
+def vanes(bm, r0, r1, at, n=8, t=0.004, depth=0.02, twist=0.5):
+    """噴口裡的導流葉片（軸沿 Y，at＝中心）。"""
+    for i in range(n):
+        soften(bm, box(bm, (r1 - r0, depth, t), trs(at) @ Matrix.Rotation(TAU * i / n, 4, "Y") @ trs(((r0 + r1) / 2, 0, 0), (twist, 0, 0))))
+
+
+def bell(bm, r, length, at, n=14, color=GREY, inner="#0B0E15", ring="#5A6474", blades=0):
+    """帶內壁的噴口（開口朝 −Y，at＝開口中心）：外殼＋唇＋深色內壁＋中段的內環＋葉片。火焰另外放。"""
+    m = trs(at) @ Matrix.Rotation(HALF_PI, 4, "X")  # +Z → −Y
+    if r < 0.1:  # 小噴口：省掉外殼的階與內環
+        with ink(bm, color):
+            soften(bm, lathe(bm, [(r * 0.55, -length), (r * 0.86, -length * 0.55), (r * 1.12, -length * 0.1), (r * 1.12, 0.0), (r * 0.96, 0.0)], n, m, cap=False))
+        with ink(bm, inner):
+            soften(bm, lathe(bm, [(r * 0.96, 0.0), (r * 0.7, -length * 0.45), (r * 0.1, -length * 0.6)], n, m))
+        if blades:
+            with ink(bm, ring):
+                vanes(bm, r * 0.2, r * 0.8, (at[0], at[1] + length * 0.3, at[2]), blades, r * 0.06, length * 0.16)
+        return
+    with ink(bm, color):
+        lathe(bm, [(r * 0.55, -length), (r * 0.82, -length * 0.62), (r * 0.88, -length * 0.6), (r * 0.88, -length * 0.5), (r * 0.84, -length * 0.48),
+                   (r * 1.08, -length * 0.1), (r * 1.14, -length * 0.08), (r * 1.14, 0.0), (r * 1.0, 0.0)], n, m, cap=False)
+    with ink(bm, inner):
+        lathe(bm, [(r * 1.0, 0.0), (r * 0.78, -length * 0.4), (r * 0.5, -length * 0.62), (r * 0.1, -length * 0.64)], n, m)
+    with ink(bm, ring):
+        lathe(bm, [(r * 0.86, -length * 0.22), (r * 0.74, -length * 0.2), (r * 0.74, -length * 0.28), (r * 0.84, -length * 0.3)], n, m, cap=False)
+        if blades:
+            vanes(bm, r * 0.2, r * 0.8, (at[0], at[1] + length * 0.32, at[2]), blades, r * 0.05, length * 0.16)
+
+
+def weigh_normals(mesh):
+    """頂點法線＝相鄰面的法線照面積加權。硬邊已經先拆開了，所以一個頂點一個法線。"""
+    normals = [Vector() for _ in mesh.vertices]
+    for f in mesh.polygons:
+        for v in f.vertices:
+            normals[v] += f.normal * f.area
+    mesh.normals_split_custom_set_from_vertices([n.normalized() if n.length > 0 else (0, 0, 1) for n in normals])
+
+
+def crisp(name, bm, material, parent):
+    """具名材質的葉子網格（IRIS 用）：重算外側、拆硬邊、面積加權法線。貼花與 soft 的規則跟 Model.mesh() 一樣。"""
+    dec = bm.faces.layers.int.get("decal")
+    soft = bm.faces.layers.int.get("soft")
+    bmesh.ops.recalc_face_normals(bm, faces=[f for f in bm.faces if dec is None or not f[dec]])
+    sharp = [e for e in bm.edges if len(e.link_faces) == 2 and e.calc_face_angle(0.0) > math.radians(50) and not (soft and all(f[soft] for f in e.link_faces))]
+    if sharp:
+        bmesh.ops.split_edges(bm, edges=sharp)
+    o = obj_from_bmesh(name, bm, material, parent=parent)
+    weigh_normals(o.data)
+    return o
+
+
 def mix_hex(a, b, t):
     a, b = a.lstrip("#"), b.lstrip("#")
     t = min(max(t, 0.0), 1.0)
@@ -246,8 +520,6 @@ def mix_hex(a, b, t):
 
 
 # ───────────────────────── 模型 ─────────────────────────
-
-HULL, DARK, GREY, WING = "#E6EBF2", "#232B3D", "#9AA5B8", "#24459A"
 
 
 class Model:
@@ -275,14 +547,23 @@ class Model:
 
     def mesh(self, bm, color, parent=None, smooth=True, glow=False, glass=False, part=None):
         """把 bm 併進 parent 底下的葉子網格。還沒 paint() 過的面塗成 color；glow＝發光件。part＝要獨立成一個網格時給名字。"""
-        bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:])
+        dec = bm.faces.layers.int.get("decal")
+        bmesh.ops.recalc_face_normals(bm, faces=[f for f in bm.faces if dec is None or not f[dec]])
         self.count += tris(bm)
         layer = bm.loops.layers.float_color.get("Col") or bm.loops.layers.float_color.new("Col")
         done = bm.faces.layers.int.get("painted")
         rgba = (*hex_linear(color), 0.0 if glow else 1.0)
         if smooth:
             # MW-25：自動分硬邊——夾角大的邊拆開（方塊的稜線是利的），其餘平滑著色（圓的地方是圓的）
-            sharp = [e for e in bm.edges if len(e.link_faces) == 2 and e.calc_face_angle(0.0) > SHARP]
+            soft = bm.faces.layers.int.get("soft")
+            if _weighted:  # 發光件（燈、窗）看不出硬邊：不拆，省頂點
+                soft = soft or bm.faces.layers.int.new("soft")
+                painted = bm.faces.layers.int.get("painted")
+                for f in bm.faces:
+                    if f.loops[0][layer][3] < 0.25 if painted and f[painted] else glow:
+                        f[soft] = 1
+            limit = SHARP if not _weighted else math.radians(50)
+            sharp = [e for e in bm.edges if len(e.link_faces) == 2 and e.calc_face_angle(0.0) > limit and not (soft and all(f[soft] for f in e.link_faces))]
             if sharp:
                 bmesh.ops.split_edges(bm, edges=sharp)
         for f in bm.faces:
@@ -315,6 +596,8 @@ class Model:
                 part += "Glass"
             m = mat("LifeGlass", "#FFFFFF", roughness=0.35, alpha=0.5) if glass else mat("Life", "#FFFFFF", metallic=0.15, roughness=0.5)
             o = obj_from_bmesh(f"{self.name}_{part}", bm, m, smooth=False, parent=bpy.data.objects[parent])
+            if _weighted:
+                weigh_normals(o.data)
             o.data.color_attributes.active_color = o.data.color_attributes["Col"]
             o.data.color_attributes.render_color_index = 0
         REPORT.append((self.name, self.count, limit, len(self.bins)))

@@ -141,15 +141,15 @@ function GuideBubble() {
   )
 }
 
-/** 目前這一站的面板在哪一側（<html data-panel="left|right">）：星圖標籤與打招呼鈕照它讓位，不壓在面板的字上 */
+/** 目前這一站的面板在哪一側（<html data-panel-side="left|right">）：星圖標籤與打招呼鈕照它讓位，不壓在面板的字上 */
 function usePanelSide() {
   const station = useStation()
   useEffect(() => {
     const root = document.documentElement
-    if (station?.bodyId) root.dataset.panel = BODY_ANCHORS[station.bodyId].side === 1 ? 'left' : 'right'
-    else delete root.dataset.panel
+    if (station?.bodyId) root.dataset.panelSide = BODY_ANCHORS[station.bodyId].side === 1 ? 'left' : 'right'
+    else delete root.dataset.panelSide
     return () => {
-      delete root.dataset.panel
+      delete root.dataset.panelSide
     }
   }, [station])
 }

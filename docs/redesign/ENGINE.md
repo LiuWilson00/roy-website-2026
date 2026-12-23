@@ -265,7 +265,7 @@ export const bodies: Partial<Record<BodyId, LazyExoticComponent<ComponentType<Bo
 - `assets3d/lib/softRing.ts`：要畫往外擴的能量環用這個，不要用實心的 `ringGeometry`。
 - `sectors/trail/scene/energyLine.ts`：航跡線，粗細在螢幕上限制在 5–11px（半寬、含光暈）。
 - `Bodies.tsx` 的 `REVEAL`：作品星球與小行星帶在 58–100 單位之間長出來，畫面上最多看到下一顆。
-- `<html data-panel="left|right">`（`ui/Hud.tsx`）：目前這一站的面板在哪一側。HUD 上會壓到面板的東西照它讓位。
+- `<html data-panel-side="left|right">`（不可以叫 data-panel：那是「指標在面板上」的選擇器）（`ui/Hud.tsx`）：目前這一站的面板在哪一側。HUD 上會壓到面板的東西照它讓位。
 - `EffectComposer` 不要開 `multisampling`：實測飛到作品區後整個 3D 畫面會變黑（原因沒查到底），抗鋸齒用 SMAA。
 
 ### 人造物與 UI 小特效（MW-31 追加）

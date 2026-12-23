@@ -180,6 +180,7 @@ html[lang^='zh'] .launch__sub {
   color: var(--c-text-dim);
   font-size: 10px;
   letter-spacing: 0.3em;
+  text-shadow: 0 0 6px var(--c-void), 0 0 12px var(--c-void), 0 0 18px var(--c-void);
   text-decoration: none;
   translate: -50% 0;
 }

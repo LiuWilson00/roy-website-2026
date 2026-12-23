@@ -39,7 +39,7 @@ export const RESIDENTS: readonly ResidentDef[] = [
       { zh: '借過，載重中。', en: 'Coming through. Heavy load.' },
       { zh: '下一站：訊號站。', en: 'Next stop: Signal Station.' },
     ],
-    model: { pack: 'ships', node: 'Hauler', clips: ['Hauler.cruise', 'Hauler.flash'], maxTris: 3600 },
+    model: { pack: 'ships', node: 'Hauler', clips: ['Hauler.cruise', 'Hauler.flash'], maxTris: 8800 },
     card: card('hauler'),
   },
   {
@@ -57,7 +57,7 @@ export const RESIDENTS: readonly ResidentDef[] = [
       { zh: '跟得上嗎？', en: 'Keep up?' },
       { zh: '前方航道淨空。', en: 'Lane ahead is clear.' },
     ],
-    model: { pack: 'ships', node: 'Scout', clips: ['Scout.cruise', 'Scout.flash', 'Scout.roll'], maxTris: 2400 },
+    model: { pack: 'ships', node: 'Scout', clips: ['Scout.cruise', 'Scout.flash', 'Scout.roll'], maxTris: 4000 },
     card: card('scout'),
   },
   {
@@ -75,7 +75,7 @@ export const RESIDENTS: readonly ResidentDef[] = [
       { zh: '要加滿嗎？', en: 'Fill her up?' },
       { zh: '補給完成，一路順風。', en: 'Topped up. Safe travels.' },
     ],
-    model: { pack: 'ships', node: 'Tender', clips: ['Tender.cruise', 'Tender.flash'], maxTris: 3000 },
+    model: { pack: 'ships', node: 'Tender', clips: ['Tender.cruise', 'Tender.flash'], maxTris: 9400 },
     card: card('tender'),
   },
   {
@@ -341,7 +341,7 @@ export const RESIDENTS: readonly ResidentDef[] = [
     count: { high: 2, mid: 1, low: 0 },
     lines: [{ zh: '發射許可，確認。', en: 'Launch clearance confirmed.' }],
     // 開場就要用，所以放在最先載的 ships pack（LIFE.md §3.1）
-    model: { pack: 'ships', node: 'PadTug', clips: [], maxTris: 900 },
+    model: { pack: 'ships', node: 'PadTug', clips: [], maxTris: 5600 },
     card: card('pad-tug'),
   },
   {
@@ -373,7 +373,7 @@ export const RESIDENTS: readonly ResidentDef[] = [
     pokeable: true,
     count: { high: 2, mid: 1, low: 1 },
     lines: [{ zh: '泊位三號，歡迎靠港。', en: 'Berth three. Welcome aboard.' }],
-    model: { pack: 'locals', node: 'DockHand', clips: ['DockHand.wave'], maxTris: 1200 },
+    model: { pack: 'locals', node: 'DockHand', clips: ['DockHand.wave'], maxTris: 5700 },
     card: card('dock-hand'),
   },
 ] as const

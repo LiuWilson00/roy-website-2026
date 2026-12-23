@@ -50,6 +50,8 @@ node tools/blender/posters/smoke.mjs [輸出資料夾] [tier]   # 在真正的�
   要單獨控制的發光件不再拆網格（每個網格多一個 draw call）：用頂點色 a 帶編號（`kit.glow_id(i)`：a＝0.04＋0.03×i，仍 < 0.25），
   程式端的材質照編號算（例：星鯨腹部斑點 0…5 由頭到尾，`lifeMaterial({ sing: true })`，MW-26）。
 - IRIS 的零件（`parts.py`）不走上面那套：照 IRIS 本體用具名材質（塗裝與發光色要照名字換）。
+- **人造物（ships／locals／iris）用 `begin(weighted=True)`**（MW-31）：頂點法線照面積加權，倒角塊（`cbox`）、凸板（`slab`）、鉚釘（`studs`）、細管（`pipe`）不必拆硬邊，
+  頂點只要三分之一。glb 大小幾乎跟頂點數成正比（約 8KB／千頂點），加細節前先想能不能 `soften()`。貼花（`decal`／`label`／`hazard`）是單片面、不重算法線。
 - 根節點（`Hauler`、`Whale`…）是空節點、**不上動畫**；clip 動 `<Node>_Rig` 與樞紐。`check.mjs` 會擋。
 - 生態 pack 用 `meshopt --level high`，動畫不保留「固定值的軌」（clip 只寫真的會動的樞紐）——這兩點跟 IRIS 不同，都是為了大小。
 - 塗頂點色用 `s = mark(bm)` → 加形狀 → `paint(bm, s, 顏色)`。不要用 `bm.faces[n:]` 切新加的面：bmesh 的面不照建立順序排。

@@ -76,7 +76,7 @@
 
 /* 面板在右側的站：移到面板左邊、貼底，跟航段讀數同一排（MW-31） */
 @media (min-width: 900px) {
-  html[data-panel='right'] .life-greet {
+  html[data-panel-side='right'] .life-greet {
     right: calc(var(--gutter) + var(--panel-max) + var(--s-5));
     bottom: var(--s-5);
   }
