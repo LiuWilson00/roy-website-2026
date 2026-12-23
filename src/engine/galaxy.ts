@@ -167,6 +167,10 @@ export function buildCameraKeys(layout: Layout, portrait = false): CameraKey[] {
   }
 
   const trail = sector('trail')
+  if (origin && trail && portrait) {
+    // 直式：母星在航線正上方，直接飛過去會穿進星球裡（MW-31）；從左下方繞開，讓它從右上角掠過
+    push({ at: lerp(origin.pinEndVh, trail.pinStartVh, 0.55), cam: [-4, -5.5, -36], look: [-1, -2.5, -70], mode: 'pass' })
+  }
   if (trail) {
     BEACONS.forEach((_, i) => {
       const t = i / (BEACONS.length - 1)
