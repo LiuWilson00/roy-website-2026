@@ -341,6 +341,20 @@
   overflow: visible;
 }
 
+/* 筆電高度：摘要卡收矮，左下角的航程讀數才不會壓在卡片上（MW-31） */
+@media (min-width: 900px) and (max-height: 960px) {
+  .belt {
+    padding-bottom: var(--s-9);
+  }
+  .belt-thumb,
+  .belt-thumb--glyph {
+    aspect-ratio: 16 / 5;
+  }
+  .belt-summary {
+    gap: var(--s-1);
+  }
+}
+
 @media (max-width: 1199px) {
   .belt-list__wide:last-child {
     display: none;
@@ -360,6 +374,10 @@
   }
   .belt-panel.glass {
     padding: var(--s-4);
+  }
+  /* 清單佔滿大半個螢幕：捲到底要能接著捲頁面（MW-31） */
+  .belt-list {
+    overscroll-behavior: auto;
   }
   .belt-panel .glass__label {
     margin-bottom: var(--s-2);

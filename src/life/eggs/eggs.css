@@ -10,7 +10,9 @@
   pointer-events: none;
   /* 跟 IRIS／它的對話泡泡重疊時往上讓（Dom.tsx 量） */
   transform: translateY(calc(-1 * var(--egg-lift, 0px)));
-  transition: transform var(--dur-fast) var(--ease-move);
+  transition:
+    transform var(--dur-fast) var(--ease-move),
+    opacity var(--dur-fast);
 }
 
 .egg-toast {
@@ -94,6 +96,14 @@
   pointer-events: none;
 }
 
+/* 桌機：面板捲進、捲出時一起退掉（手機的在頂列裡，不用） */
+@media (min-width: 900px) {
+  html[data-dock='away'] .egg-counter {
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+
 /* 左下角被面板蓋到（Dom.tsx 量的）：換到右側，疊在居民的「打招呼」鈕（.life-greet）上方 */
 .egg-dodge .egg-toast-host {
   left: auto;
@@ -106,7 +116,7 @@
   bottom: calc(var(--s-9) + 128px);
 }
 
-/* 手機：通知放底部（IRIS 說話的那一排，MW-31；原本放頂列下面會蓋住面板的標題），計數放頂列下面 */
+/* 手機：通知放底部（IRIS 說話的那一排，MW-31；原本放頂列下面會蓋住面板的標題），縮成一行才放得進面板下方；計數在頂列裡（Dom.tsx） */
 @media (max-width: 899px) {
   .egg-toast-host,
   .egg-dodge .egg-toast-host {
@@ -114,20 +124,45 @@
     right: auto;
     top: auto;
     bottom: calc(env(safe-area-inset-bottom, 0px) + var(--s-2));
-    /* 右邊留 88px 給打招呼鈕 */
-    width: min(320px, calc(100vw - 2 * var(--s-4) - 88px));
+    /* 打招呼鈕這時會退掉（engine.css 的 data-toast），整排給通知 */
+    width: min(400px, calc(100vw - 2 * var(--s-4)));
     transform: none;
   }
-  .egg-counter,
-  .egg-dodge .egg-counter {
-    left: auto;
-    right: var(--s-4);
-    top: calc(env(safe-area-inset-top, 0px) + 64px);
-    bottom: auto;
+  html:not(.is-hangar) .egg-toast {
+    display: flex;
+    align-items: center;
+    gap: var(--s-2);
+    height: 44px;
+    padding: 0 var(--s-3);
+    white-space: nowrap;
   }
-  /* 通知出來時計數讓位 */
-  .egg-toast-host:has(.egg-toast) ~ .egg-counter {
-    opacity: 0;
+  html:not(.is-hangar) .egg-toast__name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  html:not(.is-hangar) :is(.egg-toast__unlock, .egg-toast__cards) {
+    display: none;
+  }
+  /* 全程航行的標籤自己就講完了，不再擠一個名稱 */
+  html:not(.is-hangar) .egg-toast[data-egg='full-voyage'] .egg-toast__name {
+    display: none;
+  }
+  .topbar .egg-counter {
+    position: static;
+    order: -1;
+    padding: 0 6px;
+    letter-spacing: 0;
+    white-space: nowrap;
+  }
+}
+
+/* 極窄（≤ 380px）：省下菱形，頂列才排得進一行 */
+.egg-counter__mark {
+  font-style: normal;
+}
+@media (max-width: 380px) {
+  .topbar .egg-counter__mark {
+    display: none;
   }
 }
 

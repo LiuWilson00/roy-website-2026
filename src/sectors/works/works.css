@@ -262,7 +262,8 @@ html.is-flat .works-planet {
   }
   /* 標籤只留一行，標題長的作品按鈕才不會被面板底切掉（MW-31） */
   .works-card .works-tags {
-    max-height: 28px;
+    height: 28px;
+    min-height: 28px;
     overflow: hidden;
   }
   .works-card__metrics li {

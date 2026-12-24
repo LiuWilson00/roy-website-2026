@@ -262,3 +262,29 @@ html.is-flat .launch__hint-line::after {
     height: 28px;
   }
 }
+
+/* 矮螢幕（小手機＋網址列展開）：文字收緊，不要頂到頂列（MW-31） */
+@media (max-width: 899px) and (max-height: 640px) {
+  .launch {
+    padding-bottom: var(--s-8);
+  }
+  .launch__copy {
+    gap: var(--s-2);
+  }
+  .launch__name {
+    font-size: 2.75rem;
+  }
+  .launch__headline {
+    font-size: 1.25rem;
+  }
+  .launch__sub {
+    font-size: var(--t-small);
+  }
+  .launch__actions {
+    gap: var(--s-2);
+    margin-top: 0;
+  }
+  .launch__hint {
+    display: none;
+  }
+}

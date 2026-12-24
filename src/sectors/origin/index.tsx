@@ -72,7 +72,8 @@ function Dom() {
     if (!el || !mobile || flat) return
     const card = el.children[value] as HTMLElement | undefined
     railLock.current = performance.now() + 700
-    if (card) el.scrollTo({ left: card.offsetLeft - el.offsetLeft, behavior: 'smooth' })
+    const first = el.children[0] as HTMLElement | undefined
+    if (card && first) el.scrollTo({ left: card.offsetLeft - first.offsetLeft, behavior: 'smooth' })
   }, [value, mobile, flat])
 
   // 手機輪播：手滑到哪張就選哪張

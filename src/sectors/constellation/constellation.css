@@ -320,6 +320,8 @@ html.is-flat .constellation__group {
     order: -1;
     align-self: center;
     max-height: 30svh;
+    /* 最上面那顆星的名字不要碰到頂列 */
+    margin-top: var(--s-4);
   }
   .constellation__label {
     font-size: 22px;
@@ -352,5 +354,11 @@ html.is-flat .constellation__group {
   }
   html.is-flat .constellation__map {
     max-height: none;
+  }
+}
+
+@media (max-width: 380px) {
+  .constellation__tab-name {
+    letter-spacing: 0;
   }
 }

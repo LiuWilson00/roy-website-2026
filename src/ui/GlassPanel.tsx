@@ -4,6 +4,7 @@
  */
 import { useRef, type HTMLAttributes, type PointerEvent, type ReactNode } from 'react'
 import { HudFrame } from './HudFrame'
+import { useMoreHint } from './useMoreHint'
 
 export interface GlassPanelProps extends HTMLAttributes<HTMLDivElement> {
   children: ReactNode
@@ -25,6 +26,8 @@ export function GlassPanel({ children, frame = true, label, code, size = 'md', c
     el.style.setProperty('--mx', `${e.clientX - r.left}px`)
     el.style.setProperty('--my', `${e.clientY - r.top}px`)
   }
+  const body = useRef<HTMLDivElement | null>(null)
+  useMoreHint(body)
   return (
     <div
       ref={ref}
@@ -39,7 +42,7 @@ export function GlassPanel({ children, frame = true, label, code, size = 'md', c
           {label}
         </div>
       )}
-      <div className="glass__body">{children}</div>
+      <div ref={body} className="glass__body">{children}</div>
     </div>
   )
 }

@@ -235,6 +235,19 @@ html.is-flat .origin__values {
 
 /* ── 手機：面板靠下、核心價值水平輪播 ── */
 @media (max-width: 899px) {
+  /* 沒輪到的頁往下偏 12px，不要撐出多的捲動範圍 */
+  html:not(.is-flat) .origin__pages {
+    overflow-y: clip;
+  }
+  .origin__tabs {
+    gap: 0;
+    justify-content: space-between;
+  }
+  .origin__tab {
+    margin-right: 0;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+  }
   .origin__panel {
     padding: var(--s-5) var(--s-4);
   }
@@ -262,6 +275,8 @@ html.is-flat .origin__values {
     padding-inline: var(--s-4);
     overflow-x: auto;
     scroll-snap-type: x mandatory;
+    /* 卡片對齊時留左邊距，亮線不貼在面板外框上（MW-31） */
+    scroll-padding-inline: var(--s-4);
     scrollbar-width: none;
     overscroll-behavior-x: contain;
   }

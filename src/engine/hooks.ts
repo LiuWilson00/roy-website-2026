@@ -7,6 +7,7 @@ import { SECTOR_IDS } from '../content'
 import { anchorStore, type ScreenAnchor } from './anchors'
 import { gsap, SCRAMBLE_CHARS, SplitText } from './gsap'
 import type { Station } from './layout'
+import { prebuild } from './prebuild'
 import { charStagger, motion } from './motion'
 import { isReduced } from './tier'
 import { voyage } from './voyage'
@@ -166,11 +167,13 @@ export function useEnterTimeline(
     // MW-17：timeline 第一次進場才建（SplitText／fromTo 讀樣式很貴）；一開始不在場的六區不在首屏長任務裡建
     let tl: gsap.core.Timeline | null = null
     let off: (() => void) | null = null
+    let cancelPrebuild: (() => void) | null = null
     const { dur } = motion
     // 範圍＝el：build 裡 tl.fromTo('.js-x') 這種字串選擇器限在這一區
     const ctx = gsap.context(() => {}, el)
     const ensure = (): gsap.core.Timeline => {
       if (tl) return tl
+      cancelPrebuild?.()
       ctx.add(() => {
         tl = buildTimeline()
       })
@@ -286,6 +289,8 @@ export function useEnterTimeline(
       else {
         el.setAttribute(ABSENT, '')
         gsap.set(el, { opacity: 0 })
+        // 到站那一刻才建會卡一下（作品區最明顯）：閒著的時候先建好（MW-31）
+        cancelPrebuild = prebuild(ensure)
       }
       let was = startPresent
       off = voyage.onStation(() => {
@@ -298,6 +303,7 @@ export function useEnterTimeline(
     })
     return () => {
       off?.()
+      cancelPrebuild?.()
       exit?.kill()
       ctx.revert()
       el.removeAttribute(ABSENT)

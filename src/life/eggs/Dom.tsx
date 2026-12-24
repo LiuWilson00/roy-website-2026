@@ -8,6 +8,7 @@
  * - 3D 的回饋（彩虹星線、極光、八角框、訊號站脈衝）在 src/life/scene/eggs，透過 ./fx 的共用狀態溝通。
  */
 import { lazy, Suspense, useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react'
+import { createPortal } from 'react-dom'
 import { anchorStore, FAR_STAR, guide, useBodyAnchor, voyage } from '../../engine'
 import { useLocalize } from '../../i18n'
 import { CREATURE_KINDS, EGGS, getEgg, getResident, life, lifeStore } from '..'
@@ -23,6 +24,12 @@ const DeepField = lazy(() => import('./DeepField'))
 
 const TOAST_MS = 4000
 const NIGHT_DWELL_MS = 10_000
+
+const narrowMq = window.matchMedia('(max-width: 899px)')
+const onNarrow = (cb: () => void) => {
+  narrowMq.addEventListener('change', cb)
+  return () => narrowMq.removeEventListener('change', cb)
+}
 
 const typing = (el: EventTarget | null): boolean =>
   el instanceof HTMLElement && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName))
@@ -102,9 +109,20 @@ export default function EggsDom({ tier }: LifeDomProps) {
   const seq = useRef(0)
   useEffect(() => {
     if (!toast) return
-    const id = window.setTimeout(() => setToast(queue.shift() ?? null), TOAST_MS)
+    let id = 0
+    const done = () => {
+      // 面板還在捲、通知被退掉的時候不算看過：停定後再留一下
+      if (document.documentElement.dataset.dock === 'away') id = window.setTimeout(done, 1500)
+      else setToast(queue.shift() ?? null)
+    }
+    id = window.setTimeout(done, TOAST_MS)
     return () => window.clearTimeout(id)
   }, [toast, queue])
+
+  useEffect(() => {
+    document.documentElement.toggleAttribute('data-toast', !!toast)
+    return () => document.documentElement.removeAttribute('data-toast')
+  }, [toast])
 
   const find = useCallback((egg: EggId) => {
     // static 觸發不了的不算（理論上也不會有事件進來）
@@ -311,7 +329,7 @@ export default function EggsDom({ tier }: LifeDomProps) {
       let hit = false
       if (window.innerWidth >= 900) {
         const zone = { left: 0, right: Math.min(window.innerWidth, 420), top: window.innerHeight - 240, bottom: window.innerHeight }
-        for (const el of document.querySelectorAll<HTMLElement>('main .glass')) {
+        for (const el of document.querySelectorAll<HTMLElement>('main .glass, main .launch__copy')) {
           const r = el.getBoundingClientRect()
           if (r.width < 40 || r.height < 40) continue
           if (r.left < zone.right && r.right > zone.left && r.top < zone.bottom && r.bottom > zone.top) {
@@ -356,6 +374,23 @@ export default function EggsDom({ tier }: LifeDomProps) {
   }, [])
 
   const t = toast ? getEgg(toast.egg) : null
+  // 手機：計數放進頂列那一排（原本在頂列下面自己一排，矮螢幕會壓到面板；MW-31）
+  const narrow = useSyncExternalStore(onNarrow, () => narrowMq.matches)
+  const slot = narrow ? document.querySelector('.topbar__actions') : null
+  const counter = found > 0 && (
+    <button
+      type="button"
+      className="egg-counter font-hud"
+      aria-label={l(E.counter(found, EGGS.length))}
+      aria-keyshortcuts="L"
+      onClick={() => openLogbook()}
+    >
+      <span aria-hidden="true">
+        <i className="egg-counter__mark">◈ </i>
+        {found}/{EGGS.length}
+      </span>
+    </button>
+  )
   return (
     <>
       <div ref={host} className="egg-toast-host" role="status" aria-live="polite">
@@ -387,19 +422,7 @@ export default function EggsDom({ tier }: LifeDomProps) {
           </button>
         )}
       </div>
-      {found > 0 && (
-        <button
-          type="button"
-          className="egg-counter font-hud"
-          aria-label={l(E.counter(found, EGGS.length))}
-          aria-keyshortcuts="L"
-          onClick={() => openLogbook()}
-        >
-          <span aria-hidden="true">
-            ◈ {found}/{EGGS.length}
-          </span>
-        </button>
-      )}
+      {slot ? createPortal(counter, slot) : counter}
       {irisFx && !flat && <IrisFx key={irisFx.key} kind={irisFx.kind} />}
       {!flat && (
         <button ref={star} type="button" className="egg-star" hidden tabIndex={-1} aria-hidden="true" onClick={openDeep}>

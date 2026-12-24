@@ -33,7 +33,10 @@
 
 .voyage-canvas {
   position: fixed;
-  inset: 0;
+  inset: 0 0 auto;
+  /* 固定用「網址列收起」的高度：iOS 收合網址列時畫布不用一直重設大小（MW-31） */
+  height: 100vh;
+  height: 100lvh;
   z-index: var(--z-canvas);
   pointer-events: none;
 }
@@ -167,9 +170,22 @@ html.is-flat .sector-layout {
   /* 手機：面板不可以長到頂列底下；放不下就在面板裡捲 */
   html:not(.is-flat) .sector-layout > * {
     max-height: calc(100svh - var(--topbar-h) - var(--s-8));
-    overflow-y: auto;
-    overscroll-behavior: contain;
+  }
+  /* 捲的是內文，不是整塊面板：底色與框線留在原位。捲到底可以接著捲頁面，手指不會卡在面板上（MW-31） */
+  html:not(.is-flat) .sector-layout > .glass {
+    display: flex;
+    flex-direction: column;
+  }
+  html:not(.is-flat) .sector-layout > .glass > .glass__body {
+    --pad-x: var(--s-4);
+    min-height: 0;
+    margin-inline: calc(var(--pad-x) * -1);
+    padding-inline: var(--pad-x);
+    overflow: hidden auto;
     scrollbar-width: none;
+  }
+  html:not(.is-flat) :is(.glass__body, .trail__entries)[data-more] {
+    mask-image: linear-gradient(#000 calc(100% - 40px), transparent);
   }
 }
 
@@ -309,6 +325,40 @@ html:is([data-tier='low'], [data-tier='static']) .glass__bg {
   pointer-events: auto;
 }
 
+/* 內容捲過頂列時墊一塊底，字不會跟按鈕疊在一起；停定就退掉（data-dock 由 engine/voyage.ts 掛，MW-31） */
+.topbar::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 -20px;
+  z-index: -1;
+  background: linear-gradient(var(--c-void) 76%, transparent);
+  opacity: 0;
+  transition: opacity var(--dur-fast);
+}
+
+html[data-dock='away'] .topbar::before,
+html.is-flat .topbar::before {
+  opacity: 1;
+  transition-duration: 0.06s;
+}
+
+/* 面板捲進、捲出時，底部那一排先退掉，停定再出現 */
+.readout,
+.life-greet,
+.egg-toast-host {
+  transition: opacity var(--dur-fast);
+}
+
+html[data-dock='away'] :is(.readout, .life-greet, .egg-toast-host, .guide-bubble) {
+  opacity: 0;
+  pointer-events: none;
+  transition-duration: 0.06s;
+}
+
+html[data-dock='away'] :is(.life-greet, .egg-toast-host) * {
+  pointer-events: none;
+}
+
 .topbar.is-compact {
   padding-block: var(--s-3);
 }
@@ -351,6 +401,27 @@ html:is([data-tier='low'], [data-tier='static']) .glass__bg {
   }
   .topbar__motion {
     display: none;
+  }
+  /* 多了收集計數，英文版 360px 寬也要排得進一行 */
+  .topbar__actions {
+    gap: 6px;
+  }
+  .topbar__actions .hud-btn {
+    padding-inline: var(--s-2);
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+  }
+  @media (max-width: 400px) {
+    .topbar {
+      gap: var(--s-2);
+    }
+    .topbar__actions {
+      gap: var(--s-1);
+    }
+    .topbar__actions .hud-btn {
+      padding-inline: 6px;
+      letter-spacing: 0;
+    }
   }
 }
 
@@ -583,6 +654,10 @@ html:is([data-tier='low'], [data-tier='static']) .glass__bg {
   .readout__coords {
     display: none;
   }
+  /* 一般直向頁面（static）沒有「停定」：讀數會一直壓著內容，手機不顯示 */
+  html.is-flat .readout {
+    display: none;
+  }
 }
 
 /* ── IRIS 的對話泡泡 ── */
@@ -629,9 +704,19 @@ html:is([data-tier='low'], [data-tier='static']) .glass__bg {
     gap: var(--s-2);
     transform: none !important;
   }
-  /* 右邊留給打招呼鈕（.life-greet，同一排） */
-  html[data-greet] :is(.guide-bubble, .guide-bubble.is-anchored) {
-    right: calc(var(--s-4) + 88px);
+  /* IRIS 說話時打招呼鈕先讓開：整排給它，英文台詞也放得進面板下方那一排（MW-31） */
+  .guide-bubble,
+  .guide-bubble.is-anchored {
+    padding-block: var(--s-1);
+    line-height: 1.35;
+  }
+  html:is([data-iris-talking], [data-toast]) .life-greet {
+    opacity: 0;
+    pointer-events: none;
+  }
+  /* 通知蓋在同一個位置：底下的字先退掉，才不會透出來 */
+  html[data-toast] :is(.readout, .guide-bubble) {
+    opacity: 0;
   }
   /* 泡泡蓋在航段讀數的位置：讀數先退掉，字才不會疊字 */
   .readout:has(+ .guide-bubble.is-on) {

@@ -115,6 +115,11 @@ function GuideBubble() {
       }),
     [],
   )
+  // 手機：說話時打招呼鈕讓出位置（engine.css）
+  useEffect(() => {
+    document.documentElement.toggleAttribute('data-iris-talking', !!line)
+    return () => document.documentElement.removeAttribute('data-iris-talking')
+  }, [line])
   useBodyAnchor('guide', (a) => {
     const el = ref.current
     if (!el) return

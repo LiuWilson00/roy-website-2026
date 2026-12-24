@@ -10,7 +10,7 @@ import { lazy, useEffect, useRef } from 'react'
 import { experience, getSector, site, type ExperienceEntry } from '../../content'
 import { BEACONS, BODY_ANCHORS, guide, sectorTitleId, useEnterTimeline, useStationPresent, useTier, type SectorModule } from '../../engine'
 import { useLanguage, useLocalize } from '../../i18n'
-import { GlassPanel, ScrambleText } from '../../ui'
+import { GlassPanel, ScrambleText, useMoreHint } from '../../ui'
 import { useManualOverride, usePinStep } from './kit'
 import { activeBeacon } from './store'
 import { strings } from './strings'
@@ -39,6 +39,8 @@ function Dom() {
   const scope = useRef<HTMLDivElement | null>(null)
   const total = experience.length
   const ruler = useRef<HTMLDivElement | null>(null)
+  const entries = useRef<HTMLOListElement | null>(null)
+  useMoreHint(entries)
 
   const step = usePinStep('trail', total, 'round')
   const [manual, setManual] = useManualOverride(step)
@@ -121,7 +123,7 @@ function Dom() {
             </div>
           )}
 
-          <ol className="trail__entries">
+          <ol ref={entries} className="trail__entries">
             {experience.map((e, i) => (
               <li key={e.id} className="trail__entry" data-active={current === i || undefined} data-long={e.period === 'long-term' || undefined}>
                 <p className="trail__period font-hud">{periodText(e, s)}</p>

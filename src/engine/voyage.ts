@@ -89,6 +89,12 @@ let snapped = true
 let lockCount = 0
 let hashReady = false
 let jumpTimer = 0
+/** 上次量版面時的視窗寬（measure 用來判斷要不要重排） */
+let measuredWidth = 0
+/** 整頁捲到底時的 scrollY（px）；iOS 網址列收起時，最後一站會在釘住之前就到底 */
+let bottomPx = Infinity
+let dockAway = false
+let dockSince = 0
 
 const emit = (set: Set<FrameListener>) => set.forEach((l) => l(state))
 const sub = (set: Set<FrameListener>) => (cb: FrameListener) => {
@@ -105,8 +111,16 @@ function measure() {
   const sections = Array.from(root.querySelectorAll<HTMLElement>('[data-sector]'))
   if (sections.length !== SECTORS.length) return
   const stage = root.querySelector<HTMLElement>('.sector-stage')
-  state.vhPx = (state.flat || !stage ? window.innerHeight : stage.offsetHeight) / 100 || 8
-  state.layout = buildLayout(sections.map((el) => el.offsetHeight / state.vhPx))
+  const vhPx = (state.flat || !stage ? window.innerHeight : stage.offsetHeight) / 100 || 8
+  const heights = sections.map((el) => el.offsetHeight / vhPx)
+  bottomPx = document.documentElement.scrollHeight - window.innerHeight
+  // 手機網址列收合會一直觸發 resize，但舞台用 svh、大小沒變：不用重排（MW-31）
+  const same =
+    vhPx === state.vhPx && window.innerWidth === measuredWidth && heights.every((h, i) => Math.abs(h - state.layout.sectors[i].heightVh) < 0.01)
+  if (same) return
+  measuredWidth = window.innerWidth
+  state.vhPx = vhPx
+  state.layout = buildLayout(heights)
   lastRaw = -1
   emit(layoutListeners)
 }
@@ -126,6 +140,37 @@ function syncHash() {
   if (hash !== next) history.replaceState(history.state, '', pathname + search + next)
 }
 
+/** 舞台釘住（面板不動）的那一區；正在捲進、捲出就是 -1 */
+function pinnedAt(raw: number): number {
+  const { sectors } = state.layout
+  for (let i = 0; i < sectors.length; i++) {
+    if (raw >= sectors[i].pinStartVh - 0.3 && raw <= sectors[i].pinEndVh + 0.3) return i
+  }
+  return raw * state.vhPx >= bottomPx - 2 ? sectors.length - 1 : -1
+}
+
+/**
+ * 面板捲進、捲出畫面時，固定在底部的那一排（讀數、打招呼、通知…）會跟它疊在一起：
+ * 這段期間掛 `<html data-dock="away">`，CSS 把那一排退掉、頂列墊底；面板停定後再出現（MW-31）。
+ * 每幀呼叫：只算數字，有變才寫 DOM。
+ */
+function syncDock(raw: number, dt: number, time: number) {
+  const pinned = pinnedAt(raw)
+  // 照目前速度往前看 0.12 秒：快要離開釘住的範圍就先退
+  const ahead = lastRaw < 0 ? raw : clamp(raw + ((raw - lastRaw) / dt) * 0.12, 0, state.layout.maxVh)
+  const settled = state.flat || (pinned >= 0 && pinnedAt(ahead) === pinned)
+  if (!settled) {
+    dockSince = time
+    if (!dockAway) {
+      dockAway = true
+      document.documentElement.dataset.dock = 'away'
+    }
+  } else if (dockAway && time - dockSince > 0.16) {
+    dockAway = false
+    delete document.documentElement.dataset.dock
+  }
+}
+
 function update(time: number) {
   const dt = Math.min(0.1, Math.max(0.001, time - lastTime))
   lastTime = time
@@ -135,6 +180,7 @@ function update(time: number) {
   const prev = state.s
   let s = damp(prev, raw, tau, dt)
   if (Math.abs(raw - s) < 0.01) s = raw
+  syncDock(raw, dt, time)
   const moved = s !== prev || raw !== lastRaw
 
   if (raw !== lastRaw) {
@@ -301,6 +347,7 @@ export function mountVoyage(el: HTMLElement, flat: boolean): () => void {
     lenis = new Lenis({ autoRaf: false, lerp: 0.11, wheelMultiplier: 1, syncTouch: false })
     if (state.locked) lenis.stop()
   }
+  measuredWidth = 0 // 剛掛上：一定要量
   measure()
   lastTime = gsap.ticker.time
   const tick = (time: number) => {
@@ -319,5 +366,7 @@ export function mountVoyage(el: HTMLElement, flat: boolean): () => void {
     lenis?.destroy()
     lenis = null
     root = null
+    dockAway = false
+    delete document.documentElement.dataset.dock
   }
 }
