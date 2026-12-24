@@ -77,3 +77,26 @@
 使用者看過後說「我覺得很讚,可以部署了」。0473f5f 已快轉推到 `redesign` 與 `master`，正式站 https://www.roy-dev.com/voyage.html 檢查過。先前「要不要本機 merge」的問題就此解決（直接快轉，沒開 PR）。退回方法：Vercel 把上一版（6d949ef）設回 Production，或 revert。
 
 沒做／沒驗：實體手機、Safari、Firefox；手機太空人揮手；iPhone 兩個面板太滿；low 幀率 31.1 → 29.4。
+
+## 2026-12-24 12:20 落差分析 → implement（手機破版＋流暢度）
+
+結果：分析做完（`analysis.md`、`analysis.html`），網站程式還沒改。報告 https://hub-share.roy-a7c.workers.dev/s/KOyJ4--LvnYGuG2AM6lBYw/
+
+使用者對四個問題的回答，原話：「你幫我決定吧,不要破版就好」。照建議定案：
+1. 手機滑動時底部那一排（航程、打招呼、IRIS 對話、通知）淡出，停定再出現。
+2. 「3/14」移進頂列同一排。
+3. 先給使用者在 iPhone 看本地版，他說可以才上線。**不要推 master（推了就是正式站）。**
+4. 併進 MW-31，不另開票。
+
+下一棒要做：analysis.md 第 6 節的修正、第 7 節的驗證。先寫會失敗的重疊檢查，再改。
+完成條件（使用者原本的交代）：每段手機截圖沒有重疊、改前改後對照、流暢度前後數字、還沒改的建議清單、iPhone 能開的本地網址（確認過連得到，做不到說明原因）、沒用真機驗的寫明。履歷文字不改，保留原本風格。
+
+要知道：
+- 重現位置：393×852，`origin` 的 pinStartVh − 6（s≈94）。母星停定時面板離底 64px，那時離底 13px。
+- 分析時沒測快滑、來回滑、真實手勢的網址列收合。模擬器 iPhone 17 Safari：svh 714、lvh 754。
+- `?life=off` 不是網站的參數（沒有作用），關掉居民的影響沒量到。
+- 首頁文字區多出的可捲範圍，判斷來自 launch.css 的 `.launch__copy::before`（舊版沒有這個現象），還沒改掉驗證過。
+- 工具在 `node_modules/.mw31/`（npm ci 會清掉）：`mobile-scan2.mjs <base> <tag> <寬> <高> <zh|en>` 掃進出場重疊；`mobile-perf.mjs base:4 base:4:5301` 量幀率（要單獨跑，機器負載高時不準；預設 5302）；`mobile-prof.mjs` 看作品區長任務；`mobile-iosserve.mjs` 給模擬器 Safari 用，port 5311。輸出在 `scan-out/`，要先建這個資料夾。
+- simctl 要帶 `DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer`。
+- 改前版：目前的 `dist` 就是線上版 0473f5f，重 build 前先複製到 `node_modules/.mw31/dist-live` 留著對照。
+- Mac 位址當時是 172.20.10.2；本地版要用 `npx vite preview --host` 才能從手機開。

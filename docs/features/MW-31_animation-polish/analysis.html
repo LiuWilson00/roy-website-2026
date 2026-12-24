@@ -1,0 +1,39 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MW-31 落差分析</title><style>body{margin:0;background:#fafaf8;color:#1d2330;font:16px/1.75 -apple-system,"PingFang TC","Noto Sans TC",sans-serif}main{max-width:860px;margin:auto;padding:40px 20px 80px}h1{font-size:28px;line-height:1.35;margin:0 0 24px}h2{font-size:20px;margin:40px 0 12px}.lead{background:#fff;border:1px solid #d9dce3;border-radius:8px;padding:8px 24px 12px}.lead h2{margin-top:12px}li{margin:6px 0}.t{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid #d9dce3;min-width:64px}th{background:#eef0f4}td:first-child{overflow-wrap:anywhere}code{background:#eceef2;border-radius:4px;padding:1px 5px;font-size:.88em;overflow-wrap:anywhere}.pair{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:28px auto;max-width:640px}figure{margin:0}img{width:100%;border-radius:8px;display:block}figcaption{font-size:14px;color:#565e6e;margin-top:8px}@media(prefers-color-scheme:dark){body{background:#12151c;color:#e4e8ef}.lead{background:#1a1f29;border-color:#333b49}th{background:#222936}th,td{border-color:#333b49}code{background:#262d3a}figcaption{color:#a3acbc}}</style></head><body><main><h1>MW-31 落差分析：手機滑動時破版、流暢度</h1><section class="lead"><h2>結論</h2>
+<ul><li>破版是真的 bug，線上版就有，已重現，畫面跟截圖幾乎一樣。</li><li>成因：面板滑進、滑出畫面時會移動，底部的航程文字、「打招呼」和頂列按鈕固定不動，兩邊疊在一起。面板停定後，截圖上的重疊就消失。</li><li>上一輪（MW-31）只修了「停定時」的重疊，驗收也只看停定的截圖，所以漏掉滑動過程。</li><li>流暢度最大的問題：每段內容第一次出現時才建立進場動畫，主執行緒會卡一下，作品區最明顯。</li></ul>
+</section><div class="pair"><figure><img src="analysis-img/moving.jpg" alt="滑動途中：航程文字壓在面板最後一行字上"><figcaption>滑動途中：航程文字和「打招呼」壓到面板</figcaption></figure><figure><img src="analysis-img/settled.jpg" alt="停定後：面板在底部那一排上方，沒有重疊"><figcaption>停定後：沒有重疊</figcaption></figure></div><h2>背景</h2>
+<p>使用者 12/24 10:51 回報：個人網站在 iPhone 16 上滑動時破版，內容多的段落最明顯；也想知道流暢度還能怎麼優化。這一步只做分析，專案檔案沒有改。</p>
+<h2>1. 新回饋是什麼</h2>
+<p>票檔本文沒有新增段落或留言。新回饋是使用者訊息 #1012 加兩張截圖：</p>
+<div class="t"><table><thead><tr><th>截圖</th><th>看到的</th><th>判斷</th></tr></thead><tbody><tr><td>圖 1、圖 2</td><td>航程文字、「打招呼」壓在面板上</td><td>bug，滑動途中才發生</td></tr><tr><td>圖 2</td><td>核心價值卡片的左側亮線貼在面板外框</td><td>bug，卡片對齊時沒有留左邊距</td></tr><tr><td>圖 2</td><td>右側下一張卡被切掉</td><td>刻意的，提示可以左右滑（卡片寬 86%），建議保留</td></tr><tr><td>兩張</td><td>「3/14」在第二排</td><td>刻意放在頂列下面，但較矮的螢幕會壓到面板，建議整理</td></tr></tbody></table></div>
+<p>截圖是 393×852 滿版，沒有 Safari 的網址列，看起來是電腦上的手機模擬畫面。真機的可視高度更少。</p>
+<h2>2. 線上版和本地版</h2>
+<div class="t"><table><thead><tr><th>版本</th><th>commit</th><th>滑動時重疊</th></tr></thead><tbody><tr><td>正式站（<code>origin/master</code>，<code>origin/redesign</code> 相同）</td><td><code>0473f5f</code></td><td>有</td></tr><tr><td>MW-31 本地 worktree（<code>feat/MW-31</code>）</td><td><code>342b9e4</code>，只比線上多文件</td><td>有</td></tr><tr><td>MW-31 之前的線上版</td><td><code>6d949ef</code></td><td>有，而且停定時「打招呼」也壓到字</td></tr></tbody></table></div>
+<ul><li>「已上線」是對的。「還沒併進 redesign」是 12/23 23:25 上線前的舊紀錄，已經過期。</li><li>正式站的 HTML 跟本地 <code>0473f5f</code> build 逐字相同。</li><li>本機的 <code>master</code>、<code>redesign</code> 分支沒更新，分別落後 30、17 個 commit；主資料夾在 <code>chore/window-seat</code>。要看現在的版本得用 worktree。</li></ul>
+<h2>3. 上一輪做了什麼</h2>
+<ul><li>需求是把動畫做細、整理亂的地方，不改履歷內容。</li><li>手機上把「打招呼」移到面板下方那一排，停定時不再壓字。</li><li>當時已記下「iPhone 兩個面板太滿」「實體手機、Safari 沒驗」，但還是上線了。</li></ul>
+<h2>4. 落差與原因</h2>
+<div class="t"><table><thead><tr><th>#</th><th>落差</th><th>證據</th><th>歸類</th></tr></thead><tbody><tr><td>A</td><td>滑動途中，底部那一排壓到面板</td><td>393×852：母星停定前 6vh，面板離底只剩 13px（停定時 64px），航程同樣是 006.7%。母星、經歷、技能、小行星帶、聯絡五段都有。iOS 模擬器 Safari 也重現</td><td>真的 bug，驗收漏測</td></tr><tr><td>B</td><td>面板往上離開時，文字從頂列按鈕底下穿過</td><td>小行星帶最明顯；螢幕越矮，出現的段落越多</td><td>真的 bug</td></tr><tr><td>C</td><td>彩蛋通知出現時，停定也會壓到面板的字</td><td>聯絡、母星、部分作品頁</td><td>MW-31 把通知移到底部造成</td></tr><tr><td>D</td><td>較矮的螢幕，面板要在裡面再捲才看得到最後一行，但沒有提示</td><td>375×553：母星、聯絡約 70px，多顆作品星球 7–69px</td><td>設計沒顧到</td></tr><tr><td>E</td><td>首頁文字區多出 57–69px 可捲範圍</td><td>MW-31 加的裝飾暗區撐出來的，舊版沒有</td><td>MW-31 造成</td></tr><tr><td>F</td><td>桌機也有零星重疊</td><td>1440×900：小行星帶停定時，航程文字壓到內容</td><td>真的 bug</td></tr></tbody></table></div>
+<p>所有尺寸都沒有橫向溢出，也沒有錯誤訊息。</p>
+<h2>5. 流暢度</h2>
+<p>手機尺寸 393×852，無頭 Chrome，等速滑完整趟。CPU 降 4 倍用來模擬較慢的手機。</p>
+<div class="t"><table><thead><tr><th>項目</th><th>數字</th></tr></thead><tbody><tr><td>不降速</td><td>60 fps，沒有超過 50 ms 的幀</td></tr><tr><td>降 4 倍</td><td>平均 45–46 fps，約 30 次長任務、共約 2.7 秒，最長約 150 ms</td></tr><tr><td>最慢的段落</td><td>作品 39–41 fps、聯絡 38–40 fps</td></tr><tr><td>載入（降 4 倍）</td><td>主要內容 0.3 秒出現；長任務 10–12 次、共約 1.2 秒</td></tr><tr><td>傳輸量</td><td>開場 1.46 MB，走完 1.94 MB</td></tr><tr><td>記憶體</td><td>走完約 28 MB；上一版 25 MB</td></tr><tr><td>跟上一版比</td><td>上一版 44.8 fps，差距在誤差內，MW-31 沒有變慢</td></tr></tbody></table></div>
+<p>依影響排序：</p>
+<ol><li><strong>進場動畫到站才建立。</strong> 作品區 18 次長任務共 2.1 秒，樣式與版面重算約佔 1.3 秒。可以改成閒置時先建好。</li><li><strong>開場載入的長任務。</strong> 最大的檔案是船的模型 259 KB、3D 函式庫 244 KB、生物模型 162 KB、IRIS 148 KB。</li><li><strong>網址列收合時 3D 畫布一直重設大小。</strong> 16 次高度變化重設了 64 次。Chrome 沒有明顯卡頓，真機影響未知。</li></ol>
+<p>關掉面板模糊、降低 3D 解析度各只差約 1 fps，不值得為此犧牲畫質。這組測試量不到手機 GPU 的負擔。</p>
+<h2>6. 怎麼補</h2>
+<p>規模：<code>/quick-fix</code>，接在 <code>feat/MW-31</code>。約 8 個檔，略超過小修的 5 個，但成因都已查清，也不改架構。</p>
+<p><strong>破版</strong></p>
+<ol><li>手機：面板還在移動時，底部那一排（航程、打招呼、IRIS 對話、通知）淡出，停定後淡入。用 <code>src/engine/voyage.ts</code> 已有的 <code>pinStartVh</code>／<code>pinEndVh</code> 判斷，不逐幀量畫面。改 <code>src/ui/Hud.tsx</code>、<code>src/styles/engine.css</code>、<code>src/life/residents/residents.css</code>、<code>src/life/eggs/eggs.css</code>。</li><li>頂列：內容接近頂列時淡出，不從按鈕底下穿過。</li><li>通知在手機縮成一行，放得進面板下方 64px。</li><li>「3/14」移進頂列同一排；中英文、360px 寬都要放得下，放不下再縮短。</li><li>面板內還有內容時，底部加淡出提示；母星、聯絡先收緊間距，減少要捲的量。</li><li>核心價值卡片加左邊距（<code>src/sectors/origin/origin.css</code>）；首頁暗區不再撐出捲動範圍（<code>src/sectors/launch/launch.css</code>）。</li><li>桌機小行星帶的航程文字讓位。</li></ol>
+<p><strong>流暢度，直接改</strong></p>
+<ul><li>進場動畫改成閒置時分批先建，不擠進首屏（<code>src/engine/hooks.ts</code> 的 <code>useEnterTimeline</code>）。</li><li>網址列收合期間不重設 3D 畫布，停下來才重設一次。</li></ul>
+<p><strong>只列建議，由使用者選</strong></p>
+<ul><li>低階手機少載或晚載船與生物模型：省流量，但開場會比較空。</li><li>手機減少逐字進場效果：更順，但少一點質感。</li></ul>
+<h2>7. 驗證</h2>
+<ul><li>先寫會失敗的檢查：掃過每段進出場，固定元素不可壓到面板或文字；修完要通過。</li><li>尺寸：393×852、393×660、375×553、360 寬、1440×900，中英文；慢滑、快滑、來回滑；每個分頁截圖。</li><li>iOS 模擬器 Safari 重跑；網址列收合要用真的手勢，腳本捲動觸發不了。</li><li>流暢度前後兩版交錯各量三次；另外量開場，確認沒有變慢。</li><li><code>npm test</code>、<code>npm run lint</code>、<code>npm run build</code>、<code>tools/perf/checks.mjs</code>；<code>git diff</code> 確認履歷文字沒動。</li><li>本地版開給同一個 Wi-Fi／熱點的 iPhone 看。Mac 目前的位址是 172.20.10.2，連不連得到還沒確認。</li></ul>
+<p><strong>這次沒驗</strong>：實體 iPhone、真實手勢造成的網址列收合、快滑與來回滑、Firefox。模擬器用的是 iPhone 17（402 寬），沒有 iPhone 16。</p>
+<h2>8. 需要你決定</h2>
+<ol><li>滑動時底部那一排怎麼處理？建議：滑動時淡出、停定再出現。另一個選項是一直顯示，下面墊不透明底，但會少掉一條內容空間。</li><li>「3/14」要移進頂列同一排嗎？建議：移。</li><li>改好後怎麼上線？建議：先在 iPhone 看過本地版，你說可以再上線。推 <code>master</code> 就是正式站。</li><li>這批修正放哪張票？建議：併進 MW-31。</li></ol>
+<p>回報的人就是你，不需要另外回覆 PM，所以沒有附草稿。</p>
+<h2>批准後的下一步</h2>
+<p>只做這三件，然後停下來等你決定，不改網站程式：</p>
+<ol><li>把本文存成 <code>docs/features/MW-31_animation-polish/analysis.md</code>。</li><li>寫成一頁 <code>analysis.html</code>（結論放最前面，附重現截圖），用 <code>hub_share</code> 產生連結。</li><li>用 <code>hub_note</code> 留交接，附上第 8 節的四個問題。</li></ol></main></body></html>
