@@ -100,3 +100,18 @@
 - simctl 要帶 `DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer`。
 - 改前版：目前的 `dist` 就是線上版 0473f5f，重 build 前先複製到 `node_modules/.mw31/dist-live` 留著對照。
 - Mac 位址當時是 172.20.10.2；本地版要用 `npx vite preview --host` 才能從手機開。
+
+## 2026-12-24 13:50 implement → 等使用者在 iPhone 看
+
+結果：手機破版與流暢度改好、驗過（`qa-report-3.md`、`mobile-fix.html`）。**還沒推、沒併、沒上線**：使用者定案是先看過本地版再上線，推 master 就是正式站。
+
+改了什麼：
+- `engine/voyage.ts`：面板沒釘住時掛 `<html data-dock="away">`，底部那排退掉、頂列墊底；主題色改寫在 HUD 元素（`paintAccent`），不碰 `<html>`。在 `:root` 用 `--c-accent` 算的變數要在 tokens.css 最後那段重新宣告。
+- `engine/prebuild.ts`：進場動畫閒置時先建並先跑一次。
+- 面板改成內文在捲（`.glass__body`），下面還有就標 `data-more`（`ui/useMoreHint.ts`）。
+- 計數用 portal 放進 `.topbar__actions`；3D 畫布高度固定 `100lvh`。
+
+要知道：
+- 本地版：`npx vite preview --host 0.0.0.0 --port 5302`。
+- 重疊檢查同時最多開兩頁，開到六頁時機器負載到 85、截圖逾時。
+- 上線方式跟上次一樣：feat/MW-31 快轉推 `redesign` 與 `master`；`gh` 帳號開不了 PR。

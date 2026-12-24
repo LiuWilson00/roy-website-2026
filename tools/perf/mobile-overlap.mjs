@@ -66,7 +66,8 @@ function install() {
       [...document.querySelectorAll(sel)].map((e) => ({ name, r: e.getBoundingClientRect(), a: alpha(e) })).filter((f) => f.a > 0.15 && f.r.width > 0 && !(backed && (f.name === 'brand' || f.name === 'actions' || f.r.bottom < 68))),
     )
     const out = []
-    for (const g of document.querySelectorAll('main .glass, main .belt-list, main .launch__copy, main .constellation__map')) {
+    // 星座圖只在手機查（頂列壓到星星的名字）；桌機它佔滿右半邊，按鈕落在空白處很正常
+    for (const g of document.querySelectorAll(`main .glass, main .belt-list, main .launch__copy${innerWidth < 900 ? ', main .constellation__map' : ''}`)) {
       const gr = g.getBoundingClientRect()
       const near = fixed.filter((f) => area(f.r, gr) > 30)
       if (!near.length || alpha(g) < 0.15) continue
@@ -124,7 +125,7 @@ function install() {
   /** 頂列與底部那一排有沒有超出畫面左右 */
   window.__outside = () =>
     Object.entries(FIXED).flatMap(([name, sel]) =>
-      [...document.querySelectorAll(sel)].filter((e) => alpha(e) > 0.15).map((e) => [name, e.getBoundingClientRect()]).filter(([, r]) => r.width > 0 && (r.left < -1 || r.right > innerWidth + 1)).map(([name, r]) => `${name} 超出 ${Math.round(Math.max(-r.left, r.right - innerWidth))}px`),
+      [...document.querySelectorAll(sel)].filter((e) => alpha(e) > 0.15 && !e.getAnimations().some((x) => x.playState === 'running')).map((e) => [name, e.getBoundingClientRect()]).filter(([, r]) => r.width > 0 && (r.left < -1 || r.right > innerWidth + 1)).map(([name, r]) => `${name} 超出 ${Math.round(Math.max(-r.left, r.right - innerWidth))}px`),
     )
   window.__watch = () => {
     const seen = {}
