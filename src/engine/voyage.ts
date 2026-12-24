@@ -95,6 +95,7 @@ let measuredWidth = 0
 let bottomPx = Infinity
 let dockAway = false
 let dockSince = 0
+let shownAccent = ''
 
 const emit = (set: Set<FrameListener>) => set.forEach((l) => l(state))
 const sub = (set: Set<FrameListener>) => (cb: FrameListener) => {
@@ -125,11 +126,28 @@ function measure() {
   emit(layoutListeners)
 }
 
+/**
+ * 主題色只寫在 HUD 那幾個元素（<main> 的兄弟、掛在 body 的覆蓋層），不寫在 <html>：
+ * 改 <html> 的變數，瀏覽器會把整頁一千多個元素的樣式重算一次，每次換站都卡一下（MW-31）。
+ * <main> 裡每一區、每張作品卡自己帶固定的 --c-accent。
+ */
+function paintAccent() {
+  if (!shownAccent) return
+  for (const el of [...(root?.parentElement?.children ?? []), ...document.body.children]) {
+    if (el === root || !(el instanceof HTMLElement) || el.contains(root)) continue
+    if (el.style.getPropertyValue('--c-accent') === shownAccent) continue
+    el.dataset.accent = ''
+    el.style.setProperty('--c-accent', shownAccent)
+  }
+}
+
 function applyAccent() {
   const sector = state.layout.sectors[state.sectorIndex]
   const st = state.station
   const accent = st?.bodyId && st.sectorId === 'works' ? bodyAccent(st.bodyId, sector.def.accent) : sector.def.accent
-  document.documentElement.style.setProperty('--c-accent', accent)
+  if (accent === shownAccent) return
+  shownAccent = accent
+  paintAccent()
 }
 
 function syncHash() {
@@ -359,9 +377,15 @@ export function mountVoyage(el: HTMLElement, flat: boolean): () => void {
   ro.observe(el)
   window.addEventListener('resize', measure)
   applyAccent()
+  // 晚一點才掛上的 HUD（通知、機庫、作品詳情）也要有主題色
+  const mo = new MutationObserver(paintAccent)
+  mo.observe(document.body, { childList: true })
+  if (el.parentElement) mo.observe(el.parentElement, { childList: true })
   return () => {
     gsap.ticker.remove(tick)
     ro.disconnect()
+    mo.disconnect()
+    shownAccent = ''
     window.removeEventListener('resize', measure)
     lenis?.destroy()
     lenis = null

@@ -176,7 +176,7 @@ useEnterTimeline(scope, ({ frame, text, visual, tl }) => {
 
 `src/styles/tokens.css`：CSS 變數（`--c-void`、`--c-cyan`、`--c-accent`、`--t-display`、`--s-1…10`、`--gutter`、`--cut`、`--glow-1…3`、`--z-*`）＋ Tailwind v4 `@theme`，所以可以寫 `bg-deep`、`text-dim`、`text-faint`、`text-accent`、`text-cyan`、`font-display`、`font-hud`、`text-hero／display／title／lead／small／hud`、斷點 `md:`（900px）。
 
-- `--c-accent` 由引擎在換區／換星球時設成 `voyage.ts` 的 accent（星球用專案的 `accent`，沒有專案時用 `BODY_ANCHORS` 裡的備用色）。
+- `--c-accent`：每一區、每張作品卡自己帶固定值；HUD（`<main>` 以外的元素）由引擎在換區／換星球時設。不寫在 `<html>`，否則每次換站整頁都要重算樣式（MW-31）。值是 `voyage.ts` 的 accent（星球用專案的 `accent`，沒有專案時用 `BODY_ANCHORS` 裡的備用色）。
 - `<html data-tier="…">`：`mid` 的 blur 8px；`low`／`static` 沒有 blur、面板底 0.85 不透明。
 - `<html class="is-flat">`＝static tier；`is-locked`＝case study 開著。
 - 字體：Space Grotesk／Inter／JetBrains Mono（Fontsource 可變字體，首屏）；Noto Sans TC 400／700 延後載（`src/styles/fonts-cjk.ts`）。

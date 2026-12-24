@@ -290,7 +290,10 @@ export function useEnterTimeline(
         el.setAttribute(ABSENT, '')
         gsap.set(el, { opacity: 0 })
         // 到站那一刻才建會卡一下（作品區最明顯）：閒著的時候先建好（MW-31）
-        cancelPrebuild = prebuild(ensure)
+        // GSAP 每個 tween 第一次播到才讀樣式，所以連第一次播放也先跑掉（看不到，還是透明的）
+        cancelPrebuild = prebuild(() => {
+          ensure().progress(1, true).pause(0, true)
+        })
       }
       let was = startPresent
       off = voyage.onStation(() => {

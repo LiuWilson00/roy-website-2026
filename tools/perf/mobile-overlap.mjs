@@ -234,7 +234,8 @@ try {
           }
         }
         if (key === 'constellation') {
-          for (let i = 1; i < 3; i++) {
+          const n = await page.locator('.constellation__tab').count()
+          for (let i = 1; i < n; i++) {
             await page.evaluate((i) => document.querySelectorAll('.constellation__tab')[i]?.click(), i)
             await page.waitForTimeout(600)
             await stop(`constellation-${i + 1}`)

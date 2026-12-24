@@ -132,3 +132,16 @@ html[data-tier='static'] {
 html[lang^='zh'] {
   --t-body: 1.0625rem;
 }
+
+/*
+ * 用 --c-accent 算出來的值要在帶主題色的那一層重新宣告，不然會停在 :root 的預設青色（MW-31）：
+ * 每一區、每張作品卡自己帶色；HUD 由引擎標 data-accent（engine/voyage.ts 的 paintAccent）。
+ */
+.sector,
+.works-planet,
+[data-accent] {
+  --color-accent: var(--c-accent);
+  --glow-1: 0 0 12px color-mix(in srgb, var(--c-accent) 35%, transparent);
+  --glow-2: 0 0 32px color-mix(in srgb, var(--c-accent) 45%, transparent);
+  --glow-3: radial-gradient(closest-side, color-mix(in srgb, var(--c-accent) 30%, transparent), transparent);
+}

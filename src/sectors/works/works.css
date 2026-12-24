@@ -118,6 +118,7 @@ html.is-flat .works-planet {
   color: var(--planet-accent, var(--c-accent));
   cursor: pointer;
   pointer-events: auto;
+  contain: layout;
   transition: opacity var(--dur-fast);
 }
 

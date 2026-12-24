@@ -284,7 +284,8 @@ html.is-flat .launch__hint-line::after {
     gap: var(--s-2);
     margin-top: 0;
   }
-  .launch__hint {
+  .launch__hint,
+  .launch__coord--tl {
     display: none;
   }
 }

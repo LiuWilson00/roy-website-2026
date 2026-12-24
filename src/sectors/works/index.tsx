@@ -17,7 +17,7 @@ import {
   useBodyAnchor,
   useEnterTimeline,
   useHashRoute,
-  useTier,
+  useTier, voyage,
   type SectorModule,
 } from '../../engine'
 import { useLanguage, useLocalize } from '../../i18n'
@@ -46,6 +46,7 @@ const projectOf = (bodyId: BodyId): Project | undefined => featuredProjects.find
 function PlanetLock({ bodyId, label, present, onOpen }: { bodyId: BodyId; label: string; present: boolean; onOpen: () => void }) {
   const ref = useRef<HTMLButtonElement | null>(null)
   const orbit = useRef<SVGPathElement | null>(null)
+  const drawn = useRef({ size: 0, on: true })
   // 到站：菱形（搜尋中）收成圓（鎖定）
   useEffect(() => {
     if (!present) return
@@ -65,17 +66,27 @@ function PlanetLock({ bodyId, label, present, onOpen }: { bodyId: BodyId; label:
   useBodyAnchor(bodyId, (a) => {
     const el = ref.current
     if (!el) return
+    const d = drawn.current
     if (!a?.visible) {
+      if (!d.on) return
+      d.on = false
       el.style.opacity = '0'
       el.style.pointerEvents = 'none'
       return
     }
     // 星球很近時環不要大過畫面
-    const size = Math.min(Math.max(88, a.r * 2.3), window.innerHeight * 0.62)
-    el.style.opacity = ''
-    el.style.pointerEvents = ''
-    el.style.width = `${size}px`
-    el.style.height = `${size}px`
+    const size = Math.min(Math.max(88, a.r * 2.3), voyage.state.vhPx * 62)
+    if (!d.on || !d.size) {
+      d.on = true
+      el.style.opacity = ''
+      el.style.pointerEvents = ''
+    }
+    // 讀 innerHeight、每幀寫寬高都會逼瀏覽器重算版面：大小有變才寫（MW-31）
+    if (Math.abs(size - d.size) > 0.5) {
+      d.size = size
+      el.style.width = `${size}px`
+      el.style.height = `${size}px`
+    }
     el.style.transform = `translate3d(${a.x - size / 2}px, ${a.y - size / 2}px, 0)`
   })
   return (
@@ -135,7 +146,7 @@ function PlanetCard({ bodyId, index, total }: { bodyId: BodyId; index: number; t
 
   const no = String(index + 1).padStart(2, '0')
   return (
-    <div ref={scope} className="works-planet" data-station={bodyId} style={{ ['--planet-accent' as string]: accent }}>
+    <div ref={scope} className="works-planet" data-station={bodyId} style={{ ['--planet-accent' as string]: accent, ['--c-accent' as string]: accent }}>
       {tier === 'static' && <BodyPoster body={bodyId} className={`works-planet__poster works-planet__poster--${side === 'left' ? 'right' : 'left'}`} />}
       {/* 鎖定環放在面板前面（DOM 順序）：重疊時面板在上 */}
       {tier !== 'static' && <PlanetLock bodyId={bodyId} label={`${s.lock} · ${no} · ${s.openCase}`} present={present} onOpen={() => openCase(slug)} />}

@@ -319,6 +319,9 @@ html.is-flat .constellation__group {
   .constellation__map {
     order: -1;
     align-self: center;
+    /* 矮螢幕：縮進面板上方剩下的空間，不要長到頂列底下 */
+    min-height: 0;
+    height: calc(100% - var(--s-4));
     max-height: 30svh;
     /* 最上面那顆星的名字不要碰到頂列 */
     margin-top: var(--s-4);

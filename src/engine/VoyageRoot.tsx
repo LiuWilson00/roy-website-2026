@@ -158,7 +158,8 @@ export function Voyage({ sectors }: { sectors: readonly SectorModule[] }) {
               data-sector={def.id}
               className="sector"
               aria-labelledby={sectorTitleId(def.id)}
-              style={{ '--sector-vh': heights[i], '--sector-accent': def.accent } as CSSProperties}
+              // --c-accent 每區自己帶：換站時 <html> 上的主題色會變，沒有這個整頁幾千個元素都要重算樣式（MW-31）
+              style={{ '--sector-vh': heights[i], '--sector-accent': def.accent, '--c-accent': def.accent } as CSSProperties}
             >
               {flat && def.id !== 'works' && def.bodies[0] && (
                 // static tier：這一區的天體海報圖當插圖（MW-4 還沒產就不顯示）

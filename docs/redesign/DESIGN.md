@@ -366,7 +366,7 @@ MW-3 寫成 `src/styles/tokens.css`（CSS 變數＋Tailwind v4 `@theme`），GSA
 | `--c-magenta` | `#FF4FD8` | 副強調：少量點綴、hover 的第二色、漸層另一端 |
 | `--c-amber` | `#FFB547` | 數字、尺寸標註、警示 |
 | `--c-signal` | `#5CFFB0` | 成功狀態、訊號站 |
-| `--c-accent` | 預設 `--c-cyan` | **區域強調色**：引擎在進入每一區／每顆星球時把它設成 `voyage.ts` 的 accent |
+| `--c-accent` | 預設 `--c-cyan` | **區域強調色**：每區、每張作品卡自己帶；HUD 由引擎在進入每一區／每顆星球時設成 `voyage.ts` 的 accent |
 
 規則：
 - 一個畫面的顏色＝中性色＋青＋**一個**區域強調色。品紅與琥珀是調味，面積不超過 5%。

@@ -3,20 +3,34 @@
  * 卡片框線拉一條線連到星球邊緣的錨點，每幀跟著相機更新（直接改 SVG 屬性，不進 React state）。
  * 沒有 3D（static tier）不掛；進場的描線由 PlanetCard 的 timeline 做（`.works-leader__line` 的 stroke-dashoffset）。
  */
-import { useRef } from 'react'
+import { useEffect, useRef } from 'react'
 import type { BodyId } from '../../content'
 import { useBodyAnchor, voyage } from '../../engine'
 import { leaderPath, type Rect } from './leader'
-
-/** 每幾幀重量一次卡片位置（卡片高度會隨語言、視窗改變） */
-const MEASURE_EVERY = 20
 
 export function LeaderLine({ bodyId, card = '.works-card' }: { bodyId: BodyId; card?: string }) {
   const svg = useRef<SVGSVGElement | null>(null)
   const line = useRef<SVGPathElement | null>(null)
   const dot = useRef<SVGGElement | null>(null)
   const tap = useRef<SVGRectElement | null>(null)
-  const mem = useRef({ rect: null as Rect | null, ox: 0, oy: 0, frame: 0, d: '', shown: false })
+  const mem = useRef({ rect: null as Rect | null, d: '', shown: false })
+
+  // 只在舞台釘住時畫，這時 SVG 左上角＝螢幕左上角，天體座標直接能用。
+  // 卡片跟舞台一起動，相對位置只在尺寸變了才變（語言、視窗）：版面算完後才讀，不在每幀的回呼裡逼瀏覽器重算（MW-31）
+  useEffect(() => {
+    const el = svg.current
+    const target = el?.parentElement?.querySelector<HTMLElement>(card)
+    if (!el || !target) return
+    const ro = new ResizeObserver(() => {
+      const m = mem.current
+      const o = el.getBoundingClientRect()
+      const r = target.getBoundingClientRect()
+      m.rect = { left: r.left - o.left, top: r.top - o.top, right: r.right - o.left, bottom: r.bottom - o.top }
+    })
+    ro.observe(el)
+    ro.observe(target)
+    return () => ro.disconnect()
+  }, [card])
 
   useBodyAnchor(bodyId, (a) => {
     const el = svg.current
@@ -29,16 +43,8 @@ export function LeaderLine({ bodyId, card = '.works-card' }: { bodyId: BodyId; c
     }
     // 只有這一站在場時才算（其他七張卡片是藏起來的）
     if (!a?.visible || voyage.state.station?.key !== bodyId) return hide()
-    if (!m.rect || m.frame++ % MEASURE_EVERY === 0) {
-      const target = el.parentElement?.querySelector(card)
-      if (!target) return hide()
-      const o = el.getBoundingClientRect()
-      const r = target.getBoundingClientRect()
-      m.ox = o.left
-      m.oy = o.top
-      m.rect = { left: r.left - o.left, top: r.top - o.top, right: r.right - o.left, bottom: r.bottom - o.top }
-    }
-    const l = leaderPath(m.rect, { x: a.x - m.ox, y: a.y - m.oy, r: a.r })
+    if (!m.rect) return hide()
+    const l = leaderPath(m.rect, { x: a.x, y: a.y, r: a.r })
     if (!l) return hide()
     if (l.d !== m.d) {
       m.d = l.d
