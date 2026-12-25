@@ -115,3 +115,7 @@
 - 本地版：`npx vite preview --host 0.0.0.0 --port 5302`。
 - 重疊檢查同時最多開兩頁，開到六頁時機器負載到 85、截圖逾時。
 - 上線方式跟上次一樣：feat/MW-31 快轉推 `redesign` 與 `master`；`gh` 帳號開不了 PR。
+
+## 2026-12-25 12:00 使用者同意 → 已上線
+
+使用者決定「可以，上線」。cdfe048 快轉推到 `redesign` 與 `master`，正式站檢查通過（`smoke-test-1.md`）。退回：Vercel 把 0473f5f 設回 Production，或 revert。這之後的文件 commit 只在 feat/MW-31。
